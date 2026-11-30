@@ -1,0 +1,26 @@
+<?xml version="1.0" standalone="yes"?><!-- sparkle-sign-warning:
+IMPORTANT: This file was signed by Sparkle. Any modifications to this file requires re-signing this file with generate_appcast or sign_update! The signed signature will be embedded at the end of this file.
+--><rss xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle" version="2.0">
+    <channel>
+        <title>SeedSpace Monterey</title>
+        <item>
+            <title>1.0.49</title>
+            <pubDate>Mon, 30 Nov 2026 21:04:35 +0000</pubDate>
+            <sparkle:version>48</sparkle:version>
+            <sparkle:shortVersionString>1.0.49</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>12.0</sparkle:minimumSystemVersion>
+            <description sparkle:format="plain-text"><![CDATA[CWorld 1.0.2
+
+- Automatic update checks are now enabled by default.
+- Existing installations enable automatic checks once when opening this version.
+- You can still turn automatic checks off from the CearaWorld menu.
+
+Updates continue to ask before installing.
+]]></description>
+            <enclosure url="https://github.com/piercemak/C-world/releases/download/mac-catalyst-1.0.49-48/SeedSpace-Monterey-1.0.49-48.dmg" length="178296415" type="application/octet-stream" sparkle:edSignature="ticwV4whrTvazm28oMalO/g9GBKF2YQgVdua2Q7I+vMJIPshWTX82aSeUjUEVKVN/b9lq90AQm2DiCge7Qu4Cg=="></enclosure>
+        </item>
+    </channel>
+</rss><!-- sparkle-signatures:
+edSignature: J+xrBAo5EguNjYANiXIRGCk2x+m1f9Y7Ml2InBMea6QmI1iH3Ax1bI7RRBIeTifwXc1rNT9lYQ7bYSA6ciFYBg==
+length: 1427
+-->
