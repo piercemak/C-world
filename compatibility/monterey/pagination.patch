@@ -1,0 +1,50 @@
+--- a/ios/CWorldIOS/Features/Mac/MacDesktopView.swift
++++ b/ios/CWorldIOS/Features/Mac/MacDesktopView.swift
+@@ -643,14 +643,11 @@
+                             ? mobileLogoFrame(index: index, size: geometry.size)
+                             : MacGalleryGeometry.frame(index: index, selected: selected, size: geometry.size, windowWidth: windowWidth)
+-                        ZStack {
+-                            MacArtworkCard(media: media, expanded: expandedID == media.id, dimmed: expandedID != nil && expandedID != media.id,
+-                                       onSelect: { selectCard(media) }, onOpen: { open(media) })
+-                                .opacity(useLogos ? 0 : 1)
+-                                .allowsHitTesting(!useLogos)
+-                                .accessibilityHidden(useLogos)
+-                            MacMobileLogoCard(media: media, onOpen: { open(media) })
+-                                .opacity(useLogos ? 1 : 0)
+-                                .allowsHitTesting(useLogos)
+-                                .accessibilityHidden(!useLogos)
++                        Group {
++                            if useLogos {
++                                MacMobileLogoCard(media: media, onOpen: { open(media) })
++                            } else {
++                                MacArtworkCard(media: media, expanded: expandedID == media.id, dimmed: expandedID != nil && expandedID != media.id,
++                                               onSelect: { selectCard(media) }, onOpen: { open(media) })
++                            }
+                         }
+                             .frame(width: rect.width, height: rect.height).position(x: rect.midX, y: rect.midY)
+@@ -665,13 +662,8 @@
+                         }
+                     }.allowsHitTesting(true) }
+-                    .id(page).transition(.opacity)
+-                    .simultaneousGesture(DragGesture(minimumDistance: 45).onEnded { value in
+-                        guard abs(value.translation.width) > abs(value.translation.height) * 1.35,
+-                              totalPages > 1 else { return }
+-                        withAnimation(reduceMotion ? nil : .easeInOut(duration: 0.4)) {
+-                            page = min(max(0, page + (value.translation.width < 0 ? 1 : -1)), totalPages - 1)
+-                            expandedID = nil
+-                        }
+-                    })
++                    .animation(nil, value: page)
++                    .onChange(of: page) { index in
++                        NSLog("SeedSpace Monterey library page %ld of %ld", index + 1, totalPages)
++                    }
+             }
+         }
+@@ -967,5 +959,6 @@
+         func gestureRecognizerShouldBegin(_ gestureRecognizer: UIGestureRecognizer) -> Bool {
+             guard let pan = gestureRecognizer as? UIPanGestureRecognizer else { return true }
+-            if let region, let window = region.window {
++            guard let region, let window = region.window else { return false }
++            do {
+                 let point = pan.location(in: window)
+                 guard region.convert(region.bounds, to: window).contains(point) else { return false }

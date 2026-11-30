@@ -58,6 +58,7 @@ struct MacDesktopView: View {
     @State private var nameDraft = ""
     @State private var bioDraft = ""
     @State private var windowWidth: CGFloat = 1440
+    @State private var pagePicker: ClosedRange<Int>?
     @Namespace private var pageUnderline
     @Namespace private var searchSelection
     private enum DesktopSheet: String, Identifiable {
@@ -549,18 +550,83 @@ struct MacDesktopView: View {
         do { try await Task.sleep(for: .milliseconds(550)) } catch { return }
     }
 
-    private var pageNavigation: some View {
-        ScrollView(.horizontal, showsIndicators: false) {
-            HStack(spacing: 26) {
-                ForEach(0..<totalPages, id: \.self) { index in
-                    Button { withAnimation(reduceMotion ? nil : .easeInOut(duration: 0.4)) { page = index; expandedID = nil } } label: {
-                        Text("Page \(index + 1)").foregroundStyle(page == index ? .white : Color(white: 0.36))
+    private var pageSlots: [ClosedRange<Int>] {
+        let last = totalPages - 1
+        let visible: [Int]
+        if totalPages <= 7 { visible = Array(0...last) }
+        else if page <= 3 { visible = [0, 1, 2, 3, 4, last] }
+        else if page >= last - 3 { visible = [0] + Array((last - 4)...last) }
+        else { visible = [0, page - 1, page, page + 1, last] }
+
+        var slots: [ClosedRange<Int>] = []
+        for index in visible {
+            if let previous = slots.last?.upperBound, previous + 1 < index {
+                slots.append((previous + 1)...(index - 1))
+            }
+            slots.append(index...index)
+        }
+        return slots
+    }
+
+    private func selectLibraryPage(_ index: Int) {
+        pagePicker = nil
+        withAnimation(reduceMotion ? nil : .easeInOut(duration: 0.32)) {
+            page = index
+            expandedID = nil
+        }
+    }
+
+    private func pageRow(compact: Bool) -> some View {
+        HStack(spacing: compact ? 6 : 24) {
+            ForEach(pageSlots, id: \.self) { range in
+                if range.lowerBound == range.upperBound {
+                    let index = range.lowerBound
+                    Button { selectLibraryPage(index) } label: {
+                        Text(compact ? "\(index + 1)" : "Page \(index + 1)")
+                            .monospacedDigit()
+                            .foregroundStyle(page == index ? .white : Color(white: 0.36))
+                            .frame(width: compact ? 30 : 62)
                             .padding(.vertical, 12)
-                            .overlay(alignment: .bottom) { if page == index { Rectangle().fill(.white).frame(height: 1).matchedGeometryEffect(id: "pageUnderline", in: pageUnderline) } }
+                            .overlay(alignment: .bottom) {
+                                if page == index {
+                                    Rectangle().fill(.white).frame(height: 1)
+                                        .matchedGeometryEffect(id: "pageUnderline", in: pageUnderline)
+                                }
+                            }
+                    }
+                    .accessibilityLabel("Page \(index + 1)")
+                    .accessibilityAddTraits(page == index ? .isSelected : [])
+                    .transition(reduceMotion ? .identity : .opacity.combined(with: .offset(x: index < page ? -6 : 6)))
+                } else {
+                    Button { pagePicker = range } label: {
+                        Text("…").foregroundStyle(Color(white: 0.55))
+                            .frame(width: compact ? 30 : 62).padding(.vertical, 12)
+                    }
+                    .accessibilityLabel("Choose a page from \(range.lowerBound + 1) to \(range.upperBound + 1)")
+                    .popover(isPresented: Binding(get: { pagePicker == range }, set: { if !$0 && pagePicker == range { pagePicker = nil } })) {
+                        ScrollView {
+                            LazyVGrid(columns: Array(repeating: GridItem(.fixed(42)), count: 3)) {
+                                ForEach(range, id: \.self) { index in
+                                    Button("\(index + 1)") { selectLibraryPage(index) }
+                                        .frame(width: 42, height: 32)
+                                        .accessibilityLabel("Page \(index + 1)")
+                                }
+                            }.padding(10)
+                        }.frame(width: 168, height: min(200, CGFloat((range.count + 2) / 3) * 40 + 20))
                     }
                 }
             }
-        }.fixedSize(horizontal: false, vertical: true).padding(.bottom, 28).padding(.top, 8)
+        }
+    }
+
+    private var pageNavigation: some View {
+        ViewThatFits(in: .horizontal) {
+            pageRow(compact: false)
+            pageRow(compact: true)
+        }
+        .frame(maxWidth: .infinity)
+        .onChange(of: page) { _, _ in pagePicker = nil }
+        .padding(.bottom, 28).padding(.top, 8)
     }
 
     private var cardGrid: some View {

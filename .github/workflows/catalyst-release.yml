@@ -6,12 +6,17 @@ on:
       - main
     paths:
       - "ios/CWorldIOS/**"
-      - "CWorldIOS/CWorldIOS/Assets.xcassets/**"
+      - "CWorldIOS/**"
+      - "ios/Shared/**"
+      - "ios/CWorldWatchingWidget/**"
+      - "frontend/src/data/episodeTitles.json"
+      - "frontend/public/videos/Intro/CworldIntro.mp4"
+      - "compatibility/monterey/**"
+      - ".github/workflows/catalyst-release.yml"
       - "ios/LocalMac/**"
       - "ios/scripts/package-local-mac.sh"
       - "ios/scripts/prepare-sparkle.sh"
       - "ios/scripts/publish-mac-update.mjs"
-      - "CWorldIOS/CWorldMacLocal.entitlements"
   workflow_dispatch:
     inputs:
       version:
@@ -47,10 +52,10 @@ jobs:
           RUN_NUMBER: ${{ github.run_number }}
         run: |
           set -euo pipefail
+          git fetch --tags --force
           if [[ -n "$INPUT_VERSION" ]]; then
             version="$INPUT_VERSION"
           else
-            git fetch --tags --force
             version="$(node <<'NODE'
           const { execFileSync } = require('child_process');
           const base = require('./ios/LocalMac/updates.json').version;
@@ -69,27 +74,16 @@ jobs:
             exit 1
           fi
           current_build="$(node -p "require('./ios/LocalMac/updates.json').build")"
-          requested_build="${INPUT_BUILD:-$RUN_NUMBER}"
-          build="$requested_build"
-          if (( build <= current_build )); then
-            build=$((current_build + 1))
+          released_build="$(git tag --list 'mac-catalyst-*' | sed -nE 's/^mac-catalyst-[0-9]+\.[0-9]+\.[0-9]+-([0-9]+)$/\1/p' | sort -n | tail -1)"
+          released_build="${released_build:-0}"
+          floor=$(( released_build > current_build ? released_build : current_build ))
+          build="${INPUT_BUILD:-$RUN_NUMBER}"
+          if [[ ! "$build" =~ ^[1-9][0-9]*$ ]]; then exit 1; fi
+          if (( build <= floor )); then
+            if [[ -n "$INPUT_BUILD" ]]; then echo "Build must exceed $floor" >&2; exit 1; fi
+            build=$((floor + 1))
           fi
           printf 'version=%s\nbuild=%s\n' "$version" "$build" >> "$GITHUB_OUTPUT"
-
-      - name: Create automatic Mac release tag
-        env:
-          VERSION: ${{ steps.metadata.outputs.version }}
-        run: |
-          set -euo pipefail
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          tag="mac-v${VERSION}"
-          if git ls-remote --exit-code --tags origin "refs/tags/${tag}" >/dev/null 2>&1; then
-            echo "Release tag already exists: ${tag}"
-            exit 1
-          fi
-          git tag "$tag"
-          git push origin "$tag"
 
       - name: Create CI update configuration
         env:
@@ -110,7 +104,27 @@ jobs:
         run: |
           bash ios/scripts/package-local-mac.sh "$GITHUB_WORKSPACE/dist/catalyst"
 
-      - name: Publish signed Sparkle update
+      - name: Build Intel Monterey DMG from the same checkout
+        env:
+          CWORLD_UPDATE_CONFIG: /tmp/cworld-updates.json
+        run: bash compatibility/monterey/build.sh "$GITHUB_WORKSPACE/dist/monterey"
+
+      - name: Create automatic Mac release tag
+        env:
+          VERSION: ${{ steps.metadata.outputs.version }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          tag="mac-v${VERSION}"
+          if git ls-remote --exit-code --tags origin "refs/tags/${tag}" >/dev/null 2>&1; then
+            echo "Release tag already exists: ${tag}"
+            exit 1
+          fi
+          git tag "$tag"
+          git push origin "$tag"
+
+      - name: Publish both signed Sparkle updates
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           SPARKLE_ED_KEY: ${{ secrets.CWORLD_SPARKLE_ED_KEY }}
@@ -121,4 +135,5 @@ jobs:
             echo "Catalyst DMG was not produced" >&2
             exit 1
           fi
-          node ios/scripts/publish-mac-update.mjs "$dmg" --publish
+          monterey="$(find "$GITHUB_WORKSPACE/dist/monterey" -maxdepth 1 -name '*.dmg' -print -quit)"
+          node ios/scripts/publish-mac-update.mjs "$dmg" "$monterey" --publish

@@ -1,0 +1,1500 @@
+--- a/ios/CWorldIOS/AppModel.swift
++++ b/ios/CWorldIOS/AppModel.swift
+@@ -31,7 +31,7 @@
+     func monitorEpisodeAvailability(mediaID: String, season: Int) async {
+         while !Task.isCancelled {
+             await refreshEpisodeAvailability(mediaID: mediaID, season: season)
+-            do { try await Task.sleep(for: .seconds(65)) } catch { return }
++            do { try await Task.sleep(nanoseconds: UInt64(Double(65) * 1_000_000_000)) } catch { return }
+         }
+     }
+     private let keychain: any TokenStore
+--- a/ios/CWorldIOS/ArchiveView.swift
++++ b/ios/CWorldIOS/ArchiveView.swift
+@@ -165,7 +165,7 @@
+                     GeometryReader { proxy in
+                         Color.clear
+                             .onAppear { tracker.viewportHeight = proxy.size.height }
+-                            .onChange(of: proxy.size.height) { _, height in
++                            .montereyChange(of: proxy.size.height) { _, height in
+                                 tracker.viewportHeight = height
+                                 tracker.endGesture()
+                             }
+@@ -230,9 +230,9 @@
+     var body: some View {
+         Group {
+             archiveContent
+-            .toolbar(.hidden, for: .navigationBar)
++            .navigationBarHidden(true)
+             .task(id: archivePrefetchKey) { await prepareArchiveArtwork() }
+-            .navigationDestination(item: $resumeItem) { item in
++            .montereyDestination(item: $resumeItem) { item in
+                 NativeVideoPlayerView(
+                     mediaID: item.playbackID,
+                     season: item.progress.season,
+@@ -257,13 +257,13 @@
+                     catalog: appModel.catalog, records: Array(records.values)
+                 ).prefix(10))
+             }
+-            .onChange(of: searchText) { _, _ in
++            .montereyChange(of: searchText) { _, _ in
+                 updateCatalogSnapshot(appModel.catalog)
+             }
+-            .onChange(of: typeFilter) { _, _ in
++            .montereyChange(of: typeFilter) { _, _ in
+                 updateCatalogSnapshot(appModel.catalog)
+             }
+-            .onChange(of: sortMode) { _, _ in
++            .montereyChange(of: sortMode) { _, _ in
+                 updateCatalogSnapshot(appModel.catalog)
+             }
+         }
+@@ -306,7 +306,7 @@
+     private func prepareArchiveArtwork() async {
+         // The retained Library warms before it is opened; switching tabs
+         // must not cancel/restart this work.
+-        do { try await Task.sleep(for: .milliseconds(200)) } catch { return }
++        do { try await Task.sleep(nanoseconds: UInt64(Double(200) * 1_000_000)) } catch { return }
+         for (index, media) in latestItems.prefix(3).enumerated() {
+             guard !Task.isCancelled else { return }
+             guard let url = media.artwork.preferredCard ?? media.artwork.poster else { continue }
+@@ -449,7 +449,7 @@
+                 .buttonStyle(.plain)
+                 .accessibilityLabel(posterGrid ? "Switch to paged list" : "Switch to poster grid")
+                 Menu {
+-                    Button("Choose library backdrop", systemImage: "photo.on.rectangle.angled") {
++                    MontereyButton("Choose library backdrop", systemImage: "photo.on.rectangle.angled") {
+                         showingBackdropPicker = true
+                     }
+                     Section("Sort by") {
+@@ -580,8 +580,8 @@
+ private struct ArchiveRatingBadge: View {
+     let rating: String
+ 
+-    private var shape: UnevenRoundedRectangle {
+-        UnevenRoundedRectangle(
++    private var shape: MontereyCorners {
++        MontereyCorners(
+             cornerRadii: .init(
+                 topLeading: 16,
+                 bottomLeading: 0,
+@@ -622,7 +622,7 @@
+     @EnvironmentObject private var appModel: AppModel
+     @Environment(\.dismiss) private var dismiss
+     @State private var selectedPage = 0
+-    @State private var photoItem: PhotosPickerItem?
++    @State private var photoItem: MontereyPhoto?
+ 
+     private let backdropsPerPage = 4
+ 
+@@ -645,7 +645,7 @@
+     }
+ 
+     var body: some View {
+-        NavigationStack {
++        MontereyNavigation {
+             ZStack {
+                 CWorldTheme.background.ignoresSafeArea()
+ 
+@@ -656,7 +656,7 @@
+                         .frame(maxWidth: .infinity, alignment: .leading)
+ 
+                     if pages.isEmpty {
+-                        ContentUnavailableView(
++                        MontereyEmptyState(
+                             "No backdrops available",
+                             systemImage: "photo.on.rectangle.angled",
+                             description: Text("Refresh the catalog and try again.")
+@@ -690,7 +690,7 @@
+                     }
+ 
+                     HStack(spacing: 12) {
+-                        PhotosPicker(selection: $photoItem, matching: .images) {
++                        MontereyPhotoPicker(selection: $photoItem) {
+                             Label("Choose Your Own", systemImage: "arrow.up.doc")
+                                 .archiveFont(14, weight: .semibold)
+                                 .foregroundStyle(.white)
+@@ -720,14 +720,14 @@
+                 .padding(.top, 12)
+                 .padding(.bottom, 24)
+             }
+-            .toolbarBackground(.hidden, for: .navigationBar)
++
+             .toolbar {
+-                ToolbarItem(placement: .topBarTrailing) {
++                ToolbarItem(placement: .navigationBarTrailing) {
+                     Button("Done") { dismiss() }
+                         .foregroundStyle(.white)
+                 }
+             }
+-            .onChange(of: photoItem) { _, item in
++            .montereyChange(of: photoItem) { _, item in
+                 guard let item else { return }
+                 Task { await saveCustomBackdrop(item) }
+             }
+@@ -778,7 +778,7 @@
+         .buttonStyle(.plain)
+     }
+ 
+-    private func saveCustomBackdrop(_ item: PhotosPickerItem) async {
++    private func saveCustomBackdrop(_ item: MontereyPhoto) async {
+         guard let data = try? await item.loadTransferable(type: Data.self),
+               let image = UIImage(data: data),
+               let jpeg = image.jpegData(compressionQuality: 0.82) else { return }
+@@ -805,28 +805,19 @@
+                                 items: page,
+                                 onSelect: { onOpenMedia($0.id) }
+                             )
+-                            .containerRelativeFrame(.horizontal)
+-                            .scrollTransition(.interactive, axis: .horizontal) { content, phase in
+-                                content
+-                                    .opacity(reduceMotion || phase.isIdentity ? 1 : 0.88)
+-                                    .scaleEffect(reduceMotion || phase.isIdentity ? 1 : 0.985)
+-                            }
++
++
+                             .id(pageIndex)
+                         }
+                     }
+-                    .scrollTargetLayout()
++
+                 }
+                 // Native scrolling follows the finger continuously. Stable lazy
+                 // pages avoid swapping the destination's content during a swipe.
+-                .scrollTargetBehavior(.paging)
+-                .scrollPosition(id: Binding<Int?>(
+-                    get: { allMediaPage },
+-                    set: { page in
+-                        if let page, pages.indices.contains(page) { allMediaPage = page }
+-                    }
+-                ))
++
++
+                 .modifier(ArchivePageSettlement(page: allMediaPage) { settledPage = allMediaPage })
+-                .sensoryFeedback(.selection, trigger: settledPage)
++
+                 .frame(height: CGFloat(6 * 96 + (6 - 1) * 8))
+ 
+                 if pages.count > 1 {
+@@ -844,7 +835,7 @@
+                         } label: {
+                             HStack(spacing: 6) {
+                                 Text("\(allMediaPage + 1)")
+-                                    .contentTransition(.numericText())
++
+                                 Text("/ \(pages.count)").foregroundStyle(.white.opacity(0.5))
+                                 Image(systemName: "chevron.up.chevron.down")
+                                     .font(.system(size: 9, weight: .semibold))
+@@ -869,7 +860,7 @@
+         .task(id: allMediaPage) {
+             // Cancel obsolete work on another swipe; let visible images load
+             // first, then prepare at most the two neighboring six-item pages.
+-            do { try await Task.sleep(for: .milliseconds(300)) } catch { return }
++            do { try await Task.sleep(nanoseconds: UInt64(Double(300) * 1_000_000)) } catch { return }
+             for index in [allMediaPage + 1, allMediaPage - 1] where pages.indices.contains(index) {
+                 for media in pages[index] {
+                     guard !Task.isCancelled else { return }
+@@ -885,7 +876,7 @@
+     }
+     private func goToPage(_ page: Int) {
+         guard pages.indices.contains(page) else { return }
+-        withAnimation(reduceMotion ? nil : .smooth(duration: 0.36)) { allMediaPage = page }
++        withAnimation(reduceMotion ? nil : .easeInOut(duration: 0.36)) { allMediaPage = page }
+     }
+ 
+     private func pageStep(_ symbol: String, label: String, offset: Int) -> some View {
+@@ -916,12 +907,12 @@
+                     scrolling = phase != .idle
+                     if phase == .idle { settle() }
+                 }
+-                .onChange(of: page) { _, _ in
++                .montereyChange(of: page) { _, _ in
+                     if !scrolling { settle() }
+                 }
+         } else {
+             content.task(id: page) {
+-                do { try await Task.sleep(for: .milliseconds(250)) } catch { return }
++                do { try await Task.sleep(nanoseconds: UInt64(Double(250) * 1_000_000)) } catch { return }
+                 settle()
+             }
+         }
+--- a/ios/CWorldIOS/CWorldIOSApp.swift
++++ b/ios/CWorldIOS/CWorldIOSApp.swift
+@@ -17,15 +17,137 @@
+                     #endif
+                     await appModel.restoreSession()
+                 }
+-                .onChange(of: scenePhase) { _, phase in
++                .montereyChange(of: scenePhase) { _, phase in
+                     #if !targetEnvironment(macCatalyst)
+                     if phase == .active { Task { await appModel.refreshSharedWatchData() } }
+                     #endif
+                 }
+         }
+         #if targetEnvironment(macCatalyst)
+-        .defaultSize(width: 1440, height: 900)
++
+         .commands { CWorldMacCommands() }
+         #endif
+     }
+ }
++
++import SwiftUI
++
++extension View {
++    func montereyChange<Value: Equatable>(of value: Value, perform: @escaping (Value, Value) -> Void) -> some View {
++        onChange(of: value) { [value] next in perform(value, next) }
++    }
++
++    func montereyDestination<Item, Destination: View>(item: Binding<Item?>, @ViewBuilder destination: @escaping (Item) -> Destination) -> some View {
++        background(NavigationLink(isActive: Binding(get: { item.wrappedValue != nil }, set: { if !$0 { item.wrappedValue = nil } })) {
++            if let selected = item.wrappedValue { destination(selected) }
++        } label: { EmptyView() })
++    }
++}
++
++struct MontereyNavigation<Content: View>: View {
++    @ViewBuilder var content: () -> Content
++    var body: some View { NavigationView { content() }.navigationViewStyle(.stack) }
++}
++
++struct MontereyEmptyState: View {
++    private let content: AnyView
++
++    init(_ title: String, systemImage: String, description: Text? = nil) {
++        self.init { Label(title, systemImage: systemImage) } description: { description } actions: { EmptyView() }
++    }
++
++    init<L: View, D: View, A: View>(@ViewBuilder label: () -> L, @ViewBuilder description: () -> D, @ViewBuilder actions: () -> A) {
++        content = AnyView(VStack(spacing: 12) { label().font(.headline); description().foregroundStyle(.secondary); actions() }.padding())
++    }
++
++    static func search(text: String) -> Self { Self("No results for “" + text + "”", systemImage: "magnifyingglass") }
++    var body: some View { content }
++}
++import UniformTypeIdentifiers
++
++struct MontereyPhoto: Equatable {
++    let bytes: Data
++    func loadTransferable(type: Data.Type) async throws -> Data? { bytes }
++}
++
++struct MontereyPhotoPicker<Content: View>: View {
++    @Binding var selection: MontereyPhoto?
++    @ViewBuilder var label: () -> Content
++    @State private var choosing = false
++    var body: some View {
++        Button { choosing = true } label: { label() }
++            .fileImporter(isPresented: $choosing, allowedContentTypes: [.image]) { result in
++                guard let url = try? result.get() else { return }
++                let scoped = url.startAccessingSecurityScopedResource()
++                defer { if scoped { url.stopAccessingSecurityScopedResource() } }
++                if let bytes = try? Data(contentsOf: url) { selection = MontereyPhoto(bytes: bytes) }
++            }
++    }
++}
++
++enum MontereyKeyResult { case handled, ignored }
++enum MontereyHoverPhase { case active(CGPoint), ended }
++
++extension View {
++    func montereyKey(_ key: KeyEquivalent, action: @escaping () -> MontereyKeyResult) -> some View {
++        background(Button { _ = action() } label: { EmptyView() }.keyboardShortcut(key, modifiers: []).accessibilityHidden(true))
++    }
++
++    func montereyHover(_ action: @escaping (MontereyHoverPhase) -> Void) -> some View {
++        background(MontereyPointerTracker(action: action))
++    }
++}
++
++private struct MontereyPointerTracker: UIViewRepresentable {
++    let action: (MontereyHoverPhase) -> Void
++    func makeUIView(context: Context) -> Tracker { Tracker() }
++    func updateUIView(_ view: Tracker, context: Context) { view.action = action }
++    final class Tracker: UIView {
++        var action: ((MontereyHoverPhase) -> Void)?
++        lazy var hover = UIHoverGestureRecognizer(target: self, action: #selector(track(_:)))
++        override func didMoveToSuperview() {
++            super.didMoveToSuperview()
++            hover.view?.removeGestureRecognizer(hover)
++            superview?.addGestureRecognizer(hover)
++        }
++        @objc func track(_ sender: UIHoverGestureRecognizer) {
++            let location = sender.location(in: self)
++            action?(bounds.contains(location) && sender.state != .ended ? .active(location) : .ended)
++        }
++    }
++}
++
++struct MontereyCorners: Shape {
++    struct Radii { var topLeading, bottomLeading, bottomTrailing, topTrailing: CGFloat }
++    var cornerRadii: Radii
++    var style: RoundedCornerStyle = .continuous
++    init(cornerRadii: Radii, style: RoundedCornerStyle) { self.cornerRadii = cornerRadii; self.style = style }
++    init(topLeadingRadius: CGFloat, bottomTrailingRadius: CGFloat) {
++        cornerRadii = Radii(topLeading: topLeadingRadius, bottomLeading: 0, bottomTrailing: bottomTrailingRadius, topTrailing: 0)
++    }
++    func path(in rect: CGRect) -> Path {
++        var corners: UIRectCorner = []
++        if cornerRadii.topLeading > 0 { corners.insert(.topLeft) }
++        if cornerRadii.topTrailing > 0 { corners.insert(.topRight) }
++        if cornerRadii.bottomLeading > 0 { corners.insert(.bottomLeft) }
++        if cornerRadii.bottomTrailing > 0 { corners.insert(.bottomRight) }
++        let radius = max(cornerRadii.topLeading, cornerRadii.topTrailing, cornerRadii.bottomLeading, cornerRadii.bottomTrailing)
++        return Path(UIBezierPath(roundedRect: rect, byRoundingCorners: corners, cornerRadii: CGSize(width: radius, height: radius)).cgPath)
++    }
++}
++
++func MontereyButton(_ title: String, systemImage: String, role: ButtonRole? = nil, action: @escaping () -> Void) -> some View {
++    Button(role: role, action: action) { Label(title, systemImage: systemImage) }
++}
++
++extension View {
++    func montereyDrop(_ action: @escaping ([String], CGPoint) -> Bool) -> some View {
++        onDrop(of: [.plainText], isTargeted: nil) { providers, location in
++            guard let provider = providers.first(where: { $0.canLoadObject(ofClass: NSString.self) }) else { return false }
++            _ = provider.loadObject(ofClass: NSString.self) { object, _ in
++                if let value = object as? String { DispatchQueue.main.async { _ = action([value], location) } }
++            }
++            return true
++        }
++    }
++}
+--- a/ios/CWorldIOS/Features/Connection/DeviceLoginView.swift
++++ b/ios/CWorldIOS/Features/Connection/DeviceLoginView.swift
+@@ -27,7 +27,7 @@
+                 ProgressView()
+             }
+         }
+-        .scrollContentBackground(.hidden)
++
+         .background(CWorldTheme.background)
+         .navigationTitle("Device Login")
+         .task {
+@@ -43,7 +43,7 @@
+             isLoading = false
+ 
+             while !Task.isCancelled {
+-                try await Task.sleep(for: .seconds(2))
++                try await Task.sleep(nanoseconds: UInt64(Double(2) * 1_000_000_000))
+                 let response = try await appModel.pollDeviceLogin(pollToken: newSession.pollToken)
+                 if response.status == "approved" {
+                     statusMessage = "Approved. Loading your CWorld library…"
+--- a/ios/CWorldIOS/Features/Connection/ProfileManagementView.swift
++++ b/ios/CWorldIOS/Features/Connection/ProfileManagementView.swift
+@@ -10,7 +10,7 @@
+     @State private var selectedProfile: CWorldProfile?
+ 
+     var body: some View {
+-        NavigationStack {
++        MontereyNavigation {
+             List {
+                 Section("Profiles") {
+                     ForEach(appModel.profiles) { profile in
+@@ -50,11 +50,11 @@
+                     .disabled(newProfileName.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+                 }
+             }
+-            .scrollContentBackground(.hidden)
++
+             .background(CWorldTheme.background)
+             .navigationTitle("Manage Profiles")
+             .toolbar {
+-                ToolbarItem(placement: .topBarTrailing) {
++                ToolbarItem(placement: .navigationBarTrailing) {
+                     Button("Done") { dismiss() }
+                 }
+             }
+@@ -69,7 +69,7 @@
+     @EnvironmentObject private var appModel: AppModel
+     @Environment(\.dismiss) private var dismiss
+     let profile: CWorldProfile
+-    @State private var photoItem: PhotosPickerItem?
++    @State private var photoItem: MontereyPhoto?
+     @State private var isSaving = false
+     @State private var saveError: String?
+ 
+@@ -78,12 +78,12 @@
+     }
+ 
+     var body: some View {
+-        NavigationStack {
++        MontereyNavigation {
+             Form {
+                 Section("Profile") {
+                     HStack {
+                         ProfileAvatar(profile: currentProfile, size: 86)
+-                        PhotosPicker(selection: $photoItem, matching: .images) {
++                        MontereyPhotoPicker(selection: $photoItem) {
+                             Label("Choose image", systemImage: "photo")
+                         }
+                         .disabled(isSaving)
+@@ -98,11 +98,11 @@
+                     }
+                 }
+             }
+-            .scrollContentBackground(.hidden)
++
+             .background(CWorldTheme.background)
+             .navigationTitle(profile.name)
+             .toolbar {
+-                ToolbarItem(placement: .topBarTrailing) {
++                ToolbarItem(placement: .navigationBarTrailing) {
+                     Button("Done") { dismiss() }
+                         .disabled(isSaving)
+                 }
+--- a/ios/CWorldIOS/Features/Connection/ProfilePickerView.swift
++++ b/ios/CWorldIOS/Features/Connection/ProfilePickerView.swift
+@@ -9,7 +9,7 @@
+     @State private var isSelecting = false
+ 
+     var body: some View {
+-        NavigationStack {
++        MontereyNavigation {
+             ZStack {
+                 CWorldTheme.background.ignoresSafeArea()
+ 
+@@ -61,22 +61,22 @@
+                     .frame(maxWidth: .infinity)
+                 }
+             }
+-            .toolbarBackground(.hidden, for: .navigationBar)
++
+             .toolbar {
+-                ToolbarItem(placement: .topBarTrailing) { Button("Request a title", systemImage: "plus.circle") { showingRequests = true } }
+-                ToolbarItem(placement: .topBarTrailing) {
+-                    Button("Mac Remote", systemImage: "appletvremote.gen4") { showingMacRemote = true }
++                ToolbarItem(placement: .navigationBarTrailing) { MontereyButton("Request a title", systemImage: "plus.circle") { showingRequests = true } }
++                ToolbarItem(placement: .navigationBarTrailing) {
++                    MontereyButton("Mac Remote", systemImage: "appletvremote.gen4") { showingMacRemote = true }
+                 }
+-                ToolbarItem(placement: .topBarLeading) {
++                ToolbarItem(placement: .navigationBarLeading) {
+                     Button("Sign out") { appModel.logout() }
+                         .foregroundStyle(.white.opacity(0.72))
+                 }
+-                ToolbarItem(placement: .topBarTrailing) {
++                ToolbarItem(placement: .navigationBarTrailing) {
+                     Button("Manage") { showingManagement = true }
+                         .foregroundStyle(.white)
+                 }
+             }
+-            .sheet(isPresented: $showingRequests) { MacRequestView().environmentObject(appModel).presentationDragIndicator(.visible) }
++            .sheet(isPresented: $showingRequests) { MacRequestView().environmentObject(appModel) }
+             .sheet(isPresented: $showingManagement) {
+                 ProfileManagementView()
+             }
+--- a/ios/CWorldIOS/Features/Connection/RootView.swift
++++ b/ios/CWorldIOS/Features/Connection/RootView.swift
+@@ -73,8 +73,8 @@
+             guard url.scheme == "cearaworld", url.host == "remote", CWorldPlaybackHost.shared.surface != nil else { return }
+             CWorldPlaybackHost.shared.remotePresented = true
+         }
+-        .onChange(of: appModel.activeProfile?.id) { _, _ in CWorldPlaybackHost.shared.stop(); DesktopRemote.shared.stop() }
+-        .onChange(of: appModel.isAuthenticated) { _, authenticated in
++        .montereyChange(of: appModel.activeProfile?.id) { _, _ in CWorldPlaybackHost.shared.stop(); DesktopRemote.shared.stop() }
++        .montereyChange(of: appModel.isAuthenticated) { _, authenticated in
+             if !authenticated { CWorldPlaybackHost.shared.stop(); DesktopRemote.shared.stop() }
+         }
+     }
+@@ -88,7 +88,7 @@
+     @State private var isRegistering = false
+ 
+     var body: some View {
+-        NavigationStack {
++        MontereyNavigation {
+             ZStack {
+                 LinearGradient(
+                     colors: [Color(red: 0.10, green: 0.18, blue: 0.20), .black],
+@@ -231,7 +231,7 @@
+                     .padding(24)
+                 }
+             }
+-            .toolbar(.hidden, for: .navigationBar)
++            .navigationBarHidden(true)
+         }
+     }
+ }
+--- a/ios/CWorldIOS/Features/Library/CatalogPreviewView.swift
++++ b/ios/CWorldIOS/Features/Library/CatalogPreviewView.swift
+@@ -5,7 +5,7 @@
+     @State private var showingProfiles = false
+ 
+     var body: some View {
+-        NavigationStack {
++        MontereyNavigation {
+             List {
+                 if !appModel.profiles.isEmpty {
+                     Section("Profile") {
+@@ -43,13 +43,13 @@
+             }
+             .navigationTitle("All Titles")
+             .toolbar {
+-                ToolbarItem(placement: .topBarLeading) {
++                ToolbarItem(placement: .navigationBarLeading) {
+                     Button("Sign out") { appModel.logout() }
+                 }
+-                ToolbarItem(placement: .topBarLeading) {
++                ToolbarItem(placement: .navigationBarLeading) {
+                     Button("Profiles") { showingProfiles = true }
+                 }
+-                ToolbarItem(placement: .topBarTrailing) {
++                ToolbarItem(placement: .navigationBarTrailing) {
+                     Button {
+                         Task { await appModel.refreshCatalog() }
+                     } label: {
+--- a/ios/CWorldIOS/Features/Library/CatalogSearchView.swift
++++ b/ios/CWorldIOS/Features/Library/CatalogSearchView.swift
+@@ -150,7 +150,7 @@
+     }
+ 
+     var body: some View {
+-        NavigationStack {
++        MontereyNavigation {
+             ZStack {
+                 atmosphere
+                 VStack(spacing: 18) {
+@@ -167,7 +167,7 @@
+             .navigationTitle("Search")
+             .navigationBarTitleDisplayMode(.inline)
+             .toolbar {
+-                ToolbarItem(placement: .topBarTrailing) {
++                ToolbarItem(placement: .navigationBarTrailing) {
+                     Button("Done") { isFocused = false; dismiss() }
+                 }
+             }
+@@ -190,7 +190,7 @@
+                     return
+                 }
+                 isSearching = true
+-                do { try await Task.sleep(for: .milliseconds(160)) } catch { return }
++                do { try await Task.sleep(nanoseconds: UInt64(Double(160) * 1_000_000)) } catch { return }
+                 guard !Task.isCancelled else { return }
+                 results = index.search(query, scope: scope)
+                 isSearching = false
+@@ -249,7 +249,7 @@
+         } else if isSearching && results.isEmpty {
+             ProgressView("Searching…").frame(maxWidth: .infinity, maxHeight: .infinity)
+         } else if results.isEmpty {
+-            ContentUnavailableView.search(text: query)
++            MontereyEmptyState.search(text: query)
+                 .frame(maxHeight: .infinity)
+         } else {
+             ScrollView {
+@@ -273,7 +273,7 @@
+                 .padding(.horizontal, 20)
+                 .padding(.bottom, 24)
+             }
+-            .scrollDismissesKeyboard(.interactively)
++
+             .modifier(SearchResultsEntrance(scope: scope, reduceMotion: reduceMotion))
+         }
+     }
+@@ -353,7 +353,7 @@
+                     }
+                 }
+             }.padding(20)
+-        }.scrollDismissesKeyboard(.interactively)
++        }
+     }
+ 
+     @ViewBuilder private func resultSection(_ title: String, items: [CatalogSearchResult]) -> some View {
+@@ -454,12 +454,7 @@
+     let scope: CatalogSearchScope
+     let reduceMotion: Bool
+     func body(content: Content) -> some View {
+-        content.phaseAnimator([false, true], trigger: scope) { view, changing in
+-            view.opacity(changing ? 0.75 : 1)
+-                .offset(y: changing && !reduceMotion ? 5 : 0)
+-        } animation: { changing in
+-            .easeOut(duration: reduceMotion ? 0.1 : (changing ? 0.08 : 0.22))
+-        }
++        content.animation(.easeOut(duration: reduceMotion ? 0.1 : 0.22), value: scope)
+     }
+ }
+ 
+--- a/ios/CWorldIOS/Features/Library/ExternalDisplay.swift
++++ b/ios/CWorldIOS/Features/Library/ExternalDisplay.swift
+@@ -87,7 +87,7 @@
+     func application(_ application: UIApplication,
+                      configurationForConnecting session: UISceneSession,
+                      options: UIScene.ConnectionOptions) -> UISceneConfiguration {
+-        if session.role == .windowExternalDisplayNonInteractive {
++        if session.role == .windowExternalDisplay {
+             let configuration = UISceneConfiguration(name: "CWorld TV", sessionRole: session.role)
+             configuration.delegateClass = CWorldExternalDisplayDelegate.self
+             return configuration
+@@ -102,7 +102,7 @@
+ 
+     func scene(_ scene: UIScene, willConnectTo session: UISceneSession,
+                options connectionOptions: UIScene.ConnectionOptions) {
+-        guard session.role == .windowExternalDisplayNonInteractive,
++        guard session.role == .windowExternalDisplay,
+               let windowScene = scene as? UIWindowScene,
+               ExternalDisplaySession.shared.connect(id: session.persistentIdentifier) else { return }
+         let window = UIWindow(windowScene: windowScene)
+--- a/ios/CWorldIOS/Features/Library/HistoryView.swift
++++ b/ios/CWorldIOS/Features/Library/HistoryView.swift
+@@ -14,7 +14,7 @@
+     var body: some View {
+         Group {
+             if entries.isEmpty {
+-                ContentUnavailableView(
++                MontereyEmptyState(
+                     "No watch history",
+                     systemImage: "clock.arrow.circlepath",
+                     description: Text("Titles you play will appear here.")
+@@ -50,12 +50,12 @@
+                         }
+                     }
+                 }
+-                .scrollContentBackground(.hidden)
++
+             }
+         }
+         .navigationTitle("Watch History")
+         .toolbar {
+-            ToolbarItem(placement: .topBarTrailing) {
++            ToolbarItem(placement: .navigationBarTrailing) {
+                 Button {
+                     Task { await appModel.refreshCatalog() }
+                 } label: {
+--- a/ios/CWorldIOS/Features/Library/LibraryView.swift
++++ b/ios/CWorldIOS/Features/Library/LibraryView.swift
+@@ -51,7 +51,7 @@
+     }
+ 
+     var body: some View {
+-        NavigationStack {
++        MontereyNavigation {
+             ScrollView {
+                 VStack(alignment: .leading, spacing: 18) {
+                     if !continueWatching.isEmpty {
+@@ -131,7 +131,7 @@
+                     }
+ 
+                     if filteredItems.isEmpty {
+-                        ContentUnavailableView(
++                        MontereyEmptyState(
+                             searchText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ? "No titles" : "No matches",
+                             systemImage: "film.stack",
+                             description: Text(searchText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ? "The CWorld catalog is empty." : "Try a different title.")
+@@ -158,17 +158,17 @@
+             .background(CWorldTheme.background.ignoresSafeArea())
+             .navigationTitle("All Titles")
+             .navigationBarTitleDisplayMode(.large)
+-            .toolbarBackground(.hidden, for: .navigationBar)
++
+             .searchable(text: $searchText, prompt: "Search movies and shows")
+             .refreshable {
+                 await appModel.refreshCatalog()
+                 await appModel.refreshSharedWatchData()
+             }
+             .toolbar {
+-                ToolbarItem(placement: .topBarLeading) {
++                ToolbarItem(placement: .navigationBarLeading) {
+                     Button("Profiles") { showingProfiles = true }
+                 }
+-                ToolbarItemGroup(placement: .topBarTrailing) {
++                ToolbarItemGroup(placement: .navigationBarTrailing) {
+                     NavigationLink {
+                         WatchHistoryView()
+                     } label: {
+--- a/ios/CWorldIOS/Features/Library/MediaDetailView.swift
++++ b/ios/CWorldIOS/Features/Library/MediaDetailView.swift
+@@ -70,9 +70,8 @@
+     private var artworkTask: Task<Void, Never>?
+     private var metadataID = UUID()
+     private var nowPlayingMetadata: [String: Any] = [:]
+-    private var nowPlayingSession: MPNowPlayingSession?
+     private var commandTargets: [(MPRemoteCommand, Any)] = []
+-    private var infoCenter: MPNowPlayingInfoCenter { nowPlayingSession?.nowPlayingInfoCenter ?? .default() }
++    private var infoCenter: MPNowPlayingInfoCenter { .default() }
+ 
+     func configureLockScreen(title: String, showTitle: String?, artworkURL: URL?, fallbackURL: URL?) {
+         self.showTitle = showTitle ?? title
+@@ -115,15 +114,10 @@
+             if oldValue !== player {
+                 for (command, target) in commandTargets { command.removeTarget(target) }
+                 commandTargets.removeAll()
+-                nowPlayingSession?.nowPlayingInfoCenter.nowPlayingInfo = nil
+-                nowPlayingSession = nil
+-                if let player {
+-                    let session = MPNowPlayingSession(players: [player])
+-                    session.automaticallyPublishesNowPlayingInfo = false
+-                    nowPlayingSession = session
+-                    installRemoteCommands(session.remoteCommandCenter)
+-                    session.nowPlayingInfoCenter.nowPlayingInfo = nowPlayingMetadata
+-                    session.becomeActiveIfPossible { _ in }
++                infoCenter.nowPlayingInfo = nil
++                if player != nil {
++                    installRemoteCommands(.shared())
++                    infoCenter.nowPlayingInfo = nowPlayingMetadata
+                 }
+             }
+             playerSubscriptions.removeAll()
+@@ -136,9 +130,7 @@
+                     self.isPlaying = status == .playing
+                     if status == .playing { self.isIntermission = false }
+                     self.publishLockScreen()
+-                    if status == .playing, self.nowPlayingSession?.isActive == false {
+-                        self.nowPlayingSession?.becomeActiveIfPossible { _ in }
+-                    }
++
+                 }.store(in: &playerSubscriptions)
+             player.publisher(for: \.isExternalPlaybackActive).receive(on: DispatchQueue.main)
+                 .sink { [weak self, weak player] active in
+@@ -530,9 +522,9 @@
+                     Image(systemName: "list.bullet").frame(width: 44, height: 44)
+                 }.accessibilityLabel("Remote and Up Next")
+                 Menu {
+-                    Button("Open player", systemImage: "arrow.up.left.and.arrow.down.right") { host.minimized = false }
++                    MontereyButton("Open player", systemImage: "arrow.up.left.and.arrow.down.right") { host.minimized = false }
+                     if let next = host.skipNext {
+-                        Button("Next episode", systemImage: "forward.end.fill", action: next)
++                        MontereyButton("Next episode", systemImage: "forward.end.fill", action: next)
+                     }
+                     if host.hasSubtitles {
+                         Button(host.subtitlesOn ? "Turn subtitles off" : "Turn subtitles on", systemImage: "captions.bubble") {
+@@ -540,9 +532,9 @@
+                         }
+                     }
+                     if remote.controllingMac {
+-                        Button("Disconnect from Mac", systemImage: "desktopcomputer", role: .destructive) { remote.stop() }
++                        MontereyButton("Disconnect from Mac", systemImage: "desktopcomputer", role: .destructive) { remote.stop() }
+                     } else {
+-                        Button("Stop playback", systemImage: "stop.fill", role: .destructive) { host.stop() }
++                        MontereyButton("Stop playback", systemImage: "stop.fill", role: .destructive) { host.stop() }
+                     }
+                 } label: {
+                     Image(systemName: "ellipsis").frame(width: 44, height: 44)
+@@ -707,8 +699,8 @@
+             }
+         }
+         .ignoresSafeArea()
+-        .toolbarBackground(.hidden, for: .navigationBar)
+-        .toolbar(.hidden, for: .navigationBar)
++
++        .navigationBarHidden(true)
+         .task(id: detailPrefetchKey) {
+             await ImageCache.shared.prefetchImages(detailPrefetchURLs)
+         }
+@@ -953,7 +945,7 @@
+                     }
+                 }
+                 .contextMenu {
+-                    Button("Add movie to Up Next", systemImage: "text.badge.plus") {
++                    MontereyButton("Add movie to Up Next", systemImage: "text.badge.plus") {
+                         CWorldPlaybackHost.shared.enqueue(CWorldQueueEntry(media: media))
+                     }.disabled(movieMissing)
+                 }
+@@ -970,8 +962,8 @@
+         .contentShape(Rectangle())
+     }
+ 
+-    private var moviePlaceholderShape: UnevenRoundedRectangle {
+-        UnevenRoundedRectangle(
++    private var moviePlaceholderShape: MontereyCorners {
++        MontereyCorners(
+             cornerRadii: .init(
+                 topLeading: 18,
+                 bottomLeading: 0,
+@@ -1090,7 +1082,7 @@
+                                 }
+                             }
+                             .contextMenu {
+-                                Button("Add to Up Next", systemImage: "text.badge.plus") {
++                                MontereyButton("Add to Up Next", systemImage: "text.badge.plus") {
+                                     CWorldPlaybackHost.shared.enqueue(CWorldQueueEntry(media: media, season: selectedSeason, episode: episode))
+                                 }
+                                 .disabled(missing)
+@@ -1215,8 +1207,8 @@
+         static let minimumHeight: CGFloat = 58
+     }
+ 
+-    private var shape: UnevenRoundedRectangle {
+-        UnevenRoundedRectangle(
++    private var shape: MontereyCorners {
++        MontereyCorners(
+             cornerRadii: .init(
+                 topLeading: 16,
+                 bottomLeading: 0,
+@@ -1294,10 +1286,10 @@
+                 .tint(CWorldTheme.accent)
+             }
+         }
+-        .scrollContentBackground(.hidden)
++
+         .background(CWorldTheme.background)
+         .navigationTitle("S\(String(format: "%02d", season))E\(String(format: "%02d", episode.number))")
+-        .toolbarBackground(.hidden, for: .navigationBar)
++
+     }
+ }
+ 
+@@ -1365,7 +1357,7 @@
+                 if let stereo = options.first(where: { $0.displayName == "AAC Stereo" }) { select(stereo) }
+             } catch { options = [] }
+         }
+-        .onChange(of: host.isAirPlay) { _, active in
++        .montereyChange(of: host.isAirPlay) { _, active in
+             if active, let stereo = options.first(where: { $0.displayName == "AAC Stereo" }) { select(stereo) }
+             else if !active, let preferred { select(preferred) }
+         }
+@@ -1760,10 +1752,10 @@
+         } message: {
+             Text("For playback while your phone is locked or using another app, choose your TV with the AirPlay button above. For the custom TV interface and app-rendered subtitles, use Control Center → Screen Mirroring. Use the down arrow to browse CWorld while playback continues. Direct video AirPlay only carries subtitles included in the stream; separate app-rendered captions require mirroring. Screen mirroring may require CWorld to remain open and your phone unlocked.")
+         }
+-        .onChange(of: tvPresentation) { _, presentation in
++        .montereyChange(of: tvPresentation) { _, presentation in
+             if let player { externalDisplay.update(presentation, for: player) }
+         }
+-        .onChange(of: externalDisplay.isConnected) { _, connected in
++        .montereyChange(of: externalDisplay.isConnected) { _, connected in
+             hideControlsTask?.cancel()
+             controlsVisible = true
+             guard let player else { return }
+@@ -1773,11 +1765,11 @@
+             externalDisplay.update(tvPresentation, for: player)
+             if connected { scheduleWaitingTimeout(attempt: activeAttempt) }
+         }
+-        .onChange(of: controlsVisible) { _, visible in
++        .montereyChange(of: controlsVisible) { _, visible in
+             playbackHost.playerControlsVisible = visible
+         }
+-        .persistentSystemOverlays(.hidden)
+-        .toolbar(.hidden, for: .navigationBar)
++
++        .navigationBarHidden(true)
+         .task(id: retryID) {
+             isVisible = true
+             playbackHost.playerControlsVisible = true
+@@ -1802,7 +1794,7 @@
+             player?.pause()
+             if let player { externalDisplay.detach(player) }
+         }
+-        .onChange(of: scenePhase) { _, phase in
++        .montereyChange(of: scenePhase) { _, phase in
+             if phase == .background { scheduleProgressSave() }
+             if phase == .active {
+                 updateNativeSubtitles()
+@@ -1817,29 +1809,29 @@
+             // transition without changing the app's caption toggle.
+             updateNativeSubtitles()
+         }
+-        .onChange(of: playbackHost.queue.map(\.id)) { _, _ in
++        .montereyChange(of: playbackHost.queue.map(\.id)) { _, _ in
+             prefetchTask?.cancel(); prefetchTask = nil; preparedNext = nil
+         }
+-        .onChange(of: volumeControlVisible) { _, presented in
++        .montereyChange(of: volumeControlVisible) { _, presented in
+             if presented { controlsVisible = true; hideControlsTask?.cancel() }
+             else { scheduleControlsHide() }
+         }
+-        .onChange(of: subtitlesEnabled) { _, enabled in
++        .montereyChange(of: subtitlesEnabled) { _, enabled in
+             playbackHost.subtitlesOn = enabled
+             updateNativeSubtitles()
+         }
+-        .onChange(of: subtitleSettingsPresented) { _, presented in
++        .montereyChange(of: subtitleSettingsPresented) { _, presented in
+             if presented { controlsVisible = true; hideControlsTask?.cancel() }
+             else { scheduleControlsHide() }
+         }
+-        .onChange(of: playbackHost.isAirPlay) { _, active in
++        .montereyChange(of: playbackHost.isAirPlay) { _, active in
+             updateNativeSubtitles()
+         }
+         .onReceive(NotificationCenter.default.publisher(for: UserDefaults.didChangeNotification)) { _ in
+             updateNativeSubtitleAppearance()
+         }
+         .opacity(closingPlayer ? 0 : 1)
+-        .onChange(of: autoSkipOutro) { _, enabled in
++        .montereyChange(of: autoSkipOutro) { _, enabled in
+             outroCountdown = nil
+             if enabled { outroCancelled = false }
+         }
+@@ -1943,7 +1935,7 @@
+         .task(id: playbackState) {
+             showMobileBuffering = false
+             guard playbackState == .buffering else { return }
+-            do { try await Task.sleep(for: .milliseconds(450)) } catch { return }
++            do { try await Task.sleep(nanoseconds: UInt64(Double(450) * 1_000_000)) } catch { return }
+             guard !Task.isCancelled, playbackState == .buffering,
+                   player?.timeControlStatus == .waitingToPlayAtSpecifiedRate else { return }
+             showMobileBuffering = true
+@@ -2074,12 +2066,12 @@
+                     Toggle("Auto-skip outro", systemImage: "forward.end.circle", isOn: Binding(
+                         get: { remotePlayback ? remote.snapshot?.autoSkipOutro ?? true : autoSkipOutro },
+                         set: { if remotePlayback { remote.command("autoSkipOutro", value: $0 ? 1 : 0) } else { autoSkipOutro = $0 } }))
+-                    Button("Restart", systemImage: "arrow.counterclockwise", action: restartPlayback)
+-                    Button("Up Next", systemImage: "list.bullet") {
++                    MontereyButton("Restart", systemImage: "arrow.counterclockwise", action: restartPlayback)
++                    MontereyButton("Up Next", systemImage: "list.bullet") {
+                         if remotePlayback { showingRemoteQueue = true } else { playbackHost.remotePresented = true }
+                     }
+-                    if !remotePlayback { Button("Watch on your TV", systemImage: "tv") { tvHelpVisible = true } }
+-                    Button("Volume", systemImage: "speaker.wave.2") { volumeControlVisible = true }
++                    if !remotePlayback { MontereyButton("Watch on your TV", systemImage: "tv") { tvHelpVisible = true } }
++                    MontereyButton("Volume", systemImage: "speaker.wave.2") { volumeControlVisible = true }
+                     Button(isMuted ? "Unmute" : "Mute", systemImage: isMuted ? "speaker.wave.2" : "speaker.slash",
+                            action: toggleMute)
+                 } label: {
+@@ -2099,7 +2091,7 @@
+                         .accessibilityLabel("Player volume")
+                     }
+                     .padding(20).frame(width: 260)
+-                    .presentationCompactAdaptation(.popover)
++
+                 }
+             }
+             .font(.system(size: 18, weight: .semibold))
+@@ -2149,7 +2141,8 @@
+         player?.pause()
+         withAnimation(.easeInOut(duration: reducePlayerMotion ? 0.15 : 0.32)) {
+             closingPlayer = true
+-        } completion: {
++        }
++        DispatchQueue.main.asyncAfter(deadline: .now() + (reducePlayerMotion ? 0.15 : 0.32)) {
+             if let onClose { onClose() } else { dismiss() }
+         }
+         #else
+--- a/ios/CWorldIOS/Features/Library/TVCompanion.swift
++++ b/ios/CWorldIOS/Features/Library/TVCompanion.swift
+@@ -228,7 +228,7 @@
+         status = sessionKey == nil ? "Approve this phone once on your Mac…" : "Reconnecting securely…"; presented = sessionKey == nil
+         handshakeTimeout?.cancel()
+         handshakeTimeout = Task { [weak self] in
+-            try? await Task.sleep(for: .seconds(35))
++            try? await Task.sleep(nanoseconds: UInt64(Double(35) * 1_000_000_000))
+             guard !Task.isCancelled, let self, !self.connected else { return }
+             self.recoverConnection()
+         }
+@@ -269,7 +269,7 @@
+         advertiser.startAdvertisingPeer(); status = "Pairing available for two minutes"
+         ticker = Task { [weak self] in
+             while !Task.isCancelled {
+-                try? await Task.sleep(for: .seconds(1))
++                try? await Task.sleep(nanoseconds: UInt64(Double(1) * 1_000_000_000))
+                 guard !Task.isCancelled, let self else { return }
+                 if !self.automatic && !self.connected && Date() > self.expires {
+                     self.stop(); self.status = "Pairing expired. Start pairing again."; return
+@@ -454,7 +454,7 @@
+             ticker?.cancel()
+             ticker = Task { [weak self] in
+                 while !Task.isCancelled {
+-                    do { try await Task.sleep(for: .seconds(3)) } catch { return }
++                    do { try await Task.sleep(nanoseconds: UInt64(Double(3) * 1_000_000_000)) } catch { return }
+                     guard let self, !Task.isCancelled, self.connected else { return }
+                     if !self.suspended && Date().timeIntervalSince(self.lastStateReceived) > 10 {
+                         self.recoverConnection(); return
+@@ -484,7 +484,7 @@
+                 } else {
+                     self.handshakeTimeout?.cancel()
+                     self.handshakeTimeout = Task { [weak self] in
+-                        try? await Task.sleep(for: .seconds(10))
++                        try? await Task.sleep(nanoseconds: UInt64(Double(10) * 1_000_000_000))
+                         guard !Task.isCancelled, let self, !self.connected else { return }
+                         self.recoverConnection()
+                     }
+@@ -564,10 +564,10 @@
+             .task(id: "\(appModel.isAuthenticated):\(appModel.user?.id ?? -1):\(appModel.activeProfile?.id ?? -1)") {
+                 remote.activate(appModel: appModel)
+             }
+-            .onChange(of: phase) { _, value in
++            .montereyChange(of: phase) { _, value in
+                 remote.sceneChanged(value, appModel: appModel)
+             }
+-            .onChange(of: host.player) { _, _ in
++            .montereyChange(of: host.player) { _, _ in
+                 remote.activate(appModel: appModel)
+             }
+             .sheet(isPresented: $remote.presented) { DesktopRemoteView().environmentObject(appModel) }
+@@ -593,7 +593,7 @@
+     @Environment(\.dismiss) private var dismiss
+     @State private var confirmingForget = false
+     var body: some View {
+-        NavigationStack {
++        MontereyNavigation {
+             List {
+                 Section {
+                     Text(remote.status)
+@@ -615,7 +615,7 @@
+                     Button("Forget trusted devices", role: .destructive) { confirmingForget = true }
+                 } footer: { Text("Use the same local network and SeedSpace account/profile. Your Mac must be awake. Browse normally on your phone to play a different title on the connected Mac.") }
+                 if remote.controllingMac {
+-                    Section { Button("Open player", systemImage: "play.rectangle") { dismiss(); remote.openPlayer() } }
++                    Section { MontereyButton("Open player", systemImage: "play.rectangle") { dismiss(); remote.openPlayer() } }
+                 }
+ 
+             }
+@@ -671,9 +671,9 @@
+     @State private var scrubbing = false
+ 
+     var body: some View {
+-        NavigationStack {
++        MontereyNavigation {
+             List {
+-                Section { Button("Mac Remote", systemImage: "desktopcomputer") { showingMacRemote = true } }
++                Section { MontereyButton("Mac Remote", systemImage: "desktopcomputer") { showingMacRemote = true } }
+                 Section {
+                     HStack(spacing: 14) {
+                         if let image = host.artworkImage {
+@@ -747,13 +747,13 @@
+                     }.onDelete { host.queue.remove(atOffsets: $0) }
+                         .onMove { host.queue.move(fromOffsets: $0, toOffset: $1) }
+                     if host.queue.isEmpty { Text("The next episode plays automatically when this queue is empty.").font(.caption).foregroundStyle(.secondary) }
+-                    Button("Add movies or episodes", systemImage: "plus") { adding = true }
++                    MontereyButton("Add movies or episodes", systemImage: "plus") { adding = true }
+                 } header: { Text("Up Next · \(host.queue.count)") }
+                 Section { Button("Stop playback", role: .destructive) { host.stop(); dismiss() } }
+                 if let message = liveActivity.message { Section("Live Activity") { Text(message).font(.caption) } }
+             }
+             .navigationTitle("TV Remote")
+-            .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } }; ToolbarItem(placement: .topBarLeading) { EditButton() } }
++            .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } }; ToolbarItem(placement: .navigationBarLeading) { EditButton() } }
+             .sheet(isPresented: $adding) { CWorldQueuePicker() }
+             .sheet(isPresented: $showingMacRemote) { DesktopRemoteView() }
+         }.preferredColorScheme(.dark).tint(.mint).onAppear { host.publishLockScreen() }
+@@ -776,7 +776,7 @@
+     @ObservedObject private var host = CWorldPlaybackHost.shared
+     @State private var query = ""
+     var body: some View {
+-        NavigationStack {
++        MontereyNavigation {
+             List {
+                 ForEach(appModel.catalog.filter { query.isEmpty || $0.title.localizedCaseInsensitiveContains(query) }) { media in
+                     if media.type == "movie" {
+@@ -818,7 +818,7 @@
+     @Environment(\.dismiss) private var dismiss
+     @State private var adding = false
+     var body: some View {
+-        NavigationStack {
++        MontereyNavigation {
+             List {
+                 Section("Up Next on \(remote.macName)") {
+                     ForEach(remote.snapshot?.queue ?? []) { item in
+@@ -832,13 +832,13 @@
+                     if remote.snapshot?.queue?.isEmpty != false {
+                         Text("Choose a movie or episode to add to the queue.").foregroundStyle(.secondary)
+                     }
+-                    Button("Add movies or episodes", systemImage: "plus") { adding = true }
++                    MontereyButton("Add movies or episodes", systemImage: "plus") { adding = true }
+                 }.disabled(!remote.connected)
+             }
+             .navigationTitle("Up Next")
+             .toolbar {
+                 ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } }
+-                ToolbarItem(placement: .topBarLeading) { EditButton() }
++                ToolbarItem(placement: .navigationBarLeading) { EditButton() }
+             }
+             .sheet(isPresented: $adding) { CWorldQueuePicker() }
+         }.preferredColorScheme(.dark)
+--- a/ios/CWorldIOS/Features/Mac/MacArchiveView.swift
++++ b/ios/CWorldIOS/Features/Mac/MacArchiveView.swift
+@@ -91,14 +91,14 @@
+                                         .overlay { RoundedRectangle(cornerRadius: 16).stroke(.white.opacity(0.23)) }
+                                 }
+                             }
+-                            if snapshot.items.isEmpty { ContentUnavailableView.search(text: query) }
++                            if snapshot.items.isEmpty { MontereyEmptyState.search(text: query) }
+                         }.id("\(page):\(type.rawValue):\(sort.rawValue)").transition(.opacity.combined(with: .offset(y: 8)))
+                         HStack {
+-                            Button("Previous", systemImage: "chevron.left") { page = max(0, page - 1) }.disabled(page == 0)
++                            MontereyButton("Previous", systemImage: "chevron.left") { page = max(0, page - 1) }.disabled(page == 0)
+                             Spacer()
+                             Text("Page \(page + 1) of \(max(1, (snapshot.items.count + 4) / 5))").font(.caption)
+                             Spacer()
+-                            Button("Next", systemImage: "chevron.right") { page += 1 }.disabled((page + 1) * 5 >= snapshot.items.count)
++                            MontereyButton("Next", systemImage: "chevron.right") { page += 1 }.disabled((page + 1) * 5 >= snapshot.items.count)
+                         }.padding(.vertical, 12)
+                     }.padding(24)
+                 }
+@@ -107,10 +107,10 @@
+         .foregroundStyle(.white).buttonStyle(MacInteractiveButtonStyle(hoverScale: 1.005, pressedScale: 0.99))
+         .animation(reduceMotion ? nil : .easeInOut(duration: 0.25), value: page)
+         .onAppear { rebuild() }
+-        .onChange(of: appModel.catalogRevision) { _, _ in rebuild() }
+-        .onChange(of: query) { _, _ in rebuild() }
+-        .onChange(of: type) { _, _ in rebuild() }
+-        .onChange(of: sort) { _, _ in rebuild() }
++        .montereyChange(of: appModel.catalogRevision) { _, _ in rebuild() }
++        .montereyChange(of: query) { _, _ in rebuild() }
++        .montereyChange(of: type) { _, _ in rebuild() }
++        .montereyChange(of: sort) { _, _ in rebuild() }
+         .sheet(isPresented: $backdropPicker) { MacBackdropPicker() }
+         .fullScreenCover(isPresented: $profilesOpen) { MacProfilePicker(isSwitching: true) }
+     }
+@@ -120,7 +120,7 @@
+                 .frame(width: size, height: size).clipped().clipShape(RoundedRectangle(cornerRadius: 16))
+                 .overlay(alignment: .topLeading) {
+                     Text(media.metadata.rating).font(.system(size: size > 150 ? 20 : 16, weight: .semibold))
+-                        .padding(10).background(.black.opacity(0.45), in: UnevenRoundedRectangle(topLeadingRadius: 16, bottomTrailingRadius: 16))
++                        .padding(10).background(.black.opacity(0.45), in: MontereyCorners(topLeadingRadius: 16, bottomTrailingRadius: 16))
+                 }
+         }
+     }
+--- a/ios/CWorldIOS/Features/Mac/MacDesktopAppearance.swift
++++ b/ios/CWorldIOS/Features/Mac/MacDesktopAppearance.swift
+@@ -177,12 +177,12 @@
+                     }), supportsOpacity: false).fixedSize()
+                     TextField("#RRGGBB", text: $solidHex).textFieldStyle(.roundedBorder).frame(width: 100)
+                         .onSubmit { if let hex = MacBackground.hex(solidHex) { draft = .init(mode: .solid, start: hex, end: hex) } }
+-                        .onChange(of: solidHex) { old, value in
++                        .montereyChange(of: solidHex) { old, value in
+                             if old != value, value != draft.start, let hex = MacBackground.hex(value) {
+                                 draft = .init(mode: .solid, start: hex, end: hex)
+                             }
+                         }
+-                    Button("Gradient", systemImage: "paintpalette.fill") {
++                    MontereyButton("Gradient", systemImage: "paintpalette.fill") {
+                         gradientDraft = draft.mode == .solid ? .init(mode: .linear, start: draft.start, end: "#ffffff") : draft
+                         if gradientDraft.mode == .conic { gradientDraft.mode = .linear }
+                         editingGradient = true
+@@ -343,7 +343,7 @@
+         }.task(id: "\(reduceMotion):\(scenePhase)") {
+             guard !reduceMotion, scenePhase == .active else { return }
+             while !Task.isCancelled {
+-                do { try await Task.sleep(for: .seconds(8)) } catch { return }
++                do { try await Task.sleep(nanoseconds: UInt64(Double(8) * 1_000_000_000)) } catch { return }
+                 guard !Task.isCancelled, catalog.count > 1 else { continue }
+                 withAnimation(.easeInOut(duration: 0.8)) { index = (index + 1) % catalog.count }
+             }
+@@ -371,7 +371,7 @@
+         .accessibilityHidden(true)
+         .task(id: url) {
+             // Avoid flashes while crossing gaps between adjacent cards.
+-            do { try await Task.sleep(for: .milliseconds(120)) } catch { return }
++            do { try await Task.sleep(nanoseconds: UInt64(Double(120) * 1_000_000)) } catch { return }
+             let next: MacArtworkPalette?
+             if let url {
+                 let resolved = MobileArtwork.bundledURL(for: url, maxPixelSize: 800) ?? url
+--- a/ios/CWorldIOS/Features/Mac/MacDesktopSettings.swift
++++ b/ios/CWorldIOS/Features/Mac/MacDesktopSettings.swift
+@@ -280,7 +280,7 @@
+             guard text.count >= 2 else { results = []; searching = false; return }
+             searching = true
+             do {
+-                try await Task.sleep(for: .milliseconds(300))
++                try await Task.sleep(nanoseconds: UInt64(Double(300) * 1_000_000))
+                 let found = try await appModel.searchRequestTitles(text)
+                 try Task.checkCancellation()
+                 withAnimation(.easeInOut(duration: 0.2)) { results = found }
+--- a/ios/CWorldIOS/Features/Mac/MacPlatform.swift
++++ b/ios/CWorldIOS/Features/Mac/MacPlatform.swift
+@@ -79,8 +65,8 @@
+             super.didMoveToWindow()
+             guard let scene = window?.windowScene else { return }
+             scene.sizeRestrictions?.minimumSize = CGSize(width: 1200, height: 760)
+-            scene.sizeRestrictions?.allowsFullScreen = true
+-            scene.title = "CearaWorld"
++
++            scene.title = "SeedSpace Monterey"
+             #if CWORLD_LOCAL_DISTRIBUTION
+             CWorldMacUpdater.shared.start()
+             #endif
+@@ -111,8 +97,8 @@
+     }
+ 
+     func body(content: Content) -> some View {
+-        content.focusable().focused($focused)
+-            .focusEffectDisabled()
++        content
++
+             .onAppear {
+                 focused = true
+                 setCursorHidden(!controlsVisible)
+@@ -125,10 +111,10 @@
+                     .allowsHitTesting(false)
+                     .accessibilityHidden(true)
+             }
+-            .onKeyPress(.leftArrow) { seek(-15); return .handled }
+-            .onKeyPress(.rightArrow) { seek(15); return .handled }
+-            .onKeyPress(.escape) { close(); return .handled }
+-            .onContinuousHover { phase in
++            .montereyKey(.leftArrow) { seek(-15); return .handled }
++            .montereyKey(.rightArrow) { seek(15); return .handled }
++            .montereyKey(.escape) { close(); return .handled }
++            .montereyHover { phase in
+                 if case .active = phase, Date().timeIntervalSince(lastPointerUpdate) > 0.15 {
+                     lastPointerUpdate = Date()
+                     focused = true
+@@ -136,7 +122,7 @@
+                     showControls()
+                 }
+             }
+-            .onChange(of: controlsVisible) { _, visible in
++            .montereyChange(of: controlsVisible) { _, visible in
+                 setCursorHidden(!visible)
+             }
+             .onDisappear {
+@@ -166,7 +152,7 @@
+         image = nil
+         task = Task { @MainActor in
+             do {
+-                try await Task.sleep(for: .milliseconds(250))
++                try await Task.sleep(nanoseconds: UInt64(Double(250) * 1_000_000))
+                 guard !Task.isCancelled else { return }
+                 let generator = AVAssetImageGenerator(asset: asset)
+                 generator.maximumSize = CGSize(width: 360, height: 202)
+@@ -174,10 +160,10 @@
+                 generator.requestedTimeToleranceBefore = CMTime(seconds: 2, preferredTimescale: 600)
+                 generator.requestedTimeToleranceAfter = CMTime(seconds: 2, preferredTimescale: 600)
+                 self.generator = generator
+-                let result = try await generator.image(at: CMTime(seconds: Double(bucket), preferredTimescale: 600))
++                let result = try await Task.detached { try generator.copyCGImage(at: CMTime(seconds: Double(bucket), preferredTimescale: 600), actualTime: nil) }.value
+                 guard !Task.isCancelled, requestID == id else { return }
+-                let image = UIImage(cgImage: result.image)
+-                cache.setObject(image, forKey: NSNumber(value: bucket), cost: result.image.bytesPerRow * result.image.height)
++                let image = UIImage(cgImage: result)
++                cache.setObject(image, forKey: NSNumber(value: bucket), cost: result.bytesPerRow * result.height)
+                 self.image = image
+             } catch { if requestID == id { image = nil } }
+         }
+@@ -238,7 +224,7 @@
+             }
+             editing(false)
+         }
+-        .onChange(of: gestureActive) { _, active in if !active { finishScrubbing() } }
++        .montereyChange(of: gestureActive) { _, active in if !active { finishScrubbing() } }
+         .onDisappear { finishScrubbing() }
+     }
+ 
+@@ -308,7 +294,7 @@
+                     Spacer()
+                     if let previous { Button(action: previous) { Image(systemName: "backward.end.fill") }.help("Previous episode") }
+                     Button { seek(-15) } label: { Image(systemName: "gobackward.15") }.help("Back 15 seconds · ←")
+-                    Button(action: toggle) { Image(systemName: isPlaying ? "pause.fill" : "play.fill").contentTransition(.symbolEffect(.replace)).font(.system(size: 28)).frame(width: 52, height: 52) }
++                    Button(action: toggle) { Image(systemName: isPlaying ? "pause.fill" : "play.fill").font(.system(size: 28)).frame(width: 52, height: 52) }
+                         .help("Play / Pause · Space")
+                     Button { seek(15) } label: { Image(systemName: "goforward.15") }.help("Forward 15 seconds · →")
+                     if let next { Button(action: next) { Image(systemName: "forward.end.fill") }.help("Next episode") }
+@@ -337,7 +323,7 @@
+                         CWorldAirPlayPicker().frame(width: 32, height: 32)
+                             .help("AirPlay").accessibilityLabel("AirPlay")
+                         HStack(spacing: 10) {
+-                            Button(action: mute) { Image(systemName: isMuted ? "speaker.slash.fill" : "speaker.wave.2.fill").contentTransition(.symbolEffect(.replace)) }.help("Mute")
++                            Button(action: mute) { Image(systemName: isMuted ? "speaker.slash.fill" : "speaker.wave.2.fill") }.help("Mute")
+                             if volumeHovered { Slider(value: Binding(get: { Double(volume) }, set: { volume = Float($0) }), in: 0...1).frame(width: 90).transition(.opacity.combined(with: .scale(scale: 0.9))) }
+                         }.padding(.vertical, 12).onHover { value in withAnimation(reduceMotion ? nil : .easeInOut(duration: 0.2)) { volumeHovered = value } }
+                             .contextMenu { Button("Volume 100%") { volume = 1 }; Button("Volume 50%") { volume = 0.5 }; Button("Mute", action: mute) }
+@@ -347,13 +333,13 @@
+         }
+         .foregroundStyle(.white).tint(.white).buttonStyle(MacInteractiveButtonStyle(hoverScale: 1.08, pressedScale: 0.9))
+         .onAppear { volume = Float(min(1, max(0, savedVolume))) }
+-        .onChange(of: volume) { _, value in savedVolume = Double(value); player?.volume = value; isMuted = value == 0; player?.isMuted = isMuted }
++        .montereyChange(of: volume) { _, value in savedVolume = Double(value); player?.volume = value; isMuted = value == 0; player?.isMuted = isMuted }
+         .onDisappear { preview.cancel() }
+     }
+     private var timeline: some View {
+         GeometryReader { geometry in
+             MacPlaybackTimeline(currentTime: $currentTime, duration: duration, editing: editing)
+-                .onContinuousHover { phase in
++                .montereyHover { phase in
+                     switch phase {
+                     case .active(let location):
+                         hoverPosition = min(max(location.x, 0), geometry.size.width)
+@@ -387,7 +373,7 @@
+ struct MacSkipButtonStyle: ButtonStyle {
+     func makeBody(configuration: Configuration) -> some View {
+         configuration.label
+-            .font(.system(size: 14, weight: .semibold)).tracking(0.35)
++            .font(.system(size: 14, weight: .semibold))
+             .foregroundStyle(.white.opacity(0.9))
+             .padding(.horizontal, 20).padding(.vertical, 12)
+             .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 8))
+--- a/ios/CWorldIOS/Features/Mac/MacReviewsView.swift
++++ b/ios/CWorldIOS/Features/Mac/MacReviewsView.swift
+@@ -43,7 +43,7 @@
+                     Group {
+                         if films { filmCollection }
+                         else if let selected { reviewPanel(selected) }
+-                        else { ContentUnavailableView("No titles", systemImage: "star") }
++                        else { MontereyEmptyState("No titles", systemImage: "star") }
+                     }.frame(width: (geometry.size.width - 160) * (geometry.size.width < 1536 ? 0.60 : 0.45))
+                         .frame(height: min(790, geometry.size.height * 0.88))
+                         .background(.black.opacity(0.30), in: RoundedRectangle(cornerRadius: 16))
+@@ -60,7 +60,7 @@
+                     .overlay { Capsule().stroke(.white.opacity(0.4)) }.frame(maxWidth: .infinity, alignment: .trailing).padding(.trailing, 10)
+             }
+         }.foregroundStyle(.white).font(.custom(CWorldFonts.poppins(), size: 14))
+-            .buttonStyle(MacInteractiveButtonStyle()).onAppear { load() }.onChange(of: selected?.id) { _, _ in load() }
++            .buttonStyle(MacInteractiveButtonStyle()).onAppear { load() }.montereyChange(of: selected?.id) { _, _ in load() }
+             .overlay { if choosingFilms { filmPicker } }
+     }
+     private func reviewPanel(_ media: CWorldMedia) -> some View {
+@@ -115,7 +115,7 @@
+             }.font(.system(size: 12, weight: .semibold)).foregroundStyle(.white.opacity(0.75))
+             VStack(spacing: 8) {
+                 if editing {
+-                    TextEditor(text: $text).scrollContentBackground(.hidden).font(.system(size: 14)).frame(maxHeight: .infinity)
++                    TextEditor(text: $text).font(.system(size: 14)).frame(maxHeight: .infinity)
+                         .overlay(alignment: .topLeading) { if text.isEmpty { Text("Add a review…").foregroundStyle(.white.opacity(0.45)).padding(.top, 8).padding(.leading, 5).allowsHitTesting(false) } }
+                     ScrollView(.horizontal, showsIndicators: false) {
+                         HStack(spacing: 6) {
+@@ -160,7 +160,7 @@
+                         }.frame(maxWidth: .infinity, alignment: .leading)
+                         Image(systemName: "line.3.horizontal").foregroundStyle(.white.opacity(0.5)).font(.system(size: 12))
+                     }.frame(height: 174).padding(.horizontal, 4).contentShape(Rectangle())
+-                        .draggable(media.id).dropDestination(for: String.self) { ids, _ in
++                        .onDrag { NSItemProvider(object: media.id as NSString) }.montereyDrop { ids, _ in
+                             guard let source = ids.first, source != media.id, items.contains(where: { $0.id == source }) else { return false }
+                             var order = items.map(\.id); order.removeAll { $0 == source }
+                             guard let index = order.firstIndex(of: media.id) else { return false }; order.insert(source, at: index)
+@@ -238,7 +238,7 @@
+             let queue = AVQueuePlayer(); queue.isMuted = true; queue.allowsExternalPlayback = false
+             looper = AVPlayerLooper(player: queue, templateItem: item); player = queue
+             if scenePhase == .active { queue.play() }
+-        }.onChange(of: scenePhase) { _, value in if value == .active { player?.play() } else { player?.pause() } }
++        }.montereyChange(of: scenePhase) { _, value in if value == .active { player?.play() } else { player?.pause() } }
+             .onDisappear { stop() }
+     }
+     private func stop() { player?.pause(); looper?.disableLooping(); player?.removeAllItems(); looper = nil; player = nil }
+--- a/ios/CWorldIOS/Features/Mac/MacTitleView.swift
++++ b/ios/CWorldIOS/Features/Mac/MacTitleView.swift
+@@ -93,7 +93,7 @@
+                                 }.padding(.horizontal, 20).padding(.top, 12).padding(.bottom, 8)
+                             }.frame(height: 278)
+                                 .onAppear { if let initialEpisode { reader.scrollTo(initialEpisode, anchor: .center) } }
+-                                .onChange(of: seasonNumber) { _, _ in if let first = season?.episodes.first { reader.scrollTo(first.number, anchor: .leading) } }
++                                .montereyChange(of: seasonNumber) { _, _ in if let first = season?.episodes.first { reader.scrollTo(first.number, anchor: .leading) } }
+                         }.id(seasonNumber).transition(.opacity.combined(with: .offset(y: 12)))
+                     }.frame(height: media.type == "movie" ? 278 : 353, alignment: .top)
+                 }.padding(.horizontal, 32).padding(.top, 16).padding(.bottom, compact ? 10 : 24)
+@@ -109,7 +109,7 @@
+                 .help("Back to Library")
+                 .accessibilityLabel("Back to Library")
+                 .padding(.leading, 32).padding(.top, 16)
+-            }.onAppear { compact = geometry.size.height < 820 }.onChange(of: geometry.size.height) { _, value in compact = value < 820 }
++            }.onAppear { compact = geometry.size.height < 820 }.montereyChange(of: geometry.size.height) { _, value in compact = value < 820 }
+         }
+         .foregroundStyle(.white).font(.custom(CWorldFonts.poppins(), size: 14))
+         .buttonStyle(MacInteractiveButtonStyle(hoverScale: 1.04, pressedScale: 0.96, lift: 2))
+@@ -237,7 +237,7 @@
+                 guard !missing else { return }
+                 if hovering {
+                     hoverTask = Task { @MainActor in
+-                        do { try await Task.sleep(for: .milliseconds(1500)) } catch { return }
++                        do { try await Task.sleep(nanoseconds: UInt64(Double(1500) * 1_000_000)) } catch { return }
+                         guard !Task.isCancelled else { return }
+                         withAnimation(.easeInOut(duration: 0.38)) { hoveredEpisode = episode.number }
+                     }
+--- a/ios/CWorldIOS/HomeView.swift
++++ b/ios/CWorldIOS/HomeView.swift
+@@ -132,7 +132,7 @@
+     }
+ 
+     var body: some View {
+-        NavigationStack {
++        MontereyNavigation {
+             GeometryReader { geometry in
+                 ZStack {
+                 ZStack {
+@@ -176,7 +176,7 @@
+                                 .foregroundStyle(.white)
+                                 .frame(maxWidth: .infinity, maxHeight: .infinity)
+                         } else if appModel.catalog.isEmpty, let error = appModel.errorMessage {
+-                            ContentUnavailableView {
++                            MontereyEmptyState {
+                                 Label("Titles couldn't load", systemImage: "wifi.exclamationmark")
+                             } description: {
+                                 Text(error)
+@@ -184,7 +184,7 @@
+                                 Button("Try Again") { Task { await appModel.retryConnection() } }
+                             }
+                         } else {
+-                            ContentUnavailableView(
++                            MontereyEmptyState(
+                                 "No results found.",
+                                 systemImage: "magnifyingglass",
+                                 description: Text("We can't find any media matching your search.")
+@@ -224,14 +224,14 @@
+                 }
+                 .background(CWorldWindowSafeAreaReader { homeSafeArea = $0 })
+             }
+-            .toolbar(.hidden, for: .navigationBar)
+-            .navigationDestination(item: $selectedMediaID) { mediaID in
++            .navigationBarHidden(true)
++            .montereyDestination(item: $selectedMediaID) { mediaID in
+                 if let media = appModel.catalog.first(where: { $0.id == mediaID }) {
+                     CWorldMediaLaunchDestination(media: media, onBack: {
+                         selectedMediaID = nil
+                     })
+                 } else {
+-                    ContentUnavailableView("Title unavailable", systemImage: "film.stack")
++                    MontereyEmptyState("Title unavailable", systemImage: "film.stack")
+                 }
+             }
+             .sheet(isPresented: $showingProfiles) {
+@@ -239,10 +239,10 @@
+             }
+             .sheet(isPresented: $isSearchOpen) {
+                 CatalogSearchView()
+-                    .presentationDragIndicator(.visible)
+-            }
+-            .onChange(of: activeTab) { _, _ in resetCarousel() }
+-            .onChange(of: searchText) { _, _ in resetCarousel() }
++
++            }
++            .montereyChange(of: activeTab) { _, _ in resetCarousel() }
++            .montereyChange(of: searchText) { _, _ in resetCarousel() }
+             .task(id: homePrefetchKey) {
+                 await ImageCache.shared.prefetchImages(homePrefetchURLs)
+             }
+@@ -459,23 +459,15 @@
+                             ))
+                         }
+                     }
+-                    .containerRelativeFrame(.horizontal)
+-                    .scrollTransition(.interactive, axis: .horizontal) { [reduceMotion] content, phase in
+-                        content
+-                            .opacity(reduceMotion ? 1 : 1 - 0.25 * abs(phase.value))
+-                    }
++
++
+                     .id(pageIndex)
+                 }
+                 }
+-                .scrollTargetLayout()
+-            }
+-            .scrollTargetBehavior(.paging)
+-            .scrollPosition(id: Binding<Int?>(
+-                get: { activePage },
+-                set: { page in
+-                    if let page, pages.indices.contains(page) { activePage = page }
+-                }
+-            ))
++
++            }
++
++
+             .frame(height: posterWidth * 1.5 + 8)
+ 
+         }
+@@ -680,14 +672,7 @@
+     let reduceMotion: Bool
+ 
+     func body(content: Content) -> some View {
+-        content.keyframeAnimator(initialValue: CGFloat(1), trigger: selected) { icon, scale in
+-            icon
+-                .scaleEffect(reduceMotion ? 1 : scale)
+-                .offset(y: reduceMotion ? 0 : -12 * (scale - 1))
+-        } keyframes: { _ in
+-            CubicKeyframe(selected ? 1.18 : 1, duration: 0.16)
+-            SpringKeyframe(1, duration: 0.32, spring: .bouncy)
+-        }
++        content.scaleEffect(selected && !reduceMotion ? 1.06 : 1).animation(.easeInOut(duration: 0.16), value: selected)
+     }
+ }
+ 
+--- a/ios/CWorldIOS/Networking/KeychainStore.swift
++++ b/ios/CWorldIOS/Networking/KeychainStore.swift
+@@ -28,7 +28,7 @@
+     }
+     #endif
+ 
+-    init(service: String = "com.cearaworld.cworld.ios", tokenAccount: String = "auth-token") {
++    init(service: String = "com.cearaworld.seedspace.monterey", tokenAccount: String = "auth-token") {
+         self.service = service
+         self.tokenAccount = tokenAccount
+     }

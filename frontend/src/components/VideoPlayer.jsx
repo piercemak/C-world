@@ -15,6 +15,7 @@ import {
 } from "../data/videoPlayerCatalogData.js";
 import { continueWatchingEntries, removeContinueWatching } from "../lib/watchSync.js";
 import { useAuth } from "./AuthContext.jsx";
+import LibraryPagination from "./LibraryPagination.jsx";
 import RequestTitleModal from "./RequestTitleModal.jsx";
 import { readWatchProgress } from "../lib/watchProgressStorage.js";
 
@@ -150,8 +151,10 @@ const VideoPlayer = () => {
       const el = mainContentRef.current;
       if (!el) return;
 
-      const pageWidth = el.clientWidth;
-      const newPageIndex = Math.floor((el.scrollLeft + pageWidth / 2) / pageWidth);
+      const tiles = el.querySelectorAll(".desktop-gallery-page");
+      const stride = tiles.length > 1 ? tiles[1].offsetLeft - tiles[0].offsetLeft : el.clientWidth;
+      if (!stride || !tiles.length) return;
+      const newPageIndex = Math.min(tiles.length - 1, Math.max(0, Math.round(el.scrollLeft / stride)));
 
       setCurrentPage(newPageIndex);
       setClickedCard(null); // clear selection when swiping
@@ -1228,12 +1231,13 @@ const continueItems = useMemo(() => {
                 {!continueOpen && (!mobileLogoView || isSearching) && (
                   <motion.div
                     key="page-nav"
+                    style={{ position: "relative", zIndex: 3 }}
                     initial={{ opacity: 0, y: -10 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -10 }}
                     transition={{ duration: 0.22, ease: "easeInOut" }}
                   >
-                    <div className={`${styles["main-header-nav"]} desktop-page-nav`}>
+                    <div className={`${styles["main-header-nav"]} desktop-page-nav ${isSearching ? "" : "classic-nav-host"}`}>
                       {isSearching ? (
                         totalSearchPages > 1 ? (
                           Array.from({ length: totalSearchPages }).map((_, i) => (
@@ -1258,24 +1262,14 @@ const continueItems = useMemo(() => {
                           ))
                         ) : null
                       ) : (
-                        pages.map((_, pageIndex) => (
-                          <a
-                            key={pageIndex}
-                            className={`${styles["nav-item"]} ${currentPage === pageIndex ? styles.active : ""}`}
-                            onClick={(e) => {
-                              e.preventDefault();
-                              const mainContent = mainContentRef.current;
-                              if (!mainContent) return;
-                              mainContent.scrollTo({
-                                left: pageIndex * mainContent.clientWidth,
-                                behavior: "smooth",
-                              });
-                              setCurrentPage(pageIndex);
-                            }}
-                          >
-                            Page {pageIndex + 1}
-                          </a>
-                        ))
+                        <LibraryPagination count={pages.length} page={currentPage + 1} onSelect={number => {
+                          const el = mainContentRef.current;
+                          const target = el?.querySelectorAll(".desktop-gallery-page")[number - 1];
+                          if (!target) return;
+                          const left = el.scrollLeft + target.getBoundingClientRect().left - el.getBoundingClientRect().left;
+                          el.scrollTo({ left, behavior: Math.abs(number - currentPage - 1) > 1 ? "instant" : "smooth" });
+                          setCurrentPage(number - 1);
+                        }} />
                       )}
                     </div>
                   </motion.div>

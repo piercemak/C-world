@@ -5,77 +5,91 @@ import { spawnSync } from 'node:child_process';
 import { createHash, createPublicKey, verify } from 'node:crypto';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
-const installer = path.resolve(process.argv[2] || '');
-const publish = process.argv.includes('--publish');
-if (!installer.endsWith('.dmg') || !fs.existsSync(installer + '.json')) {
-  throw new Error('Usage: node ios/scripts/publish-mac-update.mjs <packaged.dmg> [--publish]');
-}
-const config = JSON.parse(fs.readFileSync(installer + '.json', 'utf8'));
-const { version, build, publicKey, keychainAccount, githubRepository, feedURL } = config;
-if (!/^\d+\.\d+\.\d+$/.test(version) || !Number.isSafeInteger(build) || build < 2 ||
-    githubRepository !== 'piercemak/C-world' ||
-    feedURL !== `https://raw.githubusercontent.com/${githubRepository}/mac-updates/appcast.xml`) {
-  throw new Error('Unsupported release metadata; verify the version, build, repository, and feed URL.');
-}
 function run(command, args, options = {}) {
   const result = spawnSync(command, args, { encoding: 'utf8', ...options });
   if (result.status !== 0) throw new Error(`${command} failed: ${result.stderr || result.stdout || result.error}`);
   return (result.stdout || '').trim();
 }
-const sparkle = run('bash', [path.join(root, 'ios/scripts/prepare-sparkle.sh')]);
-const sparklePrivateKey = process.env.SPARKLE_ED_KEY?.trim();
-if (sparklePrivateKey) {
-  // CI publishes with the protected Sparkle Ed25519 seed instead of a local Keychain item.
-  // The public key is still verified independently below against the generated feed.
-} else if (run(path.join(sparkle, 'bin/generate_keys'), ['--account', keychainAccount, '-p']) !== publicKey) {
-  throw new Error('The signing key in Keychain does not match this app. Do not generate a replacement key.');
-}
-const tag = `mac-catalyst-${version}-${build}`;
-const directory = path.join(root, 'dist/catalyst/publish', tag);
-fs.mkdirSync(directory, { recursive: true });
-const name = `SeedSpace-${version}-${build}.dmg`;
-const archive = path.join(directory, name);
-const stableName = 'CearaWorld.dmg';
-const stableArchive = path.join(root, 'dist/catalyst/publish', stableName);
-const digest = createHash('sha256').update(fs.readFileSync(installer)).digest('hex');
-if (fs.existsSync(archive) && createHash('sha256').update(fs.readFileSync(archive)).digest('hex') !== digest) {
-  throw new Error('This release version was already prepared with different contents. Increment the build number.');
-}
-fs.copyFileSync(installer, archive);
-fs.copyFileSync(path.join(root, 'ios/LocalMac/release-notes.txt'), archive.replace(/\.dmg$/, '.txt'));
-const appcastArgs = [
-  '--maximum-deltas', '0', '--embed-release-notes',
-  '--download-url-prefix', `https://github.com/${githubRepository}/releases/download/${tag}/`, directory
-];
-if (sparklePrivateKey) {
-  appcastArgs.unshift('--ed-key-file', '-');
-  run(path.join(sparkle, 'bin/generate_appcast'), appcastArgs, {
-    input: `${sparklePrivateKey}\n`,
-    stdio: ['pipe', 'inherit', 'pipe']
+function prepare(installer) {
+  if (!installer.endsWith('.dmg') || !fs.existsSync(installer + '.json')) {
+    throw new Error('Usage: node ios/scripts/publish-mac-update.mjs <packaged.dmg> [--publish]');
+  }
+  const config = JSON.parse(fs.readFileSync(installer + '.json', 'utf8'));
+  const { version, build, publicKey, keychainAccount, githubRepository, feedURL } = config;
+  const monterey = config.bundleID === 'com.cearaworld.seedspace.monterey';
+  const feedFile = monterey ? 'monterey.xml' : 'appcast.xml';
+  const product = monterey ? 'SeedSpace-Monterey' : 'SeedSpace';
+  if ((!monterey && config.bundleID !== 'com.cearaworld.cworld.mac.local') || !/^\d+\.\d+\.\d+$/.test(version) || !Number.isSafeInteger(build) || build < 2 ||
+      githubRepository !== 'piercemak/C-world' ||
+      feedURL !== `https://raw.githubusercontent.com/${githubRepository}/mac-updates/${feedFile}`) {
+    throw new Error('Unsupported release metadata; verify the version, build, repository, and feed URL.');
+  }
+  const sparkle = run('bash', [path.join(root, 'ios/scripts/prepare-sparkle.sh')]);
+  const sparklePrivateKey = process.env.SPARKLE_ED_KEY?.trim();
+  if (sparklePrivateKey) {
+    // CI publishes with the protected Sparkle Ed25519 seed instead of a local Keychain item.
+    // The public key is still verified independently below against the generated feed.
+  } else if (run(path.join(sparkle, 'bin/generate_keys'), ['--account', keychainAccount, '-p']) !== publicKey) {
+    throw new Error('The signing key in Keychain does not match this app. Do not generate a replacement key.');
+  }
+  const tag = `mac-catalyst-${version}-${build}`;
+  const directory = path.join(root, 'dist/catalyst/publish', tag, product);
+  fs.mkdirSync(directory, { recursive: true });
+  const name = `${product}-${version}-${build}.dmg`;
+  const archive = path.join(directory, name);
+  const stableName = monterey ? 'SeedSpace-Monterey.dmg' : 'CearaWorld.dmg';
+  const stableArchive = path.join(path.dirname(directory), stableName);
+  const checksumName = monterey ? 'SHA256SUMS-Monterey.txt' : 'SHA256SUMS.txt';
+  const digest = createHash('sha256').update(fs.readFileSync(installer)).digest('hex');
+  if (fs.existsSync(archive) && createHash('sha256').update(fs.readFileSync(archive)).digest('hex') !== digest) {
+    throw new Error('This release version was already prepared with different contents. Increment the build number.');
+  }
+  fs.copyFileSync(installer, archive);
+  fs.copyFileSync(path.join(root, 'ios/LocalMac/release-notes.txt'), archive.replace(/\.dmg$/, '.txt'));
+  const appcastArgs = [
+    '--maximum-deltas', '0', '--embed-release-notes',
+    '--download-url-prefix', `https://github.com/${githubRepository}/releases/download/${tag}/`, directory
+  ];
+  if (sparklePrivateKey) {
+    appcastArgs.unshift('--ed-key-file', '-');
+    run(path.join(sparkle, 'bin/generate_appcast'), appcastArgs, {
+      input: `${sparklePrivateKey}\n`,
+      stdio: ['pipe', 'inherit', 'pipe']
+    });
+  } else {
+    appcastArgs.unshift('--account', keychainAccount);
+    run(path.join(sparkle, 'bin/generate_appcast'), appcastArgs, { stdio: ['ignore', 'inherit', 'pipe'] });
+  }
+  const feedPath = path.join(directory, feedFile);
+  const feed = fs.readFileSync(feedPath);
+  if (!feed.toString().includes('sparkle:edSignature=') || !feed.toString().includes(`<sparkle:version>${build}</sparkle:version>`)) {
+    throw new Error('Generated feed is missing its update signature or expected build number.');
+  }
+  const signingKey = createPublicKey({
+    key: Buffer.concat([Buffer.from('302a300506032b6570032100', 'hex'), Buffer.from(publicKey, 'base64')]),
+    format: 'der', type: 'spki'
   });
-} else {
-  appcastArgs.unshift('--account', keychainAccount);
-  run(path.join(sparkle, 'bin/generate_appcast'), appcastArgs, { stdio: ['ignore', 'inherit', 'pipe'] });
+  const feedSignature = feed.toString().match(/edSignature: ([^\n]+)\nlength: (\d+)/);
+  const archiveSignature = feed.toString().match(/sparkle:edSignature="([^"]+)"/)?.[1];
+  if (!feedSignature || !archiveSignature ||
+      !verify(null, feed.subarray(0, Number(feedSignature[2])), signingKey, Buffer.from(feedSignature[1], 'base64')) ||
+      !verify(null, fs.readFileSync(archive), signingKey, Buffer.from(archiveSignature, 'base64'))) {
+    throw new Error('Independent signature verification failed. Nothing was published.');
+  }
+  fs.writeFileSync(path.join(directory, checksumName), `${digest}  ${name}\n`);
+  fs.copyFileSync(archive, stableArchive);
+  console.log(`Prepared signed release: ${directory}`);
+  return { tag, version, build, githubRepository, feed, feedFile, name, stableName,
+    assets: [[archive, 'application/x-apple-diskimage'], [stableArchive, 'application/x-apple-diskimage'], [path.join(directory, checksumName), 'text/plain']] };
 }
-const feedPath = path.join(directory, 'appcast.xml');
-const feed = fs.readFileSync(feedPath);
-if (!feed.toString().includes('sparkle:edSignature=') || !feed.toString().includes(`<sparkle:version>${build}</sparkle:version>`)) {
-  throw new Error('Generated feed is missing its update signature or expected build number.');
+
+const editions = process.argv.slice(2).filter(arg => arg !== '--publish').map(file => prepare(path.resolve(file)));
+if (!editions.length || editions[0].feedFile !== 'appcast.xml' && editions.length > 1) throw new Error('Pass the regular DMG first when publishing both editions.');
+const { version, build, tag, githubRepository } = editions[0];
+if (new Set(editions.map(e => e.feedFile)).size !== editions.length || editions.some(e => e.tag !== tag)) {
+  throw new Error('Paired editions must have distinct feeds and identical release versions.');
 }
-const signingKey = createPublicKey({
-  key: Buffer.concat([Buffer.from('302a300506032b6570032100', 'hex'), Buffer.from(publicKey, 'base64')]),
-  format: 'der', type: 'spki'
-});
-const feedSignature = feed.toString().match(/edSignature: ([^\n]+)\nlength: (\d+)/);
-const archiveSignature = feed.toString().match(/sparkle:edSignature="([^"]+)"/)?.[1];
-if (!feedSignature || !archiveSignature ||
-    !verify(null, feed.subarray(0, Number(feedSignature[2])), signingKey, Buffer.from(feedSignature[1], 'base64')) ||
-    !verify(null, fs.readFileSync(archive), signingKey, Buffer.from(archiveSignature, 'base64'))) {
-  throw new Error('Independent signature verification failed. Nothing was published.');
-}
-fs.writeFileSync(path.join(directory, 'SHA256SUMS.txt'), `${digest}  ${name}\n`);
-fs.copyFileSync(archive, stableArchive);
-console.log(`Prepared signed release: ${directory}`);
+const publish = process.argv.includes('--publish');
 if (!publish) {
   console.log('Nothing uploaded. Add --publish to upload the release and publish the signed feed.');
   process.exit(0);
@@ -100,11 +114,15 @@ async function api(route, method = 'GET', body, allow404 = false) {
   if (!response.ok) throw new Error(`GitHub ${method} ${route}: ${response.status} ${data.message || ''}`);
   return data;
 }
-const existingFeed = await api('/contents/appcast.xml?ref=mac-updates', 'GET', undefined, true);
-if (existingFeed) {
-  const text = Buffer.from(existingFeed.content, 'base64').toString();
-  const existingBuilds = [...text.matchAll(/<sparkle:version>(\d+)<\/sparkle:version>/g)].map(match => Number(match[1]));
-  if (existingBuilds.some(value => value > build)) throw new Error('Refusing to replace a newer published release with an older build.');
+const branch = 'mac-updates';
+const ref = await api('/git/ref/heads/' + branch, 'GET', undefined, true);
+const parent = ref?.object.sha || (await api('/git/ref/heads/main')).object.sha;
+for (const edition of editions) {
+  const existing = await api(`/contents/${edition.feedFile}?ref=${parent}`, 'GET', undefined, true);
+  if (!existing) continue;
+  const xml = Buffer.from(existing.content, 'base64').toString();
+  const builds = [...xml.matchAll(/<sparkle:version>(\d+)<\/sparkle:version>/g)].map(m => Number(m[1]));
+  if (builds.some(b => b > build)) throw new Error('Refusing to roll back a published feed.');
 }
 let release = await api(`/releases/tags/${tag}`, 'GET', undefined, true);
 // A draft may not yet have a tag ref, so the by-tag endpoint can return 404.
@@ -115,14 +133,15 @@ if (!release) {
     if (release || candidates.length < 100) break;
   }
 }
+if (!release && editions[0].feedFile !== 'appcast.xml') throw new Error('Publish the regular installer for this release first.');
 if (!release) {
   release = await api('/releases', 'POST', {
-    tag_name: tag, target_commitish: 'main', name: `SeedSpace Mac ${version} (build ${build})`,
-    body: fs.readFileSync(path.join(root, 'ios/LocalMac/release-notes.txt'), 'utf8') + '\n\nMac Catalyst, Intel and Apple Silicon, macOS 14+. Locally signed; not Apple-notarized. CWorld login required.\n',
+    tag_name: tag, target_commitish: process.env.GITHUB_SHA || 'main', name: `SeedSpace Mac ${version} (build ${build})`,
+    body: fs.readFileSync(path.join(root, 'ios/LocalMac/release-notes.txt'), 'utf8') + '\n\nCearaWorld.dmg supports macOS 14+ (Intel and Apple Silicon). SeedSpace-Monterey.dmg supports macOS 12+ (Intel). Locally signed; not Apple-notarized. CWorld login required.\n',
     draft: true, prerelease: false
   });
 }
-for (const [file, type] of [[archive, 'application/x-apple-diskimage'], [stableArchive, 'application/x-apple-diskimage'], [path.join(directory, 'SHA256SUMS.txt'), 'text/plain']]) {
+for (const [file, type] of editions.flatMap(edition => edition.assets)) {
   const filename = path.basename(file);
   const bytes = fs.statSync(file).size;
   const sha = createHash('sha256').update(fs.readFileSync(file)).digest('hex');
@@ -146,19 +165,22 @@ for (const [file, type] of [[archive, 'application/x-apple-diskimage'], [stableA
   }
 }
 if (release.draft) release = await api(`/releases/${release.id}`, 'PATCH', { draft: false, prerelease: false });
-const publicDownload = `https://github.com/${githubRepository}/releases/download/${tag}/${name}`;
-const stableDownload = `https://github.com/${githubRepository}/releases/latest/download/${stableName}`;
-const downloadCheck = await fetch(publicDownload, { method: 'HEAD' });
-if (!downloadCheck.ok) throw new Error('Installer is not publicly reachable; the update feed has not been changed. Retry shortly.');
-if (!await api('/git/ref/heads/mac-updates', 'GET', undefined, true)) {
-  const main = await api('/git/ref/heads/main');
-  await api('/git/refs', 'POST', { ref: 'refs/heads/mac-updates', sha: main.object.sha });
+for (const {name, stableName} of editions) {
+  for (const url of [`https://github.com/${githubRepository}/releases/download/${tag}/${name}`,
+                     `https://github.com/${githubRepository}/releases/latest/download/${stableName}`]) {
+    const check = await fetch(url, { method: 'HEAD' });
+    if (!check.ok) throw new Error('Installer unavailable, feeds held back: ' + url);
+  }
 }
-// Publish discovery last, after the signed installer is publicly available.
-await api('/contents/appcast.xml', 'PUT', {
-  message: `Publish CWorld Mac ${version} build ${build} update feed`, branch: 'mac-updates',
-  content: feed.toString('base64'), ...(existingFeed ? { sha: existingFeed.sha } : {})
+// Both signed feeds become visible in a single fast-forward branch update.
+const baseCommit = await api('/git/commits/' + parent);
+const tree = await api('/git/trees', 'POST', {
+  base_tree: baseCommit.tree.sha,
+  tree: editions.map(e => ({ path: e.feedFile, mode: '100644', type: 'blob', content: e.feed.toString('utf8') }))
 });
-const stableCheck = await fetch(stableDownload, { method: 'HEAD' });
-if (!stableCheck.ok) throw new Error('Stable installer link is not publicly reachable.');
-console.log(`Published installer: ${publicDownload}\nStable installer: ${stableDownload}\nUpdate feed: ${feedURL}\nRelease: ${release.html_url}`);
+const commit = await api('/git/commits', 'POST', {
+  message: `Publish signed SeedSpace feeds for ${version} (${build})`, tree: tree.sha, parents: [parent]
+});
+if (ref) await api('/git/refs/heads/' + branch, 'PATCH', { sha: commit.sha, force: false });
+else await api('/git/refs', 'POST', { ref: 'refs/heads/' + branch, sha: commit.sha });
+console.log('Published ' + editions.map(e => e.feedFile).join(' and ') + ' at ' + release.html_url);
