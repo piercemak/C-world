@@ -2222,16 +2222,10 @@
         "tmdbId": 1134941
       },
       {
-        "title": "The More You Moe, The Moe You Know (1)",
+        "title": "The More You Moe, the Moe You Know",
         "description": "On BMO's birthday, Moe comes to visit and give BMO a special birthday mission. But while BMO is away, Moe begins to overstay his welcome at the tree house.",
         "airDate": "2015-12-03",
         "tmdbId": 1138436
-      },
-      {
-        "title": "The More You Moe, The Moe You Know (2)",
-        "description": "BMO continues its quest to adulthood. It'll discover that something went wrong in the factory where all the MOs where created.",
-        "airDate": "2015-12-03",
-        "tmdbId": 1138437
       },
       {
         "title": "Summer Showers",
@@ -2292,6 +2286,12 @@
         "description": "Finn has secret meetings with a powerful wizard.",
         "airDate": "2016-03-12",
         "tmdbId": 1174243
+      },
+      {
+        "title": "The Thin Yellow Line",
+        "description": "Finn and Jake go undercover among the Banana Guards and uncover a conspiracy.",
+        "airDate": "2016-03-19",
+        "tmdbId": 1174244
       }
     ],
     "8": [

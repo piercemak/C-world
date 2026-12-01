@@ -1,7 +1,7 @@
 {
   "version": 1,
   "source": "frontend/src/data/mediaRegistry.json",
-  "sourceSHA256": "6a58e39ef9754e8eece862e7fc6b146b0396f335fcb1d0035d18b8c82d2dfc32",
+  "sourceSHA256": "88918ad74ce62194951e1e66182678a213d745b581f90243bb4c3aa24e048f07",
   "episodes": {
     "stevenuniverse:1:1": {
       "introStart": 0,
@@ -1836,7 +1836,7 @@
     "adventuretime:7:14": {
       "introStart": 0,
       "introEnd": 25,
-      "outroStart": 675
+      "outroStart": 1321.91
     },
     "adventuretime:7:15": {
       "introStart": 0,

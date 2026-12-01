@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "catalogRevision": "2026-11-30T20:48:39.173Z",
-  "generatedAt": "2026-11-30T20:48:39.173Z",
+  "catalogRevision": "2026-12-01T02:31:25.166Z",
+  "generatedAt": "2026-12-01T02:31:25.166Z",
   "items": [
     {
       "id": "steven-universe",
@@ -6343,7 +6343,7 @@
             },
             {
               "number": 14,
-              "title": "The More You Moe, The Moe You Know (1)",
+              "title": "The More You Moe, the Moe You Know",
               "description": "On BMO's birthday, Moe comes to visit and give BMO a special birthday mission. But while BMO is away, Moe begins to overstay his welcome at the tree house.",
               "airDate": "2015-12-03",
               "duration": "22m",
@@ -6356,13 +6356,13 @@
               "rokuSubtitles": [],
               "skipIntroStart": 0,
               "skipIntroEnd": 25,
-              "skipOutroStart": 675
+              "skipOutroStart": 1321.91
             },
             {
               "number": 15,
-              "title": "The More You Moe, The Moe You Know (2)",
-              "description": "BMO continues its quest to adulthood. It'll discover that something went wrong in the factory where all the MOs where created.",
-              "airDate": "2015-12-03",
+              "title": "Summer Showers",
+              "description": "Viola tries to get a part in LSP's play, but gets made into LSP's personal assistant instead.",
+              "airDate": "2016-01-07",
               "duration": "22m",
               "playbackRef": {
                 "mediaId": "adventure-time",
@@ -6377,9 +6377,9 @@
             },
             {
               "number": 16,
-              "title": "Summer Showers",
-              "description": "Viola tries to get a part in LSP's play, but gets made into LSP's personal assistant instead.",
-              "airDate": "2016-01-07",
+              "title": "Angel Face",
+              "description": "BMO convinces his friends to join him in a live action cowboy role-playing game.",
+              "airDate": "2016-01-11",
               "duration": "22m",
               "playbackRef": {
                 "mediaId": "adventure-time",
@@ -6394,9 +6394,9 @@
             },
             {
               "number": 17,
-              "title": "Angel Face",
-              "description": "BMO convinces his friends to join him in a live action cowboy role-playing game.",
-              "airDate": "2016-01-11",
+              "title": "President Porpoise Is Missing!",
+              "description": "Finn and Jake attempt to track down President Porpoise before Vice President Blowfish takes over.",
+              "airDate": "2016-01-12",
               "duration": "22m",
               "playbackRef": {
                 "mediaId": "adventure-time",
@@ -6411,9 +6411,9 @@
             },
             {
               "number": 18,
-              "title": "President Porpoise Is Missing!",
-              "description": "Finn and Jake attempt to track down President Porpoise before Vice President Blowfish takes over.",
-              "airDate": "2016-01-12",
+              "title": "Blank Eyed Girl",
+              "description": "One very spooky night, Finn and Jake come face-to-face with an urban myth.",
+              "airDate": "2016-01-13",
               "duration": "22m",
               "playbackRef": {
                 "mediaId": "adventure-time",
@@ -6428,9 +6428,9 @@
             },
             {
               "number": 19,
-              "title": "Blank Eyed Girl",
-              "description": "One very spooky night, Finn and Jake come face-to-face with an urban myth.",
-              "airDate": "2016-01-13",
+              "title": "Bad Jubies",
+              "description": "Finn, Jake, LSP and BMO seek shelter as they contend with some deadly weather.",
+              "airDate": "2016-01-14",
               "duration": "22m",
               "playbackRef": {
                 "mediaId": "adventure-time",
@@ -6445,9 +6445,9 @@
             },
             {
               "number": 20,
-              "title": "Bad Jubies",
-              "description": "Finn, Jake, LSP and BMO seek shelter as they contend with some deadly weather.",
-              "airDate": "2016-01-14",
+              "title": "King's Ransom",
+              "description": "Ice King suffers a heartbreaking loss and it's up to Finn and Jake to find the culprit.",
+              "airDate": "2016-01-15",
               "duration": "22m",
               "playbackRef": {
                 "mediaId": "adventure-time",
@@ -6462,9 +6462,9 @@
             },
             {
               "number": 21,
-              "title": "King's Ransom",
-              "description": "Ice King suffers a heartbreaking loss and it's up to Finn and Jake to find the culprit.",
-              "airDate": "2016-01-15",
+              "title": "Scamps",
+              "description": "Finn takes a group of at-risk Candy Kingdom youth on a camping trip they’ll never forget.",
+              "airDate": "2016-01-21",
               "duration": "22m",
               "playbackRef": {
                 "mediaId": "adventure-time",
@@ -6479,9 +6479,9 @@
             },
             {
               "number": 22,
-              "title": "Scamps",
-              "description": "Finn takes a group of at-risk Candy Kingdom youth on a camping trip they’ll never forget.",
-              "airDate": "2016-01-21",
+              "title": "Crossover",
+              "description": "Finn and Jake crossover into Farmworld Finn's dimension.",
+              "airDate": "2016-01-28",
               "duration": "22m",
               "playbackRef": {
                 "mediaId": "adventure-time",
@@ -6496,9 +6496,9 @@
             },
             {
               "number": 23,
-              "title": "Crossover",
-              "description": "Finn and Jake crossover into Farmworld Finn's dimension.",
-              "airDate": "2016-01-28",
+              "title": "The Hall of Egress",
+              "description": "Trapped and alone, Finn must unravel the riddle of the weird cave with no exit.",
+              "airDate": "2016-03-05",
               "duration": "22m",
               "playbackRef": {
                 "mediaId": "adventure-time",
@@ -6513,9 +6513,9 @@
             },
             {
               "number": 24,
-              "title": "The Hall of Egress",
-              "description": "Trapped and alone, Finn must unravel the riddle of the weird cave with no exit.",
-              "airDate": "2016-03-05",
+              "title": "Flute Spell",
+              "description": "Finn has secret meetings with a powerful wizard.",
+              "airDate": "2016-03-12",
               "duration": "22m",
               "playbackRef": {
                 "mediaId": "adventure-time",
@@ -6530,9 +6530,9 @@
             },
             {
               "number": 25,
-              "title": "Flute Spell",
-              "description": "Finn has secret meetings with a powerful wizard.",
-              "airDate": "2016-03-12",
+              "title": "The Thin Yellow Line",
+              "description": "Finn and Jake go undercover among the Banana Guards and uncover a conspiracy.",
+              "airDate": "2016-03-19",
               "duration": "22m",
               "playbackRef": {
                 "mediaId": "adventure-time",

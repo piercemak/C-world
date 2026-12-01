@@ -123,6 +123,20 @@ export const skipTimes = {
         "start": 675,
         "skipTo": "next"
       }
+    },
+    "seasons": {
+      "7": {
+        "14": {
+          "intro": {
+            "start": 0,
+            "end": 25
+          },
+          "outro": {
+            "start": 1321.91,
+            "skipTo": "next"
+          }
+        }
+      }
     }
   },
   "overthegardenwall": {
