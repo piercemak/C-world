@@ -774,6 +774,15 @@
       "width": 1920,
       "height": 1080,
       "meta": "2020 • Comedy • 1h 33m"
+    },
+    "clayface": {
+      "image": "clayface-d2c0df14b43f.jpg",
+      "thumbnail": "clayface-d2c0df14b43f-thumb.jpg",
+      "source": "/images/clayface/covers/clayfaceCover.svg",
+      "sourceSHA256": "d2c0df14b43f434d11723ebb4a85b74ce1de51f722aa586bf19e7e6c827b52ca",
+      "width": 1920,
+      "height": 1080,
+      "meta": "2026 • Horror • 1h 48m"
     }
   }
 }

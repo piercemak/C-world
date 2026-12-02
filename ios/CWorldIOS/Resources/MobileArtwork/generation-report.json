@@ -2266,8 +2266,34 @@
       "height": 3072,
       "format": "jpg",
       "psnr": 48.74834066546855
+    },
+    {
+      "url": "https://cearaworld.com/images/cardimages/clayfaceLogo.svg",
+      "titles": [
+        "Clayface"
+      ],
+      "sourceBytes": 7164563,
+      "outputBytes": 336526,
+      "thumbnailBytes": 49202,
+      "width": 1024,
+      "height": 1024,
+      "format": "jpg",
+      "psnr": 41.41710757840792
+    },
+    {
+      "url": "https://cearaworld.com/images/clayface/covers/clayface_backdrop.svg",
+      "titles": [
+        "Clayface"
+      ],
+      "sourceBytes": 2259334,
+      "outputBytes": 638311,
+      "thumbnailBytes": 13397,
+      "width": 1728,
+      "height": 3072,
+      "format": "jpg",
+      "psnr": 48.711871097711864
     }
   ],
-  "sourceBytes": 935681999,
-  "outputBytes": 118653596
+  "sourceBytes": 945105896,
+  "outputBytes": 119691032
 }

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "catalogRevision": "2026-12-02T19:25:04.989Z",
+  "catalogRevision": "2026-12-02T20:34:15.151Z",
   "assets": {
     "https://cearaworld.com/images/cardimages/stevenUniverseLogo1.svg": {
       "image": "964ab5dc6c99-23f200b96447.jpg",
@@ -1377,6 +1377,22 @@
       "height": 3072,
       "thumbnailMaxPixelSize": 320,
       "sourceSHA256": "fac178b1bb00b3421757d11dd2f00e3a055e5aeb2821aba705a552da9081363d"
+    },
+    "https://cearaworld.com/images/cardimages/clayfaceLogo.svg": {
+      "image": "48fd5c4bacb7-65e6b4030ea8.jpg",
+      "thumbnail": "48fd5c4bacb7-65e6b4030ea8-thumb.jpg",
+      "width": 1024,
+      "height": 1024,
+      "thumbnailMaxPixelSize": 320,
+      "sourceSHA256": "65e6b4030ea84f5cfa4ef57d9e675e7802862bc8154a97a11d83796ac2723494"
+    },
+    "https://cearaworld.com/images/clayface/covers/clayface_backdrop.svg": {
+      "image": "c268a79db197-7f65b17969a4.jpg",
+      "thumbnail": "c268a79db197-7f65b17969a4-thumb.jpg",
+      "width": 1728,
+      "height": 3072,
+      "thumbnailMaxPixelSize": 320,
+      "sourceSHA256": "7f65b17969a4f02438c2be302c128575a9a930f0aa0e1e544ca0bc4c57aa1f3d"
     }
   }
 }
