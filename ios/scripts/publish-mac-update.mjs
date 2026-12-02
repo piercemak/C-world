@@ -110,8 +110,9 @@ const base = `https://api.github.com/repos/${githubRepository}`;
 async function api(route, method = 'GET', body, allow404 = false) {
   const response = await fetch(base + route, { method, headers: { ...headers, 'Content-Type': 'application/json' }, body: body === undefined ? undefined : JSON.stringify(body) });
   if (allow404 && response.status === 404) return null;
+  if (response.status === 204) return null;
   const data = await response.json();
-  if (!response.ok) throw new Error(`GitHub ${method} ${route}: ${response.status} ${data.message || ''}`);
+  if (!response.ok) throw Object.assign(new Error(`GitHub ${method} ${route}: ${response.status} ${data.message || ''}`), { status: response.status });
   return data;
 }
 const branch = 'mac-updates';
@@ -145,23 +146,40 @@ for (const [file, type] of editions.flatMap(edition => edition.assets)) {
   const filename = path.basename(file);
   const bytes = fs.statSync(file).size;
   const sha = createHash('sha256').update(fs.readFileSync(file)).digest('hex');
-  const existing = release.assets.find(asset => asset.name === filename);
-  if (existing) {
-    if (existing.state !== 'uploaded' || existing.size !== bytes || existing.digest !== `sha256:${sha}`) {
-      throw new Error(`Existing GitHub asset does not match ${filename}; increment the build or inspect the draft release.`);
-    }
-    console.log(`Already uploaded: ${filename}`);
-    continue;
-  }
   const url = release.upload_url.replace(/\{.*$/, '') + '?name=' + encodeURIComponent(filename);
-  console.log(`Uploading ${filename} (${Math.round(bytes / 1024 / 1024)} MiB)…`);
-  const response = await fetch(url, {
-    method: 'POST', headers: { ...headers, 'Content-Type': type, 'Content-Length': String(bytes) },
-    body: fs.createReadStream(file), duplex: 'half'
-  });
-  const asset = await response.json();
-  if (!response.ok || asset.state !== 'uploaded' || asset.size !== bytes || asset.digest !== `sha256:${sha}`) {
-    throw new Error(`GitHub did not verify the uploaded asset ${filename}: ${response.status}`);
+  const matches = asset => asset?.state === 'uploaded' && asset.size === bytes && asset.digest === `sha256:${sha}`;
+  for (let attempt = 1; ; attempt++) {
+    try {
+      // A broken connection can occur after GitHub has already accepted the bytes.
+      const assets = await api(`/releases/${release.id}/assets?per_page=100`);
+      const existing = assets.find(asset => asset.name === filename);
+      if (matches(existing)) {
+        console.log(`Verified on GitHub: ${filename}`);
+        break;
+      }
+      if (existing) {
+        if (!release.draft || existing.state !== 'starter' || existing.size !== 0) {
+          throw new Error(`Existing GitHub asset does not match ${filename}; inspect the release.`);
+        }
+        await api(`/releases/assets/${existing.id}`, 'DELETE');
+      }
+      console.log(`Uploading ${filename} (${Math.round(bytes / 1024 / 1024)} MiB), attempt ${attempt}…`);
+      const response = await fetch(url, {
+        method: 'POST', headers: { ...headers, 'Content-Type': type, 'Content-Length': String(bytes) },
+        body: fs.createReadStream(file), duplex: 'half'
+      });
+      if (!response.ok) {
+        await response.body?.cancel();
+        throw Object.assign(new Error(`Upload HTTP ${response.status}`), { status: response.status });
+      }
+      if (!matches(await response.json())) throw new Error(`GitHub checksum verification failed for ${filename}`);
+      break;
+    } catch (error) {
+      const transient = error instanceof TypeError || [408, 422, 429, 500, 502, 503, 504].includes(error.status);
+      if (!transient || attempt >= 5) throw error;
+      console.warn(`Retrying ${filename} after ${error.cause?.code || error.message}`);
+      await new Promise(resolve => setTimeout(resolve, 2000 * 2 ** (attempt - 1)));
+    }
   }
 }
 if (release.draft) release = await api(`/releases/${release.id}`, 'PATCH', { draft: false, prerelease: false });
