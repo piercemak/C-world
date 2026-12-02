@@ -84,9 +84,13 @@
     "mononoke",
     "finalspace",
     "beeandpuppycat",
-    "youcanseeeverything"
+    "youcanseeeverything",
+    "spree"
   ],
   "newMedia": [
+    {
+      "id": "spree"
+    },
     {
       "id": "youcanseeeverything"
     },

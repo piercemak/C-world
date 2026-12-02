@@ -34365,9 +34365,49 @@
         "movie": "/videos/youcanseeeverything/youcanseeeverything_subtitles.vtt",
         "defaultEnabled": false
       }
+    },
+    "spree": {
+      "assetId": "spree",
+      "library": {
+        "type": "movie",
+        "title": "Spree",
+        "agerating": "13+",
+        "release_year": "2020",
+        "genre": "Comedy",
+        "duration": "1h 33m",
+        "description": "Thirsty for a following, Kurt Kunkle is a rideshare driver who has figured out a deadly plan to go viral.",
+        "background": "/images/spree/covers/spreeCover.svg",
+        "subtitles": "no"
+      },
+      "mobile": {
+        "creator": "Eugene Kotlyarenko",
+        "background": "/images/spree/covers/spree_backdrop.svg",
+        "ratings": "5.9",
+        "type": "Movies",
+        "keyart": "/images/spree/covers/spree_mobileLogo.jpg",
+        "card": "/images/cardimages/spreeLogo.svg",
+        "dateadded": "12-2-26"
+      },
+      "mobileOrder": 85,
+      "sidebar": {
+        "cardId": "card-86",
+        "order": 85
+      },
+      "carousel": {
+        "order": 85
+      },
+      "captions": {
+        "defaultEnabled": false
+      }
     }
   },
   "newMedia": [
+    {
+      "kind": "movie",
+      "showSlug": "spree",
+      "placeholder": "/images/spree/placeholders/spree_placeholder.png",
+      "to": "/video-library/spree?movie=1"
+    },
     {
       "kind": "movie",
       "showSlug": "youcanseeeverything",

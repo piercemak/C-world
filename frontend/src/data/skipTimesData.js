@@ -84,7 +84,8 @@ export const mediaAssetIds = {
   "mononoke": "mononoke",
   "finalspace": "finalspace",
   "beeandpuppycat": "beeandpuppycat",
-  "youcanseeeverything": "youcanseeeverything"
+  "youcanseeeverything": "youcanseeeverything",
+  "spree": "spree"
 };
 export const skipTimes = {
   "stevenuniverse": {

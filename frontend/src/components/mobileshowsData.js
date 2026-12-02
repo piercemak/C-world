@@ -934,5 +934,16 @@ export const SHOWS = [
     "keyart": "/images/youcanseeeverything/covers/youcanseeeverything_mobileLogo.jpeg",
     "card": "/images/cardimages/youcanseeeverythingLogo.svg",
     "dateadded": "11-25-26"
+  },
+  {
+    "id": "spree",
+    "title": "Spree",
+    "creator": "Eugene Kotlyarenko",
+    "background": "/images/spree/covers/spree_backdrop.svg",
+    "ratings": "5.9",
+    "type": "Movies",
+    "keyart": "/images/spree/covers/spree_mobileLogo.jpg",
+    "card": "/images/cardimages/spreeLogo.svg",
+    "dateadded": "12-2-26"
   }
 ];

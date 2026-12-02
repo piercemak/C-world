@@ -909,6 +909,17 @@ const metadata = {
     "description": "Thirty-four days before she's sent to prison, notorious Theranos founder Elizabeth Holmes invites a skeptical film crew to document her every move. What begins as an intimate portrait becomes a mind-bending three-year journey.",
     "background": "/images/youcanseeeverything/covers/youcanseeeverythingCover.svg",
     "subtitles": "yes"
+  },
+  "spree": {
+    "type": "movie",
+    "title": "Spree",
+    "agerating": "13+",
+    "release_year": "2020",
+    "genre": "Comedy",
+    "duration": "1h 33m",
+    "description": "Thirsty for a following, Kurt Kunkle is a rideshare driver who has figured out a deadly plan to go viral.",
+    "background": "/images/spree/covers/spreeCover.svg",
+    "subtitles": "no"
   }
 };
 export const buildLibraryShows = ({ videoDataByShow, generateSeasonVideos }) => Object.fromEntries(

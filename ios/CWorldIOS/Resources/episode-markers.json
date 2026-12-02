@@ -1,7 +1,7 @@
 {
   "version": 1,
   "source": "frontend/src/data/mediaRegistry.json",
-  "sourceSHA256": "88918ad74ce62194951e1e66182678a213d745b581f90243bb4c3aa24e048f07",
+  "sourceSHA256": "2afc96c13cdba3150554e2ff372d988a97d4cd4db7f767bdc80f8d57963d9f78",
   "episodes": {
     "stevenuniverse:1:1": {
       "introStart": 0,

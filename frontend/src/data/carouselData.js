@@ -424,5 +424,10 @@ export const CAROUSEL_COVERS = [
     "id": "youcanseeeverything",
     "src": "/images/youcanseeeverything/covers/youcanseeeverythingCover.svg",
     "title": "You Can See Everything"
+  },
+  {
+    "id": "spree",
+    "src": "/images/spree/covers/spreeCover.svg",
+    "title": "Spree"
   }
 ];

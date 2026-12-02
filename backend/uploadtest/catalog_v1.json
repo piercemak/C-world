@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "catalogRevision": "2026-12-01T02:31:25.166Z",
-  "generatedAt": "2026-12-01T02:31:25.166Z",
+  "catalogRevision": "2026-12-02T19:25:04.989Z",
+  "generatedAt": "2026-12-02T19:25:04.989Z",
   "items": [
     {
       "id": "steven-universe",
@@ -42545,6 +42545,39 @@
       ],
       "movieAsset": {
         "mediaId": "youcanseeeverything",
+        "season": null,
+        "episode": null
+      }
+    },
+    {
+      "id": "spree",
+      "assetId": "spree",
+      "type": "movie",
+      "title": "Spree",
+      "dateAdded": "12-2-26",
+      "description": "Thirsty for a following, Kurt Kunkle is a rideshare driver who has figured out a deadly plan to go viral.",
+      "artwork": {
+        "card": "https://cearaworld.com/images/cardimages/spreeLogo.svg",
+        "poster": "https://cearaworld.com/images/spree/covers/spree_mobileLogo.jpg",
+        "backdrop": "https://cearaworld.com/images/spree/covers/spree_backdrop.svg",
+        "mobileBackdrop": "https://cearaworld.com/images/spree/covers/spree_backdrop.svg"
+      },
+      "metadata": {
+        "creator": "Eugene Kotlyarenko",
+        "rating": "5.9",
+        "year": "2020",
+        "genres": [
+          "Comedy"
+        ],
+        "duration": "1h 33m",
+        "ageRating": "13+"
+      },
+      "subtitles": false,
+      "subtitlesDefaultEnabled": false,
+      "subtitleTracks": [],
+      "rokuSubtitleTracks": [],
+      "movieAsset": {
+        "mediaId": "spree",
         "season": null,
         "episode": null
       }
