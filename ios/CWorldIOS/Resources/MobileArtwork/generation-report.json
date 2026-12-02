@@ -2240,8 +2240,34 @@
       "height": 3072,
       "format": "jpg",
       "psnr": 47.71625522533931
+    },
+    {
+      "url": "https://cearaworld.com/images/cardimages/spreeLogo.svg",
+      "titles": [
+        "Spree"
+      ],
+      "sourceBytes": 6104129,
+      "outputBytes": 374318,
+      "thumbnailBytes": 59672,
+      "width": 1024,
+      "height": 1024,
+      "format": "jpg",
+      "psnr": 41.11260919763099
+    },
+    {
+      "url": "https://cearaworld.com/images/spree/covers/spree_backdrop.svg",
+      "titles": [
+        "Spree"
+      ],
+      "sourceBytes": 1890298,
+      "outputBytes": 1177995,
+      "thumbnailBytes": 50948,
+      "width": 1728,
+      "height": 3072,
+      "format": "jpg",
+      "psnr": 48.74834066546855
     }
   ],
-  "sourceBytes": 927687572,
-  "outputBytes": 116990663
+  "sourceBytes": 935681999,
+  "outputBytes": 118653596
 }

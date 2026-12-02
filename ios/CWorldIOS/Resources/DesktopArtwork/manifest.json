@@ -765,6 +765,15 @@
       "width": 1920,
       "height": 1080,
       "meta": "2026 • Documentary • 2h 54m"
+    },
+    "spree": {
+      "image": "spree-598bbb428edc.jpg",
+      "thumbnail": "spree-598bbb428edc-thumb.jpg",
+      "source": "/images/spree/covers/spreeCover.svg",
+      "sourceSHA256": "598bbb428edc9228f68ee17d9e789a0770761c9666a0e81ab9b3cd8b55b45bb5",
+      "width": 1920,
+      "height": 1080,
+      "meta": "2020 • Comedy • 1h 33m"
     }
   }
 }

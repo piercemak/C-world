@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "catalogRevision": "2026-11-25T18:03:51.140Z",
+  "catalogRevision": "2026-12-02T19:25:04.989Z",
   "assets": {
     "https://cearaworld.com/images/cardimages/stevenUniverseLogo1.svg": {
       "image": "964ab5dc6c99-23f200b96447.jpg",
@@ -1361,6 +1361,22 @@
       "height": 3072,
       "thumbnailMaxPixelSize": 320,
       "sourceSHA256": "8c249a35371e1bc4bbf38c43baf08d927cf792ea43e9ce28e1bb3a095c609ffe"
+    },
+    "https://cearaworld.com/images/cardimages/spreeLogo.svg": {
+      "image": "8a2ac5f57829-679f6d07af2f.jpg",
+      "thumbnail": "8a2ac5f57829-679f6d07af2f-thumb.jpg",
+      "width": 1024,
+      "height": 1024,
+      "thumbnailMaxPixelSize": 320,
+      "sourceSHA256": "679f6d07af2fec89c892dc01c27b49624e339a63aaea04a89222af3030ab2e2d"
+    },
+    "https://cearaworld.com/images/spree/covers/spree_backdrop.svg": {
+      "image": "1562600ca4ea-fac178b1bb00.jpg",
+      "thumbnail": "1562600ca4ea-fac178b1bb00-thumb.jpg",
+      "width": 1728,
+      "height": 3072,
+      "thumbnailMaxPixelSize": 320,
+      "sourceSHA256": "fac178b1bb00b3421757d11dd2f00e3a055e5aeb2821aba705a552da9081363d"
     }
   }
 }
