@@ -429,5 +429,10 @@ export const CAROUSEL_COVERS = [
     "id": "spree",
     "src": "/images/spree/covers/spreeCover.svg",
     "title": "Spree"
+  },
+  {
+    "id": "clayface",
+    "src": "/images/clayface/covers/clayfaceCover.svg",
+    "title": "Clayface"
   }
 ];

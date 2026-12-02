@@ -85,7 +85,8 @@ export const mediaAssetIds = {
   "finalspace": "finalspace",
   "beeandpuppycat": "beeandpuppycat",
   "youcanseeeverything": "youcanseeeverything",
-  "spree": "spree"
+  "spree": "spree",
+  "clayface": "clayface"
 };
 export const skipTimes = {
   "stevenuniverse": {

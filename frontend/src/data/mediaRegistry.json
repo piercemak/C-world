@@ -34399,9 +34399,49 @@
       "captions": {
         "defaultEnabled": false
       }
+    },
+    "clayface": {
+      "assetId": "clayface",
+      "library": {
+        "type": "movie",
+        "title": "Clayface",
+        "agerating": "18+",
+        "release_year": "2026",
+        "genre": "Horror",
+        "duration": "1h 48m",
+        "description": "Rising Hollywood star Matt Hagen descends into a horrifying revenge-filled monster when scientific ambition strips him of his identity and humanity.",
+        "background": "/images/clayface/covers/clayfaceCover.svg",
+        "subtitles": "no"
+      },
+      "mobile": {
+        "creator": "James Watkins",
+        "background": "/images/clayface/covers/clayface_backdrop.svg",
+        "ratings": "7.5",
+        "type": "Movies",
+        "keyart": "/images/clayface/covers/clayface_mobileLogo.jxl",
+        "card": "/images/cardimages/clayfaceLogo.svg",
+        "dateadded": "12-2-26"
+      },
+      "mobileOrder": 86,
+      "sidebar": {
+        "cardId": "card-87",
+        "order": 86
+      },
+      "carousel": {
+        "order": 86
+      },
+      "captions": {
+        "defaultEnabled": false
+      }
     }
   },
   "newMedia": [
+    {
+      "kind": "movie",
+      "showSlug": "clayface",
+      "placeholder": "/images/clayface/placeholders/clayface_placeholder.svg",
+      "to": "/video-library/clayface?movie=1"
+    },
     {
       "kind": "movie",
       "showSlug": "spree",

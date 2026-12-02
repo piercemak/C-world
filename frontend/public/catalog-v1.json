@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "catalogRevision": "2026-12-02T19:25:04.989Z",
-  "generatedAt": "2026-12-02T19:25:04.989Z",
+  "catalogRevision": "2026-12-02T20:34:15.151Z",
+  "generatedAt": "2026-12-02T20:34:15.151Z",
   "items": [
     {
       "id": "steven-universe",
@@ -42578,6 +42578,39 @@
       "rokuSubtitleTracks": [],
       "movieAsset": {
         "mediaId": "spree",
+        "season": null,
+        "episode": null
+      }
+    },
+    {
+      "id": "clayface",
+      "assetId": "clayface",
+      "type": "movie",
+      "title": "Clayface",
+      "dateAdded": "12-2-26",
+      "description": "Rising Hollywood star Matt Hagen descends into a horrifying revenge-filled monster when scientific ambition strips him of his identity and humanity.",
+      "artwork": {
+        "card": "https://cearaworld.com/images/cardimages/clayfaceLogo.svg",
+        "poster": "https://cearaworld.com/images/clayface/covers/clayface_mobileLogo.jxl",
+        "backdrop": "https://cearaworld.com/images/clayface/covers/clayface_backdrop.svg",
+        "mobileBackdrop": "https://cearaworld.com/images/clayface/covers/clayface_backdrop.svg"
+      },
+      "metadata": {
+        "creator": "James Watkins",
+        "rating": "7.5",
+        "year": "2026",
+        "genres": [
+          "Horror"
+        ],
+        "duration": "1h 48m",
+        "ageRating": "18+"
+      },
+      "subtitles": false,
+      "subtitlesDefaultEnabled": false,
+      "subtitleTracks": [],
+      "rokuSubtitleTracks": [],
+      "movieAsset": {
+        "mediaId": "clayface",
         "season": null,
         "episode": null
       }

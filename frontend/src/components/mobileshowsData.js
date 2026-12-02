@@ -945,5 +945,16 @@ export const SHOWS = [
     "keyart": "/images/spree/covers/spree_mobileLogo.jpg",
     "card": "/images/cardimages/spreeLogo.svg",
     "dateadded": "12-2-26"
+  },
+  {
+    "id": "clayface",
+    "title": "Clayface",
+    "creator": "James Watkins",
+    "background": "/images/clayface/covers/clayface_backdrop.svg",
+    "ratings": "7.5",
+    "type": "Movies",
+    "keyart": "/images/clayface/covers/clayface_mobileLogo.jxl",
+    "card": "/images/cardimages/clayfaceLogo.svg",
+    "dateadded": "12-2-26"
   }
 ];

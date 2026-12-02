@@ -920,6 +920,17 @@ const metadata = {
     "description": "Thirsty for a following, Kurt Kunkle is a rideshare driver who has figured out a deadly plan to go viral.",
     "background": "/images/spree/covers/spreeCover.svg",
     "subtitles": "no"
+  },
+  "clayface": {
+    "type": "movie",
+    "title": "Clayface",
+    "agerating": "18+",
+    "release_year": "2026",
+    "genre": "Horror",
+    "duration": "1h 48m",
+    "description": "Rising Hollywood star Matt Hagen descends into a horrifying revenge-filled monster when scientific ambition strips him of his identity and humanity.",
+    "background": "/images/clayface/covers/clayfaceCover.svg",
+    "subtitles": "no"
   }
 };
 export const buildLibraryShows = ({ videoDataByShow, generateSeasonVideos }) => Object.fromEntries(

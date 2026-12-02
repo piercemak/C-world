@@ -169,7 +169,8 @@ const SUBTITLE_DEFAULTS = {
   "finalspace": false,
   "beeandpuppycat": false,
   "youcanseeeverything": false,
-  "spree": false
+  "spree": false,
+  "clayface": false
 };
 export const getSubtitleDefaultEnabled = showId => SUBTITLE_DEFAULTS[showId] === true;
 

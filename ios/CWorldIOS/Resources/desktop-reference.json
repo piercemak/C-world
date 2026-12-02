@@ -85,9 +85,13 @@
     "finalspace",
     "beeandpuppycat",
     "youcanseeeverything",
-    "spree"
+    "spree",
+    "clayface"
   ],
   "newMedia": [
+    {
+      "id": "clayface"
+    },
     {
       "id": "spree"
     },

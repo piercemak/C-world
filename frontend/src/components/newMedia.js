@@ -2,6 +2,13 @@
 export const newMedia = [
   {
     "kind": "movie",
+    "showSlug": "clayface",
+    "placeholder": "/images/clayface/placeholders/clayface_placeholder.svg",
+    "to": "/video-library/clayface?movie=1",
+    "showTitle": "Clayface"
+  },
+  {
+    "kind": "movie",
     "showSlug": "spree",
     "placeholder": "/images/spree/placeholders/spree_placeholder.png",
     "to": "/video-library/spree?movie=1",
