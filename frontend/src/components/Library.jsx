@@ -1,3 +1,4 @@
+import { moviePlaceholder } from "../lib/moviePlaceholder.js";
 import React, { useCallback, useState, useRef, useEffect, useMemo } from "react";
 import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "framer-motion";
@@ -726,7 +727,7 @@ const extractS3KeyFromPath = (path) => {
 
                     const placeholderPath = show?.type === "show"
                       ? `${cloudFrontDomain}/${cleanedId}/placeholders/season${resumeEpisode.season}/S${sNum}E${eNum}_${cleanedId}_placeholder.png`
-                      : `/images/${cleanedId}/placeholders/${cleanedId}_placeholder.png`;
+                      : moviePlaceholder(cleanedId);
 
                     console.log("🖼️ Resume placeholder path:", placeholderPath);
 
@@ -873,7 +874,7 @@ const extractS3KeyFromPath = (path) => {
              
               }}
               style={{ 
-                backgroundImage: `url(/images/${cleanShowId(showId)}/placeholders/${cleanShowId(showId)}_placeholder.png)`, 
+                backgroundImage: `url(${moviePlaceholder(cleanShowId(showId))})`,
                 backgroundSize: 'cover',
                 backgroundPosition: 'center',
                 backgroundRepeat: 'no-repeat'
@@ -926,7 +927,7 @@ const extractS3KeyFromPath = (path) => {
 
             const placeholderPath = show?.type === "show"
             ? `${cloudFrontDomain}/${cleanShowId}/placeholders/season${seasonNumber}/${cleanedSeason}E${episodeNumber}_${cleanShowId}_placeholder.png`
-            : `/images/${cleanShowId}/placeholders/${cleanShowId}_placeholder.png`;
+            : moviePlaceholder(cleanShowId);
             
             const placeholderKey = `${showId}-${seasonNumber}-${episodeNumber}`;
 

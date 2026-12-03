@@ -160,11 +160,12 @@ enum MacDesktopCatalog {
     }
     static func placeholder(_ media: CWorldMedia, season: Int? = nil, episode: Int? = nil) -> URL? {
         let id = normalizedID(media.assetId.isEmpty ? media.id : media.assetId)
-        if let season, let episode {
+        if media.type != "movie", let season, let episode {
             let prefix = "S\(season)"
             return URL(string: "https://d20honz3pkzrs8.cloudfront.net/\(id)/placeholders/season\(season)/\(prefix)E\(episode)_\(id)_placeholder.png")
         }
-        let version = id == "thegrey" ? "?v=53e47519f8c3" : ""
+        let revisions = ["thegrey": "53e47519f8c3", "clayface": "3b86fd0a6f3e"]
+        let version = revisions[id].map { "?v=" + $0 } ?? ""
         return URL(string: "https://cearaworld.com/images/\(id)/placeholders/\(id)_placeholder.png\(version)")
     }
 }

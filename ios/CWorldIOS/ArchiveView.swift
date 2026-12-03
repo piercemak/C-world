@@ -564,8 +564,7 @@ struct ArchiveView: View {
         let cleanID = media.id.replacingOccurrences(of: "-", with: "")
 
         if media.type == "movie" {
-            let version = cleanID == "thegrey" ? "?v=53e47519f8c3" : ""
-            return URL(string: "https://cearaworld.com/images/\(cleanID)/placeholders/\(cleanID)_placeholder.png\(version)")
+            return MacDesktopCatalog.placeholder(media)
         }
 
         let season = item.progress.season ?? 1

@@ -1,3 +1,4 @@
+import { moviePlaceholder } from "../lib/moviePlaceholder.js";
 import React, { useState, useRef, useEffect, useMemo } from "react";
 import { useNavigate } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
@@ -435,7 +436,7 @@ const cloudFrontDomain = "https://d20honz3pkzrs8.cloudfront.net";
 const getPlaceholderPath = (media) => {
   const cleanId = media.id.replace(/-/g, "");
   if (media.type === "Movies" || media.type === "movie") {
-    return `/images/${cleanId}/placeholders/${cleanId}_placeholder.png`;
+    return moviePlaceholder(cleanId);
   }
 
   const seasonNumber = Number(media.lastSeason) || 1;

@@ -1,3 +1,4 @@
+import { moviePlaceholder } from "../lib/moviePlaceholder.js";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import useEpisodeAvailability from "../lib/useEpisodeAvailability.js";
 import { AnimatePresence, motion } from "framer-motion";
@@ -61,11 +62,7 @@ const getSeasonNumbers = (media) => {
   return Array.from({ length: seasonCount }, (_, index) => index + 1);
 };
 
-const getMoviePlaceholder = (media) => (
-  cleanMediaId(media.id) === "thegrey"
-    ? "/images/thegrey/placeholders/thegrey_placeholder.png?v=53e47519f8c3"
-    : `/images/${cleanMediaId(media.id)}/placeholders/${cleanMediaId(media.id)}_placeholder.png`
-);
+const getMoviePlaceholder = (media) => moviePlaceholder(cleanMediaId(media.id));
 
 const getEpisodePlaceholder = (media, seasonNumber, episodeNumber) => {
   const cleanId = cleanMediaId(media.id);
