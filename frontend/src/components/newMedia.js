@@ -3,7 +3,7 @@ export const newMedia = [
   {
     "kind": "movie",
     "showSlug": "clayface",
-    "placeholder": "/images/clayface/placeholders/clayface_placeholder.svg",
+    "placeholder": "/images/clayface/placeholders/clayface_placeholder.png",
     "to": "/video-library/clayface?movie=1",
     "showTitle": "Clayface"
   },
