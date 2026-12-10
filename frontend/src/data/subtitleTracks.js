@@ -42,7 +42,8 @@ const MOVIE_SUBTITLE_TRACKS = {
   "lookback": "/videos/lookback/lookback_subtitles.vtt",
   "listers": "/videos/listers/listers_subtitles.vtt",
   "theodyssey": "/videos/theodyssey/theodyssey_subtitles.vtt",
-  "youcanseeeverything": "/videos/youcanseeeverything/youcanseeeverything_subtitles.vtt"
+  "youcanseeeverything": "/videos/youcanseeeverything/youcanseeeverything_subtitles.vtt",
+  "clayface": "/videos/clayface/clayface_subtitles.vtt"
 };
 const SERIES_SUBTITLE_PATTERNS = {
   "neon-genesis": "/subtitles/neongenesis/season{season}/S{season}E{episode2}_subtitles.vtt",

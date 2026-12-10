@@ -930,7 +930,7 @@ const metadata = {
     "duration": "1h 48m",
     "description": "Rising Hollywood star Matt Hagen descends into a horrifying revenge-filled monster when scientific ambition strips him of his identity and humanity.",
     "background": "/images/clayface/covers/clayfaceCover.svg",
-    "subtitles": "no"
+    "subtitles": "yes"
   }
 };
 export const buildLibraryShows = ({ videoDataByShow, generateSeasonVideos }) => Object.fromEntries(

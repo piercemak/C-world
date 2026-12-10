@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "catalogRevision": "2026-12-10T17:19:17.400Z",
-  "generatedAt": "2026-12-10T17:19:17.400Z",
+  "catalogRevision": "2026-12-10T19:27:22.544Z",
+  "generatedAt": "2026-12-10T19:27:22.544Z",
   "items": [
     {
       "id": "steven-universe",
@@ -42585,10 +42585,14 @@
         "duration": "1h 48m",
         "ageRating": "18+"
       },
-      "subtitles": false,
+      "subtitles": true,
       "subtitlesDefaultEnabled": false,
-      "subtitleTracks": [],
-      "rokuSubtitleTracks": [],
+      "subtitleTracks": [
+        "https://cearaworld.com/videos/clayface/clayface_subtitles.vtt"
+      ],
+      "rokuSubtitleTracks": [
+        "https://cearaworld.com/roku-captions/videos/clayface/clayface_subtitles.srt"
+      ],
       "movieAsset": {
         "mediaId": "clayface",
         "season": null,
