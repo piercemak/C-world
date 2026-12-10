@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "catalogRevision": "2026-12-02T20:34:15.151Z",
-  "generatedAt": "2026-12-02T20:34:15.151Z",
+  "catalogRevision": "2026-12-10T17:19:17.400Z",
+  "generatedAt": "2026-12-10T17:19:17.400Z",
   "items": [
     {
       "id": "steven-universe",
@@ -42395,7 +42395,7 @@
         "duration": "22m",
         "ageRating": "7+"
       },
-      "subtitles": true,
+      "subtitles": false,
       "subtitlesDefaultEnabled": false,
       "subtitleTracks": [],
       "rokuSubtitleTracks": [],
@@ -42414,12 +42414,8 @@
                 "season": 1,
                 "episode": 1
               },
-              "subtitles": [
-                "https://cearaworld.com/subtitles/beeandpuppycat/season1/S1E01_subtitles.vtt"
-              ],
-              "rokuSubtitles": [
-                "https://cearaworld.com/roku-captions/subtitles/beeandpuppycat/season1/S1E01_subtitles.srt"
-              ],
+              "subtitles": [],
+              "rokuSubtitles": [],
               "skipIntroStart": null,
               "skipIntroEnd": null,
               "skipOutroStart": 600.75
@@ -42435,12 +42431,8 @@
                 "season": 1,
                 "episode": 2
               },
-              "subtitles": [
-                "https://cearaworld.com/subtitles/beeandpuppycat/season1/S1E02_subtitles.vtt"
-              ],
-              "rokuSubtitles": [
-                "https://cearaworld.com/roku-captions/subtitles/beeandpuppycat/season1/S1E02_subtitles.srt"
-              ],
+              "subtitles": [],
+              "rokuSubtitles": [],
               "skipIntroStart": null,
               "skipIntroEnd": null,
               "skipOutroStart": 739.5
@@ -42456,12 +42448,8 @@
                 "season": 1,
                 "episode": 3
               },
-              "subtitles": [
-                "https://cearaworld.com/subtitles/beeandpuppycat/season1/S1E03_subtitles.vtt"
-              ],
-              "rokuSubtitles": [
-                "https://cearaworld.com/roku-captions/subtitles/beeandpuppycat/season1/S1E03_subtitles.srt"
-              ],
+              "subtitles": [],
+              "rokuSubtitles": [],
               "skipIntroStart": null,
               "skipIntroEnd": null,
               "skipOutroStart": 740.55
@@ -42477,12 +42465,8 @@
                 "season": 1,
                 "episode": 4
               },
-              "subtitles": [
-                "https://cearaworld.com/subtitles/beeandpuppycat/season1/S1E04_subtitles.vtt"
-              ],
-              "rokuSubtitles": [
-                "https://cearaworld.com/roku-captions/subtitles/beeandpuppycat/season1/S1E04_subtitles.srt"
-              ],
+              "subtitles": [],
+              "rokuSubtitles": [],
               "skipIntroStart": null,
               "skipIntroEnd": null,
               "skipOutroStart": 733.4
@@ -42498,12 +42482,8 @@
                 "season": 1,
                 "episode": 5
               },
-              "subtitles": [
-                "https://cearaworld.com/subtitles/beeandpuppycat/season1/S1E05_subtitles.vtt"
-              ],
-              "rokuSubtitles": [
-                "https://cearaworld.com/roku-captions/subtitles/beeandpuppycat/season1/S1E05_subtitles.srt"
-              ],
+              "subtitles": [],
+              "rokuSubtitles": [],
               "skipIntroStart": null,
               "skipIntroEnd": null,
               "skipOutroStart": 1709.5

@@ -897,7 +897,7 @@ const metadata = {
     "season_digit": 1,
     "description": "On a charming magical island, the impulsive Bee and her furry pal get up to all sorts of adventures while working for an intergalactic temp agency.",
     "background": "/images/beeandpuppycat/covers/beeandpuppycatCover.svg",
-    "subtitles": "yes"
+    "subtitles": "no"
   },
   "youcanseeeverything": {
     "type": "movie",

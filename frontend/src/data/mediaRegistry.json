@@ -34126,7 +34126,7 @@
         "season_digit": 1,
         "description": "On a charming magical island, the impulsive Bee and her furry pal get up to all sorts of adventures while working for an intergalactic temp agency.",
         "background": "/images/beeandpuppycat/covers/beeandpuppycatCover.svg",
-        "subtitles": "yes"
+        "subtitles": "no"
       },
       "mobile": {
         "creator": "Natasha Allegri",
@@ -34146,7 +34146,6 @@
         "order": 83
       },
       "captions": {
-        "series": "/subtitles/beeandpuppycat/season{season}/S{season}E{episode2}_subtitles.vtt",
         "defaultEnabled": false
       },
       "episodeTitles": {
