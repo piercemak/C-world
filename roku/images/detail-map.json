@@ -78,5 +78,12 @@
   "residentevil": "pkg:/images/library/detail-residentevil.jpg",
   "lookback": "pkg:/images/library/detail-lookback.jpg",
   "listers": "pkg:/images/library/detail-listers.jpg",
-  "theodyssey": "pkg:/images/library/detail-theodyssey.jpg"
+  "theodyssey": "pkg:/images/library/detail-theodyssey.jpg",
+  "avatar": "pkg:/images/library/detail-avatar.jpg",
+  "mononoke": "pkg:/images/library/detail-mononoke.jpg",
+  "finalspace": "pkg:/images/library/detail-finalspace.jpg",
+  "beeandpuppycat": "pkg:/images/library/detail-beeandpuppycat.jpg",
+  "youcanseeeverything": "pkg:/images/library/detail-youcanseeeverything.jpg",
+  "spree": "pkg:/images/library/detail-spree.jpg",
+  "clayface": "pkg:/images/library/detail-clayface.jpg"
 }
