@@ -104,6 +104,12 @@ jobs:
         run: |
           bash ios/scripts/package-local-mac.sh "$GITHUB_WORKSPACE/dist/catalyst"
 
+      - name: Build CearaWorld Catalyst DMG
+        env:
+          CWORLD_UPDATE_CONFIG: /tmp/cworld-updates.json
+          CWORLD_MAC_EDITION: cearaworld
+        run: bash ios/scripts/package-local-mac.sh "$GITHUB_WORKSPACE/dist/cearaworld"
+
       - name: Build Intel Monterey DMG from the same checkout
         env:
           CWORLD_UPDATE_CONFIG: /tmp/cworld-updates.json
@@ -124,7 +130,7 @@ jobs:
           git tag "$tag"
           git push origin "$tag"
 
-      - name: Publish both signed Sparkle updates
+      - name: Publish signed Sparkle updates
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           SPARKLE_ED_KEY: ${{ secrets.CWORLD_SPARKLE_ED_KEY }}
@@ -136,4 +142,5 @@ jobs:
             exit 1
           fi
           monterey="$(find "$GITHUB_WORKSPACE/dist/monterey" -maxdepth 1 -name '*.dmg' -print -quit)"
-          node ios/scripts/publish-mac-update.mjs "$dmg" "$monterey" --publish
+          cearaworld="$(find "$GITHUB_WORKSPACE/dist/cearaworld" -maxdepth 1 -name '*.dmg' -print -quit)"
+          node ios/scripts/publish-mac-update.mjs "$dmg" "$monterey" "$cearaworld" --publish

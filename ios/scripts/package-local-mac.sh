@@ -24,7 +24,15 @@ minimum=14.0
 bundle=com.cearaworld.cworld.mac.local
 entitlements="$REPO_ROOT/CWorldIOS/CWorldMacLocal.entitlements"
 readme="$REPO_ROOT/ios/LOCAL-MAC-TEST.md"
-if [[ -n "${CWORLD_MONTEREY_PROJECT:-}" ]]; then
+if [[ "${CWORLD_MAC_EDITION:-}" == cearaworld ]]; then
+    APP_NAME=CearaWorld
+    bundle=com.cearaworld.catalyst.personal
+    FEED_URL="${FEED_URL%/*}/cearaworld.xml"
+    extra_settings=(ASSETCATALOG_COMPILER_APPICON_NAME=CearaWorldIcon)
+    readme="$REPO_ROOT/ios/LocalMac/CearaWorld-install.txt"
+    sed "s/com.cearaworld.cworld.mac.local/$bundle/g" "$entitlements" > "$BUILD_ROOT/cearaworld.entitlements"
+    entitlements="$BUILD_ROOT/cearaworld.entitlements"
+elif [[ -n "${CWORLD_MONTEREY_PROJECT:-}" ]]; then
     project="$CWORLD_MONTEREY_PROJECT"
     APP_NAME="SeedSpace Monterey"
     architectures=(x86_64)
@@ -59,6 +67,12 @@ fi
 
 mkdir -p "$STAGING"
 ditto "$BUILD_ROOT/DerivedData/Build/Products/Release-maccatalyst/CWorldIOS.app" "$APP"
+if [[ "$APP_NAME" == CearaWorld ]]; then
+    test -s "$APP/Contents/Resources/CworldIntro.mp4"
+    /usr/libexec/PlistBuddy -c 'Add :CWorldCatalystIntro string CworldIntro' "$APP/Contents/Info.plist"
+    /usr/libexec/PlistBuddy -c "Add :CWorldKeychainService string $bundle" "$APP/Contents/Info.plist"
+    /usr/libexec/PlistBuddy -c 'Set :NSLocalNetworkUsageDescription CearaWorld connects your iPhone to your Mac for playback control.' "$APP/Contents/Info.plist"
+fi
 /usr/libexec/PlistBuddy -c "Set :CFBundleIdentifier $bundle" "$APP/Contents/Info.plist"
 /usr/libexec/PlistBuddy -c "Set :CFBundleDisplayName $APP_NAME" "$APP/Contents/Info.plist"
 /usr/libexec/PlistBuddy -c "Set :CFBundleName $APP_NAME" "$APP/Contents/Info.plist"

@@ -1,0 +1,7 @@
+CearaWorld for Mac
+
+Drag CearaWorld into Applications, then open it and sign in with your CWorld account. This edition requires macOS 14 or later on Intel or Apple Silicon.
+
+This is a locally signed app. If macOS blocks it and you trust the copy you received, try opening it once, then use System Settings > Privacy & Security > Open Anyway.
+
+Use Check for Updates in the app menu to check for a new CearaWorld version.

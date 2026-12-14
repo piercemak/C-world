@@ -28,7 +28,7 @@ final class KeychainStore: TokenStore {
     }
     #endif
 
-    init(service: String = "com.cearaworld.cworld.ios", tokenAccount: String = "auth-token") {
+    init(service: String = Bundle.main.object(forInfoDictionaryKey: "CWorldKeychainService") as? String ?? "com.cearaworld.cworld.ios", tokenAccount: String = "auth-token") {
         self.service = service
         self.tokenAccount = tokenAccount
     }

@@ -16,10 +16,14 @@ function prepare(installer) {
   }
   const config = JSON.parse(fs.readFileSync(installer + '.json', 'utf8'));
   const { version, build, publicKey, keychainAccount, githubRepository, feedURL } = config;
-  const monterey = config.bundleID === 'com.cearaworld.seedspace.monterey';
-  const feedFile = monterey ? 'monterey.xml' : 'appcast.xml';
-  const product = monterey ? 'SeedSpace-Monterey' : 'SeedSpace';
-  if ((!monterey && config.bundleID !== 'com.cearaworld.cworld.mac.local') || !/^\d+\.\d+\.\d+$/.test(version) || !Number.isSafeInteger(build) || build < 2 ||
+  const products = {
+    'com.cearaworld.cworld.mac.local': ['SeedSpace', 'appcast.xml', 'CearaWorld.dmg', 'SHA256SUMS.txt'],
+    'com.cearaworld.seedspace.monterey': ['SeedSpace-Monterey', 'monterey.xml', 'SeedSpace-Monterey.dmg', 'SHA256SUMS-Monterey.txt'],
+    'com.cearaworld.catalyst.personal': ['CearaWorld', 'cearaworld.xml', 'CearaWorld-for-Mac.dmg', 'SHA256SUMS-CearaWorld.txt']
+  };
+  if (!Object.hasOwn(products, config.bundleID)) throw new Error('Unknown Catalyst edition.');
+  const [product, feedFile, stableName, checksumName] = products[config.bundleID];
+  if (!/^\d+\.\d+\.\d+$/.test(version) || !Number.isSafeInteger(build) || build < 2 ||
       githubRepository !== 'piercemak/C-world' ||
       feedURL !== `https://raw.githubusercontent.com/${githubRepository}/mac-updates/${feedFile}`) {
     throw new Error('Unsupported release metadata; verify the version, build, repository, and feed URL.');
@@ -37,9 +41,7 @@ function prepare(installer) {
   fs.mkdirSync(directory, { recursive: true });
   const name = `${product}-${version}-${build}.dmg`;
   const archive = path.join(directory, name);
-  const stableName = monterey ? 'SeedSpace-Monterey.dmg' : 'CearaWorld.dmg';
   const stableArchive = path.join(path.dirname(directory), stableName);
-  const checksumName = monterey ? 'SHA256SUMS-Monterey.txt' : 'SHA256SUMS.txt';
   const digest = createHash('sha256').update(fs.readFileSync(installer)).digest('hex');
   if (fs.existsSync(archive) && createHash('sha256').update(fs.readFileSync(archive)).digest('hex') !== digest) {
     throw new Error('This release version was already prepared with different contents. Increment the build number.');
@@ -138,7 +140,7 @@ if (!release && editions[0].feedFile !== 'appcast.xml') throw new Error('Publish
 if (!release) {
   release = await api('/releases', 'POST', {
     tag_name: tag, target_commitish: process.env.GITHUB_SHA || 'main', name: `SeedSpace Mac ${version} (build ${build})`,
-    body: fs.readFileSync(path.join(root, 'ios/LocalMac/release-notes.txt'), 'utf8') + '\n\nCearaWorld.dmg supports macOS 14+ (Intel and Apple Silicon). SeedSpace-Monterey.dmg supports macOS 12+ (Intel). Locally signed; not Apple-notarized. CWorld login required.\n',
+    body: fs.readFileSync(path.join(root, 'ios/LocalMac/release-notes.txt'), 'utf8') + '\n\nCearaWorld-for-Mac.dmg installs the CearaWorld edition. CearaWorld.dmg installs SeedSpace. Both support macOS 14+ (Intel and Apple Silicon). SeedSpace-Monterey.dmg supports macOS 12+ (Intel). Locally signed; not Apple-notarized. CWorld login required.\n',
     draft: true, prerelease: false
   });
 }
