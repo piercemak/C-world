@@ -72,6 +72,7 @@ const Show = ({
   const previewRequestIdRef = useRef(0);
   const previewHideTimeoutRef = useRef(null);
   const [playbackSrc, setPlaybackSrc] = useState(src);
+  const [recoveryRevision, setRecoveryRevision] = useState(0);
   const [audioTracks, setAudioTracks] = useState([]);
   const [selectedAudioTrack, setSelectedAudioTrack] = useState(null);
   useEffect(() => {
@@ -80,7 +81,7 @@ const Show = ({
     if (videoRef.current && isHlsSource(playbackSrc)) {
       return attachHls(videoRef.current, playbackSrc);
     }
-  }, [playbackSrc]);
+  }, [playbackSrc, recoveryRevision]);
   useEffect(() => {
     const video = videoRef.current;
     if (!video || !isHlsSource(playbackSrc)) return undefined;
@@ -97,11 +98,11 @@ const Show = ({
       video.removeEventListener("cworldaudiotrackschange", refresh);
       video.removeEventListener("loadedmetadata", refresh);
     };
-  }, [playbackSrc]);
+  }, [playbackSrc, recoveryRevision]);
   useEffect(() => () => {
     previewHlsCleanupRef.current?.();
     previewHlsCleanupRef.current = null;
-  }, [playbackSrc]);
+  }, [playbackSrc, recoveryRevision]);
   const [mediaNotFound, setMediaNotFound] = useState(false);
   const intendedResumeTimeRef = useRef(null);
   const startupResumeTimeRef = useRef(null);
@@ -134,7 +135,7 @@ const Show = ({
     previewTargetRef.current = null;
     window.clearTimeout(previewHideTimeoutRef.current);
     previewHideTimeoutRef.current = null;
-  }, [playbackSrc]);
+  }, [playbackSrc, recoveryRevision]);
   const spinner = <svg xmlns="http://www.w3.org/2000/svg" className="size-14" viewBox="0 0 200 200"><radialGradient id="a12" cx=".66" fx=".66" cy=".3125" fy=".3125" gradientTransform="scale(1.5)"><stop offset="0" stopColor="#FCFAFF"></stop><stop offset=".3" stopColor="#FCFAFF" stopOpacity=".9"></stop><stop offset=".6" stopColor="#FCFAFF" stopOpacity=".6"></stop><stop offset=".8" stopColor="#FCFAFF" stopOpacity=".3"></stop><stop offset="1" stopColor="#FCFAFF" stopOpacity="0"></stop></radialGradient><circle transformOrigin="center" fill="none" stroke="url(#a12)" strokeWidth="15" strokeLinecap="round" strokeDasharray="200 1000" strokeDashoffset="0" cx="100" cy="100" r="70"><animateTransform type="rotate" attributeName="transform" calcMode="spline" dur="2" values="360;0" keyTimes="0;1" keySplines="0 0 1 1" repeatCount="indefinite"></animateTransform></circle><circle transformOrigin="center" fill="none" opacity=".2" stroke="#FCFAFF" strokeWidth="15" strokeLinecap="round" cx="100" cy="100" r="70"></circle></svg>
   
   const closeIcon = <svg xmlns="http://www.w3.org/2000/svg"  fill="currentColor" className="size-8" viewBox="0 0 16 16"><path d="M4.646 4.646a.5.5 0 0 1 .708 0L8 7.293l2.646-2.647a.5.5 0 0 1 .708.708L8.707 8l2.647 2.646a.5.5 0 0 1-.708.708L8 8.707l-2.646 2.647a.5.5 0 0 1-.708-.708L7.293 8 4.646 5.354a.5.5 0 0 1 0-.708"/></svg>
@@ -196,7 +197,7 @@ const Show = ({
   
     vid.addEventListener("volumechange", handleVolumeChange);
     return () => vid.removeEventListener("volumechange", handleVolumeChange);
-  }, [onVolumeChange, playbackSrc]);
+  }, [onVolumeChange, playbackSrc, recoveryRevision]);
 
   {/* Pause buttons */}
   const [isPlaying, setIsPlaying] = useState(false);
@@ -223,7 +224,7 @@ const Show = ({
       vid.removeEventListener("play", handlePlay);
       vid.removeEventListener("pause", handlePause);
     };
-  }, [playbackSrc]); 
+  }, [playbackSrc, recoveryRevision]);
 
 
   {/* Fullscreen Toggle */}
@@ -440,14 +441,19 @@ const readProgressRawWithMigration = useCallback(() => (
     if (!vid || resumeAt == null) return;
 
     const handleResumeReady = async () => {
+      vid.removeEventListener("loadedmetadata", handleResumeReady);
+      vid.removeEventListener("canplay", handleResumeReady);
       try {
         await waitForHlsReady(vid);
+        if (videoRef.current !== vid) return;
+        vid.volume = volumeRef.current;
+        vid.muted = toggleMuteRef.current;
         vid.currentTime = Math.max(0, Number(resumeAt) || 0);
         await vid.play();
       } catch (err) {
         console.warn("Recovery resume play failed:", err);
       } finally {
-        intendedResumeTimeRef.current = null;
+        if (videoRef.current === vid) intendedResumeTimeRef.current = null;
       }
     };
 
@@ -457,7 +463,7 @@ const readProgressRawWithMigration = useCallback(() => (
       vid.removeEventListener("loadedmetadata", handleResumeReady);
       vid.removeEventListener("canplay", handleResumeReady);
     };
-  }, [playbackSrc]);
+  }, [playbackSrc, recoveryRevision]);
   const [countdown, setCountdown] = useState(null);
   const [outroDismissed, setOutroDismissed] = useState(false);
   const [countdownAfterEnded, setCountdownAfterEnded] = useState(false);
@@ -467,7 +473,7 @@ const readProgressRawWithMigration = useCallback(() => (
   }, [countdown]);
   useEffect(() => {
     setCountdownAfterEnded(false);
-  }, [playbackSrc]);
+  }, [playbackSrc, recoveryRevision]);
 
   {/* Time */}
   useEffect(() => {
@@ -974,7 +980,7 @@ const handleSkipToPrevious = async () => {
       });
     previewQueueRef.current = queuedFrame.then(() => undefined);
     return queuedFrame;
-  }, [playbackSrc]);
+  }, [playbackSrc, recoveryRevision]);
 
   const clearPreviewOverlay = useCallback(() => {
     window.clearTimeout(previewHideTimeoutRef.current);
@@ -1143,7 +1149,7 @@ const handleSkipToPrevious = async () => {
       onCues: setActiveSubtitleCues,
       onAvailable: setNativeCaptionsAvailable,
     });
-  }, [playbackSrc, subtitleTrackSrc, subtitlesEnabled]);
+  }, [recoveryRevision, playbackSrc, subtitleTrackSrc, subtitlesEnabled]);
 
   {/* Loading Pulse State */}
   const [isLoading, setIsLoading] = useState(true);
@@ -1153,7 +1159,7 @@ const handleSkipToPrevious = async () => {
       return;
     }
     setIsLoading(true); 
-  }, [playbackSrc]);
+  }, [playbackSrc, recoveryRevision]);
   const clearStallWatchdog = () => {
     if (stallTimerRef.current) {
       clearTimeout(stallTimerRef.current);
@@ -1174,33 +1180,21 @@ const attemptPlaybackRecovery = async (reason = "stall") => {
       recoveryWindowStartRef.current = now;
       recoveryAttemptCountRef.current = 0;
     }
-    if (recoveryAttemptCountRef.current >= recoveryMaxAttempts) return;
-
-    let currentKey = isMovie
-      ? (cleanIdForS3 ? `${cleanIdForS3}/${cleanIdForS3}.mp4` : "")
-      : "";
-    const hasMissingTitleInKey =
-      !!cleanIdForS3 && currentKey.endsWith(`_${cleanIdForS3}_.mp4`);
-    if (!currentKey || hasMissingTitleInKey) {
-      try {
-        const candidate = new URL(playbackSrc, window.location.origin).pathname
-          .replace(/^\/+/, "");
-        if (candidate.endsWith(".mp4")) {
-          currentKey = decodeURIComponent(candidate);
-        }
-      } catch {
-        // Ignore fallback parsing errors; no safe key to refresh.
-      }
+    if (recoveryAttemptCountRef.current >= recoveryMaxAttempts) {
+      setIsLoading(false);
+      setMediaNotFound(true);
+      return;
     }
-    if (!currentKey) return;
 
+    const recoveringVideo = videoRef.current;
     recoveryInFlightRef.current = true;
     recoveryAttemptCountRef.current += 1;
     const currentTimeSnapshot = Number(videoRef.current?.currentTime || 0);
     try {
       const refreshedUrl = isMovie
-        ? await getSignedUrl(currentKey)
+        ? await getSignedUrl(`${cleanIdForS3}/${cleanIdForS3}.mp4`)
         : await resolveSignedEpisodeUrl(actualSeason, actualEpisode);
+      if (videoRef.current !== recoveringVideo) return;
       if (!refreshedUrl) {
         setIsLoading(false);
         setMediaNotFound(true);
@@ -1209,14 +1203,19 @@ const attemptPlaybackRecovery = async (reason = "stall") => {
       }
       intendedResumeTimeRef.current = currentTimeSnapshot;
       setPlaybackSrc(refreshedUrl);
+      setRecoveryRevision(revision => revision + 1);
       setIsLoading(true);
       console.warn(`Playback recovery attempt (${reason})`, {
         attempt: recoveryAttemptCountRef.current,
       });
     } catch (err) {
+      if (videoRef.current === recoveringVideo) {
+        setIsLoading(false);
+        setMediaNotFound(true);
+      }
       console.warn("Playback recovery failed:", err);
     } finally {
-      recoveryInFlightRef.current = false;
+      if (videoRef.current === recoveringVideo) recoveryInFlightRef.current = false;
     }
   };
   const armStallWatchdog = () => {
@@ -1328,7 +1327,7 @@ const attemptPlaybackRecovery = async (reason = "stall") => {
     className={`browser-player ${controlsVisible ? "controls-visible" : "controls-hidden"} relative w-full h-full outline-none focus:outline-none ${cursorVisible ? "cursor-pointer" : "cursor-none"}`}
   >
     <video
-      key={playbackSrc}
+      key={`${playbackSrc}:${recoveryRevision}`}
       ref={videoRef}
       className={`w-full h-full object-contain rounded-2xl z-[5] ${isLoading ? "bg-black/60 backdrop-blur-2xl" : ""}`}
       preload="auto"
@@ -1399,7 +1398,7 @@ const attemptPlaybackRecovery = async (reason = "stall") => {
     <AnimatePresence>
       {controlsVisible && <motion.div className="browser-player-controls"
         initial={{opacity:0}} animate={{opacity:1}} exit={{opacity:0}} transition={{duration:.25}}>
-        <BrowserPlayerControls videoRef={videoRef} src={playbackSrc} title={displayTitle}
+        <BrowserPlayerControls key={recoveryRevision} videoRef={videoRef} src={playbackSrc} title={displayTitle}
           episodeLabel={isMovie ? null : [displayEpisodeNumber,displayEpisodeTitle].filter(Boolean).join(' · ')}
           onClose={onClose ? async () => { if(document.fullscreenElement) await document.exitFullscreen().catch(()=>{}); onClose(); } : null}
           restart={handleRestartClick} isPlaying={isPlaying} toggle={togglePlay} seek={seekVideoBySeconds}

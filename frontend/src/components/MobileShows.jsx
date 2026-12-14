@@ -1,4 +1,5 @@
 import React, { useCallback, useState, useRef, useEffect, useMemo } from "react";
+import { attachHls, isHlsSource, waitForHlsReady } from "../lib/hlsPlayback.js";
 import useEpisodeAvailability from "../lib/useEpisodeAvailability.js";
 import { useParams } from 'react-router-dom';
 import { useNavigate, useLocation } from 'react-router-dom';
@@ -102,6 +103,7 @@ const MobileShows = () => {
   const [selectedSeason, setSelectedSeason] = useState(1);
   const episodeAvailability = useEpisodeAvailability(showId, selectedSeason);
   const [selectedVideo, setSelectedVideo] = useState(null);
+  const [playbackError, setPlaybackError] = useState("");
   const [seasonDropdownOpen, setSeasonDropdownOpen] = useState(false);
 
 
@@ -863,71 +865,22 @@ const MobileShows = () => {
         }
       }, []);
 
+      const openVideo = useCallback((path, season, episode) => {
+        setPlaybackError("");
+        setSelectedVideo({ path, season, episode });
+        setVideoPlayerVisible(true);
+      }, []);
+
       const hasAutoPlayedRef = useRef(false);
-
       useEffect(() => {
-        if (!show) return;
-        if (!fromContinueWatching) return;         
-        if (hasAutoPlayedRef.current) return;      
-        if (videoPlayerVisible || selectedVideo) return; 
-
-        async function startAutoplay() {
-          if (show.type === "movie" || show.type === "Movies") {
-            const movieVideos = show.videos || [];
-            const first = movieVideos[0];
-            if (!first) return;
-            let videoPath = first.path;
-            if (awsHostedShows.includes(showId)) {
-              const parts = videoPath.split(".com/");
-              const s3Key = parts.length > 1 ? parts[1] : "";
-              if (s3Key) {
-                videoPath = await fetchSignedUrl(s3Key);
-              }
-            }
-            updateLastWatched(showId, null, null);
-            setSelectedVideo({ path: videoPath, season: null, episode: null });
-            setVideoPlayerVisible(true);
-            return;
-          }
-
-          if (!autoplaySeason || !autoplayEpisode) return;
-          const seasonKey = `season${autoplaySeason}`;
-          const episodes = show.videos?.[seasonKey] || [];
-          const episodeIndex = autoplayEpisode - 1;
-          const ep = episodes[episodeIndex];
-          if (!ep) return;
-          let videoPath = ep.path;
-          if (awsHostedShows.includes(showId)) {
-            videoPath = await fetchSignedEpisodeUrl(showId, autoplaySeason, autoplayEpisode);
-          }
-          setSelectedSeason(autoplaySeason);
-          updateLastWatched(showId, autoplaySeason, autoplayEpisode);
-          setSelectedVideo({
-            path: videoPath,
-            season: autoplaySeason,
-            episode: autoplayEpisode,
-          });
-          setVideoPlayerVisible(true);
-        }
-        hasAutoPlayedRef.current = true; 
-        startAutoplay();
-      }, [
-        awsHostedShows,
-        autoplayEpisode,
-        autoplaySeason,
-        fetchSignedEpisodeUrl,
-        fetchSignedUrl,
-        fromContinueWatching,
-        selectedVideo,
-        show,
-        showId,
-        updateLastWatched,
-        videoPlayerVisible,
-      ]);
-
-
-
-
+        if (!show || !fromContinueWatching || hasAutoPlayedRef.current || videoPlayerVisible || selectedVideo) return;
+        const movie = show.type === "movie" || show.type === "Movies";
+        const entry = movie ? show.videos?.[0] : show.videos?.[`season${autoplaySeason}`]?.[autoplayEpisode - 1];
+        if (!entry) return;
+        hasAutoPlayedRef.current = true;
+        if (!movie) setSelectedSeason(autoplaySeason);
+        openVideo(entry.path, movie ? null : autoplaySeason, movie ? null : autoplayEpisode);
+      }, [show, fromContinueWatching, videoPlayerVisible, selectedVideo, autoplaySeason, autoplayEpisode, openVideo]);
 
       {/* Scroll Reset */}
         useEffect(() => {
@@ -995,6 +948,43 @@ const [loadedImages, setLoadedImages] = useState({});
 
 
 const videoRef = useRef(null);
+useEffect(() => {
+  const video = videoRef.current;
+  if (!videoPlayerVisible || !selectedVideo || !video) return;
+  let cancelled = false;
+  let detach;
+  const { path, season, episode } = selectedVideo;
+  async function start() {
+    let url = path;
+    if (awsHostedShows.includes(showId)) {
+      url = episode == null
+        ? await fetchSignedUrl(new URL(path).pathname.slice(1))
+        : await fetchSignedEpisodeUrl(showId, season, episode);
+    }
+    if (cancelled) return;
+    if (!url) throw new Error("Playback link unavailable");
+    if (isHlsSource(url)) {
+      detach = attachHls(video, url);
+      await waitForHlsReady(video);
+    } else {
+      video.src = url;
+      video.load();
+    }
+    if (!cancelled) updateLastWatched(showId, season, episode);
+  }
+  start().catch(() => {
+    if (!cancelled) setPlaybackError("Couldn’t load this video.");
+  });
+  return () => {
+    cancelled = true;
+    if (detach) detach();
+    else if (video.hasAttribute("src")) {
+      video.removeAttribute("src");
+      video.load();
+    }
+  };
+}, [selectedVideo, videoPlayerVisible, showId, awsHostedShows, fetchSignedUrl, fetchSignedEpisodeUrl, updateLastWatched]);
+
 const saveWatchProgress = useCallback((currentTime, duration) => {
   if (!selectedVideo || !show) return;
   if (!duration || Number.isNaN(duration)) return;
@@ -1069,6 +1059,7 @@ useEffect(() => {
   } else {
     video.addEventListener("loadedmetadata", applyTime);
   }
+  return () => video.removeEventListener("loadedmetadata", applyTime);
 }, [getSavedTime, selectedVideo, show, showId]);
 
 
@@ -1171,7 +1162,7 @@ const subtitleTrackSrc = getSubtitleTrackSrc({
             <div className="fixed top-0 left-0 w-full h-full bg-black bg-opacity-90 z-[100] flex items-center justify-center">
                 <video 
                     ref={videoRef}
-                    src={selectedVideo.path} 
+                    onError={() => setPlaybackError("Couldn’t load this video.")}
                     controls 
                     autoPlay 
                     playsInline
@@ -1190,6 +1181,12 @@ const subtitleTrackSrc = getSubtitleTrackSrc({
                 )}
 
                 </video>
+                {playbackError && (
+                  <div className="absolute flex flex-col items-center gap-3 rounded-xl bg-black/90 px-6 py-4 text-white" role="alert">
+                    <span>{playbackError}</span>
+                    <button className="rounded-full bg-white px-4 py-2 text-black" onClick={() => openVideo(selectedVideo.path, selectedVideo.season, selectedVideo.episode)}>Retry</button>
+                  </div>
+                )}
                 <button 
                     onClick={() => setVideoPlayerVisible(false)} 
                     className="absolute top-8 right-8 text-white text-3xl font-bold"
@@ -1369,33 +1366,10 @@ const subtitleTrackSrc = getSubtitleTrackSrc({
                                 className={`flex flex-col w-full items-center cursor-pointer flex-shrink-0 snap-center ${
                                     show?.type !== "movie" ? "gap-4" : ""
                                 }`}
-                                onClick={ async () => {
-                                if (episodeAvailability[index + 1] === false) return;
-                                let videoPath = videoUrl.path;
-                            
-                                if (awsHostedShows.includes(showId)) {
-                                    if (show?.type === "movie" || show?.type === "Movies") {
-                                        const urlParts = videoUrl.path.split(".com/");
-                                        const s3Key = urlParts.length > 1 ? urlParts[1] : "";
-                                        if (s3Key) {
-                                            videoPath = await fetchSignedUrl(s3Key);
-                                        }
-                                    } else {
-                                        videoPath = await fetchSignedEpisodeUrl(showId, selectedSeason, index + 1);
-                                    }
-                                    console.log("✅ Signed Video URL:", videoPath);
-                                }
-
-                                const seasonForHistory = show?.type === "show" ? selectedSeason : null;
-                                const episodeForHistory = show?.type === "show" ? index + 1 : null;    
-                                updateLastWatched(showId, seasonForHistory, episodeForHistory);                            
-                                
-                                setSelectedVideo({
-                                    path: videoPath,
-                                    season: show?.type === "show" ? selectedSeason : null,
-                                    episode: show?.type === "show" ? index + 1 : null
-                                });
-                                setVideoPlayerVisible(true);
+                                onClick={() => {
+                                  if (episodeAvailability[index + 1] === false) return;
+                                  const movie = show?.type === "movie" || show?.type === "Movies";
+                                  openVideo(videoUrl.path, movie ? null : selectedSeason, movie ? null : index + 1);
                                 }}
                             >
                             

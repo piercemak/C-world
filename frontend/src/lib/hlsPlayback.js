@@ -50,7 +50,7 @@ const prefersNativeHls = () => {
 
 // Keep native HLS on Safari for AirPlay; use MediaSource on other browsers.
 export function attachHls(video, url) {
-  if (prefersNativeHls() && video.canPlayType("application/vnd.apple.mpegurl")) {
+  if (video.canPlayType("application/vnd.apple.mpegurl") && (prefersNativeHls() || !Hls.isSupported())) {
     const ready = new Promise((resolve, reject) => {
       const onReady = () => { video.removeEventListener("error", onError); resolve(); };
       const onError = () => { video.removeEventListener("loadedmetadata", onReady); reject(new Error("Native HLS source failed to load")); };
