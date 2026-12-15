@@ -67,16 +67,17 @@ class CatalogApiTests(TestCase):
         self.client = APIClient()
         self.hls_s3 = patch("uploadtest.hls.get_s3_client").start().return_value
         self.addCleanup(patch.stopall)
-        self.hls_s3.head_object.side_effect = ClientError({"Error": {"Code": "404"}}, "HeadObject")
+        self.hls_s3.get_object.return_value = {"Body": BytesIO(b"#EXTM3U\n")}
+        self.hls_s3.get_object.side_effect = ClientError({"Error": {"Code": "404"}}, "GetObject")
 
     def test_episode_hls_discovery_and_manifest_signing(self):
-        self.hls_s3.head_object.side_effect = None
+        self.hls_s3.get_object.side_effect = None
         self.client.credentials(HTTP_AUTHORIZATION=f"Token {self.token.key}")
         response = self.client.post("/api/playback/session/", {"mediaId": "test-show", "season": 1, "episode": 1}, format="json")
         self.assertEqual(response.status_code, 200)
         self.assertEqual(response.data["playbackType"], "hls")
         self.assertEqual((response.data["season"], response.data["episode"]), (1, 1))
-        self.assertEqual(self.hls_s3.head_object.call_args.kwargs["Key"], "hls/testshow/season-1/s01e01/master.m3u8")
+        self.assertEqual(self.hls_s3.get_object.call_args.kwargs["Key"], "hls/testshow/season-1/s01e01/master.m3u8")
         url = urlsplit(response.data["url"])
         self.hls_s3.get_object.return_value = {"Body": BytesIO(b'#EXTM3U\n#EXT-X-MAP:URI="init.mp4"\nseg_00001.m4s\n')}
         with override_settings(CLOUDFRONT_DOMAIN="cdn.example.com", CLOUDFRONT_KEY_PAIR_ID="test"), patch("uploadtest.hls.rsa_signer", return_value=b"signature"):
@@ -132,22 +133,41 @@ class CatalogApiTests(TestCase):
         self.assertEqual(context["playback"]["hlsPrefix"], "testmovie/hls")
         self.assertIn("layout=legacy", build_hls_playback_payload(context)["url"])
 
+    def test_signed_quality_selection(self):
+        master = (b'#EXTM3U\n#EXT-X-MEDIA:TYPE=AUDIO,URI="audio/aac/index.m3u8"\n'
+                  b'#EXT-X-MEDIA:TYPE=SUBTITLES,URI="subs/index.m3u8"\n'
+                  b'#EXT-X-STREAM-INF:BANDWIDTH=4000000\nfallback-1080-abc/index.m3u8\n'
+                  b'#EXT-X-STREAM-INF:BANDWIDTH=51000000,RESOLUTION=3836x2076\nvideo/index.m3u8\n')
+        self.hls_s3.get_object.side_effect = lambda **kwargs: {"Body": BytesIO(master)}
+        self.client.credentials(HTTP_AUTHORIZATION=f"Token {self.token.key}")
+        data = self.client.post("/api/playback/session/", {"mediaId": "test-movie"}, format="json").data
+        self.assertEqual(data["qualities"], {"original": "4K", "1080": "1080p"})
+        url = urlsplit(data["url"])
+        for quality in ("auto", "1080", "original"):
+            response = self.client.get(url.path + "?" + url.query + "&quality=" + quality)
+            self.assertEqual(response.status_code, 200)
+            text = response.content.decode()
+            self.assertEqual("video/index.m3u8?" in text, quality != "1080")
+            self.assertEqual("fallback-1080-abc/index.m3u8?" in text, quality != "original")
+            self.assertIn("audio/aac/index.m3u8?token=", text)
+            self.assertIn("subs/index.m3u8?token=", text)
+
     def test_movie_hls_discovery(self):
-        self.hls_s3.head_object.side_effect = None
+        self.hls_s3.get_object.side_effect = None
         self.client.credentials(HTTP_AUTHORIZATION=f"Token {self.token.key}")
         response = self.client.post("/api/playback/session/", {"mediaId": "test-movie"}, format="json")
         self.assertEqual(response.status_code, 200)
         self.assertEqual(response.data["playbackType"], "hls")
-        self.assertEqual(self.hls_s3.head_object.call_args.kwargs["Key"], "hls/testmovie/master.m3u8")
+        self.assertEqual(self.hls_s3.get_object.call_args.kwargs["Key"], "hls/testmovie/master.m3u8")
 
     def test_hls_permission_error_is_not_treated_as_missing(self):
-        self.hls_s3.head_object.side_effect = ClientError({"Error": {"Code": "403"}}, "HeadObject")
+        self.hls_s3.get_object.side_effect = ClientError({"Error": {"Code": "403"}}, "GetObject")
         self.client.credentials(HTTP_AUTHORIZATION=f"Token {self.token.key}")
         response = self.client.post("/api/playback/session/", {"mediaId": "test-movie"}, format="json")
         self.assertEqual(response.status_code, 502)
 
     def test_browser_episode_endpoint_uses_same_hls_convention(self):
-        self.hls_s3.head_object.side_effect = None
+        self.hls_s3.get_object.side_effect = None
         response = self.client.get("/api/signed-episode-url/", {"show_id": "testshow", "season": 1, "episode": 1})
         self.assertEqual(response.status_code, 200)
         self.assertEqual(response.data["playbackType"], "hls")

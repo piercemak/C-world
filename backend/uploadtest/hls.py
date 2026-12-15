@@ -54,11 +54,38 @@ def hls_media(media, season=None, episode=None, legacy=False):
     return {**media, "playback": playback, "_season": season, "_episode": episode}
 
 
+_VARIANT = re.compile(r"^#EXT-X-STREAM-INF:([^\r\n]*)\r?\n([^\r\n]+)(?:\r?\n|$)", re.M)
+
+
+def _quality_options(master):
+    variants = list(_VARIANT.finditer(master))
+    if len(variants) != 2:
+        return {}
+    paths = {m[2]: m[1] for m in variants}
+    if "video/index.m3u8" not in paths or not any(
+            re.fullmatch(r"fallback-1080-[a-f0-9]+/index\.m3u8", path) for path in paths):
+        return {}
+    size = re.search(r"(?:^|,)RESOLUTION=(\d+)x(\d+)", paths["video/index.m3u8"])
+    uhd = size and (int(size[1]) >= 3200 or int(size[2]) >= 2000)
+    return {"original": "4K" if uhd else "Original", "1080": "1080p"}
+
+
+def _select_quality(master, quality):
+    if not quality or quality == "auto":
+        return master
+    if quality not in _quality_options(master):
+        raise ValueError("Unavailable quality")
+    return _VARIANT.sub(lambda m: m[0] if (m[2] == "video/index.m3u8") == (quality == "original") else "", master)
+
+
 def resolve_hls_media(media, season=None, episode=None):
     context = hls_media(media, season, episode)
     try:
-        get_s3_client().head_object(Bucket=os.getenv("AWS_MEDIA_BUCKET", "all-shows"),
-                                   Key=_hls_key(context, "master.m3u8"))
+        master = get_s3_client().get_object(
+            Bucket=os.getenv("AWS_MEDIA_BUCKET", "all-shows"),
+            Key=_hls_key(context, "master.m3u8"),
+        )["Body"].read().decode("utf-8")
+        context["_qualities"] = _quality_options(master)
         return context
     except ClientError as exc:
         if exc.response.get("Error", {}).get("Code") not in {"404", "NoSuchKey", "NotFound"}:
@@ -153,6 +180,7 @@ def build_hls_playback_payload(media):
         "episode": media.get("_episode"),
         "url": url,
         "playbackType": "hls",
+        "qualities": media.get("_qualities", {}),
         "expiresAt": datetime.fromtimestamp(expires, timezone.utc).isoformat().replace("+00:00", "Z"),
     }
 
@@ -239,6 +267,8 @@ def hls_manifest(request, media_id, manifest_path):
             Key=key,
         )["Body"].read().decode("utf-8")
         expires = int(str(token).split(".", 1)[0])
+        if manifest_path == "master.m3u8":
+            body = _select_quality(body, request.query_params.get("quality"))
         rewritten = _rewrite_manifest(body, media, manifest_path, token, expires)
     except (ValueError, TypeError):
         return Response({"error": "Invalid HLS path or episode"}, status=status.HTTP_400_BAD_REQUEST)

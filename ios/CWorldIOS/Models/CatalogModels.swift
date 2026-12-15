@@ -132,6 +132,14 @@ struct PlaybackReference: Codable {
 }
 
 struct PlaybackSession: Decodable {
+    let qualities: [String: String]?
+
+    func streamURL(for quality: String) -> URL {
+        guard qualities?[quality] != nil,
+              var parts = URLComponents(url: url, resolvingAgainstBaseURL: false) else { return url }
+        parts.queryItems = (parts.queryItems ?? []) + [URLQueryItem(name: "quality", value: quality)]
+        return parts.url ?? url
+    }
     let mediaId: String
     let season: Int?
     let episode: Int?

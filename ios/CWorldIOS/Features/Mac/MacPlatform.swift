@@ -265,6 +265,9 @@ struct MacPlaybackControls: View {
     @Binding var isMuted: Bool
     let close: () -> Void
     let toggle: () -> Void
+    let qualityOptions: [String: String]
+    let quality: String
+    let chooseQuality: (String) -> Void
     let restart: () -> Void
     let seek: (Double) -> Void
     let editing: (Bool) -> Void
@@ -303,6 +306,21 @@ struct MacPlaybackControls: View {
                         Button(action: restart) { Image(systemName: "arrow.counterclockwise") }
                             .help("Restart from beginning")
                             .accessibilityLabel("Restart from beginning")
+                        if let original = qualityOptions["original"], qualityOptions["1080"] != nil {
+                            Menu {
+                                Picker("Video quality", selection: Binding(get: { quality }, set: chooseQuality)) {
+                                    Text("Auto").tag("auto")
+                                    Text(original).tag("original")
+                                    Text("1080p").tag("1080")
+                                }
+                            } label: {
+                                Text(qualityOptions[quality] ?? "Auto")
+                                    .font(.system(size: 13, weight: .semibold))
+                                    .padding(.horizontal, 9).padding(.vertical, 5)
+                                    .background(Color.white.opacity(0.14), in: Capsule())
+                            }
+                            .help("Video quality").accessibilityLabel("Video quality")
+                        }
                         Spacer()
                     }.frame(width: 160)
                     Spacer()

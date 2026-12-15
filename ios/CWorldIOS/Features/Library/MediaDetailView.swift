@@ -1553,7 +1553,12 @@ struct PersistentVideoPlayerView: View {
     @State private var outroCountdown: Int?
     @AppStorage("cworld.playback.autoSkipOutro") private var autoSkipOutro = true
     @State private var outroCancelled = false
-    @State private var preparedNext: (key: String, url: URL, date: Date)?
+    @State private var preparedNext: (key: String, session: PlaybackSession, date: Date)?
+    @State private var quality = "auto"
+    @State private var qualityOptions: [String: String] = [:]
+    @State private var qualityResume: Double?
+    @State private var stayPaused = false
+    @State private var playingSession: (session: PlaybackSession, date: Date)?
     @State private var prefetchTask: Task<Void, Never>?
     @ObservedObject private var playbackHost = CWorldPlaybackHost.shared
 
@@ -1853,6 +1858,7 @@ struct PersistentVideoPlayerView: View {
                             subtitleSettingsPresented: $subtitleSettingsPresented,
                             autoSkipOutro: $autoSkipOutro,
                             volume: $volume, isMuted: $isMuted, close: closePlayer, toggle: togglePlayback,
+                            qualityOptions: qualityOptions, quality: quality, chooseQuality: changeQuality,
                             restart: restartPlayback,
                             seek: { seek(by: $0) }, editing: { editing in
                                 isScrubbing = editing
@@ -2177,6 +2183,17 @@ struct PersistentVideoPlayerView: View {
     }
 
     @MainActor
+    private func changeQuality(_ value: String) {
+        guard isVisible, value != quality, value == "auto" || qualityOptions[value] != nil else { return }
+        stayPaused = playbackState == .paused
+        qualityResume = isSeekingToResume ? nil : currentTime
+        quality = value
+        activeAttempt = UUID()
+        waitingTimeoutTask?.cancel()
+        retryID = UUID()
+    }
+
+    @MainActor
     private func loadPlayback() async {
         // Allow an episode handoff to finish its signing request while audio is between items.
         let handoffTask = UIApplication.shared.beginBackgroundTask(withName: "Episode handoff")
@@ -2224,19 +2241,30 @@ struct PersistentVideoPlayerView: View {
         scheduleWaitingTimeout(attempt: attempt)
 
         do {
-            let url: URL
-            if let preparedNext, preparedNext.key == requestedSelection.key,
+            let session: PlaybackSession
+            let issued: Date
+            if let playingSession, qualityResume != nil, Date().timeIntervalSince(playingSession.date) < 120 {
+                (session, issued) = playingSession
+            } else if let preparedNext, preparedNext.key == requestedSelection.key,
                Date().timeIntervalSince(preparedNext.date) < 60 {
-                url = preparedNext.url
+                session = preparedNext.session
+                issued = preparedNext.date
             } else {
-                let session = try await appModel.requestPlaybackSession(
+                issued = Date()
+                session = try await appModel.requestPlaybackSession(
                     mediaID: requestedSelection.mediaID,
                     season: requestedSelection.season,
                     episode: requestedSelection.episode)
-                url = session.url
             }
-            preparedNext = nil
             guard !Task.isCancelled, activeAttempt == attempt, playbackState != .failed else { return }
+            preparedNext = nil
+            playingSession = (session, issued)
+            #if targetEnvironment(macCatalyst)
+            qualityOptions = session.qualities ?? [:]
+            if qualityOptions[quality] == nil { quality = "auto" }
+            #endif
+            let url = session.streamURL(for: quality)
+            scheduleWaitingTimeout(attempt: attempt)
 
             let newPlayer = playbackHost.player ?? AVPlayer()
             let item = AVPlayerItem(url: url)
@@ -2257,12 +2285,14 @@ struct PersistentVideoPlayerView: View {
             newPlayer.volume = volume
             newPlayer.isMuted = isMuted
 
-            let resumeTime = appModel.progress(
+            let switching = qualityResume != nil
+            let resumeTime = qualityResume ?? appModel.progress(
                 for: requestedSelection.mediaID,
                 season: requestedSelection.season,
                 episode: requestedSelection.episode
             )?.currentTime ?? 0
-            isSeekingToResume = resumeTime > 5
+            qualityResume = nil
+            isSeekingToResume = resumeTime > (switching ? 0 : 5)
             player = newPlayer
             playbackHost.player = newPlayer
             externalDisplay.attach(newPlayer) { [weak newPlayer] ready in
@@ -2273,12 +2303,12 @@ struct PersistentVideoPlayerView: View {
             }
             externalDisplay.update(tvPresentation, for: newPlayer)
             installPlayerObservers(for: newPlayer)
-            if resumeTime > 5 {
+            if isSeekingToResume {
                 await newPlayer.seek(to: CMTime(seconds: resumeTime, preferredTimescale: 600))
             }
             guard !Task.isCancelled, activeAttempt == attempt, player === newPlayer,
                   playbackState != .failed else {
-                newPlayer.pause()
+                if activeAttempt == attempt { newPlayer.pause() }
                 return
             }
             isSeekingToResume = false
@@ -2295,7 +2325,8 @@ struct PersistentVideoPlayerView: View {
             playbackHost.subtitlesOn = subtitlesEnabled
             playbackHost.hasSubtitles = requestedSelection.subtitleURL != nil
             updateNativeSubtitles()
-            if !playbackHost.connectionLost { newPlayer.play() }
+            if !playbackHost.connectionLost && !stayPaused { newPlayer.play() }
+            stayPaused = false
             updatePlaybackState(for: newPlayer)
         } catch {
             guard !Task.isCancelled, activeAttempt == attempt else { return }
@@ -2336,15 +2367,36 @@ struct PersistentVideoPlayerView: View {
     private func scheduleWaitingTimeout(attempt: UUID) {
         waitingTimeoutTask?.cancel()
         waitingTimeoutTask = Task { @MainActor in
-            try? await Task.sleep(nanoseconds: 30_000_000_000)
-            guard !Task.isCancelled, activeAttempt == attempt,
-                  playbackState == .preparing || playbackState == .buffering else { return }
+            var lastBytes: Int64 = 0
+            var buffered: Double = 0
+            var idle = 0
+            for elapsed in 1...90 {
+                try? await Task.sleep(nanoseconds: 1_000_000_000)
+                guard !Task.isCancelled, activeAttempt == attempt,
+                      playbackState == .preparing || playbackState == .buffering else { return }
+                let item = player?.currentItem
+                let bytes = item?.accessLog()?.events.last?.numberOfBytesTransferred ?? 0
+                let end = item?.loadedTimeRanges.map { CMTimeRangeGetEnd($0.timeRangeValue).seconds }.max() ?? 0
+                idle = bytes > lastBytes || end > buffered ? 0 : idle + 1
+                lastBytes = bytes
+                buffered = end
+                if quality == "auto", qualityOptions["1080"] != nil, item != nil,
+                   idle >= 10 || elapsed >= 20 {
+                    changeQuality("1080")
+                    return
+                }
+                if idle >= 30 { break }
+            }
             failPlayback("The video is taking too long to load. Check your connection and try again.")
         }
     }
 
     @MainActor
     private func failPlayback(_ message: String) {
+        if quality == "auto", qualityOptions["1080"] != nil, player?.currentItem != nil {
+            changeQuality("1080")
+            return
+        }
         playbackState = .failed
         errorMessage = message
         controlsVisible = true
@@ -2443,7 +2495,7 @@ struct PersistentVideoPlayerView: View {
                 do {
                     let session = try await appModel.requestPlaybackSession(mediaID: next.mediaID, season: next.season, episode: next.episode)
                     guard !Task.isCancelled else { return }
-                    preparedNext = (next.key, session.url, Date())
+                    preparedNext = (next.key, session, Date())
                 } catch { /* Normal episode loading retries if preparation fails. */ }
             }
         }
@@ -2642,6 +2694,11 @@ struct PersistentVideoPlayerView: View {
         scheduleProgressSave(completed: completingEpisode)
         progressTask?.cancel()
         player?.pause()
+        playingSession = nil
+        qualityOptions = [:]
+        quality = "auto"
+        qualityResume = nil
+        stayPaused = false
         selection = next
         controlsVisible = true
         playbackState = .preparing
