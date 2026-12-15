@@ -310,8 +310,13 @@ struct MacPlaybackControls: View {
                             Menu {
                                 Picker("Video quality", selection: Binding(get: { quality }, set: chooseQuality)) {
                                     Text("Auto").tag("auto")
+                                    if qualityOptions["saver"] != nil {
+                                        Text("Data Saver · up to 720p").tag("saver")
+                                    }
                                     Text(original).tag("original")
                                     Text("1080p").tag("1080")
+                                    if qualityOptions["720"] != nil { Text("720p").tag("720") }
+                                    if qualityOptions["360"] != nil { Text("360p").tag("360") }
                                 }
                             } label: {
                                 Text(qualityOptions[quality] ?? "Auto")

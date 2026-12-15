@@ -151,8 +151,8 @@
                      updatePlaybackState(for: player)
                  }
 @@ -1665,5 +1665,5 @@
-                     .foregroundStyle(.white)
-                     .allowsHitTesting(false)
+                 }
+                 #endif
 -            } else if playbackState == .buffering {
 +            } else if playbackState == .buffering && showMobileBuffering {
                  #if targetEnvironment(macCatalyst)
@@ -166,5 +166,5 @@
 +            do { try await Task.sleep(nanoseconds: 450_000_000) } catch { return }
 +            showMobileBuffering = playbackState == .buffering
 +        }
-         .modifier(MacPlayerInput(toggle: togglePlayback, seek: { seek(by: $0) }, close: closePlayer,
-                                  controlsVisible: controlsVisible,
+         .background {
+             Button("Playback diagnostics") { diagnosticsVisible.toggle() }

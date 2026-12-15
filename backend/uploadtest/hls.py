@@ -57,17 +57,28 @@ def hls_media(media, season=None, episode=None, legacy=False):
 _VARIANT = re.compile(r"^#EXT-X-STREAM-INF:([^\r\n]*)\r?\n([^\r\n]+)(?:\r?\n|$)", re.M)
 
 
+def _quality_key(path):
+    if path == "video/index.m3u8":
+        return "original"
+    if re.fullmatch(r"fallback-1080-[a-f0-9]+/index\.m3u8", path):
+        return "1080"
+    low = re.fullmatch(r"fallback-low-[a-f0-9]+/(720|360)/index\.m3u8", path)
+    return low[1] if low else None
+
+
 def _quality_options(master):
     variants = list(_VARIANT.finditer(master))
-    if len(variants) != 2:
+    streams = {_quality_key(m[2]): m[1] for m in variants}
+    if (len(streams) != len(variants) or None in streams
+            or "original" not in streams or "1080" not in streams):
         return {}
-    paths = {m[2]: m[1] for m in variants}
-    if "video/index.m3u8" not in paths or not any(
-            re.fullmatch(r"fallback-1080-[a-f0-9]+/index\.m3u8", path) for path in paths):
-        return {}
-    size = re.search(r"(?:^|,)RESOLUTION=(\d+)x(\d+)", paths["video/index.m3u8"])
+    size = re.search(r"(?:^|,)RESOLUTION=(\d+)x(\d+)", streams["original"])
     uhd = size and (int(size[1]) >= 3200 or int(size[2]) >= 2000)
-    return {"original": "4K" if uhd else "Original", "1080": "1080p"}
+    options = {"original": "4K" if uhd else "Original",
+            **{key: key + "p" for key in ("1080", "720", "360") if key in streams}}
+    if "360" in streams and "720" in streams:
+        options["saver"] = "Data Saver"
+    return options
 
 
 def _select_quality(master, quality):
@@ -75,7 +86,14 @@ def _select_quality(master, quality):
         return master
     if quality not in _quality_options(master):
         raise ValueError("Unavailable quality")
-    return _VARIANT.sub(lambda m: m[0] if (m[2] == "video/index.m3u8") == (quality == "original") else "", master)
+    keep = {"360", "720"} if quality == "saver" else {quality}
+    selected = _VARIANT.sub(lambda m: m[0] if _quality_key(m[2]) in keep else "", master)
+    audio = re.search(r'(?:^|,)AUDIO="([^"]+)"', _VARIANT.search(selected)[1])
+    if not audio:
+        return selected
+    return "\n".join(line for line in selected.split("\n")
+                     if not line.startswith("#EXT-X-MEDIA:TYPE=AUDIO,")
+                     or f'GROUP-ID="{audio[1]}"' in line)
 
 
 def resolve_hls_media(media, season=None, episode=None):
