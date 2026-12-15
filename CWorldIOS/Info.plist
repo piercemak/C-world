@@ -2,7 +2,7 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-    <key>NSLocalNetworkUsageDescription</key><string>SeedSpace connects your iPhone to your Mac so you can control playback over your local network.</string>
+    <key>NSLocalNetworkUsageDescription</key><string>$(CWORLD_DISPLAY_NAME) connects your iPhone to your Mac so you can control playback over your local network.</string>
     <key>NSBonjourServices</key><array><string>_seedspace-rc._tcp</string><string>_seedspace-rc._udp</string></array>
     <key>NSSupportsLiveActivities</key><true/>
     <key>CFBundleURLTypes</key><array><dict>
@@ -18,11 +18,11 @@
 	<key>CFBundleIdentifier</key>
 	<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
 	<key>CFBundleDisplayName</key>
-	<string>SeedSpace</string>
+	<string>$(CWORLD_DISPLAY_NAME)</string>
 	<key>CFBundleInfoDictionaryVersion</key>
 	<string>6.0</string>
 	<key>CFBundleName</key>
-	<string>SeedSpace</string>
+	<string>$(CWORLD_DISPLAY_NAME)</string>
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>

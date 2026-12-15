@@ -498,9 +498,9 @@
          }
      }
 @@ -88,7 +88,7 @@
-     @State private var isRegistering = false
+     }
  
-     var body: some View {
+     private var standardLogin: some View {
 -        NavigationStack {
 +        MontereyNavigation {
              ZStack {
@@ -1493,7 +1493,7 @@
      }
      #endif
  
--    init(service: String = "com.cearaworld.cworld.ios", tokenAccount: String = "auth-token") {
+-    init(service: String = Bundle.main.object(forInfoDictionaryKey: "CWorldKeychainService") as? String ?? "com.cearaworld.cworld.ios", tokenAccount: String = "auth-token") {
 +    init(service: String = "com.cearaworld.seedspace.monterey", tokenAccount: String = "auth-token") {
          self.service = service
          self.tokenAccount = tokenAccount

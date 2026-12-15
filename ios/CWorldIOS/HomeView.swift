@@ -54,6 +54,9 @@ struct CWorldIntroView: View {
 
     private var introResourceName: String {
         #if targetEnvironment(macCatalyst)
+        #if DEBUG
+        if Bundle.main.bundleIdentifier == "com.cearaworld.catalyst.personal.debug" { return "CworldIntro" }
+        #endif
         return Bundle.main.object(forInfoDictionaryKey: "CWorldCatalystIntro") as? String ?? "CatalystAnimation"
         #else
         return "IOSAnimation"
