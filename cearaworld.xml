@@ -4,10 +4,10 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <channel>
         <title>CearaWorld</title>
         <item>
-            <title>1.0.56</title>
-            <pubDate>Tue, 15 Dec 2026 00:47:14 +0000</pubDate>
-            <sparkle:version>59</sparkle:version>
-            <sparkle:shortVersionString>1.0.56</sparkle:shortVersionString>
+            <title>1.0.57</title>
+            <pubDate>Tue, 15 Dec 2026 12:52:20 +0000</pubDate>
+            <sparkle:version>60</sparkle:version>
+            <sparkle:shortVersionString>1.0.57</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
             <description sparkle:format="plain-text"><![CDATA[CWorld 1.0.2
 
@@ -17,10 +17,10 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
 
 Updates continue to ask before installing.
 ]]></description>
-            <enclosure url="https://github.com/piercemak/C-world/releases/download/mac-catalyst-1.0.56-59/CearaWorld-1.0.56-59.dmg" length="186592788" type="application/octet-stream" sparkle:edSignature="g4+u35KagMPKo+oulF1EUYSbVjp36n6AlU+0ZjQ87yJc8TWaTcipiXV1yApjclsu6HZKWtaZK+xVwLoxmiufAg=="></enclosure>
+            <enclosure url="https://github.com/piercemak/C-world/releases/download/mac-catalyst-1.0.57-60/CearaWorld-1.0.57-60.dmg" length="186303580" type="application/octet-stream" sparkle:edSignature="2gbcMzJO2PVLQ7mIr7LgXmkrGklkX2sJf7SFg4M2cuRc9dRgUZHaS7bP++cA5+Zh5YeZIH8WNeBIvFaNOVxfCQ=="></enclosure>
         </item>
     </channel>
 </rss><!-- sparkle-signatures:
-edSignature: I4wIkw9/7CLVbSCtLMJCo9PuhBmLVhoXVzuoiW5r2eXD1BenhZIXdztKy7eLn38Z5Lmso6R8dtWO22xkaZqjBw==
+edSignature: WQ/Lt5TV6Rlh8lmlAhQvV/VcH4QYsyvRXPDev+3+u2jZ8M/Qw4bXhfdgULHXUU84DUhyaOgzt/31EL9H4hAWBA==
 length: 1411
 -->
