@@ -4,10 +4,10 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <channel>
         <title>SeedSpace Monterey</title>
         <item>
-            <title>1.0.57</title>
-            <pubDate>Tue, 15 Dec 2026 12:55:31 +0000</pubDate>
-            <sparkle:version>60</sparkle:version>
-            <sparkle:shortVersionString>1.0.57</sparkle:shortVersionString>
+            <title>1.0.58</title>
+            <pubDate>Tue, 15 Dec 2026 17:51:54 +0000</pubDate>
+            <sparkle:version>61</sparkle:version>
+            <sparkle:shortVersionString>1.0.58</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>12.0</sparkle:minimumSystemVersion>
             <description sparkle:format="plain-text"><![CDATA[CWorld 1.0.2
 
@@ -17,10 +17,10 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
 
 Updates continue to ask before installing.
 ]]></description>
-            <enclosure url="https://github.com/piercemak/C-world/releases/download/mac-catalyst-1.0.57-60/SeedSpace-Monterey-1.0.57-60.dmg" length="182543274" type="application/octet-stream" sparkle:edSignature="YXrObBS21Ow+zisZ1A7XmEoe4q+pligXLaif5u6IWaJ1aFaoh02rXYvi9ZXF4wGd05caUKzRt2wUE3mPJlSJAg=="></enclosure>
+            <enclosure url="https://github.com/piercemak/C-world/releases/download/mac-catalyst-1.0.58-61/SeedSpace-Monterey-1.0.58-61.dmg" length="183738678" type="application/octet-stream" sparkle:edSignature="ZoL/scG1HQacOHzZQUFQOoD8TV2qnALOBuibrOCw0Z+2WSGKS86TNVEoNkjAZItpnGa4g0GapAmFIq6FORgWCg=="></enclosure>
         </item>
     </channel>
 </rss><!-- sparkle-signatures:
-edSignature: GTlGeVsfa7layLOOO4JKaU7HTj9feUywPMzZS3iMCbBoNGLniauKP01rPXmKDT09JuwNgh228vwpbSd6VHwTAg==
+edSignature: kP08ZYgyrdZbh4vuDNNejxrEg36HGOysSmkdC+moV/QKSneQteBW8A5TMWy8RUwH2vAyxYVGSrJaih/ofW9JDQ==
 length: 1427
 -->
