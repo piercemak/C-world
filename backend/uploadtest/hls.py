@@ -62,7 +62,7 @@ def _quality_key(path):
         return "original"
     if re.fullmatch(r"fallback-1080-[a-f0-9]+/index\.m3u8", path):
         return "1080"
-    low = re.fullmatch(r"fallback-low-[a-f0-9]+/(720|360)/index\.m3u8", path)
+    low = re.fullmatch(r"fallback-low-[a-f0-9]+/(720|480|360)/index\.m3u8", path)
     return low[1] if low else None
 
 
@@ -75,7 +75,7 @@ def _quality_options(master):
     size = re.search(r"(?:^|,)RESOLUTION=(\d+)x(\d+)", streams["original"])
     uhd = size and (int(size[1]) >= 3200 or int(size[2]) >= 2000)
     options = {"original": "4K" if uhd else "Original",
-            **{key: key + "p" for key in ("1080", "720", "360") if key in streams}}
+            **{key: key + "p" for key in ("1080", "720", "480", "360") if key in streams}}
     if "360" in streams and "720" in streams:
         options["saver"] = "Data Saver"
     return options
@@ -86,7 +86,7 @@ def _select_quality(master, quality):
         return master
     if quality not in _quality_options(master):
         raise ValueError("Unavailable quality")
-    keep = {"360", "720"} if quality == "saver" else {quality}
+    keep = {"360", "480", "720"} if quality == "saver" else {quality}
     selected = _VARIANT.sub(lambda m: m[0] if _quality_key(m[2]) in keep else "", master)
     audio = re.search(r'(?:^|,)AUDIO="([^"]+)"', _VARIANT.search(selected)[1])
     if not audio:

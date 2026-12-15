@@ -316,6 +316,7 @@ struct MacPlaybackControls: View {
                                     Text(original).tag("original")
                                     Text("1080p").tag("1080")
                                     if qualityOptions["720"] != nil { Text("720p").tag("720") }
+                                    if qualityOptions["480"] != nil { Text("480p").tag("480") }
                                     if qualityOptions["360"] != nil { Text("360p").tag("360") }
                                 }
                             } label: {

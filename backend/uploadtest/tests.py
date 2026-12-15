@@ -154,17 +154,21 @@ class CatalogApiTests(TestCase):
 
     def test_low_bandwidth_audio_and_video_selection(self):
         from .hls import _select_quality, _quality_options
-        paths = {"360": "fallback-low-ab/360", "720": "fallback-low-ab/720",
+        paths = {"480": "fallback-low-cd/480", "360": "fallback-low-ab/360", "720": "fallback-low-ab/720",
                  "1080": "fallback-1080-cd", "original": "video"}
         master = ('#EXTM3U\n#EXT-X-MEDIA:TYPE=AUDIO,GROUP-ID="audio",URI="audio/aac/index.m3u8"\n'
                   '#EXT-X-MEDIA:TYPE=AUDIO,GROUP-ID="low-audio",URI="fallback-low-ab/audio/index.m3u8"\n'
                   '#EXT-X-MEDIA:TYPE=SUBTITLES,URI="subs/index.m3u8"\n')
         for q, path in paths.items():
-            group = "low-audio" if q in ("360", "720") else "audio"
+            group = "low-audio" if q in ("360", "480", "720") else "audio"
             master += f'#EXT-X-STREAM-INF:BANDWIDTH=123,AUDIO="{group}"\n{path}/index.m3u8\n'
         self.assertEqual(set(_quality_options(master)), set(paths) | {"saver"})
         saver = _select_quality(master, "saver")
-        self.assertEqual(saver.count("#EXT-X-STREAM-INF:"), 2)
+        self.assertEqual(saver.count("#EXT-X-STREAM-INF:"), 3)
+        self.assertIn("/480/index.m3u8", saver)
+        legacy = master.replace('#EXT-X-STREAM-INF:BANDWIDTH=123,AUDIO="low-audio"\nfallback-low-cd/480/index.m3u8\n', '')
+        self.assertIn("saver", _quality_options(legacy))
+        self.assertEqual(_select_quality(legacy, "saver").count("#EXT-X-STREAM-INF:"), 2)
         self.assertIn("/360/index.m3u8", saver)
         self.assertIn("/720/index.m3u8", saver)
         self.assertIn("/audio/index.m3u8", saver)
@@ -179,7 +183,7 @@ class CatalogApiTests(TestCase):
             self.assertIn("\n" + path + "/index.m3u8", result)
             self.assertIn("subs/index.m3u8", result)
             self.assertEqual("audio/aac/" in result, q in ("original", "1080"))
-            self.assertEqual("fallback-low-ab/audio/" in result, q in ("720", "360"))
+            self.assertEqual("fallback-low-ab/audio/" in result, q in ("720", "480", "360"))
         with self.assertRaises(ValueError):
             _select_quality(master, "invalid")
 

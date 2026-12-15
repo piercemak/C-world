@@ -1520,28 +1520,85 @@ private final class PlaybackMeter {
 
 private struct QualityRamp {
     let saver: Bool
+    let has480: Bool
     private(set) var step: Int
     private var stable = 0
-    init(saver: Bool) {
+    private var measurements = 0
+    private var previous: (bytes: Int64, duration: Double)?
+
+    init(saver: Bool, has480: Bool) {
         self.saver = saver
-        step = saver ? 0 : 1
+        self.has480 = has480
+        step = saver ? 0 : 2
     }
-    var ceiling: Double { [550_000.0, 2_000_000, 6_000_000, 0][step] }
-    mutating func sample(playing: Bool, waiting: Bool, buffer: Double) {
-        if waiting || (playing && buffer < 3) {
+
+    var ceiling: Double { [550_000.0, 1_050_000, 2_000_000, 6_000_000, 0][step] }
+    var maximumSize: CGSize {
+        let height = [360, 480, 720, 1080, 0][step]
+        return CGSize(width: [640, 854, 1280, 1920, 0][step], height: height)
+    }
+
+    mutating func sample(playing: Bool, waiting: Bool, buffer: Double,
+                         bytes: Int64, transferDuration: Double) {
+        let prior = previous
+        previous = (bytes, transferDuration)
+        if waiting || (playing && buffer < (saver ? 6 : 3)) {
             step = 0
             stable = 0
+            measurements = 0
             return
         }
-        guard playing, buffer >= (step == 0 ? 10 : 18) else {
+        guard step < (saver ? 2 : 4), playing, buffer >= (saver ? 16 : 12) else {
             stable = 0
+            measurements = 0
             return
+        }
+        let next = step == 0 && !has480 ? 2 : step + 1
+        // Several completed transfers must support the next tier. A single
+        // cached burst or an idle full buffer is insufficient evidence.
+        if saver, let prior, bytes > prior.bytes, transferDuration > prior.duration {
+            let rate = Double(bytes - prior.bytes) * 8 / (transferDuration - prior.duration)
+            if rate < (next == 1 ? 1_200_000 : 2_300_000) {
+                measurements = 0
+                stable = 0
+                return
+            }
+            measurements += 1
         }
         stable += 1
-        if stable >= 12 && step < (saver ? 1 : 3) {
-            step += 1
+        if stable >= (saver ? 20 : 12) && (!saver || measurements >= 3) {
+            step = next
             stable = 0
+            measurements = 0
         }
+    }
+}
+
+private struct PlaybackReconnect {
+    private(set) var attempts = 0
+    private var stableSeconds = 0
+    mutating func tick(playing: Bool) {
+        stableSeconds = playing ? stableSeconds + 1 : 0
+        if stableSeconds >= 30 { attempts = 0 }
+    }
+    mutating func nextDelay() -> Int? {
+        let delays = [2, 5, 12]
+        guard attempts < delays.count else { return nil }
+        stableSeconds = 0
+        defer { attempts += 1 }
+        return delays[attempts]
+    }
+    static func temporary(_ error: NSError?) -> Bool {
+        var cause = error
+        for _ in 0..<5 {
+            guard let current = cause else { return false }
+            if current.domain == NSURLErrorDomain &&
+                [-1001, -1003, -1004, -1005, -1006, -1009].contains(current.code) { return true }
+            if current.domain == "CoreMediaErrorDomain" &&
+                [-12889, -16830, -12880, -15628].contains(current.code) { return true }
+            cause = current.userInfo[NSUnderlyingErrorKey] as? NSError
+        }
+        return false
     }
 }
 
@@ -1640,6 +1697,8 @@ private struct PlaybackDiagnosticsPanel: View {
 struct PersistentVideoPlayerView: View {
     #if targetEnvironment(macCatalyst)
     @State private var meter = PlaybackMeter()
+    @State private var reconnect = PlaybackReconnect()
+    @State private var reconnectTask: Task<Void, Never>?
     @State private var meterTask: Task<Void, Never>?
     @AppStorage("cworld.mac.dataSaver") private var dataSaver = false
     @State private var diagnosticsVisible = false
@@ -1974,6 +2033,7 @@ struct PersistentVideoPlayerView: View {
         .sheet(isPresented: $showingRemoteQueue) { MacRemoteQueueView() }
         .onDisappear {
             isVisible = false
+            cancelReconnect()
             playbackHost.playerControlsVisible = true
             activeAttempt = UUID()
             waitingTimeoutTask?.cancel()
@@ -2329,6 +2389,7 @@ struct PersistentVideoPlayerView: View {
         if remotePlayback { playbackHost.minimized = true; return }
         #if targetEnvironment(macCatalyst)
         guard !closingPlayer else { return }
+        cancelReconnect()
         // Route underneath the persistent overlay before revealing the detail page.
         NotificationCenter.default.post(name: .cworldMacPlayerBack, object: selection)
         hideControlsTask?.cancel()
@@ -2343,12 +2404,28 @@ struct PersistentVideoPlayerView: View {
         #endif
     }
 
+    @MainActor
+    private func cancelReconnect() {
+        #if targetEnvironment(macCatalyst)
+        reconnectTask?.cancel()
+        reconnectTask = nil
+        reconnect = PlaybackReconnect()
+        #endif
+    }
+
+    private var failureTitle: String {
+        #if targetEnvironment(macCatalyst)
+        if reconnectTask != nil { return "Reconnecting…" }
+        #endif
+        return "Playback unavailable"
+    }
+
     private var playbackError: some View {
         VStack(spacing: 14) {
             Image(systemName: "exclamationmark.triangle")
                 .font(.largeTitle)
                 .foregroundStyle(.orange)
-            Text("Playback unavailable")
+            Text(failureTitle)
                 .cworldRoundedFont(19, weight: .semibold)
                 .foregroundStyle(.white)
             if let errorMessage {
@@ -2367,7 +2444,10 @@ struct PersistentVideoPlayerView: View {
             Button("Playback details") { diagnosticsVisible.toggle() }
                 .buttonStyle(.bordered)
             #endif
-            Button("Try Again") { retryID = UUID() }
+            Button("Try Again") {
+                cancelReconnect()
+                retryID = UUID()
+            }
                 .buttonStyle(.borderedProminent)
                 .tint(CWorldTheme.accent)
         }
@@ -2378,10 +2458,11 @@ struct PersistentVideoPlayerView: View {
     private func changeQuality(_ value: String, recovery: Bool = false) {
         guard isVisible, value != quality, value == "auto" || qualityOptions[value] != nil else { return }
         #if targetEnvironment(macCatalyst)
+        if !recovery { cancelReconnect() }
         if !recovery && qualityOptions["saver"] != nil { dataSaver = value == "saver" }
         #endif
-        stayPaused = playbackState == .paused
-        qualityResume = isSeekingToResume || player == nil ? nil : currentTime
+        if playbackState != .failed { stayPaused = stayPaused || playbackState == .paused }
+        if !isSeekingToResume, player != nil, currentTime > 0 { qualityResume = currentTime }
         quality = value
         activeAttempt = UUID()
         waitingTimeoutTask?.cancel()
@@ -2399,6 +2480,8 @@ struct PersistentVideoPlayerView: View {
         activeAttempt = attempt
         #if targetEnvironment(macCatalyst)
         meter = PlaybackMeter()
+        reconnectTask?.cancel()
+        reconnectTask = nil
         attemptStarted = Date()
         failureStage = nil
         #endif
@@ -2473,20 +2556,29 @@ struct PersistentVideoPlayerView: View {
             #if targetEnvironment(macCatalyst)
             let adaptive = qualityOptions["saver"] != nil && (quality == "auto" || quality == "saver")
             let cautious = quality == "saver" || quality == "360"
-            var ramp = QualityRamp(saver: quality == "saver")
-            if adaptive { item.preferredPeakBitRate = ramp.ceiling }
+            var ramp = QualityRamp(saver: quality == "saver", has480: qualityOptions["480"] != nil)
+            if adaptive {
+                item.preferredPeakBitRate = ramp.ceiling
+                item.preferredMaximumResolution = ramp.maximumSize
+            }
             if adaptive || cautious { item.preferredForwardBufferDuration = cautious ? 40 : 30 }
             let currentMeter = PlaybackMeter()
             meter = currentMeter
             meterTask = Task { @MainActor in
                 while !Task.isCancelled, activeAttempt == attempt, playbackState != .failed {
-                    let bytes = item.accessLog()?.events.reduce(Int64(0)) { $0 + max(0, $1.numberOfBytesTransferred) } ?? 0
+                    let events = item.accessLog()?.events ?? []
+                    let bytes = events.reduce(Int64(0)) { $0 + max(0, $1.numberOfBytesTransferred) }
+                    let transfer = events.reduce(0.0) { $0 + max(0, $1.transferDuration) }
+                    reconnect.tick(playing: playbackState == .playing)
                     currentMeter.record(bytes, at: ProcessInfo.processInfo.systemUptime)
                     if adaptive {
                         let previous = ramp.step
                         ramp.sample(playing: playbackState == .playing, waiting: playbackState == .buffering,
-                                    buffer: bufferedSeconds(item))
-                        if previous != ramp.step { item.preferredPeakBitRate = ramp.ceiling }
+                                    buffer: bufferedSeconds(item), bytes: bytes, transferDuration: transfer)
+                        if previous != ramp.step {
+                            item.preferredPeakBitRate = ramp.ceiling
+                            item.preferredMaximumResolution = ramp.maximumSize
+                        }
                     }
                     try? await Task.sleep(nanoseconds: 1_000_000_000)
                 }
@@ -2515,7 +2607,6 @@ struct PersistentVideoPlayerView: View {
                 season: requestedSelection.season,
                 episode: requestedSelection.episode
             )?.currentTime ?? 0
-            qualityResume = nil
             isSeekingToResume = resumeTime > (switching ? 0 : 5)
             player = newPlayer
             playbackHost.player = newPlayer
@@ -2550,6 +2641,7 @@ struct PersistentVideoPlayerView: View {
             }
             #endif
             fillingBuffer = false
+            qualityResume = nil
             loadSubtitles()
             playbackHost.queue.removeAll { $0.selection.key == requestedSelection.key }
             playbackHost.selectQueued = { next in switchTo(next) }
@@ -2568,7 +2660,7 @@ struct PersistentVideoPlayerView: View {
             updatePlaybackState(for: newPlayer)
         } catch {
             guard !Task.isCancelled, activeAttempt == attempt else { return }
-            failPlayback(error.localizedDescription)
+            failPlayback(error.localizedDescription, cause: error as NSError)
         }
     }
 
@@ -2581,7 +2673,7 @@ struct PersistentVideoPlayerView: View {
             hasFirstFrame: hasFirstFrame || observedPlayer.isExternalPlaybackActive, isSeekingToResume: isSeekingToResume || fillingBuffer
         )
         if state == .failed {
-            failPlayback(observedPlayer.currentItem?.error?.localizedDescription ?? "The video could not be loaded.")
+            failPlayback(observedPlayer.currentItem?.error?.localizedDescription ?? "The video could not be loaded.", cause: observedPlayer.currentItem?.error as NSError?)
             return
         }
         guard state != playbackState else { return }
@@ -2603,7 +2695,7 @@ struct PersistentVideoPlayerView: View {
 
     private var recoveryQuality: String? {
         guard quality == "auto" || quality == "saver" else { return nil }
-        return ["360", "720", "1080"].first { qualityOptions[$0] != nil }
+        return ["360", "480", "720", "1080"].first { qualityOptions[$0] != nil }
     }
 
     @MainActor
@@ -2630,18 +2722,40 @@ struct PersistentVideoPlayerView: View {
                 }
                 if idle >= 30 { break }
             }
-            failPlayback("The video is taking too long to load. Check your connection and try again.")
+            failPlayback("The video is taking too long to load. Check your connection and try again.", timeout: true)
         }
     }
 
     @MainActor
-    private func failPlayback(_ message: String) {
+    private func failPlayback(_ message: String, cause: NSError? = nil, timeout: Bool = false) {
+        guard isVisible, playbackState != .failed else { return }
+        #if targetEnvironment(macCatalyst)
+        guard !closingPlayer else { return }
+        #endif
         if let recoveryQuality, player?.currentItem != nil {
             changeQuality(recoveryQuality, recovery: true)
             return
         }
         #if targetEnvironment(macCatalyst)
         failureStage = waitingStage ?? "Playback interrupted"
+        let item = player?.currentItem
+        let status = item?.errorLog()?.events.last?.errorStatusCode
+        let transient = timeout || PlaybackReconnect.temporary(cause)
+            || PlaybackReconnect.temporary(item?.error as NSError?)
+            || [-12889, -16830, -12880, -15628].contains(status ?? 0)
+        stayPaused = stayPaused || playbackState == .paused
+        if qualityResume == nil, !isSeekingToResume, currentTime > 0 { qualityResume = currentTime }
+        playingSession = nil
+        if transient, let delay = reconnect.nextDelay() {
+            let attempt = activeAttempt
+            let key = selection.key
+            reconnectTask = Task { @MainActor in
+                try? await Task.sleep(nanoseconds: UInt64(delay) * 1_000_000_000)
+                guard !Task.isCancelled, isVisible, !closingPlayer, activeAttempt == attempt,
+                      selection.key == key, playbackState == .failed else { return }
+                retryID = UUID()
+            }
+        }
         #endif
         playbackState = .failed
         errorMessage = message
@@ -2693,10 +2807,10 @@ struct PersistentVideoPlayerView: View {
         failureObserver = NotificationCenter.default.addObserver(
             forName: .AVPlayerItemFailedToPlayToEndTime, object: newPlayer.currentItem, queue: .main
         ) { notification in
-            let message = (notification.userInfo?[AVPlayerItemFailedToPlayToEndTimeErrorKey] as? Error)?.localizedDescription
+            let cause = notification.userInfo?[AVPlayerItemFailedToPlayToEndTimeErrorKey] as? NSError
             Task { @MainActor in
                 guard isVisible, activeAttempt == attempt, player === newPlayer else { return }
-                failPlayback(message ?? "Playback was interrupted. Please try again.")
+                failPlayback(cause?.localizedDescription ?? "Playback was interrupted. Please try again.", cause: cause)
             }
         }
     }
@@ -2938,6 +3052,7 @@ struct PersistentVideoPlayerView: View {
     private func switchTo(_ next: PlayerSelection, completingEpisode: Bool = false) {
         if remotePlayback { remote.sendSelection(next, enqueue: false); return }
         guard selection != next else { return }
+        cancelReconnect()
         activeAttempt = UUID()
         prefetchTask?.cancel()
         prefetchTask = nil
