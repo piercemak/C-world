@@ -967,5 +967,16 @@ export const SHOWS = [
     "keyart": "/images/nathanforyou/covers/nathanforyou_mobileLogo.webp",
     "card": "/images/cardimages/nathanforyouLogo.svg",
     "dateadded": "12-16-26"
+  },
+  {
+    "id": "foolnight",
+    "title": "Fool Night",
+    "creator": "Kasumi Yasuda",
+    "background": "/images/foolnight/covers/foolnight_backdrop.svg",
+    "ratings": "TBD",
+    "type": "TV",
+    "keyart": "/images/foolnight/covers/foolnight_mobileLogo.jpg",
+    "card": "/images/cardimages/foolnightLogo.svg",
+    "dateadded": "12-16-26"
   }
 ];

@@ -87,9 +87,15 @@
     "youcanseeeverything",
     "spree",
     "clayface",
-    "nathanforyou"
+    "nathanforyou",
+    "foolnight"
   ],
   "newMedia": [
+    {
+      "id": "foolnight",
+      "season": 1,
+      "episode": 1
+    },
     {
       "id": "nathanforyou",
       "season": 1,

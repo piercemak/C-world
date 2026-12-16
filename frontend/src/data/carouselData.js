@@ -439,5 +439,10 @@ export const CAROUSEL_COVERS = [
     "id": "nathanforyou",
     "src": "/images/nathanforyou/covers/nathanforyouCover.svg",
     "title": "Nathan For You"
+  },
+  {
+    "id": "foolnight",
+    "src": "/images/foolnight/covers/foolnightCover.svg",
+    "title": "Fool Night"
   }
 ];

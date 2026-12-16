@@ -2,6 +2,16 @@
 export const newMedia = [
   {
     "kind": "episode",
+    "showSlug": "foolnight",
+    "season": 1,
+    "episode": 1,
+    "episodeTitle": "Red Spider Lily",
+    "placeholder": "https://d20honz3pkzrs8.cloudfront.net/foolnight/placeholders/season1/S1E1_foolnight_placeholder.png",
+    "to": "/video-library/foolnight?season=1&episode=1",
+    "showTitle": "Fool Night"
+  },
+  {
+    "kind": "episode",
     "showSlug": "nathanforyou",
     "season": 1,
     "episode": 1,

@@ -943,6 +943,18 @@ const metadata = {
     "description": "Nathan Fielder uses his business degree and life experiences to, in unorthodox ways, help real small businesses turn a profit.",
     "background": "/images/nathanforyou/covers/nathanforyouCover.svg",
     "subtitles": "yes"
+  },
+  "foolnight": {
+    "type": "show",
+    "title": "Fool Night",
+    "agerating": "18+",
+    "release_year": "2026",
+    "genre": "Animation",
+    "season_total_number": "1 season",
+    "season_digit": 1,
+    "description": "Follows humanity in a future relying on Transfloration technology, which transforms dying humans into plants to combat an oxygen shortage.",
+    "background": "/images/foolnight/covers/foolnightCover.svg",
+    "subtitles": "yes"
   }
 };
 export const buildLibraryShows = ({ videoDataByShow, generateSeasonVideos }) => Object.fromEntries(

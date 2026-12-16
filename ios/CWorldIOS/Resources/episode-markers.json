@@ -1,7 +1,7 @@
 {
   "version": 1,
   "source": "frontend/src/data/mediaRegistry.json",
-  "sourceSHA256": "c79ca542e0189ceeaf49d35dbe989167cc5edae4b6fcf164a2794bc25c5ea2b3",
+  "sourceSHA256": "11a40247b92a6857d021a9fde895b78fbec965368df70c315f9271a4210fd570",
   "episodes": {
     "stevenuniverse:1:1": {
       "introStart": 0,
@@ -10779,6 +10779,66 @@
       "outroStart": null
     },
     "nathanforyou:4:7": {
+      "introStart": null,
+      "introEnd": null,
+      "outroStart": null
+    },
+    "foolnight:1:1": {
+      "introStart": null,
+      "introEnd": null,
+      "outroStart": null
+    },
+    "foolnight:1:2": {
+      "introStart": null,
+      "introEnd": null,
+      "outroStart": null
+    },
+    "foolnight:1:3": {
+      "introStart": null,
+      "introEnd": null,
+      "outroStart": null
+    },
+    "foolnight:1:4": {
+      "introStart": null,
+      "introEnd": null,
+      "outroStart": null
+    },
+    "foolnight:1:5": {
+      "introStart": null,
+      "introEnd": null,
+      "outroStart": null
+    },
+    "foolnight:1:6": {
+      "introStart": null,
+      "introEnd": null,
+      "outroStart": null
+    },
+    "foolnight:1:7": {
+      "introStart": null,
+      "introEnd": null,
+      "outroStart": null
+    },
+    "foolnight:1:8": {
+      "introStart": null,
+      "introEnd": null,
+      "outroStart": null
+    },
+    "foolnight:1:9": {
+      "introStart": null,
+      "introEnd": null,
+      "outroStart": null
+    },
+    "foolnight:1:10": {
+      "introStart": null,
+      "introEnd": null,
+      "outroStart": null
+    },
+    "foolnight:1:11": {
+      "introStart": null,
+      "introEnd": null,
+      "outroStart": null
+    },
+    "foolnight:1:12": {
       "introStart": null,
       "introEnd": null,
       "outroStart": null

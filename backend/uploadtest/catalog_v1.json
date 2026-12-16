@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "catalogRevision": "2026-12-16T14:28:47.073Z",
-  "generatedAt": "2026-12-16T14:28:47.073Z",
+  "catalogRevision": "2026-12-16T14:40:12.125Z",
+  "generatedAt": "2026-12-16T14:40:12.125Z",
   "items": [
     {
       "id": "steven-universe",
@@ -43291,6 +43291,293 @@
               ],
               "rokuSubtitles": [
                 "https://cearaworld.com/roku-captions/subtitles/nathanforyou/season4/S4E07_subtitles.srt"
+              ],
+              "skipIntroStart": null,
+              "skipIntroEnd": null,
+              "skipOutroStart": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "foolnight",
+      "assetId": "foolnight",
+      "type": "show",
+      "title": "Fool Night",
+      "dateAdded": "12-16-26",
+      "description": "Follows humanity in a future relying on Transfloration technology, which transforms dying humans into plants to combat an oxygen shortage.",
+      "artwork": {
+        "card": "https://cearaworld.com/images/cardimages/foolnightLogo.svg",
+        "poster": "https://cearaworld.com/images/foolnight/covers/foolnight_mobileLogo.jpg",
+        "backdrop": "https://cearaworld.com/images/foolnight/covers/foolnight_backdrop.svg",
+        "mobileBackdrop": "https://cearaworld.com/images/foolnight/covers/foolnight_backdrop.svg"
+      },
+      "metadata": {
+        "creator": "Kasumi Yasuda",
+        "rating": "TBD",
+        "year": "2026",
+        "genres": [
+          "Animation"
+        ],
+        "duration": "22m",
+        "ageRating": "18+"
+      },
+      "subtitles": true,
+      "subtitlesDefaultEnabled": true,
+      "subtitleTracks": [],
+      "rokuSubtitleTracks": [],
+      "seasons": [
+        {
+          "number": 1,
+          "episodes": [
+            {
+              "number": 1,
+              "title": "Red Spider Lily",
+              "description": "It's been 100 years since the world felt sunlight. Toshiro, fleeing poverty and a violent mother, decides to transflorate his body for 10 million yen.",
+              "airDate": "2026-11-26",
+              "duration": "22m",
+              "playbackRef": {
+                "mediaId": "foolnight",
+                "season": 1,
+                "episode": 1
+              },
+              "subtitles": [
+                "https://cearaworld.com/subtitles/foolnight/season1/S1E01_subtitles.vtt"
+              ],
+              "rokuSubtitles": [
+                "https://cearaworld.com/roku-captions/subtitles/foolnight/season1/S1E01_subtitles.srt"
+              ],
+              "skipIntroStart": null,
+              "skipIntroEnd": null,
+              "skipOutroStart": null
+            },
+            {
+              "number": 2,
+              "title": "Sapphire Berry",
+              "description": "On his first day at Transflora Medical, Toshiro takes on a case: a pianist searching for her father's spiriflor. Her intentions aren't what they seem.",
+              "airDate": "2026-11-26",
+              "duration": "22m",
+              "playbackRef": {
+                "mediaId": "foolnight",
+                "season": 1,
+                "episode": 2
+              },
+              "subtitles": [
+                "https://cearaworld.com/subtitles/foolnight/season1/S1E02_subtitles.vtt"
+              ],
+              "rokuSubtitles": [
+                "https://cearaworld.com/roku-captions/subtitles/foolnight/season1/S1E02_subtitles.srt"
+              ],
+              "skipIntroStart": null,
+              "skipIntroEnd": null,
+              "skipOutroStart": null
+            },
+            {
+              "number": 3,
+              "title": "Liriope",
+              "description": "With anti-transfloration tensions rising and a killer on the loose, Yomiko turns to Toshiro for help. But he's consumed by how little time he has left.",
+              "airDate": "2026-11-26",
+              "duration": "22m",
+              "playbackRef": {
+                "mediaId": "foolnight",
+                "season": 1,
+                "episode": 3
+              },
+              "subtitles": [
+                "https://cearaworld.com/subtitles/foolnight/season1/S1E03_subtitles.vtt"
+              ],
+              "rokuSubtitles": [
+                "https://cearaworld.com/roku-captions/subtitles/foolnight/season1/S1E03_subtitles.srt"
+              ],
+              "skipIntroStart": null,
+              "skipIntroEnd": null,
+              "skipOutroStart": null
+            },
+            {
+              "number": 4,
+              "title": "Lotus",
+              "description": "Toshiro joins the hunt for Ivy, driven by revenge. Meanwhile, a struggling father is drawn into the anti-transfloration movement for his daughter's sake.",
+              "airDate": "2026-11-26",
+              "duration": "22m",
+              "playbackRef": {
+                "mediaId": "foolnight",
+                "season": 1,
+                "episode": 4
+              },
+              "subtitles": [
+                "https://cearaworld.com/subtitles/foolnight/season1/S1E04_subtitles.vtt"
+              ],
+              "rokuSubtitles": [
+                "https://cearaworld.com/roku-captions/subtitles/foolnight/season1/S1E04_subtitles.srt"
+              ],
+              "skipIntroStart": null,
+              "skipIntroEnd": null,
+              "skipOutroStart": null
+            },
+            {
+              "number": 5,
+              "title": "Uncaria rhynchophylla",
+              "description": "Akira and Kanaeno are down. Toshiro braces for death — but Ivy doesn't kill him. Instead, it speaks. \"That person took my sister.\" The voice is a child's.",
+              "airDate": "2026-11-26",
+              "duration": "22m",
+              "playbackRef": {
+                "mediaId": "foolnight",
+                "season": 1,
+                "episode": 5
+              },
+              "subtitles": [
+                "https://cearaworld.com/subtitles/foolnight/season1/S1E05_subtitles.vtt"
+              ],
+              "rokuSubtitles": [
+                "https://cearaworld.com/roku-captions/subtitles/foolnight/season1/S1E05_subtitles.srt"
+              ],
+              "skipIntroStart": null,
+              "skipIntroEnd": null,
+              "skipOutroStart": null
+            },
+            {
+              "number": 6,
+              "title": "Anemone",
+              "description": "Following Ivy's mention of \"the Parade,\" Toshiro ventures into Paupertown — and discovers a ritual of sacrifice designed to keep the system alive.",
+              "airDate": "2026-11-26",
+              "duration": "22m",
+              "playbackRef": {
+                "mediaId": "foolnight",
+                "season": 1,
+                "episode": 6
+              },
+              "subtitles": [
+                "https://cearaworld.com/subtitles/foolnight/season1/S1E06_subtitles.vtt"
+              ],
+              "rokuSubtitles": [
+                "https://cearaworld.com/roku-captions/subtitles/foolnight/season1/S1E06_subtitles.srt"
+              ],
+              "skipIntroStart": null,
+              "skipIntroEnd": null,
+              "skipOutroStart": null
+            },
+            {
+              "number": 7,
+              "title": "Forget-me-not",
+              "description": "Clearing Transflora Medical's name means proving Ivy wasn't part of it. But as Toshiro and Yomiko dig, it becomes harder to believe in the system.",
+              "airDate": "2026-11-26",
+              "duration": "22m",
+              "playbackRef": {
+                "mediaId": "foolnight",
+                "season": 1,
+                "episode": 7
+              },
+              "subtitles": [
+                "https://cearaworld.com/subtitles/foolnight/season1/S1E07_subtitles.vtt"
+              ],
+              "rokuSubtitles": [
+                "https://cearaworld.com/roku-captions/subtitles/foolnight/season1/S1E07_subtitles.srt"
+              ],
+              "skipIntroStart": null,
+              "skipIntroEnd": null,
+              "skipOutroStart": null
+            },
+            {
+              "number": 8,
+              "title": "Tansy",
+              "description": "As Hikasa launches his anti-transfloration party, Yomiko devises a bold ambush to capture one of his men. But will it lead them to the proof they need?",
+              "airDate": "2026-11-26",
+              "duration": "22m",
+              "playbackRef": {
+                "mediaId": "foolnight",
+                "season": 1,
+                "episode": 8
+              },
+              "subtitles": [
+                "https://cearaworld.com/subtitles/foolnight/season1/S1E08_subtitles.vtt"
+              ],
+              "rokuSubtitles": [
+                "https://cearaworld.com/roku-captions/subtitles/foolnight/season1/S1E08_subtitles.srt"
+              ],
+              "skipIntroStart": null,
+              "skipIntroEnd": null,
+              "skipOutroStart": null
+            },
+            {
+              "number": 9,
+              "title": "Fish Mint",
+              "description": "The protests at the Transfloration Board are nearing a breaking point. Yomiko's gamble: forge a document and draw out the mastermind behind Ivy.",
+              "airDate": "2026-11-26",
+              "duration": "22m",
+              "playbackRef": {
+                "mediaId": "foolnight",
+                "season": 1,
+                "episode": 9
+              },
+              "subtitles": [
+                "https://cearaworld.com/subtitles/foolnight/season1/S1E09_subtitles.vtt"
+              ],
+              "rokuSubtitles": [
+                "https://cearaworld.com/roku-captions/subtitles/foolnight/season1/S1E09_subtitles.srt"
+              ],
+              "skipIntroStart": null,
+              "skipIntroEnd": null,
+              "skipOutroStart": null
+            },
+            {
+              "number": 10,
+              "title": "Gentian",
+              "description": "Everything falls apart. Akira is captured, the document seized — and an unexpected face suddenly appears. Meanwhile, Yomiko makes her move.",
+              "airDate": "2026-11-26",
+              "duration": "22m",
+              "playbackRef": {
+                "mediaId": "foolnight",
+                "season": 1,
+                "episode": 10
+              },
+              "subtitles": [
+                "https://cearaworld.com/subtitles/foolnight/season1/S1E10_subtitles.vtt"
+              ],
+              "rokuSubtitles": [
+                "https://cearaworld.com/roku-captions/subtitles/foolnight/season1/S1E10_subtitles.srt"
+              ],
+              "skipIntroStart": null,
+              "skipIntroEnd": null,
+              "skipOutroStart": null
+            },
+            {
+              "number": 11,
+              "title": "Ivy",
+              "description": "Shielding Yomiko in the half-destroyed train, Toshiro makes contact with Ivy and is pulled into the painful memories of the child trapped inside.",
+              "airDate": "2026-11-26",
+              "duration": "22m",
+              "playbackRef": {
+                "mediaId": "foolnight",
+                "season": 1,
+                "episode": 11
+              },
+              "subtitles": [
+                "https://cearaworld.com/subtitles/foolnight/season1/S1E11_subtitles.vtt"
+              ],
+              "rokuSubtitles": [
+                "https://cearaworld.com/roku-captions/subtitles/foolnight/season1/S1E11_subtitles.srt"
+              ],
+              "skipIntroStart": null,
+              "skipIntroEnd": null,
+              "skipOutroStart": null
+            },
+            {
+              "number": 12,
+              "title": "Passion Flower",
+              "description": "As a life-and-death fight rages, Mukuru asks Toshiro for friendship. Meanwhile, Yomiko makes a deal with Kudai and learns the truth behind transfloration.",
+              "airDate": "2026-11-26",
+              "duration": "22m",
+              "playbackRef": {
+                "mediaId": "foolnight",
+                "season": 1,
+                "episode": 12
+              },
+              "subtitles": [
+                "https://cearaworld.com/subtitles/foolnight/season1/S1E12_subtitles.vtt"
+              ],
+              "rokuSubtitles": [
+                "https://cearaworld.com/roku-captions/subtitles/foolnight/season1/S1E12_subtitles.srt"
               ],
               "skipIntroStart": null,
               "skipIntroEnd": null,
