@@ -956,5 +956,16 @@ export const SHOWS = [
     "keyart": "/images/clayface/covers/clayface_mobileLogo.jxl",
     "card": "/images/cardimages/clayfaceLogo.svg",
     "dateadded": "12-2-26"
+  },
+  {
+    "id": "nathanforyou",
+    "title": "Nathan For You",
+    "creator": "Nathan Fielder",
+    "background": "/images/nathanforyou/covers/nathanforyou_backdrop.svg",
+    "ratings": "8.9",
+    "type": "TV",
+    "keyart": "/images/nathanforyou/covers/nathanforyou_mobileLogo.webp",
+    "card": "/images/cardimages/nathanforyouLogo.svg",
+    "dateadded": "12-16-26"
   }
 ];

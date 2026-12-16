@@ -1,7 +1,7 @@
 {
   "version": 1,
   "source": "frontend/src/data/mediaRegistry.json",
-  "sourceSHA256": "5d38956891fa3629a52b66ac73101ea1466fea797bc07fa10c64afba470e18f5",
+  "sourceSHA256": "c79ca542e0189ceeaf49d35dbe989167cc5edae4b6fcf164a2794bc25c5ea2b3",
   "episodes": {
     "stevenuniverse:1:1": {
       "introStart": 0,
@@ -10627,6 +10627,161 @@
       "introStart": null,
       "introEnd": null,
       "outroStart": 1709.5
+    },
+    "nathanforyou:1:1": {
+      "introStart": null,
+      "introEnd": null,
+      "outroStart": null
+    },
+    "nathanforyou:1:2": {
+      "introStart": null,
+      "introEnd": null,
+      "outroStart": null
+    },
+    "nathanforyou:1:3": {
+      "introStart": null,
+      "introEnd": null,
+      "outroStart": null
+    },
+    "nathanforyou:1:4": {
+      "introStart": null,
+      "introEnd": null,
+      "outroStart": null
+    },
+    "nathanforyou:1:5": {
+      "introStart": null,
+      "introEnd": null,
+      "outroStart": null
+    },
+    "nathanforyou:1:6": {
+      "introStart": null,
+      "introEnd": null,
+      "outroStart": null
+    },
+    "nathanforyou:1:7": {
+      "introStart": null,
+      "introEnd": null,
+      "outroStart": null
+    },
+    "nathanforyou:1:8": {
+      "introStart": null,
+      "introEnd": null,
+      "outroStart": null
+    },
+    "nathanforyou:2:1": {
+      "introStart": null,
+      "introEnd": null,
+      "outroStart": null
+    },
+    "nathanforyou:2:2": {
+      "introStart": null,
+      "introEnd": null,
+      "outroStart": null
+    },
+    "nathanforyou:2:3": {
+      "introStart": null,
+      "introEnd": null,
+      "outroStart": null
+    },
+    "nathanforyou:2:4": {
+      "introStart": null,
+      "introEnd": null,
+      "outroStart": null
+    },
+    "nathanforyou:2:5": {
+      "introStart": null,
+      "introEnd": null,
+      "outroStart": null
+    },
+    "nathanforyou:2:6": {
+      "introStart": null,
+      "introEnd": null,
+      "outroStart": null
+    },
+    "nathanforyou:2:7": {
+      "introStart": null,
+      "introEnd": null,
+      "outroStart": null
+    },
+    "nathanforyou:2:8": {
+      "introStart": null,
+      "introEnd": null,
+      "outroStart": null
+    },
+    "nathanforyou:3:1": {
+      "introStart": null,
+      "introEnd": null,
+      "outroStart": null
+    },
+    "nathanforyou:3:2": {
+      "introStart": null,
+      "introEnd": null,
+      "outroStart": null
+    },
+    "nathanforyou:3:3": {
+      "introStart": null,
+      "introEnd": null,
+      "outroStart": null
+    },
+    "nathanforyou:3:4": {
+      "introStart": null,
+      "introEnd": null,
+      "outroStart": null
+    },
+    "nathanforyou:3:5": {
+      "introStart": null,
+      "introEnd": null,
+      "outroStart": null
+    },
+    "nathanforyou:3:6": {
+      "introStart": null,
+      "introEnd": null,
+      "outroStart": null
+    },
+    "nathanforyou:3:7": {
+      "introStart": null,
+      "introEnd": null,
+      "outroStart": null
+    },
+    "nathanforyou:3:8": {
+      "introStart": null,
+      "introEnd": null,
+      "outroStart": null
+    },
+    "nathanforyou:4:1": {
+      "introStart": null,
+      "introEnd": null,
+      "outroStart": null
+    },
+    "nathanforyou:4:2": {
+      "introStart": null,
+      "introEnd": null,
+      "outroStart": null
+    },
+    "nathanforyou:4:3": {
+      "introStart": null,
+      "introEnd": null,
+      "outroStart": null
+    },
+    "nathanforyou:4:4": {
+      "introStart": null,
+      "introEnd": null,
+      "outroStart": null
+    },
+    "nathanforyou:4:5": {
+      "introStart": null,
+      "introEnd": null,
+      "outroStart": null
+    },
+    "nathanforyou:4:6": {
+      "introStart": null,
+      "introEnd": null,
+      "outroStart": null
+    },
+    "nathanforyou:4:7": {
+      "introStart": null,
+      "introEnd": null,
+      "outroStart": null
     }
   }
 }

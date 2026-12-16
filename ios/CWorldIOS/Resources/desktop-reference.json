@@ -86,9 +86,15 @@
     "beeandpuppycat",
     "youcanseeeverything",
     "spree",
-    "clayface"
+    "clayface",
+    "nathanforyou"
   ],
   "newMedia": [
+    {
+      "id": "nathanforyou",
+      "season": 1,
+      "episode": 1
+    },
     {
       "id": "clayface"
     },

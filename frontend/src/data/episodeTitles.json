@@ -2459,5 +2459,46 @@
       "Birthday_and_Game",
       "Toast_and_Dogs_and_Wedding_and_Donut"
     ]
+  },
+  "nathanforyou": {
+    "1": [
+      "Yogurt_Shop_Pizzeria",
+      "Santa_Petting_Zoo",
+      "Clothing_Store_Restaurant",
+      "Gas_Station_Caricature_Artist",
+      "Haunted_House_The_Hunk",
+      "Funeral_Home_Burger_Joint_Skydiving",
+      "The_Claw_of_Shame",
+      "Private_Investigator_Taxi_Company"
+    ],
+    "2": [
+      "Mechanic_Realtor",
+      "Souvenir_Shop_E_L_A_I_F_F",
+      "Pet_Store_Maid_Service",
+      "Liquor_Store_Exterminator_Car_Wash",
+      "Dumb_Starbucks",
+      "Dating_Website_Party_Planner",
+      "Taxi_Service_Hot_Dog_Stand",
+      "Toy_Company_Movie_Theatre"
+    ],
+    "3": [
+      "Electronics_Store",
+      "Horseback_Riding_Man_Zone",
+      "The_Movement",
+      "Sporting_Goods_Store_Antique_Shop",
+      "Smokers_Allowed",
+      "Hotel_Travel_Agent",
+      "Nail_Salon_Fun",
+      "The_Hero"
+    ],
+    "4": [
+      "The_Richards_Tip",
+      "Chili_Shop_Massage_Parlor",
+      "Andy_vs_Uber",
+      "The_Anecdote",
+      "Shipping_Logistics_Company",
+      "Computer_Repair_Psychic",
+      "Finding_Frances"
+    ]
   }
 }

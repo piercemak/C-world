@@ -931,6 +931,18 @@ const metadata = {
     "description": "Rising Hollywood star Matt Hagen descends into a horrifying revenge-filled monster when scientific ambition strips him of his identity and humanity.",
     "background": "/images/clayface/covers/clayfaceCover.svg",
     "subtitles": "yes"
+  },
+  "nathanforyou": {
+    "type": "show",
+    "title": "Nathan For You",
+    "agerating": "13+",
+    "release_year": "2013",
+    "genre": "Documentary",
+    "season_total_number": "4 seasons",
+    "season_digit": 4,
+    "description": "Nathan Fielder uses his business degree and life experiences to, in unorthodox ways, help real small businesses turn a profit.",
+    "background": "/images/nathanforyou/covers/nathanforyouCover.svg",
+    "subtitles": "yes"
   }
 };
 export const buildLibraryShows = ({ videoDataByShow, generateSeasonVideos }) => Object.fromEntries(

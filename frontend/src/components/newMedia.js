@@ -1,6 +1,16 @@
 // Generated from src/data/mediaRegistry.json. Edit the registry, then run npm run media:generate.
 export const newMedia = [
   {
+    "kind": "episode",
+    "showSlug": "nathanforyou",
+    "season": 1,
+    "episode": 1,
+    "episodeTitle": "Yogurt Shop / Pizzeria",
+    "placeholder": "https://d20honz3pkzrs8.cloudfront.net/nathanforyou/placeholders/season1/S1E1_nathanforyou_placeholder.png",
+    "to": "/video-library/nathanforyou?season=1&episode=1",
+    "showTitle": "Nathan For You"
+  },
+  {
     "kind": "movie",
     "showSlug": "clayface",
     "placeholder": "/images/clayface/placeholders/clayface_placeholder.png?v=3b86fd0a6f3e",
