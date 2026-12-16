@@ -792,6 +792,15 @@
       "width": 1920,
       "height": 1080,
       "meta": "2013 • Documentary • 4 seasons"
+    },
+    "foolnight": {
+      "image": "foolnight-626f71856a47.jpg",
+      "thumbnail": "foolnight-626f71856a47-thumb.jpg",
+      "source": "/images/foolnight/covers/foolnightCover.svg",
+      "sourceSHA256": "626f71856a47ebd7bb3dcd9bc23a4f35ea59a16dc5b8a3050aa11ad318e30425",
+      "width": 1920,
+      "height": 1080,
+      "meta": "2026 • Animation • 1 season"
     }
   }
 }

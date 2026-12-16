@@ -2318,8 +2318,34 @@
       "height": 3072,
       "format": "jpg",
       "psnr": 46.717272270824054
+    },
+    {
+      "url": "https://cearaworld.com/images/cardimages/foolnightLogo.svg",
+      "titles": [
+        "Fool Night"
+      ],
+      "sourceBytes": 5781323,
+      "outputBytes": 494974,
+      "thumbnailBytes": 65871,
+      "width": 1024,
+      "height": 1024,
+      "format": "jpg",
+      "psnr": 39.33294062446301
+    },
+    {
+      "url": "https://cearaworld.com/images/foolnight/covers/foolnight_backdrop.svg",
+      "titles": [
+        "Fool Night"
+      ],
+      "sourceBytes": 4974803,
+      "outputBytes": 699970,
+      "thumbnailBytes": 20149,
+      "width": 1728,
+      "height": 3072,
+      "format": "jpg",
+      "psnr": 43.949395156882964
     }
   ],
-  "sourceBytes": 953851174,
-  "outputBytes": 121296231
+  "sourceBytes": 964607300,
+  "outputBytes": 122577195
 }

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "catalogRevision": "2026-12-16T14:28:47.073Z",
+  "catalogRevision": "2026-12-16T14:40:12.125Z",
   "assets": {
     "https://cearaworld.com/images/cardimages/stevenUniverseLogo1.svg": {
       "image": "964ab5dc6c99-23f200b96447.jpg",
@@ -1409,6 +1409,22 @@
       "height": 3072,
       "thumbnailMaxPixelSize": 320,
       "sourceSHA256": "8fef33c60fbeb3533c9305f7827141635bad0239250414e2f7e67be7203b23f0"
+    },
+    "https://cearaworld.com/images/cardimages/foolnightLogo.svg": {
+      "image": "cad50361d187-e2eac4a05327.jpg",
+      "thumbnail": "cad50361d187-e2eac4a05327-thumb.jpg",
+      "width": 1024,
+      "height": 1024,
+      "thumbnailMaxPixelSize": 320,
+      "sourceSHA256": "e2eac4a053279a679dc354a2c937d817ac94244511e09b58981d530317b9aea2"
+    },
+    "https://cearaworld.com/images/foolnight/covers/foolnight_backdrop.svg": {
+      "image": "5f6a1489e70a-7c0042d757c4.jpg",
+      "thumbnail": "5f6a1489e70a-7c0042d757c4-thumb.jpg",
+      "width": 1728,
+      "height": 3072,
+      "thumbnailMaxPixelSize": 320,
+      "sourceSHA256": "7c0042d757c4bbeaf928d27a4a750da049ff865e74de1d1afd6bf15743d45a83"
     }
   }
 }
