@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "catalogRevision": "2026-12-02T20:34:15.151Z",
+  "catalogRevision": "2026-12-16T14:28:47.073Z",
   "assets": {
     "https://cearaworld.com/images/cardimages/stevenUniverseLogo1.svg": {
       "image": "964ab5dc6c99-23f200b96447.jpg",
@@ -1393,6 +1393,22 @@
       "height": 3072,
       "thumbnailMaxPixelSize": 320,
       "sourceSHA256": "7f65b17969a4f02438c2be302c128575a9a930f0aa0e1e544ca0bc4c57aa1f3d"
+    },
+    "https://cearaworld.com/images/cardimages/nathanforyouLogo.svg": {
+      "image": "259951def72d-da81b59853dc.jpg",
+      "thumbnail": "259951def72d-da81b59853dc-thumb.jpg",
+      "width": 1024,
+      "height": 1024,
+      "thumbnailMaxPixelSize": 320,
+      "sourceSHA256": "da81b59853dc1091ea79f1ef2177a7297cc2d23a54fc159a71fa6ee198cd2037"
+    },
+    "https://cearaworld.com/images/nathanforyou/covers/nathanforyou_backdrop.svg": {
+      "image": "572beef56185-8fef33c60fbe.jpg",
+      "thumbnail": "572beef56185-8fef33c60fbe-thumb.jpg",
+      "width": 1728,
+      "height": 3072,
+      "thumbnailMaxPixelSize": 320,
+      "sourceSHA256": "8fef33c60fbeb3533c9305f7827141635bad0239250414e2f7e67be7203b23f0"
     }
   }
 }

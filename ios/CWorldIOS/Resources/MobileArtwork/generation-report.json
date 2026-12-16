@@ -2292,8 +2292,34 @@
       "height": 3072,
       "format": "jpg",
       "psnr": 48.711871097711864
+    },
+    {
+      "url": "https://cearaworld.com/images/cardimages/nathanforyouLogo.svg",
+      "titles": [
+        "Nathan For You"
+      ],
+      "sourceBytes": 3085982,
+      "outputBytes": 289539,
+      "thumbnailBytes": 40115,
+      "width": 1024,
+      "height": 1024,
+      "format": "jpg",
+      "psnr": 43.38163040382543
+    },
+    {
+      "url": "https://cearaworld.com/images/nathanforyou/covers/nathanforyou_backdrop.svg",
+      "titles": [
+        "Nathan For You"
+      ],
+      "sourceBytes": 5659296,
+      "outputBytes": 1255375,
+      "thumbnailBytes": 20170,
+      "width": 1728,
+      "height": 3072,
+      "format": "jpg",
+      "psnr": 46.717272270824054
     }
   ],
-  "sourceBytes": 945105896,
-  "outputBytes": 119691032
+  "sourceBytes": 953851174,
+  "outputBytes": 121296231
 }
