@@ -39,7 +39,7 @@ function onKeyEvent(key as String, press as Boolean) as Boolean
     i = m.top.itemFocused
     if count = 0 then return false
     col = i mod 3
-    if key = "OK"
+    if key = "OK" or key = "select" or key = "enter"
         m.top.itemSelected = i
         return true
     else if key = "right"

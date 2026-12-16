@@ -16,6 +16,14 @@ sub main()
     info.introStart = -1
     check(playerSkipState(info,0,1440,true,false).kind = "", "invalid negative intro ignored")
     check(playerSkipState(info,0,0,true,false).kind = "", "unknown duration safe")
+    movie = transportActions({hasNext:false,hasPrevious:false})
+    check(movie.count() = 8 and movie[2]="toggle", "film has no dead buttons")
+    series = transportActions({hasNext:true,hasPrevious:true,qualities:{original:"4K","1080":"1080p"}})
+    check(series.count() = 11 and series[1] = "quality" and series[4] = "toggle", "series quality and transport order")
+    check(scrubTarget(5,-15,60)=0, "preview clamps at start")
+    check(scrubTarget(59,15,60)<60, "preview stays within duration")
+    check(scrubTarget(40,15,0)=0, "duration unknown")
+    check(scrubTarget(scrubTarget(35,15,100),15,100)=65, "preview accumulates")
     print "All playback-rule checks passed."
 end sub
 sub check(ok as Boolean, message as String)

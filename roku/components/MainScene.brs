@@ -48,6 +48,15 @@ sub init()
     m.seasonList.observeField("itemSelected", "onSeasonChoice")
     m.browseButton = m.top.findNode("browseButton")
     m.browseButton.observeField("buttonSelected", "onBrowseSelected")
+    m.pages = m.top.findNode("pages")
+    m.pageKeys = []
+    for i = 0 to 6
+        pageKey = m.pages.createChild("GlassButton")
+        pageKey.width = 98
+        pageKey.height = 34
+        pageKey.observeField("buttonSelected", "onPageChosen")
+        m.pageKeys.push(pageKey)
+    end for
     m.pageStart = 0
     m.posterMode = false
     m.browseDialog = invalid
@@ -60,6 +69,13 @@ sub init()
     m.top.findNode("detailContinue").observeField("buttonSelected", "onDetailContinue")
     m.allTitlesButton = m.top.findNode("allTitlesButton")
     m.continueButton = m.top.findNode("continueButton")
+    m.moviesButton = m.top.findNode("moviesButton")
+    m.showsButton = m.top.findNode("showsButton")
+    m.searchButton = m.top.findNode("searchButton")
+    m.moviesButton.observeField("buttonSelected", "showMovies")
+    m.showsButton.observeField("buttonSelected", "showShows")
+    m.searchButton.observeField("buttonSelected", "openSearch")
+    m.header = [m.allTitlesButton, m.moviesButton, m.showsButton, m.searchButton, m.browseButton]
     m.video = m.top.findNode("video")
     m.playerOverlay = m.top.findNode("playerOverlay")
     m.playerOverlay.video = m.video
@@ -77,6 +93,10 @@ sub init()
     m.episodeItems = []
     m.profiles = []
     m.progressByKey = {}
+    m.pauseOnStart = false
+    m.reloading = false
+    m.quality = "auto"
+    m.qualities = {}
     m.selectedItem = invalid
     m.profileId = ""
     m.apiBase = ""
@@ -115,6 +135,7 @@ sub init()
     m.moviePlayButton.observeField("buttonSelected", "onMoviePlaySelected")
     m.allTitlesButton.observeField("buttonSelected", "onAllTitlesSelected")
     m.continueButton.observeField("buttonSelected", "onContinueSelected")
+    m.continueButton.observeField("focusedChild", "onRecentFocus")
     m.usernameInput.observeField("buttonSelected", "onUsernameSelected")
     m.passwordInput.observeField("buttonSelected", "onPasswordSelected")
     m.loginButton.observeField("buttonSelected", "onLoginSelected")
@@ -398,11 +419,14 @@ sub onLoginError()
     end if
 end sub
 
-sub requestProfiles()
+sub requestProfiles(allowReturn = false as Boolean)
+    m.allowProfileReturn = allowReturn
     m.devicePollTimer.control = "stop"
     m.devicePollBusy = false
     m.deviceLoginView.visible = false
     m.view = "profiles"
+    m.top.setFocus(true)
+    m.profileList.content = CreateObject("roSGNode", "ContentNode")
     m.loginView.visible = false
     m.profileView.visible = true
     m.catalogGrid.visible = false
@@ -418,6 +442,7 @@ sub requestProfiles()
 end sub
 
 sub onProfilesLoaded()
+    if m.view <> "profiles" then return
     if m.profileTask.resultJson = "" then return
     payload = ParseJson(m.profileTask.resultJson)
     if payload = invalid
@@ -431,16 +456,47 @@ sub onProfilesLoaded()
 
     m.profiles = payload
     content = CreateObject("roSGNode", "ContentNode")
-    for each profile in m.profiles
-        row = content.CreateChild("ContentNode")
+    selected = 0
+    for i = 0 to payload.Count() - 1
+        profile = payload[i]
+        row = content.createChild("ContentNode")
         row.title = profile.name
+        row.HDPosterUrl = profilePhoto(profile)
+        if profile.id.toStr() = m.profileId then selected = i
     end for
+    columns = payload.Count()
+    if columns > 4 then columns = 4
+    m.profileList.numColumns = columns
+    m.profileList.translation = [640 - columns * 135, 228]
     m.profileList.content = content
-    m.profileStatus.text = "Select a profile"
+    m.profileList.jumpToItem = selected
+    m.profileStatus.text = "Press OK to enter your library"
+    if payload.Count() > 4 then m.profileStatus.text = "Up and Down for more profiles   ·   OK to select"
     m.profileList.setFocus(true)
+    m.top.findNode("profilesIn").control = "start"
+end sub
+
+function profilePhoto(profile as Object) as String
+    url = profile.avatar_url
+    if url = invalid then return ""
+    if Left(url,1) = "/" then return m.apiBase + url
+    return url
+end function
+
+sub setLoading(active as Boolean)
+    m.top.findNode("loadingView").visible = active
+    pulse = m.top.findNode("loadingPulse")
+    if active
+        m.top.setFocus(true)
+        m.top.findNode("loadingText").text = "Opening your library…"
+        pulse.control = "start"
+    else
+        pulse.control = "stop"
+    end if
 end sub
 
 sub onProfilesError()
+    if m.view <> "profiles" then return
     if m.profileTask.errorMessage <> ""
         showLogin("Your CWorld session expired. Please sign in again.")
         m.loginStatus.text = m.profileTask.errorMessage
@@ -459,18 +515,19 @@ sub onProfileSelected()
 
     m.profileId = m.profiles[index].id.ToStr()
     m.top.findNode("profileName").text = m.profiles[index].name
-    if m.profiles[index].avatar_url <> invalid then m.top.findNode("profileAvatar").uri = m.profiles[index].avatar_url
+    m.top.findNode("profileAvatar").uri = profilePhoto(m.profiles[index])
     loadCatalogAndProgress()
 end sub
 
 sub loadCatalogAndProgress()
     m.catalogErrorView.visible = false
     m.view = "loading"
+    setLoading(true)
     m.profileView.visible = false
     m.catalogGrid.visible = false
     m.libraryInfo.visible = false
     m.status.visible = true
-    m.status.text = "Loading your CWorld library..."
+    m.status.text = "Loading library…"
     m.catalogLoaded = false
     m.progressLoaded = false
     m.progressByKey = {}
@@ -493,7 +550,39 @@ sub loadCatalogAndProgress()
     m.progressTask.control = "RUN"
 end sub
 
+
+' Match MacDesktopCatalog.ordered before slicing pages or filtering titles.
+function desktopOrder(items as Object, reference as Dynamic) as Object
+    if type(reference) <> "roArray" then return items
+    punctuation = CreateObject("roRegex", "[^a-z0-9]", "i")
+    buckets = {}
+    keys = []
+    for each id in reference
+        key = LCase(punctuation.replaceAll(id, ""))
+        if not buckets.doesExist(key)
+            keys.push(key)
+            buckets[key] = []
+        end if
+    end for
+    extra = []
+    for each item in items
+        key = LCase(punctuation.replaceAll(item.id, ""))
+        if buckets.doesExist(key)
+            buckets[key].push(item)
+        else
+            extra.push(item)
+        end if
+    end for
+    ordered = []
+    for each key in keys
+        ordered.append(buckets[key])
+    end for
+    ordered.append(extra)
+    return ordered
+end function
+
 sub onCatalogLoaded()
+    if m.view <> "loading" then return
     raw = m.catalogTask.resultJson
     ' alwaysNotify also fires when the request resets its output field.
     if raw = "" then return
@@ -513,6 +602,8 @@ sub onCatalogLoaded()
         showCatalogFailure("The server returned an unexpected catalog format. Please try again.")
         return
     end if
+    reference = ParseJson(ReadAsciiFile("pkg:/images/library-order.json"))
+    m.catalogItems = desktopOrder(m.catalogItems, reference)
     print "[Roku catalog] Loaded titles="; m.catalogItems.Count()
     m.catalogLoaded = true
     maybeShowCatalog()
@@ -520,6 +611,7 @@ end sub
 
 sub showCatalogFailure(message as String)
     m.catalogLoaded = false
+    setLoading(false)
     m.view = "catalogError"
     m.status.text = "Library unavailable"
     m.catalogErrorView.visible = true
@@ -528,6 +620,7 @@ sub showCatalogFailure(message as String)
 end sub
 
 sub onCatalogError()
+    if m.view <> "loading" then return
     if m.catalogTask.errorMessage = "" then return
     print "[Roku catalog] "; m.catalogTask.errorMessage
     showCatalogFailure(m.catalogTask.errorMessage)
@@ -582,6 +675,7 @@ sub maybeShowCatalog()
         return
     end if
 
+    setLoading(false)
     m.view = "catalog"
     m.status.visible = true
     m.loginView.visible = false
@@ -590,20 +684,20 @@ sub maybeShowCatalog()
     m.libraryInfo.visible = true
     buildContinueSelections()
     showAllTitles()
-    m.allTitlesButton.setFocus(true)
+    focusLibrary()
 end sub
 
 sub onAllTitlesSelected()
     if m.view = "catalog"
         showAllTitles()
-        m.catalogGrid.setFocus(true)
+        focusLibrary()
     end if
 end sub
 
 sub onContinueSelected()
     if m.view = "catalog"
         showContinueWatching()
-        m.catalogGrid.setFocus(true)
+        focusLibrary()
     end if
 end sub
 
@@ -619,7 +713,7 @@ sub showContinueWatching()
     m.gridMode = "continue"
     if m.continueSelections.Count() = 0
         m.activeItems = []
-        m.status.text = "No saved progress for this profile"
+        m.status.text = "Nothing to resume"
         if not m.progressLoaded then m.status.text = "Loading Continue Watching..."
         setCatalogGridContent([], invalid)
         return
@@ -633,29 +727,40 @@ sub showContinueWatching()
     setCatalogGridContent(m.activeItems, m.continueSelections)
 end sub
 
+function cardUrl(item as Object) as String
+    if item.artwork = invalid then return ""
+    url = item.artwork.poster
+    if url = invalid then url = ""
+    if m.posterMode and url <> "" and instr(1,url,".svg") = 0 then return url
+    if m.artworkMap[item.id] <> invalid then return m.artworkMap[item.id]
+    return url
+end function
+
 sub setCatalogGridContent(items as Object, selections as Object)
     content = CreateObject("roSGNode", "ContentNode")
     for index = 0 to items.Count() - 1
         item = items[index]
         tile = content.CreateChild("ContentNode")
         tile.id = item.id
-        tile.addFields({posterMode: m.posterMode})
+        tile.addFields({posterMode: m.posterMode, isRecent: selections <> invalid})
         if selections <> invalid
-            tile.title = selections[index].label
+            recent = selections[index]
+            tile.title = recent.label
+            tile.HDPosterUrl = placeholderUrl(item, recent.season, recent.episode)
+            tile.addFields({progressFraction: progressFraction(item.id, recent.season, recent.episode), fallbackUrl: detailCover(item)})
+            tile.description = "Movie"
+            if recent.season > 0 then tile.description = "S" + paddedNumber(recent.season) + "E" + paddedNumber(recent.episode)
         else
             tile.title = item.title
-        end if
-        if item.artwork <> invalid
-            tile.HDPosterUrl = item.artwork.poster
-            if m.artworkMap[item.id] <> invalid then tile.HDPosterUrl = m.artworkMap[item.id]
-            if m.posterMode and instr(1, item.artwork.poster, ".svg") = 0 then tile.HDPosterUrl = item.artwork.poster
+            tile.HDPosterUrl = cardUrl(item)
         end if
     end for
     m.gridContent = content
     m.pageStart = 0
+    m.top.findNode("librarySlide").keyValue = [[408,170],[310,170]]
     renderLibraryPage()
     m.catalogGrid.jumpToItem = 0
-    onCatalogFocusChanged()
+    if items.count() = 0 then onCatalogFocusChanged()
     m.libraryEntrance.control = "stop"
     m.libraryEntrance.control = "start"
 end sub
@@ -667,7 +772,12 @@ sub onCatalogFocusChanged()
         m.top.findNode("focusedTitle").text = "Nothing here yet"
         m.top.findNode("focusedMeta").text = ""
         m.top.findNode("focusedDescription").text = ""
-        m.top.findNode("libraryPosition").text = "No matching titles"
+        emptyMessage = "No matching titles"
+        if m.gridMode = "continue"
+            emptyMessage = "No titles to continue yet"
+            if not m.progressLoaded then emptyMessage = "Loading watch progress…"
+        end if
+        m.top.findNode("libraryPosition").text = emptyMessage
         for i = 0 to 5
             m.top.findNode("sideTitle" + i.ToStr()).text = ""
         end for
@@ -677,7 +787,6 @@ sub onCatalogFocusChanged()
     m.top.findNode("focusedTitle").text = item.title
     m.top.findNode("focusedMeta").text = buildMetaText(item)
     m.top.findNode("focusedDescription").text = item.description
-    updatePageLabels()
     for i = 0 to 5
         label = m.top.findNode("sideTitle" + i.ToStr())
         itemIndex = m.pageStart + i
@@ -693,11 +802,20 @@ end sub
 
 sub buildContinueSelections()
     candidates = []
+    byTitle = {}
+    for each key in m.progressByKey
+        entry = m.progressByKey[key]
+        if entry.show_id <> invalid
+            if byTitle[entry.show_id] = invalid then byTitle[entry.show_id] = []
+            byTitle[entry.show_id].push(entry)
+        end if
+    end for
     for each item in m.catalogItems
         best = invalid
-        for each key in m.progressByKey
-            progress = m.progressByKey[key]
-            if progress.show_id = item.id and hasResumableProgress(progress)
+        records = byTitle[item.id]
+        if records = invalid then records = []
+        for each progress in records
+            if hasResumableProgress(progress)
                 stamp = ""
                 if progress.updated_at <> invalid then stamp = progress.updated_at
                 seasonNumber = 0
@@ -738,13 +856,26 @@ sub buildContinueSelections()
         candidates.Delete(newest)
     end while
     for i = 0 to 2
-        thumb = m.top.findNode("recentThumb" + i.ToStr())
-        thumb.visible = i < m.continueSelections.Count()
-        if i < m.continueSelections.Count()
+        layer = m.top.findNode("recentLayer" + i.toStr())
+        layer.visible = i < m.continueSelections.count()
+        if layer.visible
             selection = m.continueSelections[i]
-            thumb.uri = placeholderUrl(selection.item, selection.season, selection.episode)
+            m.top.findNode("recentFallback" + i.toStr()).uri = detailCover(selection.item)
+            m.top.findNode("recentThumb" + i.toStr()).uri = placeholderUrl(selection.item, selection.season, selection.episode)
         end if
     end for
+end sub
+
+sub onRecentFocus()
+    motion = m.top.findNode("recentMotion")
+    motion.control = "stop"
+    targets = [[0,0],[-22,4],[22,4]]
+    if m.continueButton.hasFocus() then targets = [[0,-3],[-29,4],[29,4]]
+    for i = 0 to 2
+        layer = m.top.findNode("recentLayer" + i.toStr())
+        m.top.findNode("recentMove" + i.toStr()).keyValue = [layer.translation, targets[i]]
+    end for
+    motion.control = "start"
 end sub
 
 function hasResumableProgress(progress as Object) as Boolean
@@ -823,6 +954,7 @@ end sub
 
 sub showSelectedDetail()
     m.view = "detail"
+    m.quality = "auto"
     m.catalogGrid.visible = false
     m.libraryInfo.visible = false
     m.status.visible = false
@@ -842,6 +974,12 @@ sub showSelectedDetail()
     m.top.findNode("statRuntime").text = m.selectedItem.metadata.duration
     m.top.findNode("statResume").text = "Start"
 
+    m.top.findNode("detailContinue").visible = false
+    if m.selectedItem.type <> "movie"
+        for each entry in m.continueSelections
+            if entry.item.id = m.selectedItem.id then m.top.findNode("detailContinue").visible = true
+        end for
+    end if
     m.seasonButton.visible = m.selectedItem.type <> "movie"
     if m.selectedItem.type = "movie"
         m.detailPoster.uri = placeholderUrl(m.selectedItem, 0, 0)
@@ -854,10 +992,14 @@ sub showSelectedDetail()
         m.moviePlayButton.setFocus(true)
     else
         m.moviePlayButton.visible = true
-        m.moviePlayButton.text = "▶ Play"
+        m.moviePlayButton.text = "Play"
         m.episodeList.visible = true
         populateEpisodes(m.selectedItem)
-        m.episodeList.setFocus(true)
+        if m.episodeItems.Count() > 0
+            m.episodeList.setFocus(true)
+        else
+            m.seasonButton.setFocus(true)
+        end if
     end if
 end sub
 
@@ -937,7 +1079,7 @@ sub populateEpisodes(item as Object)
         return
     end if
     season = item.seasons[m.seasonIndex]
-    m.seasonButton.text = "Season " + season.number.ToStr() + "  ▾"
+    m.seasonButton.text = "Season " + season.number.ToStr()
     for each episode in season.episodes
         m.episodeItems.Push(episode)
         row = content.CreateChild("ContentNode")
@@ -1028,6 +1170,7 @@ sub onSeasonSelected()
     m.seasonList.content = content
     m.seasonList.jumpToItem = m.seasonIndex
     m.seasonView.visible = true
+    m.top.findNode("seasonEntrance").control = "start"
     m.seasonList.setFocus(true)
 end sub
 
@@ -1102,21 +1245,32 @@ sub requestSelectedPlayback(season as Integer, episode as Integer)
     m.playbackTask.control = "RUN"
 end sub
 
+function sessionUrl(payload as Object, quality as String) as String
+    if payload.playbackType <> "hls" or quality = "auto" or payload.qualities = invalid then return payload.url
+    if payload.qualities[quality] = invalid then return payload.url
+    separator = "?"
+    if instr(1,payload.url,"?") > 0 then separator = "&"
+    return payload.url + separator + "quality=" + quality
+end function
+
 sub onPlaybackReady()
     if m.playbackTask.resultJson = "" or not m.playbackBusy then return
     m.playbackBusy = false
     payload = ParseJson(m.playbackTask.resultJson)
     if payload = invalid
-        onPlaybackError()
+        m.playbackTask.errorMessage = "Invalid playback response."
         return
     end if
     if payload.url = invalid or payload.url = ""
-        onPlaybackError()
+        m.playbackTask.errorMessage = "No playback URL returned."
         return
     end if
 
     mediaContent = CreateObject("roSGNode", "ContentNode")
-    mediaContent.url = payload.url
+    m.qualities = {}
+    if payload.qualities <> invalid then m.qualities = payload.qualities
+    if m.qualities[m.quality] = invalid then m.quality = "auto"
+    mediaContent.url = sessionUrl(payload, m.quality)
     mediaContent.streamFormat = "mp4"
     if payload.playbackType = "hls"
         mediaContent.streamFormat = "hls"
@@ -1140,11 +1294,12 @@ sub onPlaybackReady()
     m.detailView.visible = false
     m.video.visible = true
     m.view = "video"
+    m.playerOverlay.setFocus(true)
     m.playerOverlay.playbackInfo = playerInfo()
     m.playerOverlay.active = true
-    m.playerOverlay.setFocus(true)
     m.video.control = "play"
-    requestHistoryUpdate()
+    if not m.reloading then requestHistoryUpdate()
+    m.reloading = false
 end sub
 
 sub onPlaybackError()
@@ -1229,8 +1384,11 @@ sub requestHistoryUpdate()
 end sub
 
 sub returnToDetail()
+    m.pauseOnStart = false
+    m.reloading = false
     saveCurrentProgress()
     m.playerOverlay.active = false
+    m.detailStatus.text = ""
     if m.playbackBusy
         m.playbackTask.control = "STOP"
         m.playbackBusy = false
@@ -1250,6 +1408,10 @@ sub onVideoStateChanged()
     if m.view <> "video" then return
     if m.video.state = "playing"
         m.playbackTransition = false
+        if m.pauseOnStart
+            m.pauseOnStart = false
+            m.video.control = "pause"
+        end if
     else if m.video.state = "finished"
         saveCurrentProgress()
         m.playerOverlay.callFunc("playbackEnded")
@@ -1269,6 +1431,16 @@ function onKeyEvent(key as String, press as Boolean) as Boolean
     end if
 
     if m.top.dialog <> invalid then return false
+    if m.view = "loading"
+        if key = "back"
+            m.catalogTask.control = "STOP"
+            m.progressTask.control = "STOP"
+            m.progressSyncBusy = false
+            setLoading(false)
+            requestProfiles()
+        end if
+        return true
+    end if
     if m.seasonView.visible
         if key = "back"
             m.seasonView.visible = false
@@ -1278,16 +1450,20 @@ function onKeyEvent(key as String, press as Boolean) as Boolean
         return false
     end if
     if m.view = "detail"
+        if key = "play"
+            onMoviePlaySelected()
+            return true
+        end if
         if key = "up" and m.episodeList.hasFocus()
             m.seasonButton.setFocus(true)
             return true
-        else if key = "down" and m.seasonButton.hasFocus()
+        else if key = "down" and m.seasonButton.hasFocus() and m.episodeItems.Count() > 0
             m.episodeList.setFocus(true)
             return true
         else if key = "up" and m.seasonButton.hasFocus()
             m.moviePlayButton.setFocus(true)
             return true
-        else if key = "right" and m.moviePlayButton.hasFocus()
+        else if key = "right" and m.moviePlayButton.hasFocus() and m.top.findNode("detailContinue").visible
             m.top.findNode("detailContinue").setFocus(true)
             return true
         else if key = "left" and m.top.findNode("detailContinue").hasFocus()
@@ -1299,6 +1475,11 @@ function onKeyEvent(key as String, press as Boolean) as Boolean
         end if
     end if
 
+    if m.view = "catalogError" and key = "back"
+        m.catalogErrorView.visible = false
+        requestProfiles()
+        return true
+    end if
     if m.view = "catalogError" and key = "OK"
         loadCatalogAndProgress()
         return true
@@ -1325,7 +1506,10 @@ function onKeyEvent(key as String, press as Boolean) as Boolean
         end if
     else if m.view = "login"
         if key = "up"
-            if m.passwordInput.hasFocus()
+            if m.loginButton.hasFocus()
+                m.passwordInput.setFocus(true)
+                return true
+            else if m.passwordInput.hasFocus()
                 m.usernameInput.setFocus(true)
                 return true
             end if
@@ -1350,44 +1534,14 @@ function onKeyEvent(key as String, press as Boolean) as Boolean
             end if
         end if
     else if m.view = "catalog"
-        if m.catalogGrid.hasFocus()
-            localIndex = m.catalogGrid.itemFocused
-            if key = "right" and (localIndex = 2 or localIndex = 5)
-                changeLibraryPage(1)
-                return true
-            else if key = "left" and (localIndex = 0 or localIndex = 3)
-                changeLibraryPage(-1)
-                return true
-
-            end if
-        end if
-        if key = "up" and m.catalogGrid.hasFocus()
-            m.allTitlesButton.setFocus(true)
-            return true
-        else if key = "down" and (m.allTitlesButton.hasFocus() or m.continueButton.hasFocus() or m.browseButton.hasFocus())
-            m.catalogGrid.setFocus(true)
-            return true
-        else if key = "right" and m.continueButton.hasFocus()
-            m.browseButton.setFocus(true)
-            return true
-        else if key = "left" and m.browseButton.hasFocus()
-            m.continueButton.setFocus(true)
-            return true
-        else if key = "left" and m.continueButton.hasFocus()
-            m.allTitlesButton.setFocus(true)
-            return true
-        else if key = "right" and m.allTitlesButton.hasFocus()
-            m.continueButton.setFocus(true)
-            return true
-        else if key = "OK"
-            if m.allTitlesButton.hasFocus()
-                onAllTitlesSelected()
-                return true
-            else if m.continueButton.hasFocus()
-                onContinueSelected()
-                return true
-            end if
-        end if
+        return libraryKey(key)
+    else if m.view = "profiles" and key = "back" and m.catalogLoaded and m.allowProfileReturn
+        m.profileView.visible = false
+        m.view = "catalog"
+        m.catalogGrid.visible = true
+        m.status.visible = true
+        focusLibrary()
+        return true
     end if
 
     if key = "back"
@@ -1403,7 +1557,7 @@ function onKeyEvent(key as String, press as Boolean) as Boolean
             end if
             m.detailView.visible = false
             m.catalogGrid.visible = true
-    m.libraryInfo.visible = true
+            m.libraryInfo.visible = true
             m.status.visible = true
             m.view = "catalog"
             m.catalogGrid.setFocus(true)
@@ -1414,9 +1568,96 @@ function onKeyEvent(key as String, press as Boolean) as Boolean
     return false
 end function
 
+sub focusLibrary()
+    if m.activeItems.Count() > 0
+        m.catalogGrid.setFocus(true)
+    else
+        m.allTitlesButton.setFocus(true)
+    end if
+end sub
+
+function libraryKey(key as String) as Boolean
+    if key = "options"
+        onBrowseSelected()
+        return true
+    end if
+    if key = "back"
+        if m.gridMode <> "all"
+            onAllTitlesSelected()
+        else
+            requestProfiles()
+        end if
+        return true
+    end if
+    if m.pages.isInFocusChain()
+        for i = 0 to m.pageNumbers.count()-1
+            if m.pageKeys[i].hasFocus()
+                if key = "left" and i > 0
+                    m.pageKeys[i-1].setFocus(true)
+                else if key = "right" and i+1 < m.pageNumbers.count()
+                    m.pageKeys[i+1].setFocus(true)
+                else if key = "up"
+                    m.header[Int((i+0.5)*5/m.pageNumbers.count())].setFocus(true)
+                else if key = "down"
+                    focusLibrary()
+                end if
+                return true
+            end if
+        end for
+    end if
+    if m.continueButton.hasFocus()
+        if key = "up" then m.allTitlesButton.setFocus(true)
+        if key = "right" then focusLibrary()
+        return true
+    end if
+    if m.catalogGrid.hasFocus()
+        if key = "up"
+            column = m.catalogGrid.itemFocused mod 3
+            if m.pages.visible
+                m.pageKeys[m.currentSlot].setFocus(true)
+            else
+                m.header[column * 2].setFocus(true)
+            end if
+        else if key = "play" and m.activeItems.Count() > 0
+            m.catalogGrid.itemSelected = m.catalogGrid.itemFocused
+            if m.gridMode <> "continue" and m.view = "detail" then onDetailContinue()
+        else if key = "fwd"
+            changeLibraryPage(1)
+        else if key = "rev"
+            changeLibraryPage(-1)
+        else
+            return false
+        end if
+        return true
+    end if
+    for i = 0 to m.header.Count() - 1
+        if m.header[i].hasFocus()
+            if key = "left"
+                if i = 0
+                    m.continueButton.setFocus(true)
+                else
+                    m.header[i-1].setFocus(true)
+                end if
+            else if key = "right" and i < m.header.Count()-1
+                m.header[i+1].setFocus(true)
+            else if key = "down" and m.pages.visible
+                m.pageKeys[Int((i+0.5)*m.pageNumbers.count()/5)].setFocus(true)
+            else if key = "down" and m.activeItems.Count() > 0
+                column = Int((i+1)/2)
+                if column >= m.catalogGrid.content.getChildCount() then column = m.catalogGrid.content.getChildCount()-1
+                m.catalogGrid.jumpToItem = column
+                m.catalogGrid.setFocus(true)
+            end if
+            return true
+        end if
+    end for
+    return false
+end function
+
 sub onLibraryVisibilityChanged()
-    m.browseButton.visible = m.catalogGrid.visible
-    m.allTitlesButton.visible = m.catalogGrid.visible
+    for each headerButton in m.header
+        headerButton.visible = m.catalogGrid.visible
+    end for
     m.continueButton.visible = m.catalogGrid.visible
     m.libraryInfo.visible = m.catalogGrid.visible
     m.top.findNode("libraryHeading").visible = m.catalogGrid.visible
@@ -1439,7 +1680,7 @@ end sub
 sub onBrowseSelected()
     m.browseDialog = CreateObject("roSGNode", "Dialog")
     m.browseDialog.title = "Browse your library"
-    m.browseDialog.buttons = ["Movies", "Shows", "New on SeedSpace", "Switch artwork view", "Search titles", "Switch profile"]
+    m.browseDialog.buttons = ["New on SeedSpace", "Switch artwork view", "Switch profile"]
     m.browseDialog.observeField("buttonSelected", "onBrowseChoice")
     m.top.dialog = m.browseDialog
 end sub
@@ -1449,29 +1690,51 @@ sub onBrowseChoice()
     choice = m.browseDialog.buttonSelected
     m.top.dialog = invalid
     m.browseDialog = invalid
-    if choice = 5
-        requestProfiles()
+    if choice = 2
+        requestProfiles(true)
         return
-    else if choice = 4
-        m.searchDialog = CreateObject("roSGNode", "KeyboardDialog")
-        m.searchDialog.title = "Search library titles"
-        m.searchDialog.buttons = ["Search", "Cancel"]
-        m.searchDialog.observeField("buttonSelected", "onSearchChoice")
-        m.top.dialog = m.searchDialog
-        return
-    else if choice = 3
+    else if choice = 1
         m.posterMode = not m.posterMode
         if m.gridMode = "continue"
-            setCatalogGridContent(m.activeItems, m.continueSelections)
-        else
-            setCatalogGridContent(m.activeItems, invalid)
+            onAllTitlesSelected()
+            return
         end if
-        m.catalogGrid.setFocus(true)
+        if m.gridContent <> invalid
+            for i = 0 to m.gridContent.getChildCount()-1
+                tile = m.gridContent.getChild(i)
+                tile.posterMode = m.posterMode
+                tile.HDPosterUrl = cardUrl(m.activeItems[i])
+            end for
+            renderLibraryPage()
+            m.libraryEntrance.control = "stop"
+            m.libraryEntrance.control = "start"
+        end if
+        focusLibrary()
         return
     end if
+    filterLibrary("new")
+end sub
+
+sub openSearch()
+    m.searchDialog = CreateObject("roSGNode", "KeyboardDialog")
+    m.searchDialog.title = "Search library titles"
+    m.searchDialog.buttons = ["Search", "Cancel"]
+    m.searchDialog.observeField("buttonSelected", "onSearchChoice")
+    m.top.dialog = m.searchDialog
+end sub
+
+sub showMovies()
+    filterLibrary("movie")
+end sub
+
+sub showShows()
+    filterLibrary("show")
+end sub
+
+sub filterLibrary(wantedType as String)
     m.gridMode = "filtered"
     m.activeItems = []
-    if choice = 2
+    if wantedType = "new"
         recent = ParseJson(ReadAsciiFile("pkg:/images/new-media.json"))
         if recent <> invalid
             for each entry in recent
@@ -1482,15 +1745,13 @@ sub onBrowseChoice()
         end if
         m.status.text = "New on SeedSpace"
     else
-        wantedType = "movie"
-        if choice = 1 then wantedType = "show"
         for each item in m.catalogItems
             if item.type = wantedType then m.activeItems.Push(item)
         end for
         m.status.text = m.activeItems.Count().ToStr() + " " + wantedType + " titles"
     end if
     setCatalogGridContent(m.activeItems, invalid)
-    m.catalogGrid.setFocus(true)
+    focusLibrary()
 end sub
 
 sub onSearchChoice()
@@ -1507,9 +1768,9 @@ sub onSearchChoice()
         end for
         m.status.text = m.activeItems.Count().ToStr() + " search results"
         setCatalogGridContent(m.activeItems, invalid)
-        m.catalogGrid.setFocus(true)
+        focusLibrary()
     else
-        m.browseButton.setFocus(true)
+        m.searchButton.setFocus(true)
     end if
 end sub
 
@@ -1530,23 +1791,63 @@ sub renderLibraryPage()
     updatePageLabels()
 end sub
 
+function pageWindow(page as Integer, total as Integer) as Object
+    slots = []
+    if total <= 7
+        for i = 1 to total
+            slots.push(i)
+        end for
+        return slots
+    end if
+    first = page - 2
+    if first < 2 then first = 2
+    if first > total - 5 then first = total - 5
+    return [1, first, first+1, first+2, first+3, first+4, total]
+end function
+
 sub updatePageLabels()
     page = Int(m.pageStart / 6) + 1
-    pages = Int((m.activeItems.Count() + 5) / 6)
-    text = ""
-    for i = 1 to pages
-        if i = page
-            text = text + "[ Page " + i.ToStr() + " ]   "
-        else if pages <= 10 or Abs(i - page) <= 2
-            text = text + "Page " + i.ToStr() + "   "
+    total = Int((m.activeItems.Count() + 5) / 6)
+    m.pages.visible = total > 1
+    m.top.findNode("libraryPosition").visible = total = 0
+    m.pageNumbers = pageWindow(page, total)
+    if total < 2 then return
+    offset = 413 - m.pageNumbers.count()*57
+    for i = 0 to 6
+        button = m.pageKeys[i]
+        button.visible = i < m.pageNumbers.count()
+        if button.visible
+            button.translation = [offset + 114*i, 0]
+            button.text = "Page " + m.pageNumbers[i].toStr()
+            if page = m.pageNumbers[i] then m.currentSlot = i
         end if
     end for
-    m.top.findNode("libraryPosition").text = text
+    motion = m.top.findNode("pageMotion")
+    motion.control = "stop"
+    line = m.top.findNode("pageLine")
+    m.top.findNode("pageOffset").keyValue = [line.translation, [offset + 114*m.currentSlot + 18,39]]
+    motion.control = "start"
+end sub
+
+sub onPageChosen()
+    for i = 0 to m.pageNumbers.count()-1
+        if m.pageKeys[i].hasFocus()
+            delta = m.pageNumbers[i] - (Int(m.pageStart / 6) + 1)
+            if delta <> 0 then changeLibraryPage(delta)
+            m.catalogGrid.jumpToItem = 0
+            focusLibrary()
+            return
+        end if
+    end for
 end sub
 
 sub changeLibraryPage(delta as Integer)
     nextStart = m.pageStart + delta * 6
-    if nextStart < 0 or nextStart >= m.activeItems.Count() then return
+    if nextStart < 0
+        m.continueButton.setFocus(true)
+        return
+    end if
+    if nextStart >= m.activeItems.Count() then return
     row = Int(m.catalogGrid.itemFocused / 3)
     target = row * 3
     if delta < 0 then target = target + 2
@@ -1555,10 +1856,9 @@ sub changeLibraryPage(delta as Integer)
     count = m.catalogGrid.content.getChildCount()
     if target >= count then target = count - 1
     m.catalogGrid.jumpToItem = target
-    startX = 1420
-    if delta < 0 then startX = -800
+    startX = 408
+    if delta < 0 then startX = 212
     m.top.findNode("librarySlide").keyValue = [[startX,170],[310,170]]
-    onCatalogFocusChanged()
     m.libraryEntrance.control = "stop"
     m.libraryEntrance.control = "start"
 end sub
@@ -1608,6 +1908,18 @@ function playerInfo() as Object
     previous = adjacentEpisode(-1)
     following = adjacentEpisode(1)
     info = {mediaId:m.selectedItem.id, title:m.selectedItem.title, episodeLabel:"", introStart:invalid, introEnd:invalid, outroStart:invalid, hasPrevious:previous <> invalid, hasNext:following <> invalid, nextTitle:"", nextArtwork:"", subtitlesDefaultEnabled:m.selectedItem.subtitlesDefaultEnabled = true}
+    info.captionUrl = ""
+    if m.playbackSubtitleUrls.count() > 0 then info.captionUrl = m.playbackSubtitleUrls[0]
+    ' Use the same WebVTT source as Catalyst, retaining the Roku SRT as backup.
+    info.vttUrl = ""
+    tracks = m.selectedItem.subtitleTracks
+    if ep <> invalid then tracks = ep.subtitles
+    if tracks <> invalid
+        if tracks.count() > 0 then info.vttUrl = tracks[0]
+    end if
+    info.reloading = m.reloading
+    info.qualities = m.qualities
+    info.quality = m.quality
     if ep <> invalid
         info.episodeLabel = "S" + paddedNumber(ep.playbackRef.season) + "E" + paddedNumber(ep.number) + " · " + ep.title
         info.introStart = ep.skipIntroStart
@@ -1647,9 +1959,16 @@ sub onPlayerAction()
         m.playerOverlay.active = true
         m.playerOverlay.failure = ""
         requestSelectedPlayback(ep.playbackRef.season,ep.number)
-    else if action = "retry"
+    else if action = "retry" or Left(action,8) = "quality:"
         if m.playbackBusy then return
+        if action <> "retry"
+            m.reloading = true
+            m.pauseOnStart = m.video.state = "paused"
+            m.quality = Mid(action,9)
+            saveCurrentProgress()
+        end if
         m.retryPosition = currentVideoPosition()
+        if m.retryPosition <= 0 and m.playbackTransition then m.retryPosition = m.resumePosition
         m.playerOverlay.failure = ""
         m.video.control = "stop"
         requestSelectedPlayback(m.playbackRef.season,m.playbackRef.episode)

@@ -39,3 +39,4 @@ for media_id, asset in details.items():
 (root / 'images/detail-map.json').write_text(json.dumps(detail_map, indent=2) + '\n')
 reference = json.loads((repo / 'ios/CWorldIOS/Resources/desktop-reference.json').read_text())
 (root / 'images/new-media.json').write_text(json.dumps(reference['newMedia'][:10]) + '\n')
+(root / 'images/library-order.json').write_text(json.dumps(reference['order'], indent=2) + '\n')

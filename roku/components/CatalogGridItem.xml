@@ -4,10 +4,27 @@
  <children>
   <Group id="card" translation="[4,4]" scaleRotateCenter="[119,119]">
    <Group>
+    <Poster id="fallback" visible="false" width="238" height="134" translation="[0,14]" loadDisplayMode="scaleToZoom" />
     <Poster id="poster" width="238" height="238" loadDisplayMode="scaleToFill" />
     <Poster id="shine" translation="[0,0]" width="238" height="238" uri="pkg:/images/ui/card-gloss.png" opacity="0" />
+    <Group id="recent" visible="false">
+     <Rectangle width="238" height="68" translation="[0,148]" color="0x222328FF" />
+     <Rectangle id="progress" translation="[0,144]" height="4" color="0x78E4D7FF" />
+     <Label id="recentTitle" translation="[12,154]" width="214" height="30">
+      <Font role="font" uri="pkg:/fonts/Poppins-Semibold.ttf" size="16" />
+     </Label>
+     <Label id="recentMeta" translation="[12,182]" width="214" height="26" color="0xCBCDD3FF">
+      <Font role="font" uri="pkg:/fonts/Poppins-Regular.ttf" size="14" />
+     </Label>
+    </Group>
+    <Poster id="rim" width="238" height="238" opacity="0" />
    </Group>
   </Group>
   <Label id="title" translation="[4,207]" width="238" height="30" horizAlign="center" visible="false" ellipsisText="..."><Font role="font" uri="pkg:/fonts/Poppins-Semibold.ttf" size="16" /></Label>
+  <Animation id="lift" duration="0.20" easeFunction="outCubic">
+   <Vector2DFieldInterpolator id="zoom" fieldToInterp="card.scale" key="[0,1]" keyValue="[[1,1],[1.04,1.04]]" />
+   <FloatFieldInterpolator id="gloss" fieldToInterp="shine.opacity" key="[0,1]" keyValue="[0,0.55]" />
+   <FloatFieldInterpolator id="edge" fieldToInterp="rim.opacity" key="[0,1]" keyValue="[0,1]" />
+  </Animation>
  </children><script type="text/brightscript" uri="pkg:/components/CatalogGridItem.brs" />
 </component>

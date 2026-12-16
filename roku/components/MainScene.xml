@@ -12,12 +12,15 @@
     <Label id="libraryHeading" translation="[310,64]" width="240" height="44" text="Library">
       <Font role="font" uri="pkg:/fonts/Poppins-Bold.ttf" size="28" />
     </Label>
-    <Label id="status" translation="[72,645]" width="220" height="38" color="0xAAB8C9FF" wrap="true">
+    <Label id="status" translation="[72,648]" width="220" height="38" color="0xAAB8C9FF" wrap="true">
       <Font role="font" size="16" uri="pkg:/fonts/Poppins-Regular.ttf" />
     </Label>
     <GlassButton id="allTitlesButton" translation="[530,64]" text="All titles" minWidth="130" width="130" />
-    <GlassButton id="continueButton" translation="[68,590]" text="Recently Watched ›" minWidth="230" width="230" />
-    <GlassButton id="browseButton" translation="[1040,64]" text="Browse ▾" minWidth="150" width="150" />
+    <GlassButton id="continueButton" translation="[68,600]" text="Recently Watched" minWidth="230" width="230" />
+    <GlassButton id="browseButton" translation="[1040,64]" text="Browse" minWidth="150" width="150" />
+    <GlassButton id="moviesButton" translation="[676,64]" text="Movies" width="104" />
+    <GlassButton id="showsButton" translation="[796,64]" text="Shows" width="98" />
+    <GlassButton id="searchButton" translation="[910,64]" text="Search" width="114" />
     <Group id="catalogErrorView" visible="false">
       <Rectangle translation="[350,180]" width="850" height="350" color="0x191919FF" />
       <Label translation="[382,212]" width="780" height="48" text="Unable to load library">
@@ -46,37 +49,69 @@
       <Label id="focusedDescription" visible="false">
         <Font role="font" size="16" uri="pkg:/fonts/Poppins-Regular.ttf" />
       </Label>
-      <Label id="libraryPosition" translation="[310,127]" width="880" height="32" color="0xC0C0C0FF">
+      <Group id="pages" translation="[310,118]">
+        <Rectangle id="pageLine" width="62" height="3" color="0xFFFFFFFF" />
+      </Group>
+      <Animation id="pageMotion" duration="0.22" easeFunction="outCubic">
+        <Vector2DFieldInterpolator id="pageOffset" fieldToInterp="pageLine.translation" key="[0,1]" keyValue="[[0,40],[0,40]]" />
+      </Animation>
+      <Label id="libraryPosition" translation="[310,122]" horizAlign="center" width="830" height="32" color="0xC0C0C0FF">
         <Font role="font" uri="pkg:/fonts/Poppins-Regular.ttf" size="15" />
       </Label>
-      <Label id="sideTitle0" translation="[72,235]" width="210" height="49" wrap="true" color="0x808080FF">
+      <Label id="sideTitle0" translation="[72,230]" width="210" height="49" wrap="true" color="0x808080FF">
         <Font role="font" uri="pkg:/fonts/Poppins-Regular.ttf" size="18" />
       </Label>
-      <Label id="sideTitle1" translation="[72,286]" width="210" height="49" wrap="true" color="0x808080FF">
+      <Label id="sideTitle1" translation="[72,279]" width="210" height="49" wrap="true" color="0x808080FF">
         <Font role="font" uri="pkg:/fonts/Poppins-Regular.ttf" size="18" />
       </Label>
-      <Label id="sideTitle2" translation="[72,337]" width="210" height="49" wrap="true" color="0x808080FF">
+      <Label id="sideTitle2" translation="[72,328]" width="210" height="49" wrap="true" color="0x808080FF">
         <Font role="font" uri="pkg:/fonts/Poppins-Regular.ttf" size="18" />
       </Label>
-      <Label id="sideTitle3" translation="[72,388]" width="210" height="49" wrap="true" color="0x808080FF">
+      <Label id="sideTitle3" translation="[72,377]" width="210" height="49" wrap="true" color="0x808080FF">
         <Font role="font" uri="pkg:/fonts/Poppins-Regular.ttf" size="18" />
       </Label>
-      <Label id="sideTitle4" translation="[72,439]" width="210" height="49" wrap="true" color="0x808080FF">
+      <Label id="sideTitle4" translation="[72,426]" width="210" height="49" wrap="true" color="0x808080FF">
         <Font role="font" uri="pkg:/fonts/Poppins-Regular.ttf" size="18" />
       </Label>
-      <Label id="sideTitle5" translation="[72,490]" width="210" height="49" wrap="true" color="0x808080FF">
+      <Label id="sideTitle5" translation="[72,475]" width="210" height="49" wrap="true" color="0x808080FF">
         <Font role="font" uri="pkg:/fonts/Poppins-Regular.ttf" size="18" />
       </Label>
       <Poster translation="[423,69]" width="32" height="32" uri="pkg:/images/ui/circle.png" opacity="0.45" />
       <Poster translation="[447,69]" width="32" height="32" uri="pkg:/images/ui/circle.png" opacity="0.65" />
       <Poster translation="[471,69]" width="32" height="32" uri="pkg:/images/ui/circle.png" opacity="0.8500000000000001" />
-      <Poster id="recentThumb0" translation="[76,553]" width="78" height="44" rotation="-7" loadDisplayMode="scaleToFill" />
-      <Poster id="recentThumb1" translation="[148,553]" width="78" height="44" rotation="7" loadDisplayMode="scaleToFill" />
-      <Poster id="recentThumb2" translation="[110,546]" width="78" height="44" rotation="0" loadDisplayMode="scaleToFill" />
+      <!-- Center on the launcher at x=183. Roku rotates counterclockwise in radians. -->
+      <Group id="recentStack" translation="[135,536]">
+        <Group id="recentLayer2" visible="false" translation="[22,4]"
+               scaleRotateCenter="[48,27]" scale="[0.9,0.9]" rotation="-0.139626">
+          <Rectangle translation="[0,2]" width="96" height="54" color="0x00000066" />
+          <Poster id="recentFallback2" width="96" height="54" loadDisplayMode="scaleToZoom" blendColor="0xCCCCCCFF" />
+          <Poster id="recentThumb2" width="96" height="54" loadDisplayMode="scaleToZoom" blendColor="0xCCCCCCFF" />
+          <Poster width="96" height="54" uri="pkg:/images/ui/controls/episode-rim.png" opacity="0.22" />
+        </Group>
+        <Group id="recentLayer1" visible="false" translation="[-22,4]"
+               scaleRotateCenter="[48,27]" scale="[0.9,0.9]" rotation="0.139626">
+          <Rectangle translation="[0,2]" width="96" height="54" color="0x00000066" />
+          <Poster id="recentFallback1" width="96" height="54" loadDisplayMode="scaleToZoom" blendColor="0xCCCCCCFF" />
+          <Poster id="recentThumb1" width="96" height="54" loadDisplayMode="scaleToZoom" blendColor="0xCCCCCCFF" />
+          <Poster width="96" height="54" uri="pkg:/images/ui/controls/episode-rim.png" opacity="0.22" />
+        </Group>
+        <Group id="recentLayer0" visible="false" translation="[0,0]"
+               scaleRotateCenter="[48,27]" scale="[1,1]" rotation="0">
+          <Rectangle translation="[0,2]" width="96" height="54" color="0x00000066" />
+          <Poster id="recentFallback0" width="96" height="54" loadDisplayMode="scaleToZoom" blendColor="0xFFFFFFFF" />
+          <Poster id="recentThumb0" width="96" height="54" loadDisplayMode="scaleToZoom" blendColor="0xFFFFFFFF" />
+          <Poster width="96" height="54" uri="pkg:/images/ui/controls/episode-rim.png" opacity="0.22" />
+        </Group>
+      </Group>
+      <Animation id="recentMotion" duration="0.22" easeFunction="outCubic">
+        <Vector2DFieldInterpolator id="recentMove0" fieldToInterp="recentLayer0.translation" key="[0,1]" keyValue="[[0,0],[0,-3]]" />
+        <Vector2DFieldInterpolator id="recentMove1" fieldToInterp="recentLayer1.translation" key="[0,1]" keyValue="[[-22,4],[-29,4]]" />
+        <Vector2DFieldInterpolator id="recentMove2" fieldToInterp="recentLayer2.translation" key="[0,1]" keyValue="[[22,4],[29,4]]" />
+      </Animation>
     </Group>
     <PagedCatalogGrid id="catalogGrid" visible="false" translation="[310,170]" />
-    <Animation id="libraryEntrance" duration="0.45" easeFunction="outCubic">
-      <Vector2DFieldInterpolator id="librarySlide" key="[0,1]" keyValue="[[1420,170],[310,170]]" fieldToInterp="catalogGrid.translation" />
+    <Animation id="libraryEntrance" duration="0.30" easeFunction="outCubic">
+      <Vector2DFieldInterpolator id="librarySlide" key="[0,1]" keyValue="[[408,170],[310,170]]" fieldToInterp="catalogGrid.translation" />
       <FloatFieldInterpolator key="[0,1]" keyValue="[0,1]" fieldToInterp="catalogGrid.opacity" />
     </Animation>
     <Group id="loginView" visible="false">
@@ -113,15 +148,36 @@
       </Label>
     </Group>
     <Group id="profileView" visible="false">
-      <Rectangle translation="[210,90]" width="860" height="560" color="0x191919FF" opacity="0.98" />
-      <Label translation="[300,150]" text="Choose a profile" color="0xFFFFFFFF">
-        <Font role="font" size="20" uri="pkg:/fonts/Poppins-Bold.ttf" />
+      <Rectangle width="1280" height="720" color="0x101114FF" />
+      <Label translation="[64,54]" width="1152" height="40" text="SeedSpace" horizAlign="center">
+        <Font role="font" uri="pkg:/fonts/Poppins-Semibold.ttf" size="24" />
       </Label>
-      <MarkupList id="profileList" translation="[300,245]" itemComponentName="ProfileListItem" itemSize="[760,90]" />
-      <Label id="profileStatus" translation="[300,610]" width="760" height="44" color="0xFFB86BFF" ellipsisText="...">
-        <Font role="font" size="16" uri="pkg:/fonts/Poppins-Regular.ttf" />
+      <Label translation="[64,124]" width="1152" height="78" text="Who's Watching?" horizAlign="center">
+        <Font role="font" uri="pkg:/fonts/Poppins-Bold.ttf" size="50" />
+      </Label>
+      <Group id="profileRail">
+        <MarkupGrid id="profileList" itemComponentName="ProfileListItem" itemSize="[270,350]"
+                    numColumns="4" numRows="1" drawFocusFeedback="false" />
+      </Group>
+      <Label id="profileStatus" translation="[64,606]" width="1152" height="44" horizAlign="center" color="0xCCD2DCFF">
+        <Font role="font" uri="pkg:/fonts/Poppins-Regular.ttf" size="18" />
       </Label>
     </Group>
+    <Animation id="profilesIn" duration="0.36" easeFunction="outCubic">
+      <FloatFieldInterpolator fieldToInterp="profileRail.opacity" key="[0,1]" keyValue="[0,1]" />
+      <Vector2DFieldInterpolator fieldToInterp="profileRail.translation" key="[0,1]" keyValue="[[0,26],[0,0]]" />
+    </Animation>
+    <Group id="loadingView" visible="false">
+      <Rectangle width="1280" height="720" color="0x101114FF" />
+      <Label id="loadingText" translation="[64,302]" width="1152" height="60" horizAlign="center">
+        <Font role="font" uri="pkg:/fonts/Poppins-Semibold.ttf" size="30" />
+      </Label>
+      <Rectangle translation="[475,388]" width="330" height="4" color="0xFFFFFF22" />
+      <Rectangle id="loadingLine" translation="[475,388]" width="90" height="4" color="0xFFFFFFFF" />
+    </Group>
+    <Animation id="loadingPulse" duration="1.5" easeFunction="linear" repeat="true">
+      <Vector2DFieldInterpolator fieldToInterp="loadingLine.translation" key="[0,0.5,1]" keyValue="[[475,388],[715,388],[475,388]]" />
+    </Animation>
     <Group id="detailView" visible="false">
       <Rectangle width="1280" height="720" color="0x101723FF" />
       <Poster id="detailBackdrop" width="1280" height="720" loadDisplayMode="scaleToFill" />
@@ -149,9 +205,9 @@
       </Label>
       <Rectangle id="previewProgress" translation="[872,288]" width="0" height="4" color="0x7CBCEAFF" />
       <GlassButton id="seasonButton" translation="[64,433]" text="Season 1" minWidth="190" visible="false" width="190" />
-      <MarkupGrid id="episodeList" translation="[64,482]" itemComponentName="EpisodeListItem" numColumns="4" numRows="1" itemSize="[280,202]" itemSpacing="[12,0]" drawFocusFeedback="false" visible="false" />
-      <GlassButton id="moviePlayButton" translation="[64,370]" text="▶ Play" minWidth="150" visible="false" width="150" />
-      <Label id="detailStatus" translation="[64,694]" width="1150" height="22" color="0xFFCF96FF">
+      <MarkupGrid id="episodeList" translation="[64,481]" itemComponentName="EpisodeListItem" numColumns="4" numRows="1" itemSize="[280,202]" itemSpacing="[12,0]" drawFocusFeedback="false" visible="false" />
+      <GlassButton id="moviePlayButton" translation="[64,370]" text="Play" minWidth="150" visible="false" width="150" />
+      <Label id="detailStatus" translation="[272,444]" width="930" height="28" color="0xFFCF96FF">
         <Font role="font" uri="pkg:/fonts/Poppins-Regular.ttf" size="13" />
       </Label>
       <Poster translation="[872,308]" width="104" height="60" uri="pkg:/images/ui/stat-panel.png" />
@@ -197,6 +253,10 @@
         <Font role="font" uri="pkg:/fonts/Poppins-Regular.ttf" size="14" />
       </Label>
     </Group>
+    <Animation id="seasonEntrance" duration="0.22" easeFunction="outCubic">
+      <FloatFieldInterpolator fieldToInterp="seasonView.opacity" key="[0,1]" keyValue="[0,1]" />
+      <Vector2DFieldInterpolator fieldToInterp="seasonView.translation" key="[0,1]" keyValue="[[0,20],[0,0]]" />
+    </Animation>
     <CatalogTask id="catalogTask" />
     <PlaybackTask id="playbackTask" />
     <LoginTask id="loginTask" />

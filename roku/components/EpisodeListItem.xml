@@ -2,6 +2,7 @@
 <component name="EpisodeListItem" extends="Group">
  <interface>
   <field id="itemContent" type="node" onChange="onContentChanged" />
+  <field id="gridHasFocus" type="boolean" onChange="onFocusChanged" />
   <field id="focusPercent" type="float" onChange="onFocusChanged" />
  </interface>
  <children>
@@ -12,10 +13,10 @@
    <Rectangle translation="[10,10]" width="80" height="26" color="0x000000BB" />
    <Label id="code" translation="[18,14]" width="70" height="22"><Font role="font" uri="pkg:/fonts/Poppins-Bold.ttf" size="12" /></Label>
    <Rectangle translation="[0,146]" width="260" height="48" color="0xFFFFFF12" />
-   <Label id="label" translation="[10,148]" width="236" height="28" ellipsisText="..."><Font role="font" uri="pkg:/fonts/Poppins-Bold.ttf" size="13" /></Label>
-   <Label id="meta" translation="[10,170]" width="236" height="24" color="0xBFCCDCFF"><Font role="font" uri="pkg:/fonts/Poppins-Regular.ttf" size="11" /></Label>
+   <Label id="label" translation="[10,148]" width="236" height="28" ellipsisText="..."><Font role="font" uri="pkg:/fonts/Poppins-Bold.ttf" size="15" /></Label>
+   <Label id="meta" translation="[10,170]" width="236" height="24" color="0xBFCCDCFF"><Font role="font" uri="pkg:/fonts/Poppins-Regular.ttf" size="13" /></Label>
    <Rectangle id="progress" translation="[0,142]" width="0" height="4" color="0x7CBCEAFF" />
-   <Rectangle id="focus" width="260" height="3" color="0xD6EDFFFF" opacity="0" />
+   <Poster id="focus" width="260" height="194" uri="pkg:/images/ui/controls/episode-rim.png" opacity="0" />
   </Group>
  </children>
  <script type="text/brightscript" uri="pkg:/components/EpisodeListItem.brs" />

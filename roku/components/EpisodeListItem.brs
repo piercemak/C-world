@@ -18,6 +18,7 @@ sub onPosterStatus()
 end sub
 sub onFocusChanged()
     amount = m.top.focusPercent
+    if not m.top.gridHasFocus then amount = 0
     m.top.findNode("focus").opacity = amount
     size = 1.0 + 0.025 * amount
     m.top.findNode("tile").scale = [size,size]

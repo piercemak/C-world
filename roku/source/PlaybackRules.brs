@@ -24,3 +24,21 @@ function playerSkipState(info as Object, t as Float, d as Float, autoSkip as Boo
     end if
     return result
 end function
+
+' Follow the same left-to-right order as the visible controls.
+function transportActions(info as Object) as Object
+    actions = ["restart"]
+    if info.qualities <> invalid
+        if info.qualities.original <> invalid and info.qualities["1080"] <> invalid then actions.push("quality")
+    end if
+    if info.hasPrevious then actions.push("previous")
+    actions.append(["rewind", "toggle", "forward"])
+    if info.hasNext then actions.push("next")
+    actions.append(["captions", "audio", "auto", "more"])
+    return actions
+end function
+
+function scrubTarget(position as Float, delta as Float, duration as Float) as Float
+    if duration <= 0 then return 0.0
+    return playerClamp(position + delta, 0, duration - 0.1)
+end function

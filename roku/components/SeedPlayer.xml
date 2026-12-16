@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8" ?>
-<component name="SeedPlayer" extends="Group">
+<component name="SeedPlayer" extends="Group" focusable="true">
  <interface>
   <function name="playbackEnded" />
   <field id="video" type="node" onChange="bindVideo" />
@@ -11,36 +11,97 @@
  <children>
   <Group id="chrome">
    <Poster uri="pkg:/images/ui/player-shade.png" width="1280" height="720" />
-   <Rectangle id="backFocus" translation="[40,32]" width="145" height="46" color="0xFFFFFF25" />
-   <Label translation="[54,38]" width="145" height="38" text="‹  Back" ><Font role="font" uri="pkg:/fonts/Poppins-Semibold.ttf" size="22" /></Label>
-   <Label id="title" translation="[220,36]" width="1008" height="42" horizAlign="right"><Font role="font" uri="pkg:/fonts/Poppins-Semibold.ttf" size="25" /></Label>
-   <Label id="episode" translation="[220,82]" width="1008" height="36" horizAlign="right" color="0xCCCCCCFF"><Font role="font" uri="pkg:/fonts/Poppins-Regular.ttf" size="18" /></Label>
-   <Rectangle id="timelineFocus" translation="[44,568]" width="1192" height="25" color="0xFFFFFF18" />
-   <Rectangle translation="[52,578]" width="1176" height="5" color="0xFFFFFF44" />
-   <Rectangle id="progress" translation="[52,578]" width="0" height="5" color="0xFFFFFFFF" />
-   <Label id="elapsed" translation="[52,592]" width="300" height="28"><Font role="font" uri="pkg:/fonts/Poppins-Regular.ttf" size="15" /></Label>
-   <Label id="duration" translation="[928,592]" width="300" height="28" horizAlign="right"><Font role="font" uri="pkg:/fonts/Poppins-Regular.ttf" size="15" /></Label>
-   <Group id="buttons" translation="[52,632]" />
+   <GlassButton id="back" translation="[64,42]" width="52" height="52" text="Back" icon="back" />
+   <Label translation="[130,42]" width="180" height="52" text="Back" vertAlign="center">
+    <Font role="font" uri="pkg:/fonts/Poppins-Semibold.ttf" size="19" />
+   </Label>
+   <Label id="title" translation="[312,40]" width="904" height="42" horizAlign="right">
+    <Font role="font" uri="pkg:/fonts/Poppins-Semibold.ttf" size="26" />
+   </Label>
+   <Label id="episode" translation="[312,82]" width="904" height="36" horizAlign="right" color="0xDDDDDDFF">
+    <Font role="font" uri="pkg:/fonts/Poppins-Regular.ttf" size="18" />
+   </Label>
+   <Group id="timeline" focusable="true">
+    <Rectangle id="timelineFocus" translation="[176,595]" width="928" height="14" color="0xFFFFFF35" />
+    <Rectangle translation="[176,599]" width="928" height="6" color="0xFFFFFF60" />
+    <Rectangle id="progress" translation="[176,599]" width="0" height="6" color="0xFFFFFFFF" />
+    <Poster id="thumb" translation="[166,592]" width="20" height="20" uri="pkg:/images/ui/controls/disc.png" />
+   </Group>
+   <Label id="elapsed" translation="[64,586]" width="102" height="32" vertAlign="center">
+    <Font role="font" uri="pkg:/fonts/Poppins-Regular.ttf" size="17" />
+   </Label>
+   <Label id="hint" translation="[264,122]" width="752" height="32" horizAlign="center" vertAlign="center">
+    <Font role="font" uri="pkg:/fonts/Poppins-Semibold.ttf" size="17" />
+   </Label>
+   <Label id="duration" translation="[1114,586]" width="102" height="32" horizAlign="right" vertAlign="center">
+    <Font role="font" uri="pkg:/fonts/Poppins-Regular.ttf" size="17" />
+   </Label>
+   <Group id="buttons" translation="[0,626]">
+    <GlassButton id="restart" translation="[64,0]" width="52" height="52" text="Restart" icon="restart" />
+    <GlassButton id="quality" translation="[130,0]" width="150" height="52" text="Auto" />
+    <GlassButton id="previous" translation="[462,0]" width="52" height="52" text="Previous episode" icon="previous" />
+    <GlassButton id="rewind" translation="[534,0]" width="52" height="52" text="Back 15 seconds" icon="rewind" />
+    <GlassButton id="toggle" translation="[610,-4]" width="60" height="60" text="Play" icon="play" />
+    <GlassButton id="forward" translation="[694,0]" width="52" height="52" text="Forward 15 seconds" icon="forward" />
+    <GlassButton id="next" translation="[766,0]" width="52" height="52" text="Next episode" icon="next" />
+    <GlassButton id="captions" translation="[848,0]" width="52" height="52" text="Subtitles" icon="captions" />
+    <GlassButton id="audio" translation="[914,0]" width="52" height="52" text="Audio" icon="audio" />
+    <GlassButton id="auto" translation="[980,0]" width="168" height="52" text="Auto skip" />
+    <GlassButton id="more" translation="[1164,0]" width="52" height="52" text="More settings" icon="more" />
+   </Group>
   </Group>
-  <Group id="skip" translation="[906,374]" visible="false">
-   <Rectangle width="322" height="162" color="0x141414F2" />
-   <Poster id="nextArtwork" translation="[12,12]" width="105" height="60" loadDisplayMode="scaleToZoom" />
-   <Label id="skipTitle" translation="[130,12]" width="180" height="62" wrap="true" numLines="2"><Font role="font" uri="pkg:/fonts/Poppins-Semibold.ttf" size="16" /></Label>
-   <Rectangle id="skipFocus" translation="[12,84]" width="298" height="38" color="0xFFFFFF20" />
-   <Rectangle id="sweep" translation="[12,84]" width="0" height="38" color="0xFFFFFF55" />
-   <Label id="skipLabel" translation="[22,90]" width="280" height="30"><Font role="font" uri="pkg:/fonts/Poppins-Semibold.ttf" size="17" /></Label>
-   <Label id="cancelLabel" translation="[22,129]" width="280" height="28" text="↓ Keep watching"><Font role="font" uri="pkg:/fonts/Poppins-Regular.ttf" size="14" /></Label>
+  <Group id="captionLayer" visible="false">
+   <Label id="captionShadow" translation="[2,2]" height="172" wrap="true" horizAlign="center" vertAlign="bottom" color="0x000000BF">
+    <Font role="font" uri="pkg:/fonts/LiberationSans-Bold.ttf" size="30" />
+   </Label>
+   <Label id="captionText" height="172" wrap="true" horizAlign="center" vertAlign="bottom" color="0xFFFFFFFF">
+    <Font role="font" uri="pkg:/fonts/LiberationSans-Bold.ttf" size="30" />
+   </Label>
   </Group>
-  <Group id="status" visible="false">
-   <Rectangle translation="[360,284]" width="560" height="130" color="0x101010E8" />
-   <Label id="statusText" translation="[380,300]" width="520" height="100" wrap="true" numLines="3" horizAlign="center" vertAlign="center"><Font role="font" uri="pkg:/fonts/Poppins-Semibold.ttf" size="20" /></Label>
+  <Group id="introPrompt" visible="false" translation="[1072,536]">
+   <GlassButton id="skipIntro" width="140" height="42" text="Skip Intro" compact="true" />
   </Group>
+  <Animation id="introIn" duration="0.24" easeFunction="outCubic">
+   <Vector2DFieldInterpolator fieldToInterp="skipIntro.translation" key="[0,1]" keyValue="[[0,16],[0,0]]" />
+   <FloatFieldInterpolator fieldToInterp="introPrompt.opacity" key="[0,1]" keyValue="[0,1]" />
+  </Animation>
+  <Group id="skip" translation="[894,204]" visible="false">
+   <Poster width="322" height="174" uri="pkg:/images/ui/controls/panel.png" blendColor="0x111318F5" />
+   <Poster id="nextArtwork" translation="[14,12]" width="96" height="54" loadDisplayMode="scaleToZoom" />
+   <Label id="skipTitle" translation="[120,10]" width="188" height="60" wrap="true" numLines="2">
+    <Font role="font" uri="pkg:/fonts/Poppins-Semibold.ttf" size="16" />
+   </Label>
+   <GlassButton id="skipNow" translation="[12,76]" width="298" height="46" text="Next episode" />
+   <Rectangle id="sweep" translation="[12,127]" width="0" height="3" color="0x84E4DAFF" />
+   <Label id="cancelLabel" translation="[22,136]" width="278" height="30" horizAlign="center" text="Down to keep watching">
+    <Font role="font" uri="pkg:/fonts/Poppins-Regular.ttf" size="15" />
+   </Label>
+  </Group>
+  <Group id="status" translation="[340,262]" visible="false">
+   <Poster width="600" height="196" uri="pkg:/images/ui/controls/panel.png" blendColor="0x111318F5" />
+   <Label id="statusText" translation="[24,16]" width="552" height="104" wrap="true" numLines="3" horizAlign="center" vertAlign="center">
+    <Font role="font" uri="pkg:/fonts/Poppins-Semibold.ttf" size="19" />
+   </Label>
+   <GlassButton id="retry" translation="[208,124]" width="184" text="Try again" visible="false" />
+   <Group id="waitLine">
+    <Rectangle translation="[172,130]" width="256" height="4" color="0xFFFFFF33" />
+    <Rectangle id="spinner" translation="[172,130]" width="64" height="4" />
+   </Group>
+  </Group>
+  <Animation id="waiting" duration="1.3" repeat="true" easeFunction="linear">
+   <Vector2DFieldInterpolator fieldToInterp="spinner.translation" key="[0,0.5,1]" keyValue="[[172,130],[364,130],[172,130]]" />
+  </Animation>
+  <Animation id="skipIn" duration="0.24" easeFunction="outCubic">
+   <Vector2DFieldInterpolator fieldToInterp="skip.translation" key="[0,1]" keyValue="[[952,204],[894,204]]" />
+   <FloatFieldInterpolator fieldToInterp="skip.opacity" key="[0,1]" keyValue="[0,1]" />
+  </Animation>
   <Animation id="sweepAnimation" duration="0.25" easeFunction="linear"><FloatFieldInterpolator id="sweepInterpolator" fieldToInterp="sweep.width" key="[0,1]" keyValue="[0,0]" /></Animation>
   <Timer id="tick" duration="0.25" repeat="true" />
   <Timer id="hide" duration="4" repeat="false" />
-  <Animation id="fadeIn" duration="0.18" easeFunction="outCubic"><FloatFieldInterpolator fieldToInterp="chrome.opacity" key="[0,1]" keyValue="[0,1]" /></Animation>
-  <Animation id="fadeOut" duration="0.25" easeFunction="outCubic"><FloatFieldInterpolator fieldToInterp="chrome.opacity" key="[0,1]" keyValue="[1,0]" /></Animation>
+  <Animation id="fadeIn" duration="0.18" easeFunction="outCubic"><FloatFieldInterpolator id="enterAlpha" fieldToInterp="chrome.opacity" key="[0,1]" keyValue="[0,1]" /></Animation>
+  <Animation id="fadeOut" duration="0.25" easeFunction="outCubic"><FloatFieldInterpolator id="exitAlpha" fieldToInterp="chrome.opacity" key="[0,1]" keyValue="[1,0]" /></Animation>
  </children>
+ <script type="text/brightscript" uri="pkg:/source/CaptionRules.brs" />
  <script type="text/brightscript" uri="pkg:/source/PlaybackRules.brs" />
  <script type="text/brightscript" uri="pkg:/components/SeedPlayer.brs" />
 </component>

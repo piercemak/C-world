@@ -1,3 +1,7 @@
+# SeedSpace Roku build 15
+
+See [the current remote controls, feature guide and device checks](GUIDE.md). The following notes describe the previous builds.
+
 # CWorld Roku proof of concept
 
 This is a standalone Roku SceneGraph client for the Phase 2 rollout. It reads the shared catalog from CWorld and requests short-lived signed CloudFront URLs from the playback-session API. The existing React/Tauri desktop app is not used by this channel and is unchanged.

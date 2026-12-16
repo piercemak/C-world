@@ -1,4 +1,11 @@
 sub main()
+    items = [{id:"extra1"},{id:"B"},{id:"a-b"},{id:"extra2"},{id:"AB"}]
+    ordered = desktopOrder(items, ["a_b","B","ab","missing"])
+    check(ordered.count() = 5, "keep catalog membership")
+    check(ordered[0].id = "a-b" and ordered[1].id = "AB", "stable normalized ties")
+    check(ordered[2].id = "B", "desktop reference order")
+    check(ordered[3].id = "extra1" and ordered[4].id = "extra2", "unranked stay in server order")
+    check(desktopOrder(items,invalid)[0].id = "extra1", "missing reference fallback")
     m.selectedItem = {type:"show",seasons:[{number:1,episodes:[{number:1,playbackRef:{season:1}},{number:3,playbackRef:{season:1}}]},{number:2,episodes:[{number:1,playbackRef:{season:2}}]}]}
     m.playbackRef = {season:1,episode:1}
     check(adjacentEpisode(-1)=invalid,"first episode has no previous")
@@ -10,6 +17,29 @@ sub main()
     check(adjacentEpisode(1)=invalid,"last episode has no next")
     m.selectedItem = {type:"movie"}
     check(adjacentEpisode(1)=invalid,"movie has no automatic next")
+    for total = 1 to 100
+        for page = 1 to total
+            slots = pageWindow(page, total)
+            check(slots.count() <= 7, "page rail fits TV")
+            check(slots[0] = 1 and slots[slots.count()-1] = total, "endpoints")
+            previous = 0
+            found = false
+            for each value in slots
+                check(value > previous, "ordered page numbers")
+                if value = page then found = true
+                previous = value
+            end for
+            check(found, "current page visible")
+        end for
+    end for
+    payload = {playbackType:"hls",url:"https://example.test/master.m3u8?token=abc",qualities:{"480":"480p",saver:"Data Saver"}}
+    check(sessionUrl(payload,"480") = payload.url + "&quality=480","preserve signed session")
+    check(sessionUrl(payload,"auto") = payload.url, "auto leaves master alone")
+    check(sessionUrl(payload,"720") = payload.url, "missing quality falls back")
+    payload.url = "https://example.test/master.m3u8"
+    check(sessionUrl(payload,"saver") = payload.url + "?quality=saver", "first query param")
+    payload.playbackType = "mp4"
+    check(sessionUrl(payload,"480") = payload.url,"MP4 never modified")
     print "All episode-navigation checks passed."
 end sub
 sub check(ok as Boolean, message as String)

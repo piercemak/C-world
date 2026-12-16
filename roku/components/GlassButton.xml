@@ -1,16 +1,31 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <component name="GlassButton" extends="Group" focusable="true">
- <interface>
-  <field id="text" type="string" onChange="update" />
-  <field id="minWidth" type="float" value="160" onChange="update" />
-  <field id="width" type="float" value="160" onChange="update" />
-  <field id="height" type="float" value="44" />
-  <field id="buttonSelected" type="boolean" alwaysNotify="true" />
- </interface>
- <children>
-  <Rectangle id="surface" width="160" height="42" color="0xFFFFFF12" opacity="0" />
-  <Label id="textLabel" translation="[12,8]" width="150" height="32" color="0xD0D0D0FF"><Font role="font" uri="pkg:/fonts/Poppins-Semibold.ttf" size="18" /></Label>
-  <Rectangle id="underline" translation="[12,41]" width="120" height="2" color="0xFFFFFFFF" opacity="0" />
- </children>
- <script type="text/brightscript" uri="pkg:/components/GlassButton.brs" />
+    <interface>
+        <field id="compact" type="boolean" value="false" onChange="update" />
+        <field id="text" type="string" onChange="update" />
+        <field id="icon" type="string" onChange="update" />
+        <field id="minWidth" type="float" value="0" onChange="update" />
+        <field id="width" type="float" value="160" onChange="update" />
+        <field id="height" type="float" value="46" onChange="update" />
+        <field id="buttonSelected" type="boolean" alwaysNotify="true" />
+    </interface>
+    <children>
+        <Group id="face">
+            <Poster id="base" />
+            <Poster id="highlight" opacity="0" />
+            <Poster id="rim" visible="false" uri="pkg:/images/ui/controls/episode-rim.png" />
+            <Poster id="glyph" width="28" height="28" />
+            <Label id="textLabel" horizAlign="center" vertAlign="center">
+                <Font role="font" uri="pkg:/fonts/Poppins-Semibold.ttf" size="17" />
+            </Label>
+        </Group>
+        <Animation id="focusMotion" duration="0.16" easeFunction="outCubic">
+            <FloatFieldInterpolator id="fade" fieldToInterp="highlight.opacity" key="[0,1]" keyValue="[0,1]" />
+            <Vector2DFieldInterpolator id="grow" fieldToInterp="face.scale" key="[0,1]" keyValue="[[1,1],[1.04,1.04]]" />
+        </Animation>
+        <Animation id="pressMotion" duration="0.18" easeFunction="inOutCubic">
+            <Vector2DFieldInterpolator fieldToInterp="face.scale" key="[0,0.4,1]" keyValue="[[1.04,1.04],[0.94,0.94],[1.04,1.04]]" />
+        </Animation>
+    </children>
+    <script type="text/brightscript" uri="pkg:/components/GlassButton.brs" />
 </component>

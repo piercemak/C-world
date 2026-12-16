@@ -19,6 +19,16 @@ sub main()
     check(m.top.pageRequested = -1, "left goes to previous page")
     onKeyEvent("OK",true)
     check(m.top.itemSelected = 3, "OK selects focused card")
+    m.top.content = {getChildCount:function():return 4:end function}
+    m.top.itemFocused = 2
+    m.top.jumpToItem = -1
+    onKeyEvent("down", true)
+    check(m.top.jumpToItem = -1, "partial page has no invisible fifth or sixth target")
+    m.top.itemFocused = 3
+    onKeyEvent("up",true)
+    check(m.top.jumpToItem = 0, "partial row returns to column")
+    m.top.content = {getChildCount:function():return 0:end function}
+    check(not onKeyEvent("OK",true), "empty library cannot open a stale selection")
     print "All fixed-grid navigation checks passed."
 end sub
 sub check(ok as Boolean, message as String)
