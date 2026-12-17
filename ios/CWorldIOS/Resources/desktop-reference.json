@@ -88,9 +88,13 @@
     "spree",
     "clayface",
     "nathanforyou",
-    "foolnight"
+    "foolnight",
+    "battleroyale"
   ],
   "newMedia": [
+    {
+      "id": "battleroyale"
+    },
     {
       "id": "foolnight",
       "season": 1,

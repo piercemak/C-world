@@ -88,7 +88,8 @@ export const mediaAssetIds = {
   "spree": "spree",
   "clayface": "clayface",
   "nathanforyou": "nathanforyou",
-  "foolnight": "foolnight"
+  "foolnight": "foolnight",
+  "battleroyale": "battleroyale"
 };
 export const skipTimes = {
   "stevenuniverse": {

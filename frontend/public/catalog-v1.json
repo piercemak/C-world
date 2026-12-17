@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "catalogRevision": "2026-12-16T17:14:26.200Z",
-  "generatedAt": "2026-12-16T17:14:26.200Z",
+  "catalogRevision": "2026-12-17T00:32:11.470Z",
+  "generatedAt": "2026-12-17T00:32:11.470Z",
   "items": [
     {
       "id": "steven-universe",
@@ -43586,6 +43586,43 @@
           ]
         }
       ]
+    },
+    {
+      "id": "battleroyale",
+      "assetId": "battleroyale",
+      "type": "movie",
+      "title": "Battle Royale",
+      "dateAdded": "12-16-26",
+      "description": "In a dystopian future, a group of students from a Japanese high school are forced by the government to compete in a battle, killing one another until only one is left standing.",
+      "artwork": {
+        "card": "https://cearaworld.com/images/cardimages/battleroyaleLogo.svg",
+        "poster": "https://cearaworld.com/images/battleroyale/covers/battleroyale_mobileLogo.jpg",
+        "backdrop": "https://cearaworld.com/images/battleroyale/covers/battleroyale_backdrop.svg",
+        "mobileBackdrop": "https://cearaworld.com/images/battleroyale/covers/battleroyale_backdrop.svg"
+      },
+      "metadata": {
+        "creator": "Kinji Fukasaku",
+        "rating": "7.5",
+        "year": "2000",
+        "genres": [
+          "Action"
+        ],
+        "duration": "1h 54m",
+        "ageRating": "13+"
+      },
+      "subtitles": true,
+      "subtitlesDefaultEnabled": true,
+      "subtitleTracks": [
+        "https://cearaworld.com/videos/battleroyale/battleroyale_subtitles.vtt"
+      ],
+      "rokuSubtitleTracks": [
+        "https://cearaworld.com/roku-captions/videos/battleroyale/battleroyale_subtitles.srt"
+      ],
+      "movieAsset": {
+        "mediaId": "battleroyale",
+        "season": null,
+        "episode": null
+      }
     }
   ]
 }

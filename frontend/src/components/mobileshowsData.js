@@ -978,5 +978,16 @@ export const SHOWS = [
     "keyart": "/images/foolnight/covers/foolnight_mobileLogo.jpg",
     "card": "/images/cardimages/foolnightLogo.svg",
     "dateadded": "12-16-26"
+  },
+  {
+    "id": "battleroyale",
+    "title": "Battle Royale",
+    "creator": "Kinji Fukasaku",
+    "background": "/images/battleroyale/covers/battleroyale_backdrop.svg",
+    "ratings": "7.5",
+    "type": "Movies",
+    "keyart": "/images/battleroyale/covers/battleroyale_mobileLogo.jpg",
+    "card": "/images/cardimages/battleroyaleLogo.svg",
+    "dateadded": "12-16-26"
   }
 ];

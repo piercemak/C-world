@@ -35291,9 +35291,50 @@
           }
         }
       }
+    },
+    "battleroyale": {
+      "assetId": "battleroyale",
+      "library": {
+        "type": "movie",
+        "title": "Battle Royale",
+        "agerating": "13+",
+        "release_year": "2000",
+        "genre": "Action",
+        "duration": "1h 54m",
+        "description": "In a dystopian future, a group of students from a Japanese high school are forced by the government to compete in a battle, killing one another until only one is left standing.",
+        "background": "/images/battleroyale/covers/battleroyaleCover.svg",
+        "subtitles": "yes"
+      },
+      "mobile": {
+        "creator": "Kinji Fukasaku",
+        "background": "/images/battleroyale/covers/battleroyale_backdrop.svg",
+        "ratings": "7.5",
+        "type": "Movies",
+        "keyart": "/images/battleroyale/covers/battleroyale_mobileLogo.jpg",
+        "card": "/images/cardimages/battleroyaleLogo.svg",
+        "dateadded": "12-16-26"
+      },
+      "mobileOrder": 89,
+      "sidebar": {
+        "cardId": "card-90",
+        "order": 89
+      },
+      "carousel": {
+        "order": 89
+      },
+      "captions": {
+        "movie": "/videos/battleroyale/battleroyale_subtitles.vtt",
+        "defaultEnabled": true
+      }
     }
   },
   "newMedia": [
+    {
+      "kind": "movie",
+      "showSlug": "battleroyale",
+      "placeholder": "/images/battleroyale/placeholders/battleroyale_placeholder.png",
+      "to": "/video-library/battleroyale?movie=1"
+    },
     {
       "kind": "episode",
       "showSlug": "foolnight",

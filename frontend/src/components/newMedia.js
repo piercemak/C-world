@@ -1,6 +1,13 @@
 // Generated from src/data/mediaRegistry.json. Edit the registry, then run npm run media:generate.
 export const newMedia = [
   {
+    "kind": "movie",
+    "showSlug": "battleroyale",
+    "placeholder": "/images/battleroyale/placeholders/battleroyale_placeholder.png",
+    "to": "/video-library/battleroyale?movie=1",
+    "showTitle": "Battle Royale"
+  },
+  {
     "kind": "episode",
     "showSlug": "foolnight",
     "season": 1,

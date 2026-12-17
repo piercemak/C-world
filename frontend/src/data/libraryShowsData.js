@@ -955,6 +955,17 @@ const metadata = {
     "description": "Follows humanity in a future relying on Transfloration technology, which transforms dying humans into plants to combat an oxygen shortage.",
     "background": "/images/foolnight/covers/foolnightCover.svg",
     "subtitles": "yes"
+  },
+  "battleroyale": {
+    "type": "movie",
+    "title": "Battle Royale",
+    "agerating": "13+",
+    "release_year": "2000",
+    "genre": "Action",
+    "duration": "1h 54m",
+    "description": "In a dystopian future, a group of students from a Japanese high school are forced by the government to compete in a battle, killing one another until only one is left standing.",
+    "background": "/images/battleroyale/covers/battleroyaleCover.svg",
+    "subtitles": "yes"
   }
 };
 export const buildLibraryShows = ({ videoDataByShow, generateSeasonVideos }) => Object.fromEntries(
