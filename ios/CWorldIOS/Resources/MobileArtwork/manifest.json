@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "catalogRevision": "2026-12-16T14:40:12.125Z",
+  "catalogRevision": "2026-12-17T00:32:11.470Z",
   "assets": {
     "https://cearaworld.com/images/cardimages/stevenUniverseLogo1.svg": {
       "image": "964ab5dc6c99-23f200b96447.jpg",
@@ -1425,6 +1425,22 @@
       "height": 3072,
       "thumbnailMaxPixelSize": 320,
       "sourceSHA256": "7c0042d757c4bbeaf928d27a4a750da049ff865e74de1d1afd6bf15743d45a83"
+    },
+    "https://cearaworld.com/images/cardimages/battleroyaleLogo.svg": {
+      "image": "711ff858cdc1-09627d2e6e81.jpg",
+      "thumbnail": "711ff858cdc1-09627d2e6e81-thumb.jpg",
+      "width": 1024,
+      "height": 1024,
+      "thumbnailMaxPixelSize": 320,
+      "sourceSHA256": "09627d2e6e8125eca651dec2190102f94970ee4d19272089046520e9a6a383f4"
+    },
+    "https://cearaworld.com/images/battleroyale/covers/battleroyale_backdrop.svg": {
+      "image": "cd6e7b665bc7-2d360ce8317d.jpg",
+      "thumbnail": "cd6e7b665bc7-2d360ce8317d-thumb.jpg",
+      "width": 1728,
+      "height": 3072,
+      "thumbnailMaxPixelSize": 320,
+      "sourceSHA256": "2d360ce8317d6594f7018904288270ddde48fa9a73692bee8e271207cc0495b1"
     }
   }
 }

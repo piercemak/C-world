@@ -2344,8 +2344,34 @@
       "height": 3072,
       "format": "jpg",
       "psnr": 43.949395156882964
+    },
+    {
+      "url": "https://cearaworld.com/images/cardimages/battleroyaleLogo.svg",
+      "titles": [
+        "Battle Royale"
+      ],
+      "sourceBytes": 4997438,
+      "outputBytes": 638286,
+      "thumbnailBytes": 74282,
+      "width": 1024,
+      "height": 1024,
+      "format": "jpg",
+      "psnr": 36.54132341480003
+    },
+    {
+      "url": "https://cearaworld.com/images/battleroyale/covers/battleroyale_backdrop.svg",
+      "titles": [
+        "Battle Royale"
+      ],
+      "sourceBytes": 2511441,
+      "outputBytes": 866535,
+      "thumbnailBytes": 28087,
+      "width": 1728,
+      "height": 3072,
+      "format": "jpg",
+      "psnr": 49.97662271724681
     }
   ],
-  "sourceBytes": 964607300,
-  "outputBytes": 122577195
+  "sourceBytes": 972116179,
+  "outputBytes": 124184385
 }

@@ -801,6 +801,15 @@
       "width": 1920,
       "height": 1080,
       "meta": "2026 • Animation • 1 season"
+    },
+    "battleroyale": {
+      "image": "battleroyale-f0a5b5dec394.jpg",
+      "thumbnail": "battleroyale-f0a5b5dec394-thumb.jpg",
+      "source": "/images/battleroyale/covers/battleroyaleCover.svg",
+      "sourceSHA256": "f0a5b5dec394c2fd9f5d6c491a9c493281302381f14e32ab45ce09e9e0d36897",
+      "width": 1920,
+      "height": 1080,
+      "meta": "2000 • Action • 1h 54m"
     }
   }
 }
