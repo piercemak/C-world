@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "catalogRevision": "2026-12-16T14:40:12.125Z",
-  "generatedAt": "2026-12-16T14:40:12.125Z",
+  "catalogRevision": "2026-12-16T17:14:26.200Z",
+  "generatedAt": "2026-12-16T17:14:26.200Z",
   "items": [
     {
       "id": "steven-universe",
@@ -43350,7 +43350,7 @@
               ],
               "skipIntroStart": null,
               "skipIntroEnd": null,
-              "skipOutroStart": null
+              "skipOutroStart": 1412.7
             },
             {
               "number": 2,
@@ -43369,9 +43369,9 @@
               "rokuSubtitles": [
                 "https://cearaworld.com/roku-captions/subtitles/foolnight/season1/S1E02_subtitles.srt"
               ],
-              "skipIntroStart": null,
-              "skipIntroEnd": null,
-              "skipOutroStart": null
+              "skipIntroStart": 40.3,
+              "skipIntroEnd": 128.7,
+              "skipOutroStart": 1431.7
             },
             {
               "number": 3,
@@ -43390,9 +43390,9 @@
               "rokuSubtitles": [
                 "https://cearaworld.com/roku-captions/subtitles/foolnight/season1/S1E03_subtitles.srt"
               ],
-              "skipIntroStart": null,
-              "skipIntroEnd": null,
-              "skipOutroStart": null
+              "skipIntroStart": 0,
+              "skipIntroEnd": 100.6,
+              "skipOutroStart": 1341.91
             },
             {
               "number": 4,
@@ -43413,7 +43413,7 @@
               ],
               "skipIntroStart": null,
               "skipIntroEnd": null,
-              "skipOutroStart": null
+              "skipOutroStart": 1350.55
             },
             {
               "number": 5,
@@ -43432,9 +43432,9 @@
               "rokuSubtitles": [
                 "https://cearaworld.com/roku-captions/subtitles/foolnight/season1/S1E05_subtitles.srt"
               ],
-              "skipIntroStart": null,
-              "skipIntroEnd": null,
-              "skipOutroStart": null
+              "skipIntroStart": 0,
+              "skipIntroEnd": 100.6,
+              "skipOutroStart": 1402.05
             },
             {
               "number": 6,
@@ -43453,9 +43453,9 @@
               "rokuSubtitles": [
                 "https://cearaworld.com/roku-captions/subtitles/foolnight/season1/S1E06_subtitles.srt"
               ],
-              "skipIntroStart": null,
-              "skipIntroEnd": null,
-              "skipOutroStart": null
+              "skipIntroStart": 0,
+              "skipIntroEnd": 100.6,
+              "skipOutroStart": 1341.91
             },
             {
               "number": 7,
@@ -43476,7 +43476,7 @@
               ],
               "skipIntroStart": null,
               "skipIntroEnd": null,
-              "skipOutroStart": null
+              "skipOutroStart": 1431.88
             },
             {
               "number": 8,
@@ -43495,9 +43495,9 @@
               "rokuSubtitles": [
                 "https://cearaworld.com/roku-captions/subtitles/foolnight/season1/S1E08_subtitles.srt"
               ],
-              "skipIntroStart": null,
-              "skipIntroEnd": null,
-              "skipOutroStart": null
+              "skipIntroStart": 0,
+              "skipIntroEnd": 100.6,
+              "skipOutroStart": 1341.91
             },
             {
               "number": 9,
@@ -43516,9 +43516,9 @@
               "rokuSubtitles": [
                 "https://cearaworld.com/roku-captions/subtitles/foolnight/season1/S1E09_subtitles.srt"
               ],
-              "skipIntroStart": null,
-              "skipIntroEnd": null,
-              "skipOutroStart": null
+              "skipIntroStart": 56.15,
+              "skipIntroEnd": 144.2,
+              "skipOutroStart": 1396.93
             },
             {
               "number": 10,
@@ -43537,9 +43537,9 @@
               "rokuSubtitles": [
                 "https://cearaworld.com/roku-captions/subtitles/foolnight/season1/S1E10_subtitles.srt"
               ],
-              "skipIntroStart": null,
-              "skipIntroEnd": null,
-              "skipOutroStart": null
+              "skipIntroStart": 65.4,
+              "skipIntroEnd": 153.75,
+              "skipOutroStart": 1341.91
             },
             {
               "number": 11,
@@ -43558,9 +43558,9 @@
               "rokuSubtitles": [
                 "https://cearaworld.com/roku-captions/subtitles/foolnight/season1/S1E11_subtitles.srt"
               ],
-              "skipIntroStart": null,
-              "skipIntroEnd": null,
-              "skipOutroStart": null
+              "skipIntroStart": 0,
+              "skipIntroEnd": 100.6,
+              "skipOutroStart": 1432.08
             },
             {
               "number": 12,
@@ -43579,9 +43579,9 @@
               "rokuSubtitles": [
                 "https://cearaworld.com/roku-captions/subtitles/foolnight/season1/S1E12_subtitles.srt"
               ],
-              "skipIntroStart": null,
-              "skipIntroEnd": null,
-              "skipOutroStart": null
+              "skipIntroStart": 0,
+              "skipIntroEnd": 100.6,
+              "skipOutroStart": 1399.85
             }
           ]
         }
