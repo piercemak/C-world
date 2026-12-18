@@ -481,13 +481,18 @@ struct MacDesktopView: View {
             Spacer(minLength: 8)
             if section == .library && !libraryExpanded && !searchOpen {
                 Button { presentPerch(true) } label: {
-                    PerchGlyph()
-                        .font(.system(size: 16, weight: .medium))
+                    Image("BirdBrainBody")
+                        .renderingMode(.template)
+                        .resizable()
+                        .scaledToFit()
+                        .frame(width: 27, height: 27)
+                        .offset(y: -1.35)
+                        .accessibilityHidden(true)
                         .frame(width: 38, height: 40)
                         .cworldLiquidGlass(in: RoundedRectangle(cornerRadius: 14), fallback: .white.opacity(0.07), interactive: true)
                 }
-                .help("Perch · Bird study")
-                .accessibilityLabel("Open Perch bird study")
+                .help("BirdBrain · Bird study")
+                .accessibilityLabel("Open BirdBrain bird study")
                 .accessibilityIdentifier("mac.library.perch")
                 .disabled(switchingArtwork)
                 Button {

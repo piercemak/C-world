@@ -479,30 +479,20 @@ private struct PerchButtonStyle: ButtonStyle {
 }
 
 // The same 24-point glyph as the browser, including on older SF Symbols releases.
-struct PerchGlyph: View {
+struct BirdBrainGlyph: View {
     var body: some View {
-        Path { path in
-            path.move(to: CGPoint(x: 2, y: 20))
-            path.addLine(to: CGPoint(x: 9, y: 9))
-            path.addCurve(to: CGPoint(x: 16, y: 3), control1: CGPoint(x: 11, y: 6), control2: CGPoint(x: 12, y: 3))
-            path.addQuadCurve(to: CGPoint(x: 20, y: 6), control: CGPoint(x: 19, y: 3))
-            path.addLine(to: CGPoint(x: 22, y: 7))
-            path.addLine(to: CGPoint(x: 19, y: 8))
-            path.addQuadCurve(to: CGPoint(x: 8, y: 18), control: CGPoint(x: 17, y: 18))
-            path.closeSubpath()
-            path.addEllipse(in: CGRect(x: 16, y: 6, width: 1, height: 1))
-            path.addLines([CGPoint(x: 8, y: 14), CGPoint(x: 12, y: 10)])
-            path.addLines([CGPoint(x: 10, y: 18), CGPoint(x: 11, y: 21)])
-            path.addLines([CGPoint(x: 13, y: 17), CGPoint(x: 15, y: 21)])
-            path.addLines([CGPoint(x: 7, y: 21), CGPoint(x: 18, y: 21)])
-        }
-        .stroke(style: StrokeStyle(lineWidth: 1.6, lineCap: .round, lineJoin: .round))
-        .frame(width: 24, height: 24)
+        Image("BirdBrainMark")
+            .renderingMode(.template)
+            .resizable()
+            .scaledToFit()
+            .frame(width: 24, height: 24)
+            .offset(y: -1.8) // Center the visible silhouette below the SVG’s top inset.
+            .accessibilityHidden(true)
     }
 }
 
 struct MacPerchView: View {
-    private enum Page: String { case recap = "Lesson complete", home = "Perch", explore = "Regional & Birdsong", guide = "Field Guide", practice = "Practice", settings = "Settings", progress = "Progress", journal = "From the Canopy" }
+    private enum Page: String { case recap = "Lesson complete", home = "BirdBrain", explore = "Regional & Birdsong", guide = "Field Guide", practice = "Practice", settings = "Settings", progress = "Progress", journal = "From the Canopy" }
     private enum Order: String, CaseIterable { case species = "Species", seen = "Seen", accuracy = "Accuracy" }
     private let close: () -> Void
     @Environment(\.accessibilityReduceMotion) private var reducedMotion
@@ -611,10 +601,10 @@ struct MacPerchView: View {
         GeometryReader { geometry in
             VStack(spacing: 18) {
                 HStack(spacing: 12) {
-                    PerchGlyph()
+                    BirdBrainGlyph()
                         .foregroundColor(PerchPalette.cream)
                         .padding(10).background(PerchPalette.cream.opacity(0.11), in: Circle())
-                    Text(page == .home ? "Perch" : "Perch  /  " + page.rawValue)
+                    Text(page == .home ? "BirdBrain" : "BirdBrain  /  " + page.rawValue)
                         .font(.custom(CWorldFonts.poppins(.semibold), size: 20))
                         .accessibilityAddTraits(.isHeader)
                     Spacer()
@@ -673,9 +663,9 @@ struct MacPerchView: View {
                                 .frame(maxWidth: .infinity)
                                 .padding(.horizontal, 6).padding(.vertical, 6).padding(.bottom, 28)
                             } else if loadFailed {
-                                Text("Perch study files are unavailable in this build.")
+                                Text("BirdBrain study files are unavailable in this build.")
                             } else {
-                                ProgressView("Opening Perch…")
+                                ProgressView("Opening BirdBrain…")
                             }
                         }
                     }
@@ -724,7 +714,7 @@ struct MacPerchView: View {
     private var returnLabel: String {
         if guideBird != nil { return fromRegion ? "Regional study" : "Field Guide" }
         if post != nil { return "All Posts" }
-        return selectedDeck == nil ? "Perch Home" : "Regional study"
+        return selectedDeck == nil ? "BirdBrain Home" : "Regional study"
     }
 
     private func save() {

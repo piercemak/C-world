@@ -72,8 +72,8 @@ function useSaved(key, fallback) {
   return [value, save, error];
 }
 
-// Keep Perch's original typography, viewport breakpoints and resets inside its own document.
-const frameHtml = '<!doctype html><html lang="en"><head><title>Perch</title><style>' + styles + '</style></head><body></body></html>';
+// Keep BirdBrain's original typography, viewport breakpoints and resets inside its own document.
+const frameHtml = '<!doctype html><html lang="en"><head><title>BirdBrain</title><style>' + styles + '</style></head><body></body></html>';
 export default function Study({ profileId, close }) {
   const [doc, setDoc] = useState(null);
   const [page, setPage] = useState('Home');
@@ -99,9 +99,9 @@ export default function Study({ profileId, close }) {
     saveRecords({ ...records, [id]: { ...counts, [key]: counts[key] + 1 } });
   }
   return <>
-    <iframe title="Perch" srcDoc={frameHtml} onLoad={e => setDoc(e.currentTarget.contentDocument)} />
+    <iframe title="BirdBrain" srcDoc={frameHtml} onLoad={e => setDoc(e.currentTarget.contentDocument)} />
     {doc && createPortal(<>
-      {(progressError || settingsError) && <p role="alert">Storage unavailable. Changes will last until you close Perch.</p>}
+      {(progressError || settingsError) && <p role="alert">Storage unavailable. Changes will last until you close BirdBrain.</p>}
       {page === 'Home' && <Home go={setPage} />}
       {page === 'Practice' && <Practice save={saveSettings} go={setPage} settings={settings} records={records} record={record} />}
       {page === 'Progress' && <Progress go={setPage} records={records} clear={() => saveRecords({})} />}
@@ -124,7 +124,7 @@ function Home({ go }) {
     return () => clearInterval(timer);
   }, [hovering, images]);
   return <div className="home"><div className="home-content">
-    <h1 tabIndex={-1} className="home-title"><img className="home-title-icon" src="/perch/bird.webp" alt="" />Perch</h1>
+    <h1 tabIndex={-1} className="home-title"><span className="home-title-icon" aria-hidden="true" />BirdBrain</h1>
     <p className="home-subtitle">Learn to identify birds by sight.</p>
     <p className="home-description">{birds.length} species · {groups.length} groups</p>
     <div className="home-actions">
@@ -334,7 +334,7 @@ function Progress({ records, go, clear }) {
   }
   return <div className="progress-page">
     <Header title="Progress" go={go}><button className="clear-btn" disabled={!total}
-      onClick={() => { if (window.confirm('Clear all Perch progress for this profile on this device?')) clear(); }}>Clear</button></Header>
+      onClick={() => { if (window.confirm('Clear all BirdBrain progress for this profile on this device?')) clear(); }}>Clear</button></Header>
     <div className="summary-cards">
       {[[rows.length,'Species Seen'], [total,'Total Answers'], [percent(correct,total),'Accuracy']].map(([value,label]) =>
         <div className="summary-card" key={label}><span className="summary-value">{value}</span><span className="summary-label">{label}</span></div>)}
