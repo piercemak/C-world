@@ -121,3 +121,37 @@ test('Perch picks one scene tier and ignores cached or stale speed samples', asy
   assert.equal(sceneQuality({ downlink: 10 }, [{ ...entry, transferSize: 0 }], 1600), 1080);
   assert.equal(sceneQuality({ downlink: 5 }, [entry], 40000), 720);
 });
+
+test('Browser activity preserves old scores and tracks daily answers across month boundaries', async () => {
+  const { activity, updateRecord } = await import('../src/components/perch/learning.js');
+  const old = { correct: 6, incorrect: 3 };
+  const now = new Date(2026, 4, 1, 12);
+  assert.deepEqual(activity({ robin: old }, now), { today: 0, streak: 0 });
+  const first = updateRecord(old, false, false, 'sparrow', new Date(2026, 3, 30, 12));
+  const second = updateRecord(first, true, true, null, now);
+  assert.equal(second.correct, 7);
+  assert.equal(second.incorrect, 4);
+  assert.equal(second.confusion, 'sparrow');
+  assert.deepEqual(activity({ robin: second }, now), { today: 1, streak: 2 });
+});
+
+test('Browser lessons, lookalikes, regional lists and reviews use playable decks', async () => {
+  const { draw, studyList } = await import('../src/components/perch/learning.js');
+  const atlas = JSON.parse(readFileSync(new URL('../public/perch/atlas.json', import.meta.url)));
+  const regions = JSON.parse(readFileSync(new URL('../src/components/perch/regions.json', import.meta.url)));
+  assert.deepEqual(regions, atlas.regions.map(({id,name}) => ({id,name})));
+  const settings = {selectedGroups:[],difficulty:'normal',imageCount:3};
+  const records = { 'song-sparrow': { correct:0, incorrect:1 } };
+  for (let i=1;i<=20;i++) {
+    const card=draw(birds,settings,records,'Lesson',atlas,i);
+    assert.equal(card.audio,i%3===0);
+    if(card.audio) assert.ok(card.options.every(b=>atlas.recordings[b.id]));
+    const pair=draw(birds,settings,records,'Lookalikes',atlas,i);
+    assert.equal(pair.options.length,2);
+    assert.ok(pair.options.includes(pair.bird));
+  }
+  assert.equal(draw(birds,settings,records,'Mistakes',atlas,2,'song-sparrow').bird.id,'song-sparrow');
+  const local=studyList(birds,atlas,{region:'US-NY',period:3,habitat:'Water & wetlands'},true);
+  assert.ok(local.length && local.length<=40);
+  assert.ok(local.every(b=>atlas.recordings[b.id] && atlas.habitats[b.id].includes('Water & wetlands')));
+});

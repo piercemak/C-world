@@ -29,8 +29,7 @@ export default function PerchButton({ profileId, mobile = false }) {
       onCancel={event => { event.preventDefault(); leave(); }}
       onClose={event => { delete event.currentTarget.dataset.closing; setOpen(false); }}>
       <div className="perch-shell">
-        <button className="perch-close" type="button" aria-label="Close BirdBrain" onClick={leave}>← Library</button>
-        {open && <Suspense fallback={<p role="status">Opening BirdBrain…</p>}>
+        {open && <Suspense fallback={<div className="study-loading"><p role="status">Opening BirdBrain…</p><button className="perch-close" onClick={leave}>← Library</button></div>}>
           <Study key={profileId} profileId={profileId} close={leave} />
         </Suspense>}
       </div>

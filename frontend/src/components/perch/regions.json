@@ -1,0 +1,230 @@
+[
+  {
+    "name": "Alabama",
+    "id": "US-AL"
+  },
+  {
+    "name": "Alaska",
+    "id": "US-AK"
+  },
+  {
+    "name": "Arizona",
+    "id": "US-AZ"
+  },
+  {
+    "name": "Arkansas",
+    "id": "US-AR"
+  },
+  {
+    "name": "California",
+    "id": "US-CA"
+  },
+  {
+    "name": "Colorado",
+    "id": "US-CO"
+  },
+  {
+    "name": "Connecticut",
+    "id": "US-CT"
+  },
+  {
+    "name": "Delaware",
+    "id": "US-DE"
+  },
+  {
+    "name": "District of Columbia",
+    "id": "US-DC"
+  },
+  {
+    "name": "Florida",
+    "id": "US-FL"
+  },
+  {
+    "name": "Georgia",
+    "id": "US-GA"
+  },
+  {
+    "name": "Hawaii",
+    "id": "US-HI"
+  },
+  {
+    "name": "Idaho",
+    "id": "US-ID"
+  },
+  {
+    "name": "Illinois",
+    "id": "US-IL"
+  },
+  {
+    "name": "Indiana",
+    "id": "US-IN"
+  },
+  {
+    "name": "Iowa",
+    "id": "US-IA"
+  },
+  {
+    "name": "Kansas",
+    "id": "US-KS"
+  },
+  {
+    "name": "Kentucky",
+    "id": "US-KY"
+  },
+  {
+    "name": "Louisiana",
+    "id": "US-LA"
+  },
+  {
+    "name": "Maine",
+    "id": "US-ME"
+  },
+  {
+    "name": "Maryland",
+    "id": "US-MD"
+  },
+  {
+    "name": "Massachusetts",
+    "id": "US-MA"
+  },
+  {
+    "name": "Michigan",
+    "id": "US-MI"
+  },
+  {
+    "name": "Minnesota",
+    "id": "US-MN"
+  },
+  {
+    "name": "Mississippi",
+    "id": "US-MS"
+  },
+  {
+    "name": "Missouri",
+    "id": "US-MO"
+  },
+  {
+    "name": "Montana",
+    "id": "US-MT"
+  },
+  {
+    "name": "Nebraska",
+    "id": "US-NE"
+  },
+  {
+    "name": "Nevada",
+    "id": "US-NV"
+  },
+  {
+    "name": "New Hampshire",
+    "id": "US-NH"
+  },
+  {
+    "name": "New Jersey",
+    "id": "US-NJ"
+  },
+  {
+    "name": "New Mexico",
+    "id": "US-NM"
+  },
+  {
+    "name": "New York",
+    "id": "US-NY"
+  },
+  {
+    "name": "North Carolina",
+    "id": "US-NC"
+  },
+  {
+    "name": "North Dakota",
+    "id": "US-ND"
+  },
+  {
+    "name": "Ohio",
+    "id": "US-OH"
+  },
+  {
+    "name": "Oklahoma",
+    "id": "US-OK"
+  },
+  {
+    "name": "Oregon",
+    "id": "US-OR"
+  },
+  {
+    "name": "Pennsylvania",
+    "id": "US-PA"
+  },
+  {
+    "name": "Rhode Island",
+    "id": "US-RI"
+  },
+  {
+    "name": "South Carolina",
+    "id": "US-SC"
+  },
+  {
+    "name": "South Dakota",
+    "id": "US-SD"
+  },
+  {
+    "name": "Tennessee",
+    "id": "US-TN"
+  },
+  {
+    "name": "Texas",
+    "id": "US-TX"
+  },
+  {
+    "name": "Utah",
+    "id": "US-UT"
+  },
+  {
+    "name": "Vermont",
+    "id": "US-VT"
+  },
+  {
+    "name": "Virginia",
+    "id": "US-VA"
+  },
+  {
+    "name": "Washington",
+    "id": "US-WA"
+  },
+  {
+    "name": "West Virginia",
+    "id": "US-WV"
+  },
+  {
+    "name": "Wisconsin",
+    "id": "US-WI"
+  },
+  {
+    "name": "Wyoming",
+    "id": "US-WY"
+  },
+  {
+    "name": "Belize",
+    "id": "BZ"
+  },
+  {
+    "name": "Canada",
+    "id": "CA"
+  },
+  {
+    "name": "Guatemala",
+    "id": "GT"
+  },
+  {
+    "name": "Mexico",
+    "id": "MX"
+  },
+  {
+    "name": "Panama",
+    "id": "PA"
+  },
+  {
+    "name": "United States",
+    "id": "US"
+  }
+]

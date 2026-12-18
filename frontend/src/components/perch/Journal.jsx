@@ -26,7 +26,7 @@ function blocks(content, go) {
 export default function Journal({ go }) {
   const [article,setArticle] = useState(null);
   function open(e, post) {
-    e.currentTarget.ownerDocument.defaultView.scrollTo(0,0);
+    e.currentTarget.closest('main').scrollTo(0,0);
     setArticle(post);
   }
   return <div className="blog"><div className="blog-container">
@@ -39,7 +39,6 @@ export default function Journal({ go }) {
         <footer className="blog-post-footer"><button className="blog-back" onClick={e => open(e,null)}>← All posts</button></footer>
       </article>
     </> : <>
-      <button className="blog-back" onClick={() => go('Home')}>← Home</button>
       <header className="blog-header"><h1 tabIndex={-1}>From the Canopy</h1>
         <p className="blog-header-subtitle">Tips, updates, and stories from the world of birding.</p></header>
       <div className="blog-list">{articles.map(post => <article key={post.slug} className="blog-card">

@@ -8,11 +8,11 @@ export function shuffled(items) {
   return copy;
 }
 
-export function question(birds, settings, lastId) {
+export function question(birds, settings, lastId, target) {
   const pool = birds.filter(b => !settings.selectedGroups.length || settings.selectedGroups.includes(b.groupId));
   const eligible = pool.length ? pool : birds;
   const choices = eligible.length > 1 ? eligible.filter(b => b.id !== lastId) : eligible;
-  const bird = choices[Math.floor(Math.random() * choices.length)];
+  const bird = target ?? choices[Math.floor(Math.random() * choices.length)];
   const others = shuffled(birds.filter(b => b !== bird));
   // As on Perch, small groups can borrow distractors from the rest of the deck.
   if (settings.difficulty === 'normal') {

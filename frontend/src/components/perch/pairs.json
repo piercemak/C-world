@@ -1,0 +1,44 @@
+[
+  {
+    "first": "song-sparrow",
+    "second": "house-sparrow",
+    "shared": "Both are small, brown birds with patterned backs. The back alone can fool you.",
+    "takeaway": "Check the breast first. Separate dark streaks suggest Song. House usually has a plain breast or a solid throat bib."
+  },
+  {
+    "first": "purple-finch",
+    "second": "house-finch",
+    "shared": "Both have thick seed bills. Males can look red and females can look brown and streaky in both species.",
+    "takeaway": "On males, check how far the red spreads. On brown birds, look for Purple Finch’s stronger face pattern."
+  },
+  {
+    "first": "downy-woodpecker",
+    "second": "hairy-woodpecker",
+    "shared": "Both have a white back and spotted black wings. Males of both species can have red on the head.",
+    "takeaway": "Compare the bill with the head in profile. Downy has a short bill. Hairy’s approaches the length of its head."
+  },
+  {
+    "first": "coopers-hawk",
+    "second": "sharp-shinned-hawk",
+    "shared": "Both have long, banded tails and similar plumage. Size overlaps, and posture changes the silhouette.",
+    "takeaway": "Check several clues together. Cooper’s usually has a larger, flatter head and heavier legs. Sharp-shinned tends to look round-headed and slender-legged."
+  },
+  {
+    "first": "great-egret",
+    "second": "snowy-egret",
+    "shared": "Both are white waders with long necks. Their dark legs alone can mislead you.",
+    "takeaway": "Great usually has a yellow bill and dark feet. Adult Snowy reverses that pattern with a black bill and yellow feet."
+  },
+  {
+    "first": "mourning-dove",
+    "second": "eurasian-collared-dove",
+    "shared": "Both have soft brown-gray plumage and a small head. Check where the black markings sit.",
+    "takeaway": "Look for black wing spots on Mourning Dove. Adult Eurasian Collared-Dove has plain wings and a black half-collar."
+  },
+  {
+    "first": "red-breasted-nuthatch",
+    "second": "white-breasted-nuthatch",
+    "shared": "Both have blue-gray backs and can climb headfirst down tree trunks.",
+    "takeaway": "Red-breasted has a dark eye stripe and warm breast. White-breasted has a much plainer white face and chest."
+  }
+]
