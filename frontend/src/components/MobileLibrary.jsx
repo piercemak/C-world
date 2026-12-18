@@ -1,3 +1,4 @@
+import PerchButton from './perch/PerchButton.jsx';
 import React from 'react'
 import { useState, useEffect, useRef, useCallback } from 'react'
 import { motion, AnimatePresence, LayoutGroup } from 'framer-motion'
@@ -411,6 +412,7 @@ useEffect(() => {
                         </motion.div>
                     </LayoutGroup>
                     <div className="flex flex-row items-center gap-2">
+                        {!expanded && <PerchButton mobile profileId={activeProfile?.id} />}
                         <motion.div
                             ref={profileRef}
                             className="flex flex-row items-center bg-white/20 gap-2 px-2 py-1 rounded-full cursor-pointer overflow-hidden"

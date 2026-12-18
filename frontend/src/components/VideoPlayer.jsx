@@ -1,3 +1,4 @@
+import PerchButton from './perch/PerchButton.jsx';
 import React, { useCallback, useEffect, useState, useRef, useMemo } from "react";
 import styles from './modules/videoLibrary.module.scss'
 import { AnimatePresence, LayoutGroup, motion } from 'framer-motion';
@@ -1080,6 +1081,7 @@ const continueItems = useMemo(() => {
 
               {/* Gradient Switcher & SearchBar */}
               <div className="desktop-header-actions flex flex-row gap-4 items-center">
+                {!searchOpen && <PerchButton profileId={activeProfile?.id} />}
                 {!continueOpen && !searchOpen && <ArtworkToggle active={mobileLogoView} onClick={() => {setClickedCard(null);setMobileLogoView(value => !value);}}/>}
                 {mobileLogoView && !continueOpen && !searchOpen && <RecentLauncher compact items={continueItems} onClick={() => setContinueOpen(true)}/>}
                 

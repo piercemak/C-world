@@ -1,0 +1,15 @@
+.perch-launch,.perch-close{display:grid;place-items:center;cursor:pointer;flex:none;width:40px;height:40px;border-radius:12px;border:1px solid #ffffff29;background:#ffffff18;color:#ffffffdc;transition:background .18s,transform .18s}
+.perch-launch.mobile{border:0;background:transparent;color:white;width:34px}
+.perch-launch:hover{background:#fff3;transform:translateY(-1px)}
+.perch-launch:active{transform:scale(.94)}
+.perch-dialog{padding:0;margin:auto;border:0;border-radius:0;width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;background:#faf6ec;color:#234533;box-shadow:0 28px 120px #0006;overflow:hidden}
+.perch-dialog::backdrop{background:#07191199;backdrop-filter:blur(9px)}
+.perch-shell,.perch-shell iframe{width:100%;height:100%;border:none;display:block}
+.perch-shell>p{padding:3rem;text-align:center}
+.perch-close{position:absolute;top:14px;right:18px;z-index:1;background:#f1f2df;border:1px solid #254d3826;color:#415927;border-radius:22px;font:600 14px/1 system-ui;width:auto;padding:0 16px;height:38px}
+.perch-close:hover{background:#e1e9ca}
+body:has(.perch-dialog[open]){overflow:hidden}
+@media(prefers-reduced-motion:no-preference){
+ .perch-dialog[open]{animation:perch-enter .36s cubic-bezier(.2,.8,.2,1)}
+ @keyframes perch-enter{from{opacity:0;transform:translateY(12px) scale(.98)}}
+}

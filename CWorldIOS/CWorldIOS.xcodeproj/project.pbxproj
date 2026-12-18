@@ -35,6 +35,8 @@
 		A71300000000000000000001 /* Features/Library/ExternalDisplay.swift in Sources */ = {isa = PBXBuildFile; fileRef = A71300000000000000000002 /* Features/Library/ExternalDisplay.swift */; };
 		A71400000000000000000001 /* Features/Mac/MacDesktopModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = A71400000000000000000011 /* Features/Mac/MacDesktopModels.swift */; };
 		A71400000000000000000002 /* Features/Mac/MacDesktopView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A71400000000000000000012 /* Features/Mac/MacDesktopView.swift */; };
+		CEAB00000000000000000000 /* Features/Mac/MacPerchView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CEAB00000000000000000010 /* Features/Mac/MacPerchView.swift */; platformFilter = maccatalyst; };
+		CEAB00000000000000000004 /* Features/Mac/PerchLearning.swift in Sources */ = {isa = PBXBuildFile; fileRef = CEAB00000000000000000014 /* Features/Mac/PerchLearning.swift */; platformFilter = maccatalyst; };
 		A71400000000000000000003 /* Features/Mac/MacTitleView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A71400000000000000000013 /* Features/Mac/MacTitleView.swift */; };
 		A71400000000000000000004 /* Features/Mac/MacDesktopSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = A71400000000000000000014 /* Features/Mac/MacDesktopSettings.swift */; };
 		A71400000000000000000005 /* Features/Mac/MacPlatform.swift in Sources */ = {isa = PBXBuildFile; fileRef = A71400000000000000000015 /* Features/Mac/MacPlatform.swift */; };
@@ -42,6 +44,8 @@
 		A71400000000000000000007 /* Features/Mac/MacArchiveView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A71400000000000000000017 /* Features/Mac/MacArchiveView.swift */; };
 		A71500000000000000000001 /* Features/Mac/MacDesktopAppearance.swift in Sources */ = {isa = PBXBuildFile; fileRef = A71500000000000000000011 /* Features/Mac/MacDesktopAppearance.swift */; };
 		A71500000000000000000002 /* Resources/DesktopArtwork in Resources */ = {isa = PBXBuildFile; fileRef = A71500000000000000000012 /* Resources/DesktopArtwork */; platformFilter = maccatalyst; };
+		CEAB00000000000000000001 /* perch in Resources */ = {isa = PBXBuildFile; fileRef = CEAB00000000000000000011 /* perch */; platformFilter = maccatalyst; };
+		CEAC00000000000000000001 /* Perch4K in Resources */ = {isa = PBXBuildFile; fileRef = CEAC00000000000000000011 /* Perch4K */; platformFilter = maccatalyst; };
 		A71500000000000000000003 /* Features/Mac/MacReviewsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A71500000000000000000013 /* Features/Mac/MacReviewsView.swift */; };
 		A72000000000000000000001 /* ../ios/CWorldIOS/Features/Library/TVCompanion.swift in Sources */ = {isa = PBXBuildFile; fileRef = A72000000000000000000011 /* ../ios/CWorldIOS/Features/Library/TVCompanion.swift */; };
 		A72000000000000000000002 /* ../ios/CWorldIOS/Features/Library/WatchingLiveActivity.swift in Sources */ = {isa = PBXBuildFile; fileRef = A72000000000000000000012 /* ../ios/CWorldIOS/Features/Library/WatchingLiveActivity.swift */; };
@@ -63,6 +67,8 @@
 		F0000000000000000000000C /* Poppins-Semibold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = F1000000000000000000000C /* Poppins-Semibold.ttf */; };
 		F0000000000000000000000D /* Poppins-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = F1000000000000000000000D /* Poppins-Bold.ttf */; };
 		F0000000000000000000000E /* ../../frontend/src/data/episodeTitles.json in Resources */ = {isa = PBXBuildFile; fileRef = F1000000000000000000000E /* ../../frontend/src/data/episodeTitles.json */; };
+		CEAB00000000000000000003 /* posts.json in Resources */ = {isa = PBXBuildFile; fileRef = CEAB00000000000000000013 /* posts.json */; platformFilter = maccatalyst; };
+		CEAB00000000000000000002 /* catalog.json in Resources */ = {isa = PBXBuildFile; fileRef = CEAB00000000000000000012 /* catalog.json */; platformFilter = maccatalyst; };
 		F0000000000000000000000F /* Features/Library/EpisodeTitleCatalog.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1000000000000000000000F /* Features/Library/EpisodeTitleCatalog.swift */; };
 		F00000000000000000000010 /* ImageCache.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000000000000000000010 /* ImageCache.swift */; };
 /* End PBXBuildFile section */
@@ -137,6 +143,8 @@
 		A71300000000000000000002 /* Features/Library/ExternalDisplay.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Features/Library/ExternalDisplay.swift; sourceTree = "<group>"; };
 		A71400000000000000000011 /* Features/Mac/MacDesktopModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Features/Mac/MacDesktopModels.swift; sourceTree = "<group>"; };
 		A71400000000000000000012 /* Features/Mac/MacDesktopView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Features/Mac/MacDesktopView.swift; sourceTree = "<group>"; };
+		CEAB00000000000000000010 /* Features/Mac/MacPerchView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Features/Mac/MacPerchView.swift; sourceTree = "<group>"; };
+		CEAB00000000000000000014 /* Features/Mac/PerchLearning.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Features/Mac/PerchLearning.swift; sourceTree = "<group>"; };
 		A71400000000000000000013 /* Features/Mac/MacTitleView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Features/Mac/MacTitleView.swift; sourceTree = "<group>"; };
 		A71400000000000000000014 /* Features/Mac/MacDesktopSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Features/Mac/MacDesktopSettings.swift; sourceTree = "<group>"; };
 		A71400000000000000000015 /* Features/Mac/MacPlatform.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Features/Mac/MacPlatform.swift; sourceTree = "<group>"; };
@@ -144,6 +152,8 @@
 		A71400000000000000000017 /* Features/Mac/MacArchiveView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Features/Mac/MacArchiveView.swift; sourceTree = "<group>"; };
 		A71500000000000000000011 /* Features/Mac/MacDesktopAppearance.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Features/Mac/MacDesktopAppearance.swift; sourceTree = "<group>"; };
 		A71500000000000000000012 /* Resources/DesktopArtwork */ = {isa = PBXFileReference; lastKnownFileType = folder; path = Resources/DesktopArtwork; sourceTree = "<group>"; };
+		CEAB00000000000000000011 /* perch */ = {isa = PBXFileReference; lastKnownFileType = folder; path = ../../frontend/public/perch; sourceTree = "<group>"; };
+		CEAC00000000000000000011 /* Perch4K */ = {isa = PBXFileReference; lastKnownFileType = folder; path = Resources/Perch4K; sourceTree = "<group>"; };
 		A71500000000000000000013 /* Features/Mac/MacReviewsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Features/Mac/MacReviewsView.swift; sourceTree = "<group>"; };
 		A72000000000000000000011 /* ../ios/CWorldIOS/Features/Library/TVCompanion.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ../ios/CWorldIOS/Features/Library/TVCompanion.swift; sourceTree = SOURCE_ROOT; };
 		A72000000000000000000012 /* ../ios/CWorldIOS/Features/Library/WatchingLiveActivity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ../ios/CWorldIOS/Features/Library/WatchingLiveActivity.swift; sourceTree = SOURCE_ROOT; };
@@ -164,6 +174,8 @@
 		F1000000000000000000000C /* Poppins-Semibold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Poppins-Semibold.ttf"; sourceTree = "<group>"; };
 		F1000000000000000000000D /* Poppins-Bold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Poppins-Bold.ttf"; sourceTree = "<group>"; };
 		F1000000000000000000000E /* ../../frontend/src/data/episodeTitles.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = ../../frontend/src/data/episodeTitles.json; sourceTree = "<group>"; };
+		CEAB00000000000000000013 /* posts.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = ../../frontend/src/components/perch/posts.json; sourceTree = "<group>"; };
+		CEAB00000000000000000012 /* catalog.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = ../../frontend/src/components/perch/catalog.json; sourceTree = "<group>"; };
 		F1000000000000000000000F /* Features/Library/EpisodeTitleCatalog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Features/Library/EpisodeTitleCatalog.swift; sourceTree = "<group>"; };
 		F10000000000000000000010 /* ImageCache.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImageCache.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -298,6 +310,8 @@
 				A73000000000000000000002 /* IntroAnimations */,
 				8692F51D3051D26E00E0ACAE /* ArchiveView.swift */,
 				F1000000000000000000000E /* ../../frontend/src/data/episodeTitles.json */,
+				CEAB00000000000000000013 /* posts.json */,
+				CEAB00000000000000000012 /* catalog.json */,
 				F1000000000000000000000F /* Features/Library/EpisodeTitleCatalog.swift */,
 				A71100000000000000000002 /* Features/Library/CatalogSearchView.swift */,
 				A71200000000000000000002 /* Features/Library/SubtitleParser.swift */,
@@ -306,7 +320,11 @@
 				A71500000000000000000011 /* Features/Mac/MacDesktopAppearance.swift */,
 				A71500000000000000000013 /* Features/Mac/MacReviewsView.swift */,
 				A71500000000000000000012 /* Resources/DesktopArtwork */,
+				CEAB00000000000000000011 /* perch */,
+				CEAC00000000000000000011 /* Perch4K */,
 				A71400000000000000000012 /* Features/Mac/MacDesktopView.swift */,
+				CEAB00000000000000000010 /* Features/Mac/MacPerchView.swift */,
+				CEAB00000000000000000014 /* Features/Mac/PerchLearning.swift */,
 				A71400000000000000000013 /* Features/Mac/MacTitleView.swift */,
 				A71400000000000000000014 /* Features/Mac/MacDesktopSettings.swift */,
 				A71400000000000000000015 /* Features/Mac/MacPlatform.swift */,
@@ -499,6 +517,8 @@
 				A71000000000000000000001 /* Resources/MobileArtwork in Resources */,
 				A73000000000000000000001 /* IntroAnimations in Resources */,
 				A71500000000000000000002 /* Resources/DesktopArtwork in Resources */,
+				CEAB00000000000000000001 /* perch in Resources */,
+				CEAC00000000000000000001 /* Perch4K in Resources */,
 				A71100000000000000000005 /* Resources/episode-markers.json in Resources */,
 				A71400000000000000000006 /* Resources/desktop-reference.json in Resources */,
 				8692F51A3051D26E00E0ACAE /* ../frontend/public/videos/Intro/CworldIntro.mp4 in Resources */,
@@ -516,6 +536,8 @@
 				F0000000000000000000000C /* Poppins-Semibold.ttf in Resources */,
 				F0000000000000000000000D /* Poppins-Bold.ttf in Resources */,
 				F0000000000000000000000E /* ../../frontend/src/data/episodeTitles.json in Resources */,
+				CEAB00000000000000000003 /* posts.json in Resources */,
+				CEAB00000000000000000002 /* catalog.json in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -569,6 +591,8 @@
 				A71500000000000000000001 /* Features/Mac/MacDesktopAppearance.swift in Sources */,
 				A71500000000000000000003 /* Features/Mac/MacReviewsView.swift in Sources */,
 				A71400000000000000000002 /* Features/Mac/MacDesktopView.swift in Sources */,
+				CEAB00000000000000000000 /* Features/Mac/MacPerchView.swift in Sources */,
+				CEAB00000000000000000004 /* Features/Mac/PerchLearning.swift in Sources */,
 				A71400000000000000000003 /* Features/Mac/MacTitleView.swift in Sources */,
 				A71400000000000000000004 /* Features/Mac/MacDesktopSettings.swift in Sources */,
 				A71400000000000000000005 /* Features/Mac/MacPlatform.swift in Sources */,

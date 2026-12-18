@@ -47,6 +47,16 @@ struct MacDesktopView: View {
     @State private var hoveredNewID: String?
     @State private var hoveredRecentArtwork: URL?
     @State private var showResume = false
+    @State private var showPerch = false
+    private var libraryExpanded: Bool { showResume || showPerch }
+
+    private func presentPerch(_ visible: Bool) {
+        withAnimation(reduceMotion ? nil : .easeInOut(duration: 0.55)) {
+            expandedID = nil
+            showPerch = visible
+        }
+        desktopFocused = true
+    }
     @State private var resumeSnapshotIDs: [String] = []
     @State private var resumeSnapshotInitialized = false
     @State private var showingUsers = false
@@ -136,6 +146,12 @@ struct MacDesktopView: View {
                                  withAnimation(reduceMotion ? nil : .spring(response: 0.48, dampingFraction: 0.92)) { playback = selection }
                              })
                     .id("\(detail.id):\(initialSeason ?? 0):\(initialEpisode ?? 0)")
+            } else if showPerch {
+                MacPerchView(identity: identity, close: { presentPerch(false) })
+                    .zIndex(1)
+                    .transition(reduceMotion ? .opacity : .asymmetric(
+                        insertion: .opacity.combined(with: .scale(scale: 0.965, anchor: .top)),
+                        removal: .opacity.combined(with: .scale(scale: 1.025))))
             } else if section == .archive {
                 MacArchiveView(onBack: { section = .library }, onOpen: { open($0) }, onPlay: { playback = $0 })
             } else if section == .reviews {
@@ -146,21 +162,21 @@ struct MacDesktopView: View {
                     ZStack(alignment: .topLeading) {
                         sidebar
                             .frame(width: compactLibrarySidebar ? 220 : 284, height: panelHeight)
-                            .offset(x: showResume || compactLibrarySidebar ? -340 : 0)
-                            .opacity(showResume || compactLibrarySidebar ? 0 : 1)
-                            .allowsHitTesting(!showResume && !compactLibrarySidebar)
-                            .accessibilityHidden(showResume || compactLibrarySidebar)
+                            .offset(x: libraryExpanded || compactLibrarySidebar ? -340 : 0)
+                            .opacity(libraryExpanded || compactLibrarySidebar ? 0 : 1)
+                            .allowsHitTesting(!libraryExpanded && !compactLibrarySidebar)
+                            .accessibilityHidden(libraryExpanded || compactLibrarySidebar)
                         VStack(spacing: 0) {
                             header
-                                .padding(.leading, showResume ? 30 : libraryContentInset)
+                                .padding(.leading, libraryExpanded ? 30 : libraryContentInset)
                             // Keep the toolbar anchored while the secondary row expands below it.
                             logoProfileRow
                                 .padding(.leading, 30)
-                                .frame(height: compactLibrarySidebar && !showResume ? 64 : 0)
-                                .opacity(compactLibrarySidebar && !showResume ? 1 : 0)
+                                .frame(height: compactLibrarySidebar && !libraryExpanded ? 64 : 0)
+                                .opacity(compactLibrarySidebar && !libraryExpanded ? 1 : 0)
                                 .clipped()
-                                .allowsHitTesting(compactLibrarySidebar && !showResume)
-                                .accessibilityHidden(!compactLibrarySidebar || showResume)
+                                .allowsHitTesting(compactLibrarySidebar && !libraryExpanded)
+                                .accessibilityHidden(!compactLibrarySidebar || libraryExpanded)
                             ZStack(alignment: .topLeading) {
                                 VStack(spacing: 0) {
                                     if searchOpen { searchToolbar; if searching { searchGrid } else { searchPrompt } }
@@ -169,22 +185,22 @@ struct MacDesktopView: View {
                                         MacLogoBrowseView(catalog: catalog, resume: resumeItems, watchedIDs: browseWatchedIDs, revealed: !artworkOffscreen,
                                                           filter: $browseFilter, sort: $browseSort, anchor: $browseAnchor,
                                                           onOpen: { open($0) })
-                                        .opacity(showResume ? 0 : 1)
+                                        .opacity(libraryExpanded ? 0 : 1)
                                     }
                                     else {
                                         pageNavigation
-                                            .offset(y: showResume ? -100 : 0)
-                                            .opacity(showResume ? 0 : 1)
+                                            .offset(y: libraryExpanded ? -100 : 0)
+                                            .opacity(libraryExpanded ? 0 : 1)
                                         cardGrid
-                                            .offset(x: showResume ? geometry.size.width : 0)
-                                            .opacity(showResume ? 0 : 1)
+                                            .offset(x: libraryExpanded ? geometry.size.width : 0)
+                                            .opacity(libraryExpanded ? 0 : 1)
                                     }
                                 }
                                 .padding(.leading, libraryContentInset)
                                 .offset(x: artworkOffscreen && !reduceMotion ? geometry.size.width : 0)
                                 .opacity(artworkOffscreen ? 0 : 1)
-                                .allowsHitTesting(!showResume && !switchingArtwork)
-                                .accessibilityHidden(showResume || switchingArtwork)
+                                .allowsHitTesting(!libraryExpanded && !switchingArtwork)
+                                .accessibilityHidden(libraryExpanded || switchingArtwork)
                                 .task(id: artworkSwitchRequest) {
                                     guard switchingArtwork else { return }
                                     await performArtworkSwitch()
@@ -200,7 +216,7 @@ struct MacDesktopView: View {
                         .padding(.trailing, 50).padding(.top, 50)
                     }
                     .animation(reduceMotion ? nil : .easeInOut(duration: 0.55), value: compactLibrarySidebar)
-                    .animation(reduceMotion ? nil : .easeInOut(duration: 0.55), value: showResume)
+                    .animation(reduceMotion ? nil : .easeInOut(duration: 0.55), value: libraryExpanded)
                     .frame(maxWidth: 1400).frame(height: panelHeight)
                     .background(.black.opacity(0.20), in: RoundedRectangle(cornerRadius: 20))
                     .clipShape(RoundedRectangle(cornerRadius: 20))
@@ -224,6 +240,7 @@ struct MacDesktopView: View {
         .onChange(of: appModel.catalogRevision) { _, _ in rebuild() }
         .onChange(of: appModel.catalog.count) { _, _ in rebuild() }
         .onChange(of: identity) { _, _ in
+            showPerch = false
             browseAnchor = nil; browseFilter = .all
             playback = nil; detail = nil; sheet = nil; query = ""; page = 0
             resumeSnapshotIDs = []; resumeSnapshotInitialized = false
@@ -259,12 +276,13 @@ struct MacDesktopView: View {
             }
         }
         .onKeyPress("/") {
-            guard !searchFocused, !editingName, !editingBio, playback == nil, !showingColors, !showingUsers else { return .ignored }
+            guard !showPerch, !searchFocused, !editingName, !editingBio, playback == nil, !showingColors, !showingUsers else { return .ignored }
             openSearch(); return .handled
         }
         .onKeyPress(.escape) {
             if showingColors { showingColors = false; return .handled }
             if expandedID != nil { withAnimation(reduceMotion ? nil : .spring(response: 0.4, dampingFraction: 0.85)) { expandedID = nil }; return .handled }
+            if showPerch && !showingRequest && !showingUsers { presentPerch(false); return .handled }
             if searchOpen { closeSearch(); return .handled }
             return .ignored
         }
@@ -461,7 +479,17 @@ struct MacDesktopView: View {
                 }.help("Users").accessibilityIdentifier("mac.users")
             }
             Spacer(minLength: 8)
-            if section == .library && !showResume && !searchOpen {
+            if section == .library && !libraryExpanded && !searchOpen {
+                Button { presentPerch(true) } label: {
+                    PerchGlyph()
+                        .font(.system(size: 16, weight: .medium))
+                        .frame(width: 38, height: 40)
+                        .cworldLiquidGlass(in: RoundedRectangle(cornerRadius: 14), fallback: .white.opacity(0.07), interactive: true)
+                }
+                .help("Perch · Bird study")
+                .accessibilityLabel("Open Perch bird study")
+                .accessibilityIdentifier("mac.library.perch")
+                .disabled(switchingArtwork)
                 Button {
                     guard !switchingArtwork else { return }
                     switchingArtwork = true
@@ -878,7 +906,7 @@ struct MacDesktopView: View {
     }
     private func openSearch() {
         withAnimation(reduceMotion ? nil : .easeInOut(duration: 0.3)) {
-            section = .library; showResume = false; searchOpen = true; expandedID = nil; page = 0
+            section = .library; showResume = false; showPerch = false; searchOpen = true; expandedID = nil; page = 0
         }
         searchFocused = true
     }
@@ -934,7 +962,7 @@ struct MacDesktopView: View {
 }
 
 /// Animate only presentation, keeping each tile's measured size stable.
-private struct MacRecentEntrance: ViewModifier {
+struct MacRecentEntrance: ViewModifier {
     let delay: Double
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var visible = false
