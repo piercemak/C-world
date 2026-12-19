@@ -41,12 +41,29 @@ import Foundation
             }
         }
         let ids = Set(deck.birds.map(\.id))
+        let europe = Set(atlas.continents?["Europe"] ?? [])
+        precondition(europe.count >= 16)
+        for season in ["3", "6", "9", "12"] {
+            let local = atlas.regions.filter { europe.contains($0.id) }.flatMap { $0.periods[season] ?? [] }
+            precondition(Set(local) == Set(atlas.continentalLists?["Europe"]?[season] ?? []))
+        }
+        let rankedBirds = Array(deck.birds.prefix(100))
+        let last = PerchCatalog.regionalPick(rankedBirds, progress: PerchProgress(), now: Date(), clock: 0, random: { 0.99999 })
+        precondition(last?.id == rankedBirds.last?.id)
         let manifest = url.deletingLastPathComponent().appendingPathComponent("media-v1.json")
         let hashes = try JSONDecoder().decode([String:String].self, from: Data(contentsOf: manifest))
         for photo in deck.birds.flatMap(\.photos) {
             precondition(hashes["photos/" + photo.file]?.count == 64)
         }
         precondition(Set(atlas.habitats.keys) == ids)
+        precondition(Set((atlas.taxonomy ?? [:]).keys) == ids)
+        precondition(Set((atlas.continents ?? [:]).values.flatMap { $0 }) == Set(atlas.countries.map(\.id)))
+        var collection = try JSONDecoder().decode(PerchProgress.self, from: JSONEncoder().encode(PerchProgress()))
+        precondition(collection.favorites == nil && collection.collectionRank("song-sparrow") == "Undiscovered")
+        collection.favorites = ["song-sparrow"]
+        collection.record("song-sparrow", choice: "song-sparrow", file: "photo", unsure: false)
+        let saved = try JSONDecoder().decode(PerchProgress.self, from: JSONEncoder().encode(collection))
+        precondition(saved.favorites == collection.favorites && saved.collectionRank("song-sparrow") == "Discovered")
         precondition(Set(atlas.regions.map(\.id)).count == atlas.regions.count)
         precondition(atlas.regions.filter { $0.country == "US" }.count >= 51)
         precondition(atlas.recordings.count >= 2)
@@ -121,9 +138,9 @@ import Foundation
                 let ranked = region.periods[String(month)]!
                 precondition(ranked.count >= 2 && Set(ranked).isSubset(of: ids))
                 let local = atlas.selection(deck, filter: regional, byEar: false)
-                precondition(local.birds.map(\.id) == Array(ranked.prefix(40)))
+                precondition(local.birds.map(\.id) == ranked)
                 let ear = atlas.selection(deck, filter: regional, byEar: true)
-                precondition(ear.birds.allSatisfy { ranked.contains($0.id) && atlas.recordings[$0.id] != nil })
+                precondition(ear.birds.map(\.id) == ranked.filter { atlas.recordings[$0] != nil })
                 if ear.birds.count > 1 {
                     let q = ear.question(.init(), previous: nil)!
                     precondition(q.options.count >= 2 && q.options.allSatisfy { atlas.recordings[$0.id] != nil })
@@ -199,7 +216,7 @@ import Foundation
         precondition(deck.question(p, previous: nil, mode: .mistakes)?.bird.id == song)
         p.clearHistory()
         precondition(p.count == 0 && p.confusions == nil && p.reviews == nil)
-        precondition(deck.birds.count == 800 && Set(deck.birds.map(\.fieldCue)).count == deck.birds.count)
+        precondition(deck.birds.count >= 1100 && Set(deck.birds.map(\.fieldCue)).count == deck.birds.count)
         var comparisons = 0
         for bird in deck.birds {
             precondition(bird.description?.isEmpty == false && bird.identificationTips?.isEmpty == false)
@@ -210,7 +227,7 @@ import Foundation
                 comparisons += 1
             }
         }
-        precondition(comparisons == 800 * 799 - 6)
+        precondition(comparisons == deck.birds.count * (deck.birds.count - 1) - 6)
         print("Verified all \(comparisons) eligible ordered comparisons")
         let featured = deck.candidates(p, mode: .lookalikes)
         precondition(featured.count == 2 * FieldGuide.pairs.count)
@@ -236,7 +253,8 @@ import Foundation
                 for easy in [true,false] {
                     p.easy = easy
                     let q = deck.question(p, previous: nil)!
-                    precondition(q.bird.groupId == group.id && q.photos.count == n && Set(q.options.map(\.id)).count == 4)
+                    precondition(q.photos.first?.detailOnly != true)
+                    precondition(q.bird.groupId == group.id && q.photos.count == min(n, q.bird.photos.count) && Set(q.options.map(\.id)).count == 4)
                     precondition(Set(q.options.map { FieldGuide.taxon($0.id) }).count == 4)
                     let retry = deck.question(p, previous: nil, retry: q, avoid: q.photos[0].file)!
                     precondition(retry.bird.id == q.bird.id && retry.photos[0].file != q.photos[0].file)

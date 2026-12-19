@@ -40,5 +40,41 @@
     "second": "white-breasted-nuthatch",
     "shared": "Both have blue-gray backs and can climb headfirst down tree trunks.",
     "takeaway": "Red-breasted has a dark eye stripe and warm breast. White-breasted has a much plainer white face and chest."
+  },
+  {
+    "first": "eurasian-blue-tit",
+    "second": "great-tit",
+    "shared": "Both have yellow bellies, white cheeks and blue in the wing.",
+    "takeaway": "Check the crown and bib. Blue Tit has a blue cap and a narrow eye stripe. Great Tit has a black hood and black down the belly."
+  },
+  {
+    "first": "common-wood-pigeon",
+    "second": "stock-dove",
+    "shared": "Both are blue-gray pigeons with iridescent neck feathers.",
+    "takeaway": "Adult Wood-Pigeon has a white neck patch and a pale eye. Stock Dove shows a green neck patch and dark eye. Young Wood-Pigeons can lack white."
+  },
+  {
+    "first": "eurasian-coot",
+    "second": "eurasian-moorhen",
+    "shared": "Both are dark waterbirds with a shield above the bill.",
+    "takeaway": "Adult coots have a white shield and bill. Adult moorhens show a red shield and a yellow bill tip. Try another view if reflections obscure the colors."
+  },
+  {
+    "first": "goldcrest",
+    "second": "common-firecrest",
+    "shared": "Both tiny olive birds have a bright stripe along the crown.",
+    "takeaway": "Look below the crown. Firecrest shows a white eyebrow above a dark stripe through the eye. Goldcrest has a much plainer face."
+  },
+  {
+    "first": "carrion-crow",
+    "second": "eurasian-jackdaw",
+    "shared": "Dark feathers can make these birds look alike at a distance.",
+    "takeaway": "Compare the nape and iris. Adult Jackdaw has a gray nape and pale eye. Carrion Crow has a black nape and dark eye."
+  },
+  {
+    "first": "eurasian-curlew",
+    "second": "eurasian-whimbrel",
+    "shared": "Both are streaked brown waders with downcurved bills.",
+    "takeaway": "Whimbrel usually has bolder head stripes and a shorter bill that bends more near the tip. Curlew has a more evenly curved bill. Compare the head as bill lengths overlap."
   }
 ]

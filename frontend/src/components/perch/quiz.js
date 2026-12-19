@@ -19,12 +19,12 @@ export function question(birds, settings, lastId, target) {
     others.sort((a, b) => Number(b.group === bird.group) - Number(a.group === bird.group));
   }
   return { bird, options: shuffled([bird, ...others.slice(0, 3)]),
-    photos: shuffled(bird.photos).slice(0, settings.imageCount) };
+    photos: shuffled(bird.photos).sort((a,b) => Number(!!a.detail_only) - Number(!!b.detail_only)).slice(0, settings.imageCount) };
 }
 
 export function regionalBirds(birds, region, date = new Date()) {
   if (!region) return birds;
   const period = Math.floor((date.getMonth() + 1) / 3) * 3 || 12;
   const index = new Map(birds.map(b => [b.id, b]));
-  return region.periods[period].map(id => index.get(id)).filter(Boolean).slice(0, 40);
+  return region.periods[period].map(id => index.get(id)).filter(Boolean);
 }

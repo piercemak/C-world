@@ -16,21 +16,23 @@ targets:
           - Resources/MobileArtwork
           - Resources/DesktopArtwork
           - Resources/Perch4K
+          - Resources/PerchMobile
           - Resources/IntroAnimations
       - path: CWorldIOS/Resources/Perch4K
         type: folder
         buildPhase: resources
         platformFilters: [maccatalyst]
+      - path: CWorldIOS/Resources/PerchMobile
+        type: folder
+        buildPhase: resources
+        platformFilters: [ios]
       - path: ../frontend/public/perch
         type: folder
         buildPhase: resources
-        platformFilters: [maccatalyst]
       - path: ../frontend/src/components/perch/catalog.json
         buildPhase: resources
-        platformFilters: [maccatalyst]
       - path: ../frontend/src/components/perch/posts.json
         buildPhase: resources
-        platformFilters: [maccatalyst]
       - path: ../frontend/src/data/episodeTitles.json
         buildPhase: resources
       - path: CWorldIOS/Resources/MobileArtwork

@@ -226,5 +226,69 @@
   {
     "name": "United States",
     "id": "US"
+  },
+  {
+    "name": "United Kingdom",
+    "id": "GB"
+  },
+  {
+    "name": "France",
+    "id": "FR"
+  },
+  {
+    "name": "Germany",
+    "id": "DE"
+  },
+  {
+    "name": "Italy",
+    "id": "IT"
+  },
+  {
+    "name": "Spain",
+    "id": "ES"
+  },
+  {
+    "name": "Ireland",
+    "id": "IE"
+  },
+  {
+    "name": "Portugal",
+    "id": "PT"
+  },
+  {
+    "name": "Netherlands",
+    "id": "NL"
+  },
+  {
+    "name": "Belgium",
+    "id": "BE"
+  },
+  {
+    "name": "Switzerland",
+    "id": "CH"
+  },
+  {
+    "name": "Austria",
+    "id": "AT"
+  },
+  {
+    "name": "Poland",
+    "id": "PL"
+  },
+  {
+    "name": "Denmark",
+    "id": "DK"
+  },
+  {
+    "name": "Sweden",
+    "id": "SE"
+  },
+  {
+    "name": "Norway",
+    "id": "NO"
+  },
+  {
+    "name": "Finland",
+    "id": "FI"
   }
 ]

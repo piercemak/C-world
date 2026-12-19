@@ -7,9 +7,9 @@ const {birds, groups} = JSON.parse(readFileSync(new URL('../src/components/perch
 
 const media = JSON.parse(readFileSync(new URL('../public/perch/media-v1.json', import.meta.url)));
 test('every original group and gallery is playable without the Perch API', () => {
-  assert.equal(birds.length, 800);
-  assert.equal(new Set(birds.map(b => b.id)).size, 800);
-  assert.equal(groups.length, 57);
+  assert.ok(birds.length >= 1100);
+  assert.equal(new Set(birds.map(b => b.id)).size, birds.length);
+  assert.ok(groups.length >= 57);
   for (const group of groups) {
     const groupBirds = birds.filter(b => b.groupId === group.id);
     assert.equal(groupBirds.length, group.species_count);
@@ -18,7 +18,7 @@ test('every original group and gallery is playable without the Perch API', () =>
         const card = question(birds, {selectedGroups:[group.id], difficulty, imageCount}, groupBirds[0].id);
         assert.equal(card.bird.groupId, group.id);
         if (groupBirds.length > 1) assert.notEqual(card.bird.id, groupBirds[0].id);
-        assert.equal(card.photos.length, imageCount);
+        assert.equal(card.photos.length, Math.min(imageCount, card.bird.photos.length));
         assert.equal(new Set(card.options).size, 4);
         assert.ok(card.options.includes(card.bird));
         if (difficulty === 'normal') {
@@ -28,7 +28,7 @@ test('every original group and gallery is playable without the Perch API', () =>
     }
   }
   for (const bird of birds) {
-    assert.equal(bird.photos.length, 5);
+    assert.ok([3, 5].includes(bird.photos.length));
     for (const photo of bird.photos) {
       assert.match(photo.file, /^[a-f0-9]+\.webp$/);
       assert.match(media['photos/' + photo.file], /^[a-f0-9]{64}$/);
@@ -82,7 +82,7 @@ test('practice uses seasonal local birds for both answers and alternatives', () 
     for (const [month, period] of [[1,12], [3,3], [6,6], [9,9], [12,12]]) {
       const pool = regionalBirds(birds, region, new Date(2026, month - 1, 15));
       assert.ok(pool.length >= 4);
-      assert.deepEqual(pool.map(b => b.id), region.periods[period].slice(0, 40));
+      assert.deepEqual(pool.map(b => b.id), region.periods[period]);
       const card = question(pool, {selectedGroups: [], difficulty: 'normal', imageCount: 3});
       assert.ok(pool.includes(card.bird) && card.options.every(b => pool.includes(b)));
     }
@@ -105,6 +105,9 @@ test('woodland visits reference unique, fast-start local video clips', () => {
     if (existsSync(new URL('../../ios/CWorldIOS/', import.meta.url))) {
       const mac = readFileSync(new URL('../../ios/CWorldIOS/Resources/Perch4K/' + name + '.mp4', import.meta.url));
       assert.ok(mac.includes('hvc1') && !mac.includes('soun'));
+      const mobile = readFileSync(new URL('../../ios/CWorldIOS/Resources/PerchMobile/' + name + '.mp4', import.meta.url));
+      assert.ok(mobile.includes('hvc1') && !mobile.includes('soun'));
+      assert.ok(mobile.indexOf('moov') > 0 && mobile.indexOf('moov') < mobile.indexOf('mdat'));
     }
   }
 });
@@ -152,6 +155,65 @@ test('Browser lessons, lookalikes, regional lists and reviews use playable decks
   }
   assert.equal(draw(birds,settings,records,'Mistakes',atlas,2,'song-sparrow').bird.id,'song-sparrow');
   const local=studyList(birds,atlas,{region:'US-NY',period:3,habitat:'Water & wetlands'},true);
-  assert.ok(local.length && local.length<=40);
+  assert.ok(local.length);
   assert.ok(local.every(b=>atlas.recordings[b.id] && atlas.habitats[b.id].includes('Water & wetlands')));
+});
+
+test('Photo files, checksums and identifiable sources are unique across all bird groups', () => {
+  const photos = birds.flatMap(b => b.photos);
+  const hashes = photos.map(p => media['photos/' + p.file]);
+  const sources = photos.filter(p => p.source).map(p => {
+    const url = new URL(p.source);
+    return url.hostname.replace(/^www\./,'') + url.pathname.replace(/\/$/,'');
+  });
+  assert.equal(new Set(hashes).size, photos.length);
+  assert.equal(new Set(sources).size, sources.length);
+});
+
+test('collection taxonomy, study coverage and seasonal globe use the same catalog IDs', async () => {
+  const { coverage, rank, atlasStats } = await import('../src/components/perch/collection.js');
+  const atlas = JSON.parse(readFileSync(new URL('../public/perch/atlas.json', import.meta.url)));
+  assert.deepEqual(new Set(Object.keys(atlas.taxonomy)), new Set(birds.map(b => b.id)));
+  assert.ok(Object.values(atlas.taxonomy).every(t => t.name && t.family));
+  assert.deepEqual(new Set(Object.values(atlas.continents).flat()), new Set(atlas.regions.map(r=>r.country)));
+  assert.equal(rank({correct:0,incorrect:4}),0);
+  assert.equal(rank({correct:1}),1);
+  assert.equal(rank({correct:5,incorrect:3}),2);
+  assert.equal(rank({correct:5,incorrect:1}),3);
+  const region = atlas.regions[0];
+  const id = region.periods[3][0];
+  assert.ok(coverage(atlas,id).includes(region));
+  const stats = atlasStats(atlas,{[id]:{correct:5}}, {period:3},2);
+  assert.equal(stats[region.id].value,1/region.periods[3].length);
+  const seasonal = atlasStats(atlas,{}, {period:3},1);
+  assert.equal(seasonal[region.id].value, region.periods[3].filter(id=>!region.periods[12].includes(id)).length);
+});
+
+test('European practice follows seasonal country coverage and available audio', async () => {
+  const { studyList } = await import('../src/components/perch/learning.js');
+  const atlas = JSON.parse(readFileSync(new URL('../public/perch/atlas.json', import.meta.url)));
+  const areas = atlas.regions.filter(r => atlas.continents.Europe.includes(r.id));
+  assert.ok(areas.length >= 16);
+  assert.ok(birds.filter(b => b.photos.length === 3).length >= 300);
+  for (const period of [3, 6, 9, 12]) {
+    const expected = new Set(areas.flatMap(r => r.periods[period]));
+    const settings = { region: 'Europe', period };
+    const ids = studyList(birds, atlas, settings).map(b => b.id);
+    const ranked = atlas.continentalLists.Europe[period];
+    assert.deepEqual(new Set(ranked), expected);
+    assert.equal(ranked.length, expected.size);
+    assert.deepEqual(ids, ranked);
+    assert.deepEqual(studyList(birds, atlas, settings, true).map(b => b.id), ranked.filter(id => atlas.recordings[id]));
+  }
+});
+
+test('regional progression reaches the last bird and redistributes empty categories', async () => {
+  const {regionalPick} = await import('../src/components/perch/learning.js');
+  const pool = birds.slice(0,100);
+  assert.equal(regionalPick(pool, {}, () => .99999), pool.at(-1));
+  const records = Object.fromEntries(pool.slice(0,99).map(b=>[b.id,{correct:6,incorrect:0}]));
+  assert.equal(regionalPick(pool,records,()=>.5),pool.at(-1));
+  assert.equal(regionalPick(pool,records,()=>.99),pool[98]);
+  records[pool[0].id]={correct:0,incorrect:2,mixups:{other:2}};
+  for (const roll of [.36,.65,.81]) assert.equal(regionalPick(pool,records,()=>roll),pool[0]);
 });

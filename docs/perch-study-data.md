@@ -20,16 +20,61 @@ Each period key is the first month of a three-month window. December includes Ja
 
 ## Lessons and photos
 
-The 800 species include established, introduced and occasional North American records. Some species are rare locally. Five photos per species support the browser quiz and both Mac editions. Original NABirds IDs remain unchanged. The additional 1,980 images come from research-grade observations on iNaturalist and were converted to WebP. Each new photo includes its original source, attribution and media license. Preserve those fields with exports. The applicable licenses are [CC0](https://creativecommons.org/publicdomain/zero/1.0/), [CC BY](https://creativecommons.org/licenses/by/4.0/) and [CC BY-SA](https://creativecommons.org/licenses/by-sa/4.0/). Converted media retain their individual licenses.
+The original 800 species include established, introduced and occasional North American records. Some species are rare locally. Five photos per original species support the browser quiz and both Mac editions. Original NABirds IDs remain unchanged. The 1,980 additional North American images come from research-grade observations on iNaturalist and were converted to WebP. Each new photo includes its original source, attribution and media license. Preserve those fields with exports. The applicable licenses are [CC0](https://creativecommons.org/publicdomain/zero/1.0/), [CC BY](https://creativecommons.org/licenses/by/4.0/) and [CC BY-SA](https://creativecommons.org/licenses/by-sa/4.0/). Converted media retain their individual licenses.
+
+The European expansion adds 331 species with three reviewed photos each, bringing the shared catalog to 1,131 species and 4,993 photos. Both apps show up to the requested photo count without repeating a photo. The 993 new WebP photos carry individual iNaturalist credits and licenses.
+
+Seasonal lists for 16 European countries use [iNaturalist observations](https://api.inaturalist.org/v1/docs/). They reflect reporting activity and can include introduced species and rare visitors. They are study suggestions, not range maps. Continental lists combine country ranks for each season. Practice uses every matching species after filtering by season, habitat and available recordings. The regional picker weights new birds, previous mistakes, due reviews, repeated confusions and mastered birds at 35/25/20/15/5. Empty categories drop out. New birds are sampled in observation order with a diminishing preference for common species.
 
 The Mac daily lesson samples the selected groups when at least two distinct birds are available, otherwise it uses the full deck. Every third question uses a sound if two or more birds have recordings. Missed and unsure answers enter the existing skill-specific review schedule. Only photos with explicit plumage labels qualify for plumage challenges. The combined home goal counts both skills.
 
 ## Audio
 
-Each recordings entry lists the original recording title or sound ID, contributor, source URL, license and terms URL. Clips were shortened to at most 20 seconds, level adjusted and converted to mono AAC. Wikimedia Commons clips by Jonathon Jongsma remain licensed under CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/). The iNaturalist clips have individual licenses as described above. The recordings dictionary contains 219 primary tracks. The alternates dictionary adds 121 more, with the file field specifying the filename without its extension. Song and call tags are hints from observation descriptions. They have not been independently classified. Keep attribution with the files. Each key must map to an actual bundled recording. Check the species and sound license independently of the observation license when adding more.
+Each recordings entry lists the original recording title or sound ID, contributor, source URL, license and terms URL. Clips were shortened to at most 20 seconds, level adjusted and converted to mono AAC. Wikimedia Commons clips by Jonathon Jongsma remain licensed under CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/). The iNaturalist clips have individual licenses as described above. The recordings dictionary contains 460 primary tracks. The alternates dictionary adds 121 more, with the file field specifying the filename without its extension. Song and call tags are hints from observation descriptions. They have not been independently classified. Keep attribution with the files. Each key must map to an recording in the media manifest. Check the species and sound license independently of the observation license when adding more.
 
 Run sh ios/tests/test-perch.sh after updates.
 
 ## Woodland visits
 
-Local preview footage from [Red Squirrel Studios](https://www.youtube.com/watch?v=91AcVUR0O8I). Confirm permission before redistribution. The shared list in frontend/public/perch/visits.json names each visit. Use matching silent 25 fps clips in frontend/public/perch-scenes (1080p H.264) and ios/CWorldIOS/Resources/Perch4K (2160p HEVC, hvc1). Both sets include clearing.mp4, an empty scene played once or twice between visits. Match the first and last frames of every scene to the clearing. The original woodland photo remains available for reduced motion or playback failure.
+Local preview footage from [Red Squirrel Studios](https://www.youtube.com/watch?v=91AcVUR0O8I). Confirm permission before redistribution. The shared list in frontend/public/perch/visits.json names each visit. Use matching silent 25 fps clips in frontend/public/perch-scenes (1080p H.264) and ios/CWorldIOS/Resources/Perch4K (2160p HEVC, hvc1). The iOS app uses silent 1080p HEVC copies in ios/CWorldIOS/Resources/PerchMobile. All sets include clearing.mp4, an empty scene played once or twice between visits. Match the first and last frames of every scene to the clearing. The original woodland photo remains available for reduced motion or playback failure.
+
+## BirdBrain developer photo review
+
+In the local Vite development server or Xcode Debug build, open a full-size
+photo and use its flag menu. Review flags in BirdBrain Settings. They stay
+local to that browser or Mac installation, across study profiles, independently
+of learning records. Export JSON before clearing app storage. Each row records
+the exact filename, species ID and reason. Flags do not remove a live photo.
+
+To check a proposed replacement, run this command from frontend, substituting
+the flagged filename and the direct source page for the new photo.
+
+```sh
+node scripts/check-birdbrain-photo.mjs ~/Downloads/birdbrain-flags.json OLD.webp NEW.webp https://www.inaturalist.org/photos/NEW_ID
+```
+
+The checker needs a complete local copy in ~/CworldMedia/Perch/v1/photos
+(or BIRDBRAIN_PHOTOS). It checks the target, source identity, bytes and a
+perceptual signature against the catalog. A changed crop can escape the
+signature check. Use an original large enough for a 1000 × 600 WebP in either
+orientation. Never upscale a small image to meet that threshold.
+
+Review candidates at thumbnail and quiz sizes. Confirm the species, check that
+the eye and useful field marks are sharp and visible, avoid obstructed or tiny
+subjects, and prefer distinct angles, ages and plumages. Verify the license,
+photographer and original link. Preserve useful variant labels and check
+photo-specific annotations in PerchLearning.swift and its tests. Follow the
+immutable upload and manifest steps above, then run the browser and Mac
+tests. Remove a flag after confirming the replacement. The checker never
+uploads a file or edits the catalog.
+
+## BirdBrain atlas and collection
+
+Keep the following entries when refreshing frontend/public/perch/atlas.json.
+
+- continents maps each continent to its available country IDs. An empty list marks a future area. Each country has a region whose ID matches its country code. Subregions share the parent country code. Camera shortcuts support North America and Europe. Both use Northern Hemisphere seasons. Add local season labels before expanding south of the equator.
+- taxonomy uses catalog bird IDs. Scientific names come from local iNaturalist species counts. Family names use taxon ancestry and supplemental genus mappings. Entries marked related refer to older, split or merged catalog concepts. Check those individually before updating IDs or attaching photos.
+- Study coverage includes any area listing that ID in any season. A missing observation does not establish absence. Regional practice still uses the filtered top 40.
+- Favorites belong to local profiles. Browser ranks use correct counts and accuracy, while Catalyst maps the existing spaced review levels to collection ranks. Progress is not synchronized between clients.
+
+Run node --test scripts/perch.test.mjs from frontend and sh ios/tests/test-perch.sh from the repository root after editing the atlas.

@@ -109,6 +109,7 @@ struct CWorldHomeView: View {
     @State private var activePage = 0
     @State private var searchText = ""
     @State private var isSearchOpen = false
+    @State private var showingBirdBrain = false
     @State private var showingProfiles = false
     @State private var showingArchive = false
     @State private var libraryNavigationCompact = false
@@ -237,6 +238,11 @@ struct CWorldHomeView: View {
                     ContentUnavailableView("Title unavailable", systemImage: "film.stack")
                 }
             }
+            .fullScreenCover(isPresented: $showingBirdBrain) {
+                MacPerchView(identity: "\(appModel.apiBaseURL)|\(appModel.user?.id ?? 0)|\(appModel.activeProfile?.id ?? 0)") {
+                    showingBirdBrain = false
+                }
+            }
             .sheet(isPresented: $showingProfiles) {
                 ProfilePickerView()
             }
@@ -252,7 +258,7 @@ struct CWorldHomeView: View {
             .task {
                 while !Task.isCancelled {
                     try? await Task.sleep(nanoseconds: 4_000_000_000)
-                    guard !Task.isCancelled, !showingArchive, !isSearchOpen, !showingProfiles,
+                    guard !Task.isCancelled, !showingArchive, !isSearchOpen, !showingProfiles, !showingBirdBrain,
                           selectedMediaID == nil, filteredItems.count > 1 else { continue }
                     withAnimation(.easeInOut(duration: 0.45)) {
                         currentIndex = (currentIndex + 1) % filteredItems.count
@@ -288,7 +294,8 @@ struct CWorldHomeView: View {
 
 
     private var selectedNavigationIndex: Int {
-        if showingProfiles { return 3 }
+        if showingBirdBrain { return 3 }
+        if showingProfiles { return 4 }
         if isSearchOpen { return 2 }
         if showingArchive { return 1 }
         return 0
@@ -302,7 +309,8 @@ struct CWorldHomeView: View {
                 case 0: showingArchive = false
                 case 1: showingArchive = true
                 case 2: isSearchOpen = true
-                case 3: showingProfiles = true
+                case 3: showingBirdBrain = true
+                case 4: showingProfiles = true
                 default: break
                 }
             }
@@ -310,7 +318,8 @@ struct CWorldHomeView: View {
             Text(" ").tag(0).accessibilityLabel(showingArchive ? "Return home" : "Shows or movies")
             Text(" ").tag(1).accessibilityLabel("Open library")
             Text(" ").tag(2).accessibilityLabel("Search titles and episodes")
-            Text(" ").tag(3).accessibilityLabel("Choose profile")
+            Text(" ").tag(3).accessibilityLabel("Open BirdBrain")
+            Text(" ").tag(4).accessibilityLabel("Choose profile")
         }
         .pickerStyle(.segmented)
         .controlSize(.large)
@@ -321,8 +330,12 @@ struct CWorldHomeView: View {
                 bottomNavigationIcon(showingArchive ? "house.fill" : activeTab == .shows ? "tv.fill" : "film.fill", index: 0)
                 bottomNavigationIcon("square.stack.fill", index: 1)
                 bottomNavigationIcon("magnifyingglass", index: 2)
+                Image("BirdBrainBody").renderingMode(.template).resizable().scaledToFit()
+                    .frame(width: 26, height: 26)
+                    .modifier(HomeNavigationIconBounce(selected: showingBirdBrain, reduceMotion: reduceMotion))
+                    .frame(maxWidth: .infinity)
                 ProfileHeaderImage(profile: appModel.activeProfile)
-                    .modifier(HomeNavigationIconBounce(selected: selectedNavigationIndex == 3, reduceMotion: reduceMotion))
+                    .modifier(HomeNavigationIconBounce(selected: selectedNavigationIndex == 4, reduceMotion: reduceMotion))
                     .frame(maxWidth: .infinity)
             }
             .allowsHitTesting(false)
@@ -342,7 +355,7 @@ struct CWorldHomeView: View {
                         Color.clear.frame(maxWidth: .infinity).frame(height: 48).contentShape(Capsule())
                     }
                     .accessibilityLabel("Browse shows or movies")
-                    ForEach(0..<3) { _ in
+                    ForEach(0..<4) { _ in
                         Color.clear.frame(maxWidth: .infinity).allowsHitTesting(false)
                     }
                 }

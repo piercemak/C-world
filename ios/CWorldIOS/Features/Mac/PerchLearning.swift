@@ -5,6 +5,7 @@ nonisolated struct PerchCatalog: Decodable {
         struct Photo: Decodable {
             let file, photographer: String
             let variantLabel: String?
+            let detailOnly: Bool?
             let source: URL?
             let license: String?
             var challenge: Bool {
@@ -58,9 +59,47 @@ nonisolated struct PerchCatalog: Decodable {
         }
     }
 
+    // The atlas supplies observation rank. Keep a nonzero chance for every
+    // unseen bird even on the first question, then gradually flatten that bias.
+    static func regionalPick(_ pool: [Bird], progress: PerchProgress, now: Date,
+                             clock: Int, random: () -> Double = { Double.random(in: 0..<1) }) -> Bird? {
+        guard !pool.isEmpty else { return nil }
+        var buckets = Array(repeating: [Bird](), count: 5)
+        var learned = 0
+        for bird in pool {
+            guard let score = progress.scores[bird.id] else {
+                buckets[0].append(bird)
+                continue
+            }
+            if progress.mastery(bird.id) == .mastered {
+                buckets[4].append(bird)
+                learned += 1
+            } else {
+                if score.total > score.correct { buckets[1].append(bird) }
+                if progress.confusions?[bird.id]?.values.contains(where: { $0 >= 2 }) == true {
+                    buckets[3].append(bird)
+                }
+            }
+            if progress.isDue(bird.id, now: now, count: clock) { buckets[2].append(bird) }
+        }
+        let unseen = buckets[0].count
+        if unseen == 0 { buckets[0] = pool.filter { progress.mastery($0.id) != .mastered } }
+        let weights = [35,25,20,15,5].enumerated().map { buckets[$0.offset].isEmpty ? 0 : $0.element }
+        var roll = random() * Double(weights.reduce(0,+))
+        for (index, weight) in weights.enumerated() {
+            roll -= Double(weight)
+            if roll >= 0 { continue }
+            let choices = buckets[index]
+            let remaining = Double(max(0, unseen - learned)) / Double(pool.count)
+            let exponent = index == 0 ? 1 + 2 * remaining : 1
+            return choices[Int(pow(random(), exponent) * Double(choices.count))]
+        }
+        return pool.randomElement()
+    }
+
     func question(_ progress: PerchProgress, previous: String?, mode: Mode = .practice,
                   now: Date = Date(), retry: Question? = nil, avoid: String? = nil, target: Bird? = nil,
-                  anticipatingAnswer: Bool = false) -> Question? {
+                  anticipatingAnswer: Bool = false, regional: Bool = false) -> Question? {
         let pool = candidates(progress, mode: mode)
         let eligible = pool.count > 1 ? pool.filter { $0.id != previous } : pool
         // With multiple choices of target, the current bird is excluded.
@@ -71,13 +110,17 @@ nonisolated struct PerchCatalog: Decodable {
         // In a small, fully studied deck, revisit the least recently seen bird.
         let available = eligible.filter { progress.reviews?[$0.id] == nil }
         func last(_ bird: Bird) -> Int { progress.reviews?[bird.id]?.last ?? 0 }
-        let selected = target ?? retry?.bird ?? due.shuffled().min(by: { last($0) < last($1) })
+        let adaptive = regional && target == nil && retry == nil
+            ? Self.regionalPick(eligible, progress: progress, now: now, clock: clock) : nil
+        let selected = target ?? retry?.bird ?? adaptive ?? due.shuffled().min(by: { last($0) < last($1) })
             ?? available.randomElement() ?? eligible.shuffled().min(by: { last($0) < last($1) })
         guard let bird = selected, !bird.photos.isEmpty else { return nil }
         var others = birds.filter { FieldGuide.taxon($0.id) != FieldGuide.taxon(bird.id) }.shuffled()
         let pair = FieldGuide.pair(for: bird.id)?.other(bird.id)
         let mistakes = progress.confusions?[bird.id] ?? [:]
-        let targeted = mode != .practice || !progress.easy || !due.isEmpty || retry != nil
+        let beginner = regional && progress.scores[bird.id] == nil &&
+            pool.filter { progress.unlocked($0.id) }.count * 4 < pool.count
+        let targeted = !beginner && (mode != .practice || !progress.easy || !due.isEmpty || retry != nil)
         func rank(_ other: Bird) -> Int {
             if mode == .lookalikes && other.id == pair { return 5 }
             if mistakes[other.id] != nil { return 4 }
@@ -103,6 +146,10 @@ nonisolated struct PerchCatalog: Decodable {
         let lastPhoto = avoid ?? progress.reviews?[bird.id]?.file
         if let index = photos.firstIndex(where: { $0.file == lastPhoto }) {
             photos.append(photos.remove(at: index))
+        }
+        if photos.first?.detailOnly == true,
+           let index = photos.firstIndex(where: { $0.detailOnly != true }) {
+            photos.swapAt(0, index)
         }
         return Question(bird: bird, options: ([bird] + options).shuffled(),
                         photos: Array(photos.prefix(max(1, progress.imageCount))),
@@ -135,6 +182,15 @@ nonisolated struct PerchProgress: Codable {
     var reviews: [String: Review]?
     var confusions: [String: [String: Int]]?
     var daily: [String: Score]?
+    var favorites: Set<String>?
+    func collectionRank(_ id: String) -> String {
+        guard unlocked(id) else { return "Undiscovered" }
+        switch mastery(id) {
+        case .mastered: return "Mastered"
+        case .familiar, .proficient: return "Familiar"
+        default: return "Discovered"
+        }
+    }
     var discoveries: [String: Date]?
     var lessonLength: Int?
     var dailyGoal: Int?
@@ -353,6 +409,24 @@ nonisolated enum FieldGuide {
         func other(_ id: String) -> String { id == first ? second : first }
     }
     static let pairs = [
+        Pair(first: "eurasian-blue-tit", second: "great-tit",
+             shared: "Both have yellow bellies, white cheeks and blue in the wing.",
+             takeaway: "Check the crown and bib. Blue Tit has a blue cap and a narrow eye stripe. Great Tit has a black hood and black down the belly."),
+        Pair(first: "common-wood-pigeon", second: "stock-dove",
+             shared: "Both are blue-gray pigeons with iridescent neck feathers.",
+             takeaway: "Adult Wood-Pigeon has a white neck patch and a pale eye. Stock Dove shows a green neck patch and dark eye. Young Wood-Pigeons can lack white."),
+        Pair(first: "eurasian-coot", second: "eurasian-moorhen",
+             shared: "Both are dark waterbirds with a shield above the bill.",
+             takeaway: "Adult coots have a white shield and bill. Adult moorhens show a red shield and a yellow bill tip. Try another view if reflections obscure the colors."),
+        Pair(first: "goldcrest", second: "common-firecrest",
+             shared: "Both tiny olive birds have a bright stripe along the crown.",
+             takeaway: "Look below the crown. Firecrest shows a white eyebrow above a dark stripe through the eye. Goldcrest has a much plainer face."),
+        Pair(first: "carrion-crow", second: "eurasian-jackdaw",
+             shared: "Dark feathers can make these birds look alike at a distance.",
+             takeaway: "Compare the nape and iris. Adult Jackdaw has a gray nape and pale eye. Carrion Crow has a black nape and dark eye."),
+        Pair(first: "eurasian-curlew", second: "eurasian-whimbrel",
+             shared: "Both are streaked brown waders with downcurved bills.",
+             takeaway: "Whimbrel usually has bolder head stripes and a shorter bill that bends more near the tip. Curlew has a more evenly curved bill. Compare the head as bill lengths overlap."),
         Pair(first: "song-sparrow", second: "house-sparrow",
              shared: "Both are small, brown birds with patterned backs. The back alone can fool you.",
              takeaway: "Check the breast first. Separate dark streaks suggest Song. House usually has a plain breast or a solid throat bib."),
@@ -392,6 +466,42 @@ nonisolated enum FieldGuide {
     // A nil mark means the angle obscures the diagnostic detail. Never draw
     // an inferred ring on it. Use an explicitly labelled reference instead.
     static let marks: [String: Mark] = [
+        "cade4ee2d688c40125965717517084fd.webp": Mark("Crown", 59, 26, 23, "Compare the crown of the Eurasian Blue Tit with the other bird."),
+        "c6a33034b824cff83521daf97b153bee.webp": Mark("Crown", 42, 32, 23, "Compare the crown of the Eurasian Blue Tit with the other bird."),
+        "f1085ac0d483f4614638218a7b355f11.webp": Mark("Crown", 59, 20, 23, "Compare the crown of the Eurasian Blue Tit with the other bird."),
+        "150d68d722316dbc35a461b76847fd55.webp": Mark("Crown", 55, 18, 23, "Compare the crown of the Great Tit with the other bird."),
+        "b39203b6ac665cad093fd249c26ffc99.webp": Mark("Crown", 57, 20, 23, "Compare the crown of the Great Tit with the other bird."),
+        "bbca6d64635a24a5586b833c6f37a413.webp": Mark("Crown", 32, 26, 23, "Compare the crown of the Great Tit with the other bird."),
+        "c8e952cc5d32debe75957614b95fe1bd.webp": Mark("Neck", 49, 28, 23, "Compare the neck of the Common Wood-Pigeon with the other bird."),
+        "848c04384fa7f119c0690c20cb7971cb.webp": Mark("Neck", 44, 32, 23, "Compare the neck of the Common Wood-Pigeon with the other bird."),
+        "8d7bbf94e8ac7940ab7f0ec038c2491c.webp": Mark("Neck", 38, 28, 23, "Compare the neck of the Common Wood-Pigeon with the other bird."),
+        "c37e6012dce4a1c80315676f079f6e24.webp": Mark("Neck", 40, 24, 23, "Compare the neck of the Stock Dove with the other bird."),
+        "60c2782d62e3dee980cdc879370a8e0d.webp": Mark("Neck", 49, 40, 23, "Compare the neck of the Stock Dove with the other bird."),
+        "8176c4549b836975996e85f6e995c067.webp": Mark("Neck", 64, 46, 23, "Compare the neck of the Stock Dove with the other bird."),
+        "cbf9824059c91b7edbdbf066c4a73cb5.webp": Mark("Shield", 47, 22, 23, "Compare the shield of the Eurasian Coot with the other bird."),
+        "12a9abb8a42703c540acb10c9c0fafad.webp": Mark("Shield", 60, 32, 23, "Compare the shield of the Eurasian Coot with the other bird."),
+        "e976a4cf9c504fa958145e349a811f54.webp": Mark("Shield", 34, 31, 23, "Compare the shield of the Eurasian Coot with the other bird."),
+        "fecd57e62d1e4dae689cd5898c142e08.webp": Mark("Shield", 70, 25, 23, "Compare the shield of the Eurasian Moorhen with the other bird."),
+        "1109cbc907235ea6743b44dd75b4b9a5.webp": Mark("Shield", 60, 44, 23, "Compare the shield of the Eurasian Moorhen with the other bird."),
+        "599167b38303f7e715734d1122e1c2b6.webp": Mark("Shield", 39, 48, 23, "Compare the shield of the Eurasian Moorhen with the other bird."),
+        "2f40abbc9579dda5eb88375e32f454f1.webp": Mark("Crown", 55, 33, 23, "Compare the crown of the Goldcrest with the other bird."),
+        "9de63579f4d61f28c39a703b805b812c.webp": Mark("Crown", 51, 23, 23, "Compare the crown of the Goldcrest with the other bird."),
+        "e61dbe58549cd5c908dd7b2e7df6fd3f.webp": Mark("Crown", 42, 20, 23, "Compare the crown of the Goldcrest with the other bird."),
+        "209db534df53a0d6c63e4f430544d33c.webp": Mark("Crown", 51, 29, 23, "Compare the crown of the Common Firecrest with the other bird."),
+        "3642defcd578fff79a38c86189bcfab9.webp": Mark("Crown", 48, 36, 23, "Compare the crown of the Common Firecrest with the other bird."),
+        "08f8b17c2d95ea6e28fc75605d1fb42a.webp": Mark("Crown", 55, 34, 23, "Compare the crown of the Common Firecrest with the other bird."),
+        "aa41a6a5b291acafd29ed965803afc95.webp": Mark("Nape", 53, 19, 23, "Compare the nape of the Carrion Crow with the other bird."),
+        "5398b662504e9832ae9170e0b916f20d.webp": Mark("Nape", 37, 26, 23, "Compare the nape of the Carrion Crow with the other bird."),
+        "383ed478e07df25f30c10c6fed6412b2.webp": Mark("Nape", 59, 40, 23, "Compare the nape of the Carrion Crow with the other bird."),
+        "189f885622c49414e14c628613330bf0.webp": Mark("Nape", 50, 31, 23, "Compare the nape of the Eurasian Jackdaw with the other bird."),
+        "1f2d2b30d1b149e119d36f1e75e094e7.webp": Mark("Nape", 60, 31, 23, "Compare the nape of the Eurasian Jackdaw with the other bird."),
+        "e8c3881f812e1e46838a11bf41dc6dad.webp": Mark("Nape", 52, 28, 23, "Compare the nape of the Eurasian Jackdaw with the other bird."),
+        "7fb4b3c4e1a65bac165f4bc36a7ac405.webp": Mark("Head", 46, 43, 23, "Compare the head of the Eurasian Curlew with the other bird."),
+        "e06ec28c2282bc82c34d0cdc974f9097.webp": Mark("Head", 63, 36, 23, "Compare the head of the Eurasian Curlew with the other bird."),
+        "77082275038566810f77ad6c60a02b21.webp": Mark("Head", 23, 46, 23, "Compare the head of the Eurasian Curlew with the other bird."),
+        "5c99be57a97d603ea70cc5b77726800c.webp": Mark("Head", 47, 32, 23, "Compare the head of the Eurasian Whimbrel with the other bird."),
+        "917db144e0896fe2642e29aff6fa3558.webp": Mark("Head", 57, 29, 23, "Compare the head of the Eurasian Whimbrel with the other bird."),
+        "53b50fe96afac8200f58e8a291755051.webp": Mark("Head", 57, 40, 23, "Compare the head of the Eurasian Whimbrel with the other bird."),
         "624818b4cc124301a227149e273cfa24.webp": Mark("Bill", 40, 60, 17, "Trace the yellow bill out to the left of the head."),
         "22c659a9d87f42ec820f3ab7fd16c0d6.webp": Mark("Bill", 27, 40, 19, "The long downward-pointing bill is yellow along its length."),
         "41a0e18195714668bf9b811a5a351d8b.webp": Mark("Legs", 55, 44, 14, "The legs are dark. Snowy can have dark legs too, so check the feet or bill."),
@@ -475,6 +585,42 @@ nonisolated enum FieldGuide {
     // Alternate angles illustrate a second clue without pretending it is
     // visible on the question photo. Woodpecker wings show a shared trait.
     static let additional: [String: Mark] = [
+        "cade4ee2d688c40125965717517084fd.webp": Mark("Breast", 49, 65, 23, "Compare the breast of the Eurasian Blue Tit with the other bird."),
+        "c6a33034b824cff83521daf97b153bee.webp": Mark("Breast", 50, 57, 23, "Compare the breast of the Eurasian Blue Tit with the other bird."),
+        "f1085ac0d483f4614638218a7b355f11.webp": Mark("Breast", 63, 45, 23, "Compare the breast of the Eurasian Blue Tit with the other bird."),
+        "150d68d722316dbc35a461b76847fd55.webp": Mark("Breast", 57, 40, 23, "Compare the breast of the Great Tit with the other bird."),
+        "b39203b6ac665cad093fd249c26ffc99.webp": Mark("Breast", 60, 42, 23, "Compare the breast of the Great Tit with the other bird."),
+        "bbca6d64635a24a5586b833c6f37a413.webp": Mark("Breast", 44, 53, 23, "Compare the breast of the Great Tit with the other bird."),
+        "c8e952cc5d32debe75957614b95fe1bd.webp": Mark("Eye", 57, 20, 23, "Compare the eye of the Common Wood-Pigeon with the other bird."),
+        "848c04384fa7f119c0690c20cb7971cb.webp": Mark("Eye", 40, 21, 23, "Compare the eye of the Common Wood-Pigeon with the other bird."),
+        "8d7bbf94e8ac7940ab7f0ec038c2491c.webp": Mark("Eye", 47, 21, 23, "Compare the eye of the Common Wood-Pigeon with the other bird."),
+        "c37e6012dce4a1c80315676f079f6e24.webp": Mark("Eye", 32, 11, 23, "Compare the eye of the Stock Dove with the other bird."),
+        "60c2782d62e3dee980cdc879370a8e0d.webp": Mark("Eye", 45, 30, 23, "Compare the eye of the Stock Dove with the other bird."),
+        "8176c4549b836975996e85f6e995c067.webp": Mark("Eye", 70, 33, 23, "Compare the eye of the Stock Dove with the other bird."),
+        "cbf9824059c91b7edbdbf066c4a73cb5.webp": Mark("Bill", 48, 33, 23, "Compare the bill of the Eurasian Coot with the other bird."),
+        "12a9abb8a42703c540acb10c9c0fafad.webp": Mark("Bill", 68, 51, 23, "Compare the bill of the Eurasian Coot with the other bird."),
+        "e976a4cf9c504fa958145e349a811f54.webp": Mark("Bill", 28, 47, 23, "Compare the bill of the Eurasian Coot with the other bird."),
+        "fecd57e62d1e4dae689cd5898c142e08.webp": Mark("Bill", 73, 29, 23, "Compare the bill of the Eurasian Moorhen with the other bird."),
+        "1109cbc907235ea6743b44dd75b4b9a5.webp": Mark("Bill", 62, 49, 23, "Compare the bill of the Eurasian Moorhen with the other bird."),
+        "599167b38303f7e715734d1122e1c2b6.webp": Mark("Bill", 36, 55, 23, "Compare the bill of the Eurasian Moorhen with the other bird."),
+        "2f40abbc9579dda5eb88375e32f454f1.webp": Mark("Face", 53, 45, 23, "Compare the face of the Goldcrest with the other bird."),
+        "9de63579f4d61f28c39a703b805b812c.webp": Mark("Face", 49, 33, 23, "Compare the face of the Goldcrest with the other bird."),
+        "e61dbe58549cd5c908dd7b2e7df6fd3f.webp": Mark("Face", 47, 22, 23, "Compare the face of the Goldcrest with the other bird."),
+        "209db534df53a0d6c63e4f430544d33c.webp": Mark("Face", 52, 38, 23, "Compare the face of the Common Firecrest with the other bird."),
+        "3642defcd578fff79a38c86189bcfab9.webp": Mark("Face", 47, 44, 23, "Compare the face of the Common Firecrest with the other bird."),
+        "08f8b17c2d95ea6e28fc75605d1fb42a.webp": Mark("Face", 54, 42, 23, "Compare the face of the Common Firecrest with the other bird."),
+        "aa41a6a5b291acafd29ed965803afc95.webp": Mark("Eye", 61, 14, 23, "Compare the eye of the Carrion Crow with the other bird."),
+        "5398b662504e9832ae9170e0b916f20d.webp": Mark("Eye", 44, 22, 23, "Compare the eye of the Carrion Crow with the other bird."),
+        "383ed478e07df25f30c10c6fed6412b2.webp": Mark("Eye", 65, 34, 23, "Compare the eye of the Carrion Crow with the other bird."),
+        "189f885622c49414e14c628613330bf0.webp": Mark("Eye", 44, 26, 23, "Compare the eye of the Eurasian Jackdaw with the other bird."),
+        "1f2d2b30d1b149e119d36f1e75e094e7.webp": Mark("Eye", 67, 26, 23, "Compare the eye of the Eurasian Jackdaw with the other bird."),
+        "e8c3881f812e1e46838a11bf41dc6dad.webp": Mark("Eye", 62, 25, 23, "Compare the eye of the Eurasian Jackdaw with the other bird."),
+        "7fb4b3c4e1a65bac165f4bc36a7ac405.webp": Mark("Bill", 37, 49, 23, "Compare the bill of the Eurasian Curlew with the other bird."),
+        "e06ec28c2282bc82c34d0cdc974f9097.webp": Mark("Bill", 74, 43, 23, "Compare the bill of the Eurasian Curlew with the other bird."),
+        "77082275038566810f77ad6c60a02b21.webp": Mark("Bill", 17, 51, 23, "Compare the bill of the Eurasian Curlew with the other bird."),
+        "5c99be57a97d603ea70cc5b77726800c.webp": Mark("Bill", 38, 38, 23, "Compare the bill of the Eurasian Whimbrel with the other bird."),
+        "917db144e0896fe2642e29aff6fa3558.webp": Mark("Bill", 65, 32, 23, "Compare the bill of the Eurasian Whimbrel with the other bird."),
+        "53b50fe96afac8200f58e8a291755051.webp": Mark("Bill", 62, 46, 23, "Compare the bill of the Eurasian Whimbrel with the other bird."),
         "07437a163d0f4a5c89ec36d0efa4b3b8.webp": Mark("Face", 66, 44, 18, "Follow the dark line below the pale cheek. The head has several bold, contrasting stripes."),
         "9c659f0bd6c04ebca09934c59aa09ca6.webp": Mark("Face", 32, 47, 17, "The pale eyebrow is subtle on this female or young bird. Notice how little contrast there is below the cheek."),
         "62889b5ecc9b4e0caea97fed7fb73d0c.webp": Mark("Wings", 68, 51, 16, "White spots stand out against the dark wing. This pattern helps narrow the choices, but both species share it."),
@@ -532,6 +678,17 @@ nonisolated struct PerchAtlas: Decodable {
         }
     }
 
+    struct Taxon: Decodable {
+        let name, family: String
+        let related: Bool?
+    }
+    let taxonomy: [String: Taxon]?
+    let continentalLists: [String: [String: [String]]]?
+    let continents: [String: [String]]?
+    var countries: [Region] { regions.filter { $0.country == $0.id } }
+    func coverage(_ id: String) -> [Region] {
+        regions.filter { $0.periods.values.contains { $0.contains(id) } }
+    }
     let regions: [Region]
     let habitats: [String: [String]]
     let recordings: [String: Recording]
@@ -555,7 +712,8 @@ nonisolated struct PerchAtlas: Decodable {
             ordered = deck.birds
         } else {
             let region = regions.first { $0.id == filter.region }
-            let ids = region?.periods[String(filter.month(at: now))] ?? []
+            let month = String(filter.month(at: now))
+            let ids = region?.periods[month] ?? continentalLists?[filter.region]?[month] ?? []
             let index = Dictionary(uniqueKeysWithValues: deck.birds.map { ($0.id, $0) })
             ordered = ids.compactMap { index[$0] }
         }
@@ -563,9 +721,7 @@ nonisolated struct PerchAtlas: Decodable {
             (!byEar || recordings[bird.id] != nil) &&
                 (filter.habitat.isEmpty || habitats[bird.id]?.contains(filter.habitat) == true)
         }
-        // Rank only after filtering, so even small habitat decks can be played.
-        let limit = filter.region.isEmpty ? matches.count : 40
-        return PerchCatalog(birds: Array(matches.prefix(limit)), groups: deck.groups)
+        return PerchCatalog(birds: matches, groups: deck.groups)
     }
 }
 
@@ -583,6 +739,7 @@ nonisolated struct PerchLesson {
     let length: Int
     let photos: PerchCatalog
     let sounds: PerchCatalog
+    var regional = false
     var results: [Result] = []
     var skipped = Set<String>()
     var complete: Bool { results.count >= length }
@@ -619,7 +776,8 @@ nonisolated struct PerchLesson {
         else if history.count % 2 == 0 && !weak.isEmpty { candidates = weak }
         else if !newBirds.isEmpty { candidates = newBirds }
         else { candidates = pool }
-        guard let target = candidates.map({ ($0, weight($0)) }).max(by: { $0.1 < $1.1 })?.0 else { return nil }
+        let adaptive = regional ? PerchCatalog.regionalPick(pool, progress: record, now: now, clock: count) : nil
+        guard let target = adaptive ?? candidates.map({ ($0, weight($0)) }).max(by: { $0.1 < $1.1 })?.0 else { return nil }
         var settings = record
         settings.groups = []
         settings.easy = !hard && record.confusions?[target.id] == nil && record.mastery(target.id) == .unseen

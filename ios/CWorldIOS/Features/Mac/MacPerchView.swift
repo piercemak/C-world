@@ -1,7 +1,35 @@
-#if targetEnvironment(macCatalyst)
 import SwiftUI
 import UIKit
+#if targetEnvironment(macCatalyst)
 import AppKit
+private let woodlandFolder = "Perch4K"
+#else
+private let woodlandFolder = "PerchMobile"
+
+private struct MacInteractiveButtonStyle: ButtonStyle {
+    var hoverScale: CGFloat = 1
+    var pressedScale: CGFloat = 0.97
+    var lift: CGFloat = 0
+    @Environment(\.accessibilityReduceMotion) var reduce
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .scaleEffect(configuration.isPressed && !reduce ? pressedScale : 1)
+            .opacity(configuration.isPressed ? 0.8 : 1)
+            .animation(reduce ? nil : .easeOut(duration: 0.12), value: configuration.isPressed)
+    }
+}
+
+private struct MacRecentEntrance: ViewModifier {
+    let delay: Double
+    @Environment(\.accessibilityReduceMotion) var reduce
+    @State private var visible = false
+    func body(content: Content) -> some View {
+        content.opacity(visible || reduce ? 1 : 0)
+            .offset(y: visible || reduce ? 0 : 9)
+            .onAppear { withAnimation(reduce ? nil : .easeOut(duration: 0.29).delay(delay * 0.55)) { visible = true } }
+    }
+}
+#endif
 import Combine
 import AVFoundation
 import CryptoKit
@@ -23,11 +51,11 @@ private struct WoodlandVisitor: UIViewRepresentable {
         private var observation: NSKeyValueObservation?
 
         func start() {
-            guard let clearing = Bundle.main.url(forResource: "clearing", withExtension: "mp4", subdirectory: "Perch4K"),
+            guard let clearing = Bundle.main.url(forResource: "clearing", withExtension: "mp4", subdirectory: woodlandFolder),
                   let manifest = Bundle.main.url(forResource: "visits", withExtension: "json", subdirectory: "perch"),
                   let data = try? Data(contentsOf: manifest),
                   let names = try? JSONDecoder().decode([String].self, from: data) else { return }
-            let visits = names.compactMap { Bundle.main.url(forResource: $0, withExtension: "mp4", subdirectory: "Perch4K") }
+            let visits = names.compactMap { Bundle.main.url(forResource: $0, withExtension: "mp4", subdirectory: woodlandFolder) }
             guard !visits.isEmpty else { return }
             isOpaque = false
             backgroundColor = .clear
@@ -140,7 +168,7 @@ private struct PerchWoodland: View {
                         .frame(width: width, height: height)
                         .position(x: width / 2 + (size.width - width) * 0.43,
                                   y: height / 2 + (size.height - height) * 0.75)
-                    if home && !reduceMotion && phase == .active {
+                    if home && !reduceMotion && phase == .active && !ProcessInfo.processInfo.isLowPowerModeEnabled {
                         WoodlandVisitor()
                             .saturation(0.82)
                             .frame(width: width, height: height)
@@ -322,6 +350,114 @@ private final class PerchAudio: NSObject, ObservableObject, AVAudioPlayerDelegat
 
 
 // Draw marks in the fitted image's coordinates, excluding any letterboxing.
+#if DEBUG && targetEnvironment(macCatalyst) && !CWORLD_LOCAL_DISTRIBUTION
+import UniformTypeIdentifiers
+
+private struct PhotoReviewRow: Codable, Identifiable {
+    let file: String
+    let reason: String
+    let species: String
+    var id: String { file }
+}
+
+private struct PhotoReviewExport: FileDocument {
+    static var readableContentTypes: [UTType] { [.json] }
+    let rows: [PhotoReviewRow]
+
+    init(rows: [PhotoReviewRow]) { self.rows = rows }
+    init(configuration: ReadConfiguration) throws {
+        rows = try JSONDecoder().decode([PhotoReviewRow].self, from: configuration.file.regularFileContents ?? Data())
+    }
+    func fileWrapper(configuration: WriteConfiguration) throws -> FileWrapper {
+        let encoder = JSONEncoder()
+        encoder.outputFormatting = [.prettyPrinted, .sortedKeys]
+        return FileWrapper(regularFileWithContents: try encoder.encode(rows))
+    }
+}
+
+private struct PhotoFlag: View {
+    let file: String
+    @AppStorage("birdbrain.photoReview.v1") private var data = Data()
+    private let reasons = ["Bird not visible", "Too small or distant", "Blurry or pixelated", "Wrong species", "Other"]
+
+    var body: some View {
+        let flags = (try? JSONDecoder().decode([String: String].self, from: data)) ?? [:]
+        Menu {
+            ForEach(reasons, id: \.self) { reason in
+                Button {
+                    var changed = flags
+                    changed[file] = reason
+                    if let encoded = try? JSONEncoder().encode(changed) { data = encoded }
+                } label: {
+                    if flags[file] == reason { Label(reason, systemImage: "checkmark") }
+                    else { Text(reason) }
+                }
+            }
+            if flags[file] != nil {
+                Button("Remove flag") {
+                    var changed = flags
+                    changed[file] = nil
+                    if let encoded = try? JSONEncoder().encode(changed) { data = encoded }
+                }
+            }
+        } label: {
+            Image(systemName: flags[file] == nil ? "flag" : "flag.fill")
+                .foregroundColor(flags[file] == nil ? .white : PerchPalette.gold)
+                .frame(width: 34, height: 34).background(.black.opacity(0.78), in: Circle())
+        }
+        .buttonStyle(.plain)
+        .help(flags[file] ?? "Flag this photo")
+        .accessibilityLabel("Flag this photo")
+        .padding(12)
+    }
+}
+
+private struct PhotoReviewQueue: View {
+    let deck: PerchCatalog
+    let inspect: (PerchCatalog.Bird, Int) -> Void
+    @AppStorage("birdbrain.photoReview.v1") private var data = Data()
+    @State private var exporting = false
+    @State private var error: String?
+
+    var body: some View {
+        let flags = (try? JSONDecoder().decode([String: String].self, from: data)) ?? [:]
+        let rows = flags.keys.sorted().map { file in
+            let bird = deck.birds.first { bird in bird.photos.contains { $0.file == file } }
+            return PhotoReviewRow(file: file, reason: flags[file] ?? "", species: bird?.id ?? "")
+        }
+        VStack(alignment: .leading, spacing: 12) {
+            HStack {
+                Text("Developer · Flagged photos (\(rows.count))").perchHeading(22)
+                Spacer()
+                Button("Export JSON") { exporting = true }.disabled(rows.isEmpty)
+            }
+            Text("Stored in this app only. Flags do not change the published photos.").font(.footnote)
+            if let error = error { Text(error) }
+            ForEach(rows) { row in
+                HStack {
+                    if let bird = deck.birds.first(where: { $0.id == row.species }),
+                       let index = bird.photos.firstIndex(where: { $0.file == row.file }) {
+                        Button("\(bird.name) · \(row.reason)") { inspect(bird, index) }
+                    } else { Text("Retired photo · " + row.file) }
+                    Spacer()
+                    Button("Remove") {
+                        var changed = flags
+                        changed[row.file] = nil
+                        if let encoded = try? JSONEncoder().encode(changed) { data = encoded }
+                    }
+                }
+            }
+        }
+        .padding(18).perchGlass()
+        .fileExporter(isPresented: $exporting, document: PhotoReviewExport(rows: rows),
+                      contentType: .json, defaultFilename: "birdbrain-flags") { result in
+            if case let .failure(failure) = result { error = failure.localizedDescription }
+            else { error = nil }
+        }
+    }
+}
+#endif
+
 private struct StudyPhoto: View {
     let photo: PerchCatalog.Bird.Photo
     var mark: FieldGuide.Mark?
@@ -355,6 +491,9 @@ private struct StudyPhoto: View {
                         pan.height = min(size.height / 2, max(-size.height / 2, pan.height + value.translation.height))
                     }, including: enlarged ? .all : .none)
         }.clipped()
+        #if DEBUG && targetEnvironment(macCatalyst) && !CWORLD_LOCAL_DISTRIBUTION
+        .overlay(alignment: .bottomLeading) { PhotoFlag(file: photo.file) }
+        #endif
     }
 }
 
@@ -423,42 +562,95 @@ private struct PerchImage: View {
 }
 
 // Keep hit testing stationary. Only the contents respond to the pointer.
+private struct DiscoveryReveal: ViewModifier {
+    let enabled: Bool
+    @State private var revealed = false
+    func body(content: Content) -> some View {
+        content.saturation(enabled && !revealed ? 0 : 1)
+            .onAppear { withAnimation(.easeOut(duration: 0.75)) { revealed = true } }
+    }
+}
+
+private struct AnswerMotion: GeometryEffect {
+    var animatableData: CGFloat
+    let hit: Bool
+
+    func effectValue(size: CGSize) -> ProjectionTransform {
+        let t = animatableData
+        let decay = (1 - t) * (1 - t)
+        let x: CGFloat = hit ? 0 : -7 * sin(5 * .pi * t) * decay
+        let y: CGFloat = hit ? -4 * sin(3 * .pi * t) * decay : 0
+        return ProjectionTransform(CGAffineTransform(translationX: x, y: y))
+    }
+}
+
 private struct PerchAnswerStyle: ButtonStyle {
+    enum Outcome { case idle, hit, miss, reveal, muted }
+    let outcome: Outcome
+    let prepareFeedback: () -> Void
     func makeBody(configuration: Configuration) -> some View {
-        Row(configuration: configuration)
+        Row(configuration: configuration, outcome: outcome)
+            .onChange(of: configuration.isPressed) { down in if down { prepareFeedback() } }
     }
 
     private struct Row: View {
         let configuration: ButtonStyle.Configuration
+        let outcome: Outcome
         @Environment(\.accessibilityReduceMotion) private var reduce
         @Environment(\.isEnabled) private var enabled
         @State private var inside = false
 
         var body: some View {
-            let active = inside && enabled
+            let active = inside && enabled && outcome == .idle
+            let pressed = configuration.isPressed && enabled && outcome == .idle
+            let marked = outcome == .hit || outcome == .miss || outcome == .reveal
+            let delay = outcome == .reveal ? 0.17 : 0.0
             let shape = RoundedRectangle(cornerRadius: 14, style: .continuous)
+            let tint = outcome == .miss ? Color(red: 0.886, green: 0.612, blue: 0.486)
+                                       : Color(red: 0.74, green: 0.86, blue: 0.66)
+            let edge = marked ? tint.opacity(0.65) : PerchPalette.ivory.opacity(0.22)
             return configuration.label
                 .padding(.trailing, 30)
                 .overlay(alignment: .trailing) {
-                    Image(systemName: "arrow.right")
-                        .foregroundColor(PerchPalette.cream)
-                        .opacity(active ? 1 : 0)
-                        .offset(x: active || reduce ? 0 : -6)
-                        .accessibilityHidden(true)
+                    ZStack {
+                        Image(systemName: "arrow.right")
+                            .foregroundColor(PerchPalette.cream)
+                            .opacity(active ? 1 : 0)
+                            .offset(x: active || reduce ? 0 : -6)
+                        Image(systemName: outcome == .miss ? "xmark" : "checkmark")
+                            .font(.system(size: 18, weight: .heavy))
+                            .foregroundColor(PerchPalette.charcoal)
+                            .opacity(marked ? 1 : 0)
+                            .scaleEffect(marked || reduce ? 1 : 0.55)
+                            .animation(reduce ? nil : .spring(response: 0.23, dampingFraction: 0.58).delay(delay), value: marked)
+                    }.accessibilityHidden(true)
                 }
                 .padding(14)
-                .background(active ? PerchPalette.cream.opacity(0.17) : PerchPalette.ivory.opacity(0.065), in: shape)
-                .overlay(shape.strokeBorder(PerchPalette.cream.opacity(active ? 0.8 : 0.13)))
-                .scaleEffect(configuration.isPressed && !reduce ? 0.985 : 1)
+                .foregroundColor(marked ? PerchPalette.charcoal : PerchPalette.ivory)
+                .background(marked ? tint : active ? PerchPalette.cream.opacity(0.17) : PerchPalette.ivory.opacity(0.065), in: shape)
+                .overlay(shape.strokeBorder(marked ? tint : PerchPalette.cream.opacity(active ? 0.8 : 0.13), lineWidth: 2))
+                .background {
+                    shape.strokeBorder(edge, lineWidth: 2)
+                        .offset(y: 2)
+                        .mask(Rectangle().frame(height: 2).offset(y: 2).frame(maxHeight: .infinity, alignment: .bottom))
+                        .opacity(pressed ? 0 : 1)
+                }
+                .opacity(outcome == .muted ? 0.64 : 1)
+                .animation(reduce ? nil : .easeOut(duration: 0.12).delay(delay), value: outcome)
+                .offset(y: pressed && !reduce ? 2 : 0)
+                .animation(reduce || pressed ? nil : .easeOut(duration: 0.1), value: pressed)
+                .modifier(AnswerMotion(animatableData: !reduce && (outcome == .hit || outcome == .miss) ? 1 : 0, hit: outcome == .hit))
+                .animation(reduce ? nil : .linear(duration: 0.33), value: outcome)
                 .contentShape(Rectangle())
                 .animation(reduce ? nil : .easeOut(duration: 0.14), value: active)
-                .animation(reduce ? nil : .easeOut(duration: 0.09), value: configuration.isPressed)
+                #if targetEnvironment(macCatalyst)
                 .onHover { over in
                     inside = over
                     if over && enabled { NSCursor.pointingHand.set() }
                     else { NSCursor.arrow.set() }
                 }
                 .onDisappear { if inside { NSCursor.arrow.set() } }
+                #endif
         }
     }
 }
@@ -491,11 +683,53 @@ struct BirdBrainGlyph: View {
     }
 }
 
+@MainActor
+private final class BirdBrainCues: ObservableObject {
+    let selection = UISelectionFeedbackGenerator()
+    let notification = UINotificationFeedbackGenerator()
+    let soft = UIImpactFeedbackGenerator(style: .soft)
+    private var players: [String: AVAudioPlayer] = [:]
+
+    func prepare() {
+        for key in ["note", "retry", "finish"] where players[key] == nil {
+            guard let url = Bundle.main.url(forResource: "perch-" + key, withExtension: "wav", subdirectory: "perch"),
+                  let player = try? AVAudioPlayer(contentsOf: url) else { continue }
+            player.prepareToPlay()
+            players[key] = player
+        }
+    }
+
+    func play(_ key: String) {
+        stop()
+        prepare()
+        players[key]?.play()
+    }
+
+    func stop() {
+        for player in players.values {
+            player.stop()
+            player.currentTime = 0
+        }
+    }
+}
+
+private struct BirdBrainStack<Content: View>: View {
+    let vertical: Bool
+    let spacing: CGFloat
+    @ViewBuilder let content: () -> Content
+    var body: some View {
+        if vertical { VStack(alignment: .leading, spacing: spacing, content: content) }
+        else { HStack(spacing: spacing, content: content) }
+    }
+}
+
 struct MacPerchView: View {
     private enum Page: String { case recap = "Lesson complete", home = "BirdBrain", explore = "Regional & Birdsong", guide = "Field Guide", practice = "Practice", settings = "Settings", progress = "Progress", journal = "From the Canopy" }
     private enum Order: String, CaseIterable { case species = "Species", seen = "Seen", accuracy = "Accuracy" }
     private let close: () -> Void
     @Environment(\.accessibilityReduceMotion) private var reducedMotion
+    @Environment(\.horizontalSizeClass) private var widthClass
+    private var compact: Bool { widthClass == .compact }
     @State private var lesson: PerchLesson?
     @State private var tracks: [String: Int] = [:]
     @State private var atlas: PerchAtlas?
@@ -509,6 +743,18 @@ struct MacPerchView: View {
     @StateObject private var audio = PerchAudio()
     @State private var guideQuery = ""
     @State private var guideGroup = ""
+    @State private var guideContinent = ""
+    @State private var guideCountry = ""
+    @State private var guideFamily = ""
+    @State private var guideHabitat = ""
+    private var continentName: String {
+        let id = locationFilter.region
+        if atlas?.continentalLists?[id] != nil { return id }
+        guard let country = atlas?.regions.first(where: { $0.id == id })?.country else { return "" }
+        return atlas?.continents?.first { $0.value.contains(country) }?.key ?? ""
+    }
+    @State private var locationQuery = ""
+    @State private var showingPick = false
     @State private var guideRank = ""
     @State private var guideBird: PerchCatalog.Bird?
     @State private var guidePhoto = 0
@@ -536,30 +782,24 @@ struct MacPerchView: View {
     private let key: String
     @AppStorage("perch.answerSound") private var soundEnabled = true
     @AppStorage("perch.touchFeedback") private var touchEnabled = true
-    @State private var note: AVAudioPlayer?
+    @StateObject private var cues = BirdBrainCues()
 
     private func selectionTick() {
-        if touchEnabled { UISelectionFeedbackGenerator().selectionChanged() }
+        if touchEnabled { cues.selection.selectionChanged() }
     }
 
     private func respond(_ correct: Bool) {
         if touchEnabled {
-            if correct { UINotificationFeedbackGenerator().notificationOccurred(.success) }
-            else { UIImpactFeedbackGenerator(style: .soft).impactOccurred(intensity: 0.5) }
+            if correct { cues.notification.notificationOccurred(.success) }
+            else { cues.soft.impactOccurred(intensity: 0.62) }
         }
-        guard correct, soundEnabled else { return }
-        if note == nil, let url = Bundle.main.url(forResource: "perch-note", withExtension: "wav", subdirectory: "perch") {
-            note = try? AVAudioPlayer(contentsOf: url)
-        }
-        note?.currentTime = 0
-        note?.play()
+        if soundEnabled { cues.play(correct ? "note" : "retry") }
     }
-
 
     private var soundControl: some View {
         Button {
             soundEnabled.toggle()
-            if !soundEnabled { note?.stop() }
+            if !soundEnabled { cues.stop() }
             selectionTick()
         } label: {
             Image(systemName: soundEnabled ? "speaker.wave.2.fill" : "speaker.slash.fill")
@@ -568,8 +808,8 @@ struct MacPerchView: View {
                 .background(PerchPalette.ivory.opacity(0.07), in: Circle())
         }
         .buttonStyle(MacInteractiveButtonStyle())
-        .accessibilityLabel(soundEnabled ? "Mute correct answer sound" : "Enable correct answer sound")
-        .help(soundEnabled ? "Mute correct answer sound" : "Enable correct answer sound")
+        .accessibilityLabel(soundEnabled ? "Mute answer sounds" : "Enable answer sounds")
+        .help(soundEnabled ? "Mute answer sounds" : "Enable answer sounds")
     }
 
     private func fieldClue(_ bird: PerchCatalog.Bird, correct: Bool) -> some View {
@@ -604,12 +844,13 @@ struct MacPerchView: View {
                     BirdBrainGlyph()
                         .foregroundColor(PerchPalette.cream)
                         .padding(10).background(PerchPalette.cream.opacity(0.11), in: Circle())
-                    Text(page == .home ? "BirdBrain" : "BirdBrain  /  " + page.rawValue)
+                    Text(page == .home ? "BirdBrain" : compact ? (page == .explore ? "Atlas" : page.rawValue) : "BirdBrain  /  " + page.rawValue)
+                        .lineLimit(1).minimumScaleFactor(0.65)
                         .font(.custom(CWorldFonts.poppins(.semibold), size: 20))
                         .accessibilityAddTraits(.isHeader)
                     Spacer()
                     if page != .home {
-                        Button(returnLabel) {
+                        Button(compact ? "Back" : returnLabel) {
                             audio.stop()
                             if guideBird != nil {
                                 guideBird = nil
@@ -624,7 +865,7 @@ struct MacPerchView: View {
                     }
                     soundControl
                     Button(action: close) {
-                        Label("Library", systemImage: "arrow.left")
+                        Label(compact ? "" : "Library", systemImage: compact ? "xmark" : "arrow.left")
                             .font(.system(size: 14, weight: .semibold))
                             .padding(.horizontal, 16).frame(height: 38)
                             .background(PerchPalette.ivory.opacity(0.09), in: Capsule())
@@ -681,7 +922,7 @@ struct MacPerchView: View {
                 .transition(reducedMotion ? .opacity : .opacity.combined(with: .offset(y: 12)))
                 .animation(reducedMotion ? nil : .easeInOut(duration: 0.25), value: page)
             }
-            .padding(.top, geometry.size.height < 750 ? 12 : 24)
+            .padding(.top, compact ? 6 : geometry.size.height < 750 ? 12 : 24)
             .padding(.horizontal, min(76, max(16, geometry.size.width * 0.038)))
             .frame(maxWidth: 1680)
             .frame(maxWidth: .infinity)
@@ -693,8 +934,22 @@ struct MacPerchView: View {
         .environment(\.colorScheme, .dark)
         .accentColor(PerchPalette.cream)
         .buttonStyle(PerchButtonStyle())
-        .onDisappear { audio.stop(); note?.stop() }
-        .onChange(of: page) { _ in selectionTick() }
+        .onDisappear { audio.stop(); cues.stop() }
+        .onChange(of: page) { destination in
+            if destination == .recap {
+                if soundEnabled { cues.play("finish") }
+                if touchEnabled { cues.notification.notificationOccurred(.success) }
+            } else { selectionTick() }
+        }
+        .onChange(of: soundEnabled) { enabled in
+            if enabled { cues.prepare() } else { cues.stop() }
+        }
+        .onChange(of: previewPage) { _ in selectionTick() }
+        .onChange(of: previewSounds) { _ in selectionTick() }
+        .onChange(of: card?.id) { _ in
+            if touchEnabled { cues.notification.prepare(); cues.soft.prepare() }
+            if soundEnabled { cues.prepare() }
+        }
         .onChange(of: photo) { _ in selectionTick() }
         .onChange(of: locationFilter.region) { _ in selectionTick() }
         .task {
@@ -741,7 +996,7 @@ struct MacPerchView: View {
             let nearby = atlas.selection(deck, filter: filter, byEar: false)
             let sounds = atlas.selection(deck, filter: filter, byEar: true)
             VStack(alignment: .leading, spacing: 20) {
-                let globe = PerchGlobe(atlas: atlas, progress: progress, filter: filter, region: localSetting(\.region), mapHeight: min(680, max(310, size.height * 0.54)))
+                let globe = PerchGlobe(atlas: atlas, progress: progress, filter: filter, region: localSetting(\.region), mapHeight: compact ? min(350, size.width - 64) : min(680, max(310, size.height * 0.54)))
                 let controls = regionalControls(atlas, filter: filter, region: region, nearby: nearby, sounds: sounds)
                 if size.width >= 1200 {
                     HStack(alignment: .top, spacing: 20) {
@@ -764,7 +1019,7 @@ struct MacPerchView: View {
         let total = preview.birds.count
         let page = PerchResultsPage(total: total, requested: previewPage)
         return VStack(alignment: .leading, spacing: 14) {
-            HStack(spacing: 14) {
+            BirdBrainStack(vertical: compact, spacing: 10) {
                 Picker("Preview study list", selection: $previewSounds) {
                     Text("Photos").tag(false)
                     Text("Recordings").tag(true)
@@ -808,18 +1063,58 @@ struct MacPerchView: View {
         .buttonStyle(PerchButtonStyle(compact: true))
     }
 
+    private func placeSearch(_ atlas: PerchAtlas) -> some View {
+        VStack(alignment: .leading) {
+            Menu(continentName.isEmpty ? "All continents" : continentName) {
+                Button("All continents") {
+                    localSetting(\.region).wrappedValue = ""
+                }
+                ForEach((atlas.continents ?? [:]).keys.sorted(), id: \.self) { name in
+                    let pending = atlas.continents?[name]?.isEmpty != false
+                    Button(pending ? name + " · Coming soon" : name) {
+                        localSetting(\.region).wrappedValue = name
+                    }.disabled(pending)
+                }
+            }
+            TextField("Find a country or state", text: $locationQuery).textFieldStyle(.roundedBorder)
+            if !locationQuery.isEmpty {
+                let matches = atlas.regions.filter { $0.name.localizedCaseInsensitiveContains(locationQuery) }
+                if matches.isEmpty { Text("No available locations") }
+                ForEach(matches.prefix(5)) { place in
+                    Button(place.name) {
+                        localSetting(\.region).wrappedValue = place.id
+                        locationQuery = ""
+                    }
+                }
+            }
+        }
+    }
+
     private func regionalControls(_ atlas: PerchAtlas, filter: PerchAtlas.Filter,
                                   region: PerchAtlas.Region?, nearby: PerchCatalog,
                                   sounds: PerchCatalog) -> some View {
         VStack(alignment: .leading, spacing: 16) {
-            Label(region?.name ?? "Regional study", systemImage: "leaf.fill")
+            placeSearch(atlas)
+            Label(region?.name ?? (continentName.isEmpty ? "Regional study" : continentName), systemImage: "leaf.fill")
                 .perchHeading(28)
-            Text("Choose a place, season and habitat to practice up to 40 frequently reported birds.")
+            Text("Practice starts with common birds and adapts as you learn.")
                 .fixedSize(horizontal: false, vertical: true).foregroundColor(PerchPalette.ivory.opacity(0.78))
             LazyVGrid(columns: [GridItem(.adaptive(minimum: 185), spacing: 12)], spacing: 12) {
-                Picker("Region", selection: localSetting(\.region)) {
-                    Text("Full catalog").tag("")
-                    ForEach(atlas.regions) { item in Text(item.name).tag(item.id) }
+                Picker("Country", selection: Binding(get: { region?.country ?? "" }, set: { localSetting(\.region).wrappedValue = $0.isEmpty ? continentName : $0 })) {
+                    Text("All countries").tag("")
+                    ForEach(atlas.countries) { item in
+                        if continentName.isEmpty || atlas.continents?[continentName]?.contains(item.id) == true {
+                            Text(item.name).tag(item.id)
+                        }
+                    }
+                }
+                if let region = region, atlas.regions.contains(where: { $0.country == region.country && $0.id != region.country }) {
+                    Picker("Region", selection: localSetting(\.region)) {
+                        Text("All regions").tag(region.country)
+                        ForEach(atlas.regions.filter { $0.country == region.country && $0.id != region.country }) { item in
+                            Text(item.name).tag(item.id)
+                        }
+                    }
                 }
                 Picker("Season", selection: localSetting(\.period)) {
                     Text("Current season").tag(0)
@@ -845,6 +1140,14 @@ struct MacPerchView: View {
             HStack {
                 Button("Reset filters") { previewPage = 0; progress.localFilter = nil; save() }
             }
+            let mastered = nearby.birds.filter { progress.mastery($0.id) == .mastered }.count
+            let unseen = nearby.birds.filter { progress.mastery($0.id) == .unseen }.count
+            let total = nearby.birds.count
+            VStack(alignment: .leading, spacing: 7) {
+                Text("\(Int((100 * Double(mastered) / Double(max(1,total))).rounded()))% mastered by sight").bold()
+                ProgressView(value: Double(mastered), total: Double(max(1,total))).tint(PerchPalette.gold)
+                Text("\(mastered) mastered · \(total-mastered-unseen) developing · \(unseen) unseen").font(.footnote)
+            }
             if nearby.birds.count < 2 {
                 Text("Choose a wider area or habitat to find at least two birds.").foregroundColor(PerchPalette.cream)
             } else if sounds.birds.count < 2 {
@@ -858,7 +1161,7 @@ struct MacPerchView: View {
                 Link("View observations on iNaturalist", destination: URL(string: "https://www.inaturalist.org/observations?place_id=\(region.place)&taxon_id=3&quality_grade=research")!)
                     .foregroundColor(PerchPalette.cream)
             } else {
-                Text("Full catalog · Select a region for a seasonal study list.").font(.headline)
+                Text(continentName.isEmpty ? "Full catalog · Select a region for a seasonal study list." : continentName + " · Seasonal study list").font(.headline)
             }
         }.padding(22).perchGlass()
     }
@@ -872,7 +1175,7 @@ struct MacPerchView: View {
 
     private func beginPractice(_ deck: PerchCatalog) {
         let filter = locationFilter
-        guard !filter.region.isEmpty, let atlas = atlas else { start(deck); return }
+        guard !filter.region.isEmpty || !filter.habitat.isEmpty, let atlas = atlas else { start(deck); return }
         let nearby = atlas.selection(deck, filter: filter, byEar: false)
         guard nearby.birds.count >= 2 else { showPracticeGlobe(); return }
         startSelection(nearby, byEar: false)
@@ -885,6 +1188,10 @@ struct MacPerchView: View {
                 Button("Choose on globe…", action: showPracticeGlobe)
                 Divider()
                 regionChoice("All regions", id: "", current: current, deck: deck, restart: inSession)
+                ForEach((atlas.continentalLists ?? [:]).keys.sorted(), id: \.self) { name in
+                    regionChoice(name, id: name, current: current, deck: deck, restart: inSession)
+                }
+                Divider()
                 ForEach(atlas.regions.filter { !$0.id.hasPrefix("US-") }) { item in
                     regionChoice(item.name, id: item.id, current: current, deck: deck, restart: inSession)
                 }
@@ -894,7 +1201,7 @@ struct MacPerchView: View {
                     }
                 }
             } label: {
-                Label(atlas.regions.first { $0.id == current }?.name ?? "All regions", systemImage: "mappin.and.ellipse")
+                Label(atlas.regions.first { $0.id == current }?.name ?? (atlas.continentalLists?[current] != nil ? current : "All regions"), systemImage: "mappin.and.ellipse")
                     .lineLimit(1).minimumScaleFactor(0.75)
             }
             .tint(PerchPalette.cream)
@@ -1001,11 +1308,14 @@ struct MacPerchView: View {
     }
 
     private func beginLesson(_ deck: PerchCatalog) {
-        let filtered = deck.birds.filter { progress.groups.isEmpty || progress.groups.contains($0.groupId) }
-        let pool = Set(filtered.map { FieldGuide.taxon($0.id) }).count >= 2 ? filtered : deck.birds
+        let regional = !locationFilter.region.isEmpty || !locationFilter.habitat.isEmpty
+        let source = regional ? atlas?.selection(deck, filter: locationFilter, byEar: false) ?? deck : deck
+        guard Set(source.birds.map { FieldGuide.taxon($0.id) }).count >= 2 else { showPracticeGlobe(); return }
+        let filtered = source.birds.filter { regional || progress.groups.isEmpty || progress.groups.contains($0.groupId) }
+        let pool = Set(filtered.map { FieldGuide.taxon($0.id) }).count >= 2 ? filtered : source.birds
         let photos = PerchCatalog(birds: pool, groups: deck.groups)
         let sounds = PerchCatalog(birds: pool.filter { atlas?.recordings[$0.id] != nil }, groups: deck.groups)
-        start(deck, daily: PerchLesson(length: progress.lessonLength ?? 10, photos: photos, sounds: sounds))
+        start(deck, daily: PerchLesson(length: progress.lessonLength ?? 10, photos: photos, sounds: sounds, regional: !locationFilter.region.isEmpty))
     }
 
     private func dailyLesson(_ deck: PerchCatalog) -> some View {
@@ -1089,7 +1399,7 @@ struct MacPerchView: View {
             Text("\(deck.birds.count) species   ·   \(deck.groups.count) groups")
                 .font(.subheadline.weight(.medium))
                 .foregroundColor(PerchPalette.ivory.opacity(0.84))
-            HStack(spacing: 12) {
+            BirdBrainStack(vertical: compact, spacing: 12) {
                 Button { beginPractice(deck) } label: {
                     Label("Start Practicing", systemImage: "play.fill")
                 }.buttonStyle(PerchButtonStyle(prominent: true))
@@ -1114,7 +1424,7 @@ struct MacPerchView: View {
         let daily = TimelineView(.periodic(from: Date(), by: 60)) { context in
             today(deck, now: context.date)
         }
-        let shortcuts = HStack(spacing: 8) {
+        let shortcuts = BirdBrainStack(vertical: compact, spacing: 8) {
                 Button { page = .explore } label: {
                     Label("Regional & Birdsong", systemImage: "globe")
                 }
@@ -1149,6 +1459,41 @@ struct MacPerchView: View {
         }
     }
 
+    private func collectionBadge(_ id: String) -> some View {
+        let rank = progress.collectionRank(id)
+        let fraction: CGFloat = rank == "Mastered" ? 1 : rank == "Familiar" ? 0.67 : rank == "Discovered" ? 0.33 : 0
+        let tone = rank == "Mastered" ? PerchPalette.gold : rank == "Familiar" ? Color(red: 0.73, green: 0.86, blue: 0.65) : PerchPalette.ivory
+        return ZStack {
+            Circle().fill(Color.black.opacity(0.65))
+            Circle().stroke(Color.gray, lineWidth: 3)
+            Circle().trim(from: 0, to: fraction).stroke(tone, lineWidth: 3).rotationEffect(.degrees(-90))
+            if progress.favorites?.contains(id) == true {
+                Image(systemName: "star.fill").font(.caption).foregroundColor(PerchPalette.gold)
+            }
+        }.frame(width: 26, height: 26).padding(10).accessibilityLabel(rank)
+    }
+
+    private func speciesHeader(_ bird: PerchCatalog.Bird) -> some View {
+        let favorite = progress.favorites?.contains(bird.id) == true
+        return VStack(alignment: .leading) {
+            HStack {
+                Text(bird.name).perchHeading(34)
+                Spacer()
+                Button {
+                    var ids = progress.favorites ?? []
+                    if favorite { ids.remove(bird.id) } else { ids.insert(bird.id) }
+                    progress.favorites = ids
+                    save()
+                } label: {
+                    Label("Favorite", systemImage: favorite ? "star.fill" : "star")
+                }.buttonStyle(PerchButtonStyle(prominent: favorite))
+            }
+            if let taxon = atlas?.taxonomy?[bird.id] {
+                Text((taxon.related == true ? "Related taxa · " : "") + taxon.name + " · " + taxon.family).italic()
+            }
+        }
+    }
+
     private func birdTile(_ bird: PerchCatalog.Bird) -> some View {
         let unlocked = progress.unlocked(bird.id)
         return Button {
@@ -1165,13 +1510,14 @@ struct MacPerchView: View {
                                 .saturation(unlocked ? 1 : 0)
                         }
                     }.clipped()
+                    .overlay(alignment: .topTrailing) { collectionBadge(bird.id) }
                 VStack(alignment: .leading, spacing: 5) {
                     Text(bird.name).font(.custom(CWorldFonts.poppins(.semibold), size: 14))
                         .lineLimit(1).minimumScaleFactor(0.72)
                     HStack {
                         let byEar = page == .explore && previewSounds
                         let record = byEar ? earProgress : progress
-                        Label(record.mastery(bird.id).rawValue, systemImage: record.unlocked(bird.id) ? "checkmark.circle.fill" : "circle")
+                        Label(page == .guide ? record.collectionRank(bird.id) : record.mastery(bird.id).rawValue, systemImage: record.unlocked(bird.id) ? "checkmark.circle.fill" : "circle")
                             .foregroundColor(record.unlocked(bird.id) ? PerchPalette.cream : PerchPalette.ivory.opacity(0.68))
                         Spacer()
                         if atlas?.recordings[bird.id] != nil {
@@ -1188,27 +1534,74 @@ struct MacPerchView: View {
         .help(bird.name + " · " + bird.group)
     }
 
-    private func guide(_ deck: PerchCatalog) -> some View {
+    private func guideOptions(_ label: String, _ choices: [String], _ value: Binding<String>) -> some View {
+        Picker(label, selection: value) {
+            Text(label).tag("")
+            ForEach(choices, id: \.self) { Text($0).tag($0) }
+        }.labelsHidden().pickerStyle(.menu)
+    }
+
+    private func guideMatches(_ deck: PerchCatalog) -> [PerchCatalog.Bird] {
         let query = guideQuery.trimmingCharacters(in: .whitespacesAndNewlines)
-        let matches = deck.birds.filter { bird in
-            (guideGroup.isEmpty || guideGroup == bird.groupId) &&
-            (guideRank.isEmpty || guideRank == progress.mastery(bird.id).rawValue) &&
-            (query.isEmpty || bird.name.localizedCaseInsensitiveContains(query) || bird.group.localizedCaseInsensitiveContains(query))
-        }.sorted { $0.name < $1.name }
+        let countries = atlas?.continents?[guideContinent] ?? []
+        let areas = atlas?.regions.filter {
+            guideCountry.isEmpty ? countries.contains($0.country) : $0.country == guideCountry
+        } ?? []
+        let local = Set(areas.flatMap { $0.periods.values.flatMap { $0 } })
+        let dates = progress.discoveries ?? [:]
+        return deck.birds.filter { bird in
+            let id = bird.id
+            if !guideGroup.isEmpty && guideGroup != bird.groupId { return false }
+            if (!guideCountry.isEmpty || !guideContinent.isEmpty) && !local.contains(id) { return false }
+            if !guideHabitat.isEmpty && atlas?.habitats[id]?.contains(guideHabitat) != true { return false }
+            let taxon = atlas?.taxonomy?[id]
+            if !guideFamily.isEmpty && guideFamily != taxon?.family { return false }
+            switch guideRank {
+            case "Favorites": if progress.favorites?.contains(id) != true { return false }
+            case "Recent discoveries": if dates[id] == nil { return false }
+            case "": break
+            default: if guideRank != progress.collectionRank(id) { return false }
+            }
+            return query.isEmpty || [bird.name, bird.group, taxon?.name ?? "", taxon?.family ?? ""]
+                .contains { $0.localizedCaseInsensitiveContains(query) }
+        }.sorted {
+            if guideRank == "Recent discoveries" { return (dates[$0.id] ?? .distantPast) > (dates[$1.id] ?? .distantPast) }
+            return $0.name < $1.name
+        }
+    }
+
+    private func guide(_ deck: PerchCatalog) -> some View {
+        let matches = guideMatches(deck)
         return VStack(alignment: .leading, spacing: 16) {
-            HStack {
-                Image(systemName: "magnifyingglass")
-                TextField("Search birds or groups", text: $guideQuery).textFieldStyle(.plain)
-                Picker("Group", selection: $guideGroup) {
-                    Text("All groups").tag("")
-                    ForEach(deck.groups) { family in Text(family.name).tag(family.id) }
-                }.labelsHidden().pickerStyle(.menu)
-                Picker("Mastery", selection: $guideRank) {
-                    Text("All levels").tag("")
-                    ForEach(PerchProgress.Mastery.allCases, id: \.self) { rank in Text(rank.rawValue).tag(rank.rawValue) }
-                }.labelsHidden().pickerStyle(.menu)
-                if !guideQuery.isEmpty || !guideGroup.isEmpty || !guideRank.isEmpty {
-                    Button("Clear") { guideQuery = ""; guideGroup = ""; guideRank = "" }
+            VStack {
+                HStack {
+                    Image(systemName: "magnifyingglass")
+                    TextField("Search birds, scientific names or groups", text: $guideQuery).textFieldStyle(.plain)
+                    Button("Clear") {
+                        guideQuery = ""; guideGroup = ""; guideRank = ""; guideContinent = ""
+                        guideCountry = ""; guideHabitat = ""; guideFamily = ""
+                    }
+                }
+                LazyVGrid(columns: [GridItem(.adaptive(minimum: 165))]) {
+                    guideOptions("All birds", ["Favorites", "Recent discoveries", "Undiscovered", "Discovered", "Familiar", "Mastered"], $guideRank)
+                    Picker("Group", selection: $guideGroup) {
+                        Text("All groups").tag("")
+                        ForEach(deck.groups) { family in Text(family.name).tag(family.id) }
+                    }.labelsHidden().pickerStyle(.menu)
+                    if let atlas = atlas {
+                        guideOptions("All continents", (atlas.continents ?? [:]).filter { !$0.value.isEmpty }.keys.sorted(), $guideContinent)
+                            .onChange(of: guideContinent) { _ in guideCountry = "" }
+                        Picker("Country", selection: $guideCountry) {
+                            Text("All countries").tag("")
+                            ForEach(atlas.countries) { item in
+                                if guideContinent.isEmpty || atlas.continents?[guideContinent]?.contains(item.id) == true {
+                                    Text(item.name).tag(item.id)
+                                }
+                            }
+                        }.labelsHidden().pickerStyle(.menu)
+                        guideOptions("All families", Set(atlas.taxonomy?.values.map(\.family) ?? []).sorted(), $guideFamily)
+                        guideOptions("All habitats", Set(atlas.habitats.values.flatMap { $0 }).sorted(), $guideHabitat)
+                    }
                 }
             }.padding(12).perchGlass()
             Text("\(matches.count) of \(deck.birds.count) species   ·   Identify a bird correctly to unlock its photos in color.")
@@ -1223,7 +1616,7 @@ struct MacPerchView: View {
     private func species(_ bird: PerchCatalog.Bird, size: CGSize) -> some View {
         let score = progress.scores[bird.id, default: .init()]
         return VStack(alignment: .leading, spacing: 15) {
-            Text(bird.name).perchHeading(34)
+            speciesHeader(bird)
             Text(bird.group + "   ·   " + progress.mastery(bird.id).rawValue).foregroundColor(PerchPalette.cream)
             if bird.photos.indices.contains(guidePhoto) {
                 let image = bird.photos[guidePhoto]
@@ -1254,6 +1647,7 @@ struct MacPerchView: View {
                 if let error = audio.error { Text(error) }
                 Text("By ear · " + earProgress.mastery(bird.id).rawValue).foregroundColor(PerchPalette.cream)
             }
+            if let atlas = atlas { StudyCoverage(areas: atlas.coverage(bird.id), europe: Set(atlas.continents?["Europe"] ?? [])) }
             Text("Identification cue").perchHeading(22)
             Text(bird.cueHeading)
             if let tips = bird.identificationTips { Text("Field marks").perchHeading(22); Text(tips) }
@@ -1398,12 +1792,13 @@ struct MacPerchView: View {
         var record = activeRecord
         if selectedDeck != nil { record.groups.removeAll() }
         let newCard = prepared ?? lesson?.next(visual: progress, hearing: earProgress) ?? deck.question(record, previous: current?.bird.id, mode: studyMode,
-                                    retry: retry ? current : nil, avoid: avoid)
+                                    retry: retry ? current : nil, avoid: avoid, regional: selectedDeck != nil && !locationFilter.region.isEmpty)
         if listening, let id = newCard?.bird.id {
             tracks[id] = atlas?.tracks(id).indices.randomElement() ?? 0
         }
         withAnimation(reducedMotion ? nil : .easeInOut(duration: 0.24)) {
             card = newCard
+            showingPick = false
             answer = nil
             photo = 0
             unsure = false
@@ -1412,7 +1807,7 @@ struct MacPerchView: View {
             feature = nil
         }
         if lesson == nil, !listening, let current = newCard {
-            upcoming = deck.question(record, previous: current.bird.id, mode: studyMode, anticipatingAnswer: true)
+            upcoming = deck.question(record, previous: current.bird.id, mode: studyMode, anticipatingAnswer: true, regional: selectedDeck != nil && !locationFilter.region.isEmpty)
         }
     }
 
@@ -1445,7 +1840,14 @@ struct MacPerchView: View {
         save()
         withAnimation(reducedMotion ? nil : .easeInOut(duration: 0.28)) {
             zoom = false
+            showingPick = !reducedMotion
             answer = option.id
+        }
+        if showingPick {
+            DispatchQueue.main.asyncAfter(deadline: .now() + (hit ? 0.46 : 0.68)) {
+                guard card?.id == question.id else { return }
+                withAnimation(.easeInOut(duration: 0.24)) { showingPick = false }
+            }
         }
     }
 
@@ -1465,17 +1867,17 @@ struct MacPerchView: View {
     @ViewBuilder private func practice(_ deck: PerchCatalog, size: CGSize) -> some View {
         if let card = card {
             VStack(alignment: .leading, spacing: 16) {
-                HStack(spacing: 14) {
-                    Text(sessionName).bold()
+                HStack(spacing: compact ? 6 : 14) {
+                    Text(sessionName).bold().lineLimit(1).minimumScaleFactor(0.68)
                     if studyMode == .practice && lesson == nil && !listening {
                         practiceRegion(inSession: true)
                     }
-                    if card.review { Text("Review").foregroundColor(PerchPalette.gold) }
+                    if card.review && !compact { Text("Review").foregroundColor(PerchPalette.gold) }
                     Spacer()
                     Text("\(session.correct) / \(session.total) correct")
-                    if streak > 1 { Text("\(streak) in a row").foregroundColor(PerchPalette.cream) }
+                    if streak > 1 && !compact { Text("\(streak) in a row").foregroundColor(PerchPalette.cream) }
                 }.monospacedDigit()
-                if let selected = card.options.first(where: { $0.id == answer }) {
+                if !showingPick, let selected = card.options.first(where: { $0.id == answer }) {
                     feedback(deck, card, selected, size)
                         .transition(reducedMotion ? .opacity : .opacity.combined(with: .offset(y: 14)))
                 } else if listening {
@@ -1488,7 +1890,7 @@ struct MacPerchView: View {
                         answers(card)
                     }.transition(.opacity)
                 } else {
-                    gallery(card, height: zoom ? max(320, size.height - 190) : min(340, size.height * 0.43))
+                    gallery(card, height: zoom ? max(320, size.height - 190) : compact ? min(288, size.height * 0.33) : min(340, size.height * 0.43))
                     answers(card)
                 }
             }
@@ -1537,7 +1939,7 @@ struct MacPerchView: View {
     }
 
     private func answers(_ card: PerchCatalog.Question) -> some View {
-        VStack(alignment: .leading, spacing: 14) {
+        VStack(alignment: .leading, spacing: compact ? 9 : 14) {
             Text(listening ? "Which bird do you hear?" : "What bird is this?").perchHeading(29)
             ForEach(Array(card.options.enumerated()), id: \.element.id) { index, option in
                 Button { choose(option, on: card) } label: {
@@ -1548,13 +1950,18 @@ struct MacPerchView: View {
                         Spacer()
                     }
                 }
-                .buttonStyle(PerchAnswerStyle())
+                .buttonStyle(PerchAnswerStyle(outcome: answer == nil ? .idle :
+                    answer == option.id ? (option.id == card.bird.id ? .hit : .miss) :
+                    option.id == card.bird.id ? .reveal : .muted, prepareFeedback: {
+                        if touchEnabled { cues.notification.prepare(); cues.soft.prepare() }
+                    }))
+                .disabled(answer != nil)
                 .keyboardShortcut(KeyEquivalent(Character(String(index + 1))), modifiers: [])
             }
             Toggle("Unsure · review sooner", isOn: $unsure).toggleStyle(.switch).tint(PerchPalette.gold)
-            Text(listening ? "Play the recording first. Use the number keys to answer." : zoom ? "Drag the photo to explore it. Space to fit." : "Use number keys to answer and Space to zoom.")
+            Text(compact ? (listening ? "Listen, then tap your answer." : "Tap the photo to zoom.") : listening ? "Play the recording first. Use the number keys to answer." : zoom ? "Drag the photo to explore it. Space to fit." : "Use number keys to answer and Space to zoom.")
                 .font(.footnote).foregroundColor(PerchPalette.ivory.opacity(0.7))
-        }.padding(18).perchGlass()
+        }.padding(compact ? 12 : 18).perchGlass()
     }
 
     private func feedback(_ deck: PerchCatalog, _ card: PerchCatalog.Question,
@@ -1573,7 +1980,7 @@ struct MacPerchView: View {
         let columns = alternative != nil && size.width >= 650 ? 2 : 1
         let height = min(350, max(190, size.height * 0.39))
         return VStack(alignment: .leading, spacing: 14) {
-            HStack {
+            BirdBrainStack(vertical: compact, spacing: 10) {
                 Label((hit ? "Correct · " : "Look closer · ") + bird.name,
                       systemImage: hit ? "checkmark.circle.fill" : "arrow.triangle.2.circlepath")
                     .font(.custom(CWorldFonts.poppins(.semibold), size: 20)).foregroundColor(hit ? PerchPalette.correct : PerchPalette.retry)
@@ -1581,6 +1988,11 @@ struct MacPerchView: View {
                 if !listening && self.lesson == nil { Button("Try another photo") { next(deck, retry: true) } }
                 Button(self.lesson?.complete == true ? "See results →" : "Next Bird →") { next(deck) }
                     .buttonStyle(PerchButtonStyle(prominent: true)).keyboardShortcut(.defaultAction)
+            }
+            if justUnlocked {
+                Label("Added to your Field Guide", systemImage: "leaf.fill")
+                    .foregroundColor(Color(red: 0.77, green: 0.88, blue: 0.68))
+                    .padding(10).background(Color.green.opacity(0.12), in: Capsule())
             }
             if !listening, comparison == nil {
                 fieldClue(bird, correct: hit)
@@ -1621,6 +2033,7 @@ struct MacPerchView: View {
             LazyVGrid(columns: Array(repeating: GridItem(.flexible(), alignment: .top), count: columns), spacing: 16) {
                 evidence(bird, photo: comparison?.actual ?? image, mark: actualMark,
                          title: "Correct answer", height: height)
+                    .modifier(DiscoveryReveal(enabled: justUnlocked && !reducedMotion))
                 if let other = alternative, let reference = reference {
                     evidence(other, photo: reference, mark: otherMark,
                              title: hit ? "Similar species" : "Your choice", height: height)
@@ -1630,7 +2043,6 @@ struct MacPerchView: View {
                 Label(lesson.next, systemImage: "lightbulb.fill")
                     .font(.headline).foregroundColor(PerchPalette.cream).fixedSize(horizontal: false, vertical: true)
             }
-            if justUnlocked { Label("Unlocked in color in your Field Guide", systemImage: "leaf.fill").foregroundColor(PerchPalette.cream) }
             if let review = activeRecord.reviews?[bird.id], let score = activeRecord.scores[bird.id] {
                 HStack {
                     Text("Your record · \(score.correct) of \(score.total)")
@@ -1682,10 +2094,18 @@ struct MacPerchView: View {
 
     private func settings(_ deck: PerchCatalog) -> some View {
         VStack(alignment: .leading, spacing: 16) {
-            HStack(alignment: .top, spacing: 16) {
+            #if DEBUG && targetEnvironment(macCatalyst) && !CWORLD_LOCAL_DISTRIBUTION
+            PhotoReviewQueue(deck: deck) { bird, index in
+                fromRegion = false
+                guidePhoto = index
+                guideBird = bird
+                page = .guide
+            }
+            #endif
+            BirdBrainStack(vertical: compact, spacing: 16) {
                 VStack(alignment: .leading, spacing: 16) {
                     Text("Daily routine").perchHeading(23)
-                    Toggle("Correct answer chime", isOn: $soundEnabled).tint(PerchPalette.gold)
+                    Toggle("Answer and lesson sounds", isOn: $soundEnabled).tint(PerchPalette.gold)
                     Toggle("Haptic feedback on supported devices", isOn: $touchEnabled).tint(PerchPalette.gold)
                     Stepper("Daily goal · \(progress.goal) answers", value: preference(\.goal), in: 1...100)
                 }.padding(18).frame(maxWidth: .infinity, alignment: .leading).perchGlass()
@@ -1813,7 +2233,7 @@ struct MacPerchView: View {
                     }
                 }.padding(16).perchCard()
                 Button(earStats ? "Clear listening progress" : "Clear visual progress", role: .destructive) { clearing = true }
-                    .alert("Clear \(earStats ? "listening" : "visual") progress for this profile on this Mac?", isPresented: $clearing) {
+                    .alert("Clear \(earStats ? "listening" : "visual") progress for this profile on this device?", isPresented: $clearing) {
                         Button("Cancel", role: .cancel) {}
                         Button("Clear", role: .destructive) {
                             if earStats { earProgress.clearHistory() } else { self.progress.clearHistory() }
@@ -1846,7 +2266,7 @@ struct MacPerchView: View {
                 return ["http", "https"].contains(url.scheme ?? "") ? .systemAction : .discarded
             })
         } else {
-            LazyVGrid(columns: [GridItem(.adaptive(minimum: 350), spacing: 16)], spacing: 16) {
+            LazyVGrid(columns: [GridItem(.adaptive(minimum: compact ? 250 : 350), spacing: 16)], spacing: 16) {
                 ForEach(posts) { article in
                     Button { post = article } label: {
                         VStack(alignment: .leading, spacing: 8) {
@@ -1861,10 +2281,37 @@ struct MacPerchView: View {
         }
     }
 }
-#endif
-
-#if targetEnvironment(macCatalyst)
 import SceneKit
+
+private struct StudyCoverage: View {
+    let areas: [PerchAtlas.Region]
+    let europe: Set<String>
+    private var center: String {
+        if !areas.contains(where: { europe.contains($0.country) }) { return "North America" }
+        return areas.allSatisfy { europe.contains($0.country) } ? "Europe" : "Atlantic"
+    }
+    @Environment(\.accessibilityReduceMotion) private var reduce
+    @State private var arrived = false
+
+    var body: some View {
+        HStack {
+            if !areas.isEmpty {
+                let values = Dictionary(uniqueKeysWithValues: areas.map { ($0.id, GlobeStat(label: $0.name, level: 1)) })
+                GlobeSurface(values: values, selected: "", layer: 0, target: nil, focus: arrived ? center : "",
+                             revision: arrived ? 1 : 0, reduce: reduce, spin: false, hover: .constant(nil),
+                             spinning: .constant(false), select: { _ in })
+                    .frame(width: 240, height: 200).allowsHitTesting(false)
+                    .clipShape(RoundedRectangle(cornerRadius: 14))
+                    .onAppear { arrived = true }
+            }
+            VStack(alignment: .leading, spacing: 8) {
+                Text("Study coverage · \(areas.count) areas").bold()
+                Text("Highlights show appearances in seasonal study lists. Actual ranges may extend beyond these areas.")
+                Text(areas.map(\.name).joined(separator: ", ")).font(.caption)
+            }
+        }.padding(12).perchGlass()
+    }
+}
 
 private struct PerchGlobe: View {
     let atlas: PerchAtlas
@@ -1900,7 +2347,8 @@ private struct PerchGlobe: View {
             let value = [count, new, learned][layer]
             // Use a continuous scale, preserving distinctions above the old caps.
             let scale = [atlas.habitats.count, atlas.habitats.count, max(1, count)][layer]
-            let label = "\(place.name) · \(count) species · \(new) seasonal additions · \(learned) mastered"
+            let recorded = ids.filter { atlas.recordings[$0] != nil }.count
+            let label = "\(place.name) · \(count) species · \(recorded) with audio · \(new) seasonal additions · \(learned) mastered · \(Int((100 * Double(learned) / Double(max(1,count))).rounded()))%"
             let ratio = CGFloat(value) / CGFloat(max(1, scale))
             return (place.id, GlobeStat(label: label, level: sqrt(min(1, ratio))))
         })
@@ -1921,29 +2369,37 @@ private struct PerchGlobe: View {
                 }
             }
             Picker("Map layer", selection: $layer) {
-                Text("Species").tag(0)
-                Text("Seasonal change").tag(1)
+                Text("Discover").tag(0)
+                Text(mapHeight < 360 ? "Seasonal" : "Seasonal change").tag(1)
                 Text("Mastery").tag(2)
             }.pickerStyle(.segmented)
             GlobeSurface(values: values, selected: region, layer: layer, target: target,
-                         focus: focus, revision: revision, reduce: reduce, spin: spinning && region.isEmpty,
+                         focus: revision == 0 ? region : focus, revision: revision, reduce: reduce, spin: spinning && region.isEmpty,
                          hover: $hover, spinning: $spinning, select: { id in
                 region = id
                 fly(id)
             })
             .frame(maxWidth: .infinity).frame(height: mapHeight).clipShape(RoundedRectangle(cornerRadius: 16))
+            .background(RadialGradient(colors: [Color.teal.opacity(0.24), .clear], center: .center, startRadius: 30, endRadius: mapHeight * 0.58))
+            .overlay(alignment: .bottom) {
+                if let label = values[hover ?? region]?.label {
+                    Text(label).font(.subheadline).monospacedDigit()
+                        .padding(12).background(Color.black.opacity(0.76), in: RoundedRectangle(cornerRadius: 14))
+                        .padding(8).allowsHitTesting(false)
+                }
+            }
             .accessibilityLabel("Interactive bird atlas. Select a region using the menu below.")
-            HStack {
+            HStack(spacing: 6) {
                 Button("World") { region = ""; fly("") }
-                Button("North America") { region = ""; fly("NA") }
-                Button("United States") { region = "US"; fly("US") }
+                Button("North America") { region = "North America"; fly(region) }
+                Button("Europe") { region = "Europe"; fly(region) }
                 Spacer()
                 if mapHeight >= 420 {
                     Text("Drag to turn · Pinch to zoom").font(.caption).lineLimit(2)
                 }
             }
-            Text(values[hover ?? region]?.label ?? "Select a highlighted region to study its birds.")
-                .font(.headline).monospacedDigit()
+
+            .buttonStyle(PerchButtonStyle(compact: mapHeight < 360))
             HStack {
                 LinearGradient(colors: [Color(uiColor: PerchPalette.terrain(0)), Color(uiColor: PerchPalette.terrain(1))], startPoint: .leading, endPoint: .trailing)
                     .frame(width: 68, height: 7).clipShape(Capsule())
@@ -1954,7 +2410,7 @@ private struct PerchGlobe: View {
             }
         }.padding(20).perchGlass()
         .onChange(of: region) { id in
-            if id.isEmpty && focus != "NA" { fly(""); spinning = true }
+            if id.isEmpty { fly(""); spinning = true }
             else if !id.isEmpty && focus != id { fly(id) }
         }
     }
@@ -2000,9 +2456,20 @@ private struct GlobeSurface: UIViewRepresentable {
             framedSize = bounds.size
             let id = config.target?.id ?? config.focus
             let aspect = Double(bounds.width / bounds.height)
-            let fit = lands.first { $0.id == id }.flatMap { PerchGlobeFrame.fit($0, aspect: aspect) }
-            let frame = fit ?? PerchGlobeFrame(longitude: -100 * .pi / 180, latitude: 35 * .pi / 180,
-                                               distance: id == "NA" ? 2.75 : 3.25)
+            let fit = lands.first { $0.id == id }.flatMap { land -> PerchGlobeFrame? in
+                // Center on mainland France instead of framing French Guiana as well.
+                let rings = id == "FR" ? land.rings.filter { ($0.first?.first ?? 0) > -10 } : land.rings
+                return PerchGlobeFrame.fit(.init(id: id, rings: rings), aspect: aspect)
+            }
+            let frame: PerchGlobeFrame
+            if id == "Europe" {
+                frame = .init(longitude: 10 * .pi / 180, latitude: 52 * .pi / 180, distance: 2.15)
+            } else if id == "Atlantic" {
+                frame = .init(longitude: -45 * .pi / 180, latitude: 48 * .pi / 180, distance: 3.25)
+            } else {
+                frame = fit ?? .init(longitude: -100 * .pi / 180, latitude: 35 * .pi / 180,
+                                     distance: id == "North America" ? 2.75 : 3.25)
+            }
             SCNTransaction.begin()
             SCNTransaction.animationDuration = animated && !config.reduce ? 0.68 : 0
             SCNTransaction.animationTimingFunction = CAMediaTimingFunction(name: .easeInEaseOut)
@@ -2047,7 +2514,8 @@ private struct GlobeSurface: UIViewRepresentable {
         private func prepare() {
             let world = SCNScene()
             scene = world
-            backgroundColor = UIColor(PerchPalette.charcoal)
+            backgroundColor = .clear
+            isOpaque = false
             lens.camera = SCNCamera()
             lens.camera?.fieldOfView = 40
             lens.camera?.projectionDirection = .vertical
@@ -2069,6 +2537,10 @@ private struct GlobeSurface: UIViewRepresentable {
             detail.categoryBitMask = 2
             detail.renderingOrder = 2
             earth.addChildNode(detail)
+            outline.categoryBitMask = 2
+            outline.renderingOrder = 3
+            outline.scale = SCNVector3(1.0002, 1.0002, 1.0002)
+            earth.addChildNode(outline)
             autoenablesDefaultLighting = true
             if let file = Bundle.main.url(forResource: "globe", withExtension: "json", subdirectory: "perch"),
                let data = try? Data(contentsOf: file),
@@ -2102,7 +2574,7 @@ private struct GlobeSurface: UIViewRepresentable {
                 paint(config)
             }
             let rotate = config.spin && !config.reduce && config.hover == nil
-            if !rotate { freeze() }
+            if !rotate && (!manual || old?.revision != config.revision) { freeze() }
             if old?.revision != config.revision || old?.target?.id != config.target?.id {
                 manual = false
                 frameSelection(config, animated: old != nil)
@@ -2209,11 +2681,43 @@ private struct GlobeSurface: UIViewRepresentable {
             guard let hit = hitTest(gesture.location(in: self), options: [.categoryBitMask: 1]).first else { return nil }
             let uv = hit.textureCoordinates(withMappingChannel: 0)
             let p = CGPoint(x: uv.x * texture.width, y: uv.y * texture.height)
-            return paths.reversed().first { settings?.values[$0.0] != nil && $0.1.bounds.contains(p) && $0.1.contains(p) }?.0
+            let global = settings?.selected.isEmpty == true && settings?.focus.isEmpty == true && !manual
+            return paths.reversed().first { id, path in
+                (!global || !id.hasPrefix("US-")) && settings?.values[id] != nil && path.bounds.contains(p) && path.contains(p)
+            }?.0
         }
+        private let outline = SCNNode()
+        private func border(_ land: PerchGlobeFrame.Land) -> SCNGeometry {
+            var points: [SCNVector3] = []
+            var indices: [Int32] = []
+            for ring in land.rings where ring.count > 2 {
+                let start = Int32(points.count)
+                for pair in ring {
+                    let lon = Float(pair[0] * .pi / 180), lat = Float(pair[1] * .pi / 180)
+                    let i = Int32(points.count)
+                    points.append(SCNVector3(cos(lat)*sin(lon), sin(lat), cos(lat)*cos(lon)))
+                    indices += [i, i + 1]
+                }
+                indices[indices.count - 1] = start
+            }
+            let line = SCNGeometry(sources: [.init(vertices: points)], elements: [.init(indices: indices, primitiveType: .line)])
+            let material = SCNMaterial()
+            material.lightingModel = .constant
+            material.diffuse.contents = UIColor(PerchPalette.cream)
+            line.materials = [material]
+            return line
+        }
+
         @objc private func inspect(_ sender: UIHoverGestureRecognizer) {
             let id = sender.state == .ended || sender.state == .cancelled ? nil : identify(sender)
-            if id != lastHover { lastHover = id; settings?.hover = id }
+            if id != lastHover {
+                lastHover = id
+                settings?.hover = id
+                outline.geometry = nil
+                if let id = id, let shape = lands.first(where: { $0.id == id }) {
+                    outline.geometry = border(shape)
+                }
+            }
         }
         @objc private func pick(_ sender: UITapGestureRecognizer) {
             if let id = identify(sender) { settings?.select(id) }
@@ -2227,7 +2731,13 @@ private struct GlobeSurface: UIViewRepresentable {
             let speed = max(0.00001, (lens.position.z - 1) / Float(max(1, bounds.height)))
             earth.simdOrientation = simd_quatf(angle: Float(delta.x) * speed, axis: [0, 1, 0]) * earth.simdOrientation
             tilt.eulerAngles.x = min(.pi/2, max(-.pi/2, tilt.eulerAngles.x + Float(delta.y) * speed))
-            scheduleDetail()
+            if sender.state == .ended && settings?.reduce == false {
+                let angle = max(-0.5, min(0.5, Float(sender.velocity(in: self).x) * speed * 0.13))
+                let glide = SCNAction.rotateBy(x: 0, y: CGFloat(angle), z: 0, duration: 0.32)
+                glide.timingMode = .easeOut
+                earth.runAction(glide)
+                perform(#selector(refreshDetail), with: nil, afterDelay: 0.36)
+            } else { scheduleDetail() }
         }
         @objc private func zoom(_ sender: UIPinchGestureRecognizer) {
             freeze()
@@ -2239,4 +2749,3 @@ private struct GlobeSurface: UIViewRepresentable {
         }
     }
 }
-#endif
