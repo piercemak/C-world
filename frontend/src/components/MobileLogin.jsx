@@ -1,3 +1,4 @@
+import { getApiBase } from '../lib/apiClient.js';
 import { useState } from 'react';
 import { useAuth } from './AuthContext';
 import { useNavigate } from 'react-router-dom';
@@ -94,6 +95,10 @@ const MobileLogin = () => {
         >
           {isSubmitting ? (isRegistering ? "Submitting..." : "Logging in...") : (isRegistering ? "Request Account" : "Log In")}
         </motion.button>
+        {!isRegistering && (
+          <a className="text-sm text-white underline underline-offset-4" href={getApiBase().replace(/\/$/, '') + '/api/auth/forgot-password/'}
+             target="_blank" rel="noopener noreferrer">Forgot password?</a>
+        )}
         {notice && <p className="w-[75%] rounded-xl bg-black/40 p-3 text-center text-sm text-white">{notice}</p>}
         <button type="button" onClick={() => { setIsRegistering((value) => !value); setNotice(''); }} className="text-sm text-white/80 underline underline-offset-4">
           {isRegistering ? "Already approved? Sign in" : "Request an account"}

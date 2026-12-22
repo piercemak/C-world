@@ -40,6 +40,21 @@ sub main()
     check(sessionUrl(payload,"saver") = payload.url + "?quality=saver", "first query param")
     payload.playbackType = "mp4"
     check(sessionUrl(payload,"480") = payload.url,"MP4 never modified")
+    m.profileId = "one"
+    m.progressSyncBusy = true
+    m.progressQueue = []
+    m.video = {duration:100,position:0}
+    m.playbackRef = {mediaId:"sample",season:1,episode:1}
+    for i = 1 to 80
+        m.video.position = i
+        requestProgressPost()
+    end for
+    check(m.progressQueue.Count() = 1 and m.progressQueue[0].current_time = 80, "coalesce pending saves")
+    m.playbackRef.episode = 2
+    m.progressOutro = 90
+    m.video.position = 91
+    requestProgressPost()
+    check(m.progressQueue.Count() = 2 and m.progressQueue[1].current_time = 100, "keep episode boundaries and outro completion")
     print "All episode-navigation checks passed."
 end sub
 sub check(ok as Boolean, message as String)

@@ -202,6 +202,14 @@ struct ConnectionView: View {
         .disabled(!canSubmit)
         .modifier(WorldLoginMotion(enabled: worldEdition, delay: 0.18, highlights: true))
 
+        if !isRegistering, let base = URL(string: appModel.apiBaseURL),
+           let scheme = base.scheme?.lowercased(), ["https", "http"].contains(scheme) {
+            Link("Forgot password?", destination: base.appendingPathComponent("api/auth/forgot-password/"))
+                .font(.callout)
+                .foregroundStyle(worldEdition ? Color.white : CWorldTheme.secondaryText)
+                .buttonStyle(.plain)
+        }
+
         Button {
             isRegistering.toggle()
             appModel.dismissError()

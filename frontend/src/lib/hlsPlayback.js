@@ -1,4 +1,22 @@
 import Hls from "hls.js";
+import { compatibleMaster } from "./hlsAudioCompatibility.js";
+
+// Filter the master in memory before hls.js validates variants. Keep the
+// original response URL so relative and signed media URLs still resolve.
+class CompatiblePlaylistLoader extends Hls.DefaultConfig.loader {
+  load(context, config, callbacks) {
+    if (context.type !== "manifest") return super.load(context, config, callbacks);
+    return super.load(context, config, {
+      ...callbacks,
+      onSuccess(response, ...args) {
+        if (typeof response.data === "string") {
+          response.data = compatibleMaster(response.data, Hls.getMediaSource());
+        }
+        callbacks.onSuccess(response, ...args);
+      },
+    });
+  }
+}
 
 export const isHlsSource = (url = "") => /\.m3u8(?:[?#]|$)/i.test(url);
 
@@ -80,6 +98,7 @@ export function attachHls(video, url) {
     },
   });
   const hls = new Hls({
+    pLoader: CompatiblePlaylistLoader,
     maxBufferLength: 30,
     manifestLoadPolicy: playlistPolicy(Hls.DefaultConfig.manifestLoadPolicy),
     playlistLoadPolicy: playlistPolicy(Hls.DefaultConfig.playlistLoadPolicy),

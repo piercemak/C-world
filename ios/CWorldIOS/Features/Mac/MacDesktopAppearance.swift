@@ -546,7 +546,7 @@ struct MacHistoryCard: View {
     var onArtworkHover: ((URL?, Bool) -> Void)? = nil
     @State private var hovering = false
     private var episodeData: CWorldEpisode? {
-        guard let season, let episode else { return nil }
+        guard media.type != "movie", let season, let episode else { return nil }
         return media.seasons?.first(where: { $0.number == season })?.episodes.first(where: { $0.number == episode })
     }
     private var playbackID: String { episodeData?.playbackRef.mediaId ?? media.movieAsset?.mediaId ?? media.id }
@@ -563,7 +563,7 @@ struct MacHistoryCard: View {
         return "Episode \(episodeData.number) · \(episodeData.duration)"
     }
     private var tileCode: String {
-        guard let season, let episode else { return "Movie" }
+        guard media.type != "movie", let season, let episode else { return "Movie" }
         return String(format: "S%02dE%02d", season, episode)
     }
     private var tileImage: URL? {

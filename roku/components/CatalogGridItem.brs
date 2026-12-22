@@ -9,7 +9,7 @@ sub onContentChanged()
     if m.top.itemContent <> invalid
         c = m.top.itemContent
         m.top.findNode("recent").visible = c.isRecent
-        m.top.findNode("fallback").visible = c.isRecent
+        m.poster.fallbackUrl = ""
         m.poster.loadDisplayMode = "scaleToFill"
         m.top.findNode("title").text = c.title
         m.top.findNode("title").visible = c.posterMode and not c.isRecent
@@ -18,10 +18,12 @@ sub onContentChanged()
             m.poster.width = 238
             m.poster.height = 134
             m.poster.translation = [0,14]
-            m.top.findNode("fallback").uri = c.fallbackUrl
+            m.poster.fallbackUrl = c.fallbackUrl
             m.top.findNode("progress").width = 238 * c.progressFraction
             m.top.findNode("recentTitle").text = c.title
-            m.top.findNode("recentMeta").text = c.description + "  ·  " + Int(c.progressFraction * 100).toStr() + "% watched"
+            meta = c.description
+            if meta = "Movie" then meta = meta + "  ·  " + Int(c.progressFraction * 100).toStr() + "% watched"
+            m.top.findNode("recentMeta").text = meta
         else if c.posterMode
             m.poster.width = 132
             m.poster.height = 190

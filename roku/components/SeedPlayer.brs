@@ -54,7 +54,9 @@ sub savePreference(key as String, value as String)
     m.settings.Flush()
 end sub
 sub bindVideo()
+    if m.video <> invalid then m.video.unobserveFieldScoped("position")
     m.video = m.top.video
+    if m.video = invalid then return
     m.video.observeFieldScoped("position", "renderCaption")
 end sub
 sub configure()
@@ -107,6 +109,7 @@ sub activeChanged()
         m.lastStatus = invalid
         m.status.visible = false
         m.tick.control = "stop"
+        m.video.notificationInterval = 0.5
         m.hide.control = "stop"
         m.top.findNode("sweepAnimation").control = "stop"
         m.top.findNode("skipIn").control = "stop"
@@ -137,6 +140,10 @@ sub applyCaptions()
         end if
     end if
     m.customCaptions = catalog and m.cues <> invalid
+    m.windowStart = invalid
+    m.lastCaption = invalid
+    m.video.notificationInterval = 0.5
+    if m.customCaptions then m.video.notificationInterval = 0.1
     m.captionLoading = catalog and not m.captionFailed and not m.customCaptions
     ' Give the app exclusive ownership while the file loads and during playback.
     native = m.top.active and m.captions and not (m.customCaptions or m.captionLoading)
@@ -189,17 +196,27 @@ end sub
 
 sub renderCaption()
     if m.customCaptions <> true then return
+    ' Read the current video clock rather than replaying queued timestamps.
+    t = m.video.position
     text = ""
-    if m.top.failure = "" and m.video.position <> invalid and m.video.state <> "finished"
-        text = captionAt(m.cues,m.video.position)
+    if m.top.failure = "" and t <> invalid and m.video.state <> "finished"
+        if m.windowStart <> invalid
+            if t >= m.windowStart and t < m.windowEnd then return
+        end if
+        window = captionWindow(m.cues, t)
+        m.windowStart = t
+        m.windowEnd = window.untilTime
+        text = window.text
+    else
+        m.windowStart = invalid
     end if
-    if text <> m.lastCaption
-        m.lastCaption = text
-        m.captionText.text = text
-        m.captionShadow.text = text
-    end if
+    if text = m.lastCaption then return
+    m.lastCaption = text
+    m.captionText.text = text
+    m.captionShadow.text = text
     m.captionLayer.visible = text <> ""
 end sub
+
 sub showControls()
     if not m.top.active then return
     if not m.shown
@@ -333,31 +350,36 @@ sub update()
     d = m.video.duration
     if t = invalid then t = 0
     if d = invalid then d = 0
-    shownTime = t
-    if m.preview <> invalid then shownTime = m.preview
-    if m.elapsedSecond <> Int(shownTime)
-        m.elapsedSecond = Int(shownTime)
-        m.elapsed.text = clockText(shownTime)
+    if m.shown
+        shownTime = t
+        if m.preview <> invalid then shownTime = m.preview
+        if m.elapsedSecond <> Int(shownTime)
+            m.elapsedSecond = Int(shownTime)
+            m.elapsed.text = clockText(shownTime)
+        end if
+        if m.durationSecond <> Int(d)
+            m.durationSecond = Int(d)
+            m.duration.text = clockText(d)
+        end if
+        width = 0
+        if d > 0 then width = 928 * clamp(shownTime / d, 0, 1)
+        if m.lastWidth <> width
+            m.lastWidth = width
+            m.progress.width = width
+            m.thumb.translation = [166 + width,592]
+        end if
+        icon = "play"
+        if m.video.state = "playing" or m.video.state = "buffering" then icon = "pause"
+        if icon <> m.controls.toggle.icon
+            m.controls.toggle.icon = icon
+            m.controls.toggle.text = "Play"
+            if icon = "pause" then m.controls.toggle.text = "Pause"
+        end if
+        autoText = "Auto skip off"
+        if m.autoSkip then autoText = "Auto skip on"
+        if m.controls.auto.text <> autoText then m.controls.auto.text = autoText
+        updateHint()
     end if
-    if m.durationSecond <> Int(d)
-        m.durationSecond = Int(d)
-        m.duration.text = clockText(d)
-    end if
-    width = 0
-    if d > 0 then width = 928 * clamp(shownTime / d, 0, 1)
-    m.progress.width = width
-    m.thumb.translation = [166 + width,592]
-    icon = "play"
-    if m.video.state = "playing" or m.video.state = "buffering" then icon = "pause"
-    if icon <> m.controls.toggle.icon
-        m.controls.toggle.icon = icon
-        m.controls.toggle.text = "Play"
-        if icon = "pause" then m.controls.toggle.text = "Pause"
-    end if
-    autoText = "Auto skip off"
-    if m.autoSkip then autoText = "Auto skip on"
-    if m.controls.auto.text <> autoText then m.controls.auto.text = autoText
-    if m.shown then updateHint()
     statusText = ""
     if m.video.state = "buffering" then statusText = "Buffering…"
     if m.video.state = "none" or m.video.state = "stopped" then statusText = "Preparing playback…"
@@ -391,6 +413,8 @@ sub update()
             m.skipKind = ""
             m.introPrompt.visible = false
             m.captionLayer.visible = false
+            m.windowStart = invalid
+            m.lastCaption = invalid
             showControls()
         else if m.status.visible
             m.waiting.control = "start"
@@ -423,6 +447,7 @@ sub update()
         end if
         paintFocus()
     end if
+    if m.skipKind = "" then return
     if not m.autoSkip then m.top.findNode("sweep").width = 0
     if m.skipKind = "outro"
         if changed

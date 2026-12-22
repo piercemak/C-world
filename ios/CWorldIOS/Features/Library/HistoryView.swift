@@ -91,7 +91,7 @@ private struct HistoryEntry: Identifiable {
     var id: Int { record.id }
 
     var playbackTitle: String {
-        guard let season = record.season, let episode = record.episode else {
+        guard media.type != "movie", let season = record.season, let episode = record.episode else {
             return media.title
         }
         let episodeTitle = media.seasons?

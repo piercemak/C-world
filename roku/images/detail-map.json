@@ -85,5 +85,8 @@
   "beeandpuppycat": "pkg:/images/library/detail-beeandpuppycat.jpg",
   "youcanseeeverything": "pkg:/images/library/detail-youcanseeeverything.jpg",
   "spree": "pkg:/images/library/detail-spree.jpg",
-  "clayface": "pkg:/images/library/detail-clayface.jpg"
+  "clayface": "pkg:/images/library/detail-clayface.jpg",
+  "nathanforyou": "pkg:/images/library/detail-nathanforyou.jpg",
+  "foolnight": "pkg:/images/library/detail-foolnight.jpg",
+  "battleroyale": "pkg:/images/library/detail-battleroyale.jpg"
 }

@@ -67,7 +67,7 @@
   </Animation>
   <Group id="skip" translation="[894,204]" visible="false">
    <Poster width="322" height="174" uri="pkg:/images/ui/controls/panel.png" blendColor="0x111318F5" />
-   <Poster id="nextArtwork" translation="[14,12]" width="96" height="54" loadDisplayMode="scaleToZoom" />
+   <LoadingArtwork id="nextArtwork" translation="[14,12]" width="96" height="54" loadDisplayMode="scaleToZoom" />
    <Label id="skipTitle" translation="[120,10]" width="188" height="60" wrap="true" numLines="2">
     <Font role="font" uri="pkg:/fonts/Poppins-Semibold.ttf" size="16" />
    </Label>

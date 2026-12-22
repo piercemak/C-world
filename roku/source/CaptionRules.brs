@@ -58,6 +58,12 @@ end function
 
 ' Find the last started cue even after a seek, then collect overlapping dialogue.
 function captionAt(cues as Object, t as Float) as String
+    return captionWindow(cues,t).text
+end function
+
+' The displayed text stays valid until the next cue starts or an active cue
+' ends. Keep only this window, even for an entire movie or after a long seek.
+function captionWindow(cues as Object, t as Float) as Object
     lo = 0
     hi = cues.count()
     while lo < hi
@@ -69,13 +75,16 @@ function captionAt(cues as Object, t as Float) as String
         end if
     end while
     text = ""
+    boundary = 1.0e9
+    if lo < cues.count() then boundary = cues[lo].startTime
     for i = lo - 1 to 0 step -1
         cue = cues[i]
         if cue.latestEnd <= t then exit for
+        if t < cue.endTime and cue.endTime < boundary then boundary = cue.endTime
         if t < cue.endTime and text <> cue.text
             if text <> "" then text = Chr(10) + text
             text = cue.text + text
         end if
     end for
-    return text
+    return {text:text, untilTime:boundary}
 end function

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Password recovery · CearaWorld</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at 100% 0,#246c72,transparent 65%),linear-gradient(145deg,#123754,#071826);color:#fff;font:16px/1.55 system-ui,sans-serif}
+main{width:min(100%,445px);padding:clamp(22px,5vw,40px);border-radius:28px;background:#0c2339e6;border:1px solid #ffffff26;box-shadow:0 24px 80px #0003}
+header,a{color:#91efda}header{font-weight:700;letter-spacing:.04em}h1{font-size:1.7rem;line-height:1.2;margin:24px 0 12px}p{color:#d7e7ef}label{display:block;font-weight:600}
+input,button{display:block;width:100%;border-radius:22px;padding:13px 18px;font:inherit;margin:8px 0 18px}
+input{background:#ffffff10;color:white;border:1px solid #ffffff50}
+button{cursor:pointer;background:linear-gradient(110deg,#73d9f8,#9aefcb);color:#082236;font-weight:700;border:0}button:hover{filter:brightness(1.1)}
+:focus-visible{outline:3px solid #91efda;outline-offset:3px}.errorlist{color:#ffb9b9;padding-left:18px}small{display:block;color:#bad1df;margin-bottom:18px}
+</style>
+</head>
+<body><main>
+<header>CearaWorld</header>
+{% if step == 'sent' %}
+<h1>Check your inbox</h1>
+<p>If an active account matches that email, you’ll receive a single-use link that expires in 30 minutes.</p>
+<small>Check your spam folder. If you signed up without an email, contact your administrator.</small>
+<a href="{% url 'recovery-request' %}">Try another email</a>
+{% elif step == 'complete' %}
+<h1>Password updated</h1>
+<p>You’re signed out on your devices. Return to the app or website and sign in with your new password.</p>
+{% elif step == 'confirm' and not validlink %}
+<h1>This link is no longer valid</h1>
+<p>It may have expired or already been used.</p>
+<a href="{% url 'recovery-request' %}">Request a new link</a>
+{% else %}
+{% if step == 'request' %}
+<h1>Forgot your password?</h1>
+<p>Enter your account email to receive a reset link.</p>
+{% else %}
+<h1>Choose a new password</h1>
+<p>Use at least 12 characters. Choose a password you don’t use elsewhere.</p>
+{% endif %}
+<form method="post">
+{% csrf_token %}
+{{ form.non_field_errors }}
+{% for field in form %}
+{{ field.label_tag }}{{ field }}{{ field.errors }}
+{% endfor %}
+<button type="submit">{% if step == 'request' %}Send reset link{% else %}Update password{% endif %}</button>
+</form>
+{% if step == 'request' %}<small>No email on your account? Contact your administrator for a manual reset.</small>{% endif %}
+{% endif %}
+<p><a href="{{ web_url }}">Return to CearaWorld</a></p>
+</main></body></html>

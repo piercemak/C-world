@@ -85,6 +85,13 @@ sub main()
     m.top.hasFocus = node.hasFocus
     doSkip()
     check(m.captionBottom = 686 and not m.introPrompt.visible, "normal caption clearance")
+    m.video.position = 80
+    oldWidth = m.progress.width
+    update()
+    check(m.progress.width = oldWidth, "hidden timeline is idle")
+    m.shown = true
+    update()
+    check(m.progress.width > oldWidth, "visible timeline catches up")
     print "All transport checks passed."
 end sub
 

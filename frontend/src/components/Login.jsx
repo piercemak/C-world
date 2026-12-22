@@ -1,3 +1,4 @@
+import { getApiBase } from '../lib/apiClient.js';
 import { useState } from 'react';
 import { useAuth } from './AuthContext';
 import { useNavigate } from 'react-router-dom';
@@ -101,6 +102,10 @@ const Login = () => {
                 className="bg-black text-white p-3 rounded-3xl font-bold cursor-pointer disabled:opacity-60">
                 {isSubmitting ? (isRegistering ? "Submitting..." : "Signing in...") : (isRegistering ? "Request Account" : "Sign In")}
               </motion.button>
+        {!isRegistering && (
+          <a className="text-sm text-blue-600 text-center hover:underline" href={getApiBase().replace(/\/$/, '') + '/api/auth/forgot-password/'}
+             target="_blank" rel="noopener noreferrer">Forgot password?</a>
+        )}
             </form>
             {notice && <p className="mt-4 rounded-xl bg-black/5 p-3 text-sm text-gray-700">{notice}</p>}
             <p className="text-sm text-center mt-6">

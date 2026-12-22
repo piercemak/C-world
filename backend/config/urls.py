@@ -19,10 +19,22 @@ from uploadtest.views import (
 )
 from uploadtest.catalog_views import catalog_media_v1, catalog_v1, playback_session, episode_availability
 from uploadtest.hls import hls_manifest
+from django.conf import settings
+from django.views.generic import TemplateView
+from uploadtest.recovery import RequestReset, ConfirmReset
 from django.urls import path
 from django.contrib import admin
 
+def recovery_page(step):
+    return TemplateView.as_view(template_name="recovery/page.html",
+                                extra_context={"step": step, "web_url": settings.CWORLD_PUBLIC_WEB_URL})
+
+
 urlpatterns = [
+    path("api/auth/forgot-password/", RequestReset.as_view(), name="recovery-request"),
+    path("api/auth/forgot-password/sent/", recovery_page("sent"), name="recovery-sent"),
+    path("api/auth/reset-password/complete/", recovery_page("complete"), name="recovery-complete"),
+    path("api/auth/reset-password/<uidb64>/<token>/", ConfirmReset.as_view(), name="recovery-confirm"),
     path("api/request-search/", request_search),
     path('admin/', admin.site.urls),
     path('api/signed-url/', get_signed_url),

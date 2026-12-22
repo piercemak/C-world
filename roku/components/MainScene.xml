@@ -32,7 +32,10 @@
       <GlassButton id="catalogRetry" translation="[382,430]" text="Try again" />
     </Group>
     <Group id="libraryInfo" visible="false">
-      <Poster id="profileAvatar" translation="[72,72]" width="48" height="48" loadDisplayMode="scaleToFill" />
+      <Label id="avatarInitial" translation="[72,72]" width="48" height="48" horizAlign="center" vertAlign="center">
+        <Font role="font" uri="pkg:/fonts/Poppins-Semibold.ttf" size="24" />
+      </Label>
+      <LoadingArtwork id="profileAvatar" translation="[72,72]" width="48" height="48" loadDisplayMode="scaleToZoom" />
       <Label id="profileName" translation="[72,134]" width="210" height="34" text="Your library">
         <Font role="font" uri="pkg:/fonts/Poppins-Regular.ttf" size="18" />
       </Label>
@@ -84,22 +87,19 @@
         <Group id="recentLayer2" visible="false" translation="[22,4]"
                scaleRotateCenter="[48,27]" scale="[0.9,0.9]" rotation="-0.139626">
           <Rectangle translation="[0,2]" width="96" height="54" color="0x00000066" />
-          <Poster id="recentFallback2" width="96" height="54" loadDisplayMode="scaleToZoom" blendColor="0xCCCCCCFF" />
-          <Poster id="recentThumb2" width="96" height="54" loadDisplayMode="scaleToZoom" blendColor="0xCCCCCCFF" />
+          <LoadingArtwork id="recentThumb2" width="96" height="54" loadDisplayMode="scaleToZoom" blendColor="0xCCCCCCFF" />
           <Poster width="96" height="54" uri="pkg:/images/ui/controls/episode-rim.png" opacity="0.22" />
         </Group>
         <Group id="recentLayer1" visible="false" translation="[-22,4]"
                scaleRotateCenter="[48,27]" scale="[0.9,0.9]" rotation="0.139626">
           <Rectangle translation="[0,2]" width="96" height="54" color="0x00000066" />
-          <Poster id="recentFallback1" width="96" height="54" loadDisplayMode="scaleToZoom" blendColor="0xCCCCCCFF" />
-          <Poster id="recentThumb1" width="96" height="54" loadDisplayMode="scaleToZoom" blendColor="0xCCCCCCFF" />
+          <LoadingArtwork id="recentThumb1" width="96" height="54" loadDisplayMode="scaleToZoom" blendColor="0xCCCCCCFF" />
           <Poster width="96" height="54" uri="pkg:/images/ui/controls/episode-rim.png" opacity="0.22" />
         </Group>
         <Group id="recentLayer0" visible="false" translation="[0,0]"
                scaleRotateCenter="[48,27]" scale="[1,1]" rotation="0">
           <Rectangle translation="[0,2]" width="96" height="54" color="0x00000066" />
-          <Poster id="recentFallback0" width="96" height="54" loadDisplayMode="scaleToZoom" blendColor="0xFFFFFFFF" />
-          <Poster id="recentThumb0" width="96" height="54" loadDisplayMode="scaleToZoom" blendColor="0xFFFFFFFF" />
+          <LoadingArtwork id="recentThumb0" width="96" height="54" loadDisplayMode="scaleToZoom" blendColor="0xFFFFFFFF" />
           <Poster width="96" height="54" uri="pkg:/images/ui/controls/episode-rim.png" opacity="0.22" />
         </Group>
       </Group>
@@ -180,7 +180,7 @@
     </Animation>
     <Group id="detailView" visible="false">
       <Rectangle width="1280" height="720" color="0x101723FF" />
-      <Poster id="detailBackdrop" width="1280" height="720" loadDisplayMode="scaleToFill" />
+      <LoadingArtwork id="detailBackdrop" width="1280" height="720" loadDisplayMode="scaleToFill" />
       <Poster width="1280" height="720" uri="pkg:/images/ui/hero-shade.png" />
       <Label translation="[64,32]" width="400" height="36" text="‹  Back to library" color="0xAAB8C9FF">
         <Font role="font" uri="pkg:/fonts/Poppins-Regular.ttf" size="20" />
@@ -195,7 +195,7 @@
         <Font role="font" uri="pkg:/fonts/Poppins-Regular.ttf" size="17" />
       </Label>
       <Poster translation="[856,106]" width="360" height="274" uri="pkg:/images/ui/preview-panel.png" />
-      <Poster id="detailPoster" translation="[872,122]" width="328" height="170" loadDisplayMode="scaleToFill" />
+      <LoadingArtwork id="detailPoster" translation="[872,122]" width="328" height="170" loadDisplayMode="scaleToFill" />
       <Poster translation="[872,210]" width="328" height="82" uri="pkg:/images/ui/caption-shade.png" />
       <Label id="previewTitle" translation="[884,246]" width="304" height="22">
         <Font role="font" uri="pkg:/fonts/Poppins-Bold.ttf" size="14" />
@@ -264,6 +264,7 @@
     <ProgressTask id="progressTask" />
     <HistoryTask id="historyTask" />
     <DeviceTask id="deviceTask" />
+    <Timer id="progressClock" duration="1" repeat="true" />
     <Timer id="devicePollTimer" duration="2" repeat="true" />
   </children>
   <script type="text/brightscript" uri="pkg:/components/MainScene.brs" />

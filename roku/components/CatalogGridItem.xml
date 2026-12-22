@@ -4,13 +4,12 @@
  <children>
   <Group id="card" translation="[4,4]" scaleRotateCenter="[119,119]">
    <Group>
-    <Poster id="fallback" visible="false" width="238" height="134" translation="[0,14]" loadDisplayMode="scaleToZoom" />
-    <Poster id="poster" width="238" height="238" loadDisplayMode="scaleToFill" />
+    <LoadingArtwork id="poster" width="238" height="238" loadDisplayMode="scaleToFill" />
     <Poster id="shine" translation="[0,0]" width="238" height="238" uri="pkg:/images/ui/card-gloss.png" opacity="0" />
     <Group id="recent" visible="false">
      <Rectangle width="238" height="68" translation="[0,148]" color="0x222328FF" />
      <Rectangle id="progress" translation="[0,144]" height="4" color="0x78E4D7FF" />
-     <Label id="recentTitle" translation="[12,154]" width="214" height="30">
+     <Label id="recentTitle" translation="[12,154]" width="214" height="30" ellipsisText="...">
       <Font role="font" uri="pkg:/fonts/Poppins-Semibold.ttf" size="16" />
      </Label>
      <Label id="recentMeta" translation="[12,182]" width="214" height="26" color="0xCBCDD3FF">

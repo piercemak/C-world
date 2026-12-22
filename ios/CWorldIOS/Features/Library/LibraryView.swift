@@ -204,14 +204,14 @@ private struct ContinueWatchingEntry: Identifiable {
     var id: Int { progress.id }
 
     var playerTitle: String {
-        guard let season = progress.season, let episode = progress.episode else {
+        guard media.type != "movie", let season = progress.season, let episode = progress.episode else {
             return media.title
         }
         return "S\(String(format: "%02d", season))E\(String(format: "%02d", episode)) · \(episodeTitle ?? media.title)"
     }
 
     var episodeData: CWorldEpisode? {
-        guard let season = progress.season, let episode = progress.episode else { return nil }
+        guard media.type != "movie", let season = progress.season, let episode = progress.episode else { return nil }
         return media.seasons?
             .first(where: { $0.number == season })?.episodes
             .first(where: { $0.number == episode })

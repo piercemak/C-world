@@ -1,6 +1,5 @@
 sub init()
     m.poster = m.top.findNode("poster")
-    m.poster.observeField("loadStatus", "onPosterStatus")
 end sub
 sub onContentChanged()
     c = m.top.itemContent
@@ -8,13 +7,9 @@ sub onContentChanged()
     m.top.findNode("label").text = c.title
     m.top.findNode("code").text = c.episodeCode
     m.top.findNode("meta").text = c.description
-    m.top.findNode("fallback").uri = c.fallbackUrl
-    m.poster.visible = true
+    m.poster.fallbackUrl = c.fallbackUrl
     m.poster.uri = c.HDPosterUrl
     m.top.findNode("progress").width = 260 * c.progressFraction
-end sub
-sub onPosterStatus()
-    m.poster.visible = m.poster.loadStatus <> "failed"
 end sub
 sub onFocusChanged()
     amount = m.top.focusPercent

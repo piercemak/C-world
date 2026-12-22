@@ -389,7 +389,8 @@ struct ArchiveView: View {
                                         .foregroundStyle(.white)
                                         .lineLimit(1)
 
-                                    if let season = item.progress.season,
+                                    if media.type != "movie",
+                                       let season = item.progress.season,
                                        let episode = item.progress.episode {
                                         Text("S\(season) · E\(episode)\(item.episode.map { " · \($0.title)" } ?? "")")
                                             .archiveFont(13)

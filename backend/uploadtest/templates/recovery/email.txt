@@ -1,0 +1,7 @@
+Hi {{ user.get_username }},
+
+Use this link within 30 minutes to choose a new CearaWorld password.
+
+{{ protocol }}://{{ domain }}{% url 'recovery-confirm' uidb64=uid token=token %}
+
+This link works once. If you didn't request it, you can ignore this message. Your password hasn't changed.

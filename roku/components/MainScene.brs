@@ -42,7 +42,6 @@ sub init()
     m.seasonButton = m.top.findNode("seasonButton")
     m.seasonButton.observeField("buttonSelected", "onSeasonSelected")
     m.episodeList.observeField("itemFocused", "onEpisodeFocused")
-    m.detailPoster.observeField("loadStatus", "onDetailPosterStatus")
     m.seasonView = m.top.findNode("seasonView")
     m.seasonList = m.top.findNode("seasonList")
     m.seasonList.observeField("itemSelected", "onSeasonChoice")
@@ -142,7 +141,8 @@ sub init()
     m.useRemoteLoginButton.observeField("buttonSelected", "onUseRemoteLoginSelected")
     m.refreshDeviceButton.observeField("buttonSelected", "onRefreshDeviceSelected")
     m.profileList.observeField("itemSelected", "onProfileSelected")
-    m.video.observeField("position", "onVideoPositionChanged")
+    m.progressClock = m.top.findNode("progressClock")
+    m.progressClock.observeField("fire", "onVideoPositionChanged")
     m.video.observeField("state", "onVideoStateChanged")
     m.devicePollTimer.observeField("fire", "onDevicePollTimerFired")
     onLibraryVisibilityChanged()
@@ -479,6 +479,7 @@ end sub
 function profilePhoto(profile as Object) as String
     url = profile.avatar_url
     if url = invalid then return ""
+    if Left(url,2) = "//" then return "https:" + url
     if Left(url,1) = "/" then return m.apiBase + url
     return url
 end function
@@ -515,6 +516,7 @@ sub onProfileSelected()
 
     m.profileId = m.profiles[index].id.ToStr()
     m.top.findNode("profileName").text = m.profiles[index].name
+    m.top.findNode("avatarInitial").text = UCase(Left(m.profiles[index].name, 1))
     m.top.findNode("profileAvatar").uri = profilePhoto(m.profiles[index])
     loadCatalogAndProgress()
 end sub
@@ -749,7 +751,10 @@ sub setCatalogGridContent(items as Object, selections as Object)
             tile.HDPosterUrl = placeholderUrl(item, recent.season, recent.episode)
             tile.addFields({progressFraction: progressFraction(item.id, recent.season, recent.episode), fallbackUrl: detailCover(item)})
             tile.description = "Movie"
-            if recent.season > 0 then tile.description = "S" + paddedNumber(recent.season) + "E" + paddedNumber(recent.episode)
+            if item.type <> "movie"
+                tile.description = "S" + paddedNumber(recent.season) + "E" + paddedNumber(recent.episode)
+                if recent.label <> item.title then tile.description = tile.description + " · " + item.title
+            end if
         else
             tile.title = item.title
             tile.HDPosterUrl = cardUrl(item)
@@ -784,7 +789,7 @@ sub onCatalogFocusChanged()
         return
     end if
     item = m.activeItems[index]
-    m.top.findNode("focusedTitle").text = item.title
+    m.top.findNode("focusedTitle").text = m.gridContent.getChild(index).title
     m.top.findNode("focusedMeta").text = buildMetaText(item)
     m.top.findNode("focusedDescription").text = item.description
     for i = 0 to 5
@@ -792,13 +797,21 @@ sub onCatalogFocusChanged()
         itemIndex = m.pageStart + i
         label.text = ""
         if itemIndex < m.activeItems.Count()
-            label.text = m.activeItems[itemIndex].title
-            if m.activeItems[itemIndex].id = "fmab" then label.text = "Fullmetal Alchemist"
+            label.text = m.gridContent.getChild(itemIndex).title
+            if m.gridMode <> "continue" and m.activeItems[itemIndex].id = "fmab" then label.text = "Fullmetal Alchemist"
         end if
         label.color = "0x808080FF"
         if itemIndex = index then label.color = "0xFFFFFFFF"
     end for
 end sub
+
+function resumeTitle(series as String, ep as Object) as String
+    if ep.title <> invalid
+        name = ep.title.trim()
+        if name <> "" then return name
+    end if
+    return series
+end function
 
 sub buildContinueSelections()
     candidates = []
@@ -820,6 +833,7 @@ sub buildContinueSelections()
                 if progress.updated_at <> invalid then stamp = progress.updated_at
                 seasonNumber = 0
                 episodeNumber = 0
+                displayTitle = item.title
                 validEpisode = item.type = "movie"
                 if item.type <> "movie"
                     if progress.season <> invalid and progress.episode <> invalid
@@ -828,14 +842,18 @@ sub buildContinueSelections()
                         for each season in item.seasons
                             if season.number = seasonNumber
                                 for each ep in season.episodes
-                                    if ep.number = episodeNumber then validEpisode = true
+                                    if ep.number = episodeNumber
+                                        validEpisode = true
+                                        displayTitle = resumeTitle(item.title, ep)
+                                        exit for
+                                    end if
                                 end for
                             end if
                         end for
                     end if
                 end if
                 if validEpisode
-                    candidate = {item:item, season:seasonNumber, episode:episodeNumber, label:item.title, stamp:stamp}
+                    candidate = {item:item, season:seasonNumber, episode:episodeNumber, label:displayTitle, stamp:stamp}
                     if best = invalid
                         best = candidate
                     else if stamp > best.stamp
@@ -860,7 +878,7 @@ sub buildContinueSelections()
         layer.visible = i < m.continueSelections.count()
         if layer.visible
             selection = m.continueSelections[i]
-            m.top.findNode("recentFallback" + i.toStr()).uri = detailCover(selection.item)
+            m.top.findNode("recentThumb" + i.toStr()).fallbackUrl = detailCover(selection.item)
             m.top.findNode("recentThumb" + i.toStr()).uri = placeholderUrl(selection.item, selection.season, selection.episode)
         end if
     end for
@@ -962,7 +980,8 @@ sub showSelectedDetail()
     m.detailStatus.text = ""
     m.seasonIndex = 0
     m.top.findNode("detailBackdrop").uri = detailCover(m.selectedItem)
-    m.detailPoster.uri = detailCover(m.selectedItem)
+    m.detailPoster.fallbackUrl = detailCover(m.selectedItem)
+    if m.selectedItem.type <> "movie" then m.detailPoster.uri = m.detailPoster.fallbackUrl
     m.top.findNode("previewTitle").text = m.selectedItem.title
     m.top.findNode("previewMeta").text = "Select an episode"
     m.top.findNode("previewProgress").width = 0
@@ -1153,13 +1172,6 @@ sub onEpisodeFocused()
     if ep.description = "" then m.detailDescription.text = m.selectedItem.description
 end sub
 
-sub onDetailPosterStatus()
-    if m.detailPoster.loadStatus = "failed" and m.selectedItem <> invalid
-        fallback = detailCover(m.selectedItem)
-        if m.detailPoster.uri <> fallback then m.detailPoster.uri = fallback
-    end if
-end sub
-
 sub onSeasonSelected()
     if m.selectedItem = invalid or m.selectedItem.seasons.Count() = 0 then return
     content = CreateObject("roSGNode", "ContentNode")
@@ -1295,7 +1307,9 @@ sub onPlaybackReady()
     m.video.visible = true
     m.view = "video"
     m.playerOverlay.setFocus(true)
-    m.playerOverlay.playbackInfo = playerInfo()
+    info = playerInfo()
+    m.progressOutro = info.outroStart
+    m.playerOverlay.playbackInfo = info
     m.playerOverlay.active = true
     m.video.control = "play"
     if not m.reloading then requestHistoryUpdate()
@@ -1336,14 +1350,19 @@ sub requestProgressPost()
         current_time: currentVideoPosition(),
         duration: currentVideoDuration()
     }
-    ep = adjacentEpisode(0)
-    if ep <> invalid
-        if ep.skipOutroStart <> invalid
-            if ep.skipOutroStart > 0 and ep.skipOutroStart < body.duration and body.current_time >= ep.skipOutroStart then body.current_time = body.duration
+    m.lastProgressPosition = body.current_time
+    if m.progressOutro <> invalid
+        if m.progressOutro > 0 and m.progressOutro < body.duration and body.current_time >= m.progressOutro then body.current_time = body.duration
+    end if
+    ' Coalesce repeated remote actions while the network task is busy.
+    count = m.progressQueue.Count()
+    if count > 0
+        pending = m.progressQueue[count - 1]
+        if pending.show_id = body.show_id and pending.season = body.season and pending.episode = body.episode
+            m.progressQueue.Pop()
         end if
     end if
     m.progressQueue.Push(body)
-    m.lastProgressPosition = currentVideoPosition()
     flushProgressQueue()
 end sub
 
@@ -1405,7 +1424,9 @@ sub returnToDetail()
 end sub
 
 sub onVideoStateChanged()
+    m.progressClock.control = "stop"
     if m.view <> "video" then return
+    if m.video.state = "playing" then m.progressClock.control = "start"
     if m.video.state = "playing"
         m.playbackTransition = false
         if m.pauseOnStart
