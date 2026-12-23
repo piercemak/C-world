@@ -810,6 +810,15 @@
       "width": 1920,
       "height": 1080,
       "meta": "2000 • Action • 1h 54m"
+    },
+    "serialexperimentslain": {
+      "image": "serialexperimentslain-9b4537f1ba8e.jpg",
+      "thumbnail": "serialexperimentslain-9b4537f1ba8e-thumb.jpg",
+      "source": "/images/serialexperimentslain/covers/serialexperimentslainCover.svg",
+      "sourceSHA256": "9b4537f1ba8e3582612a4d7250c5e6610734050c14909d10587bb6b7e2eac962",
+      "width": 1920,
+      "height": 1080,
+      "meta": "1998 • Animation • 1 season"
     }
   }
 }

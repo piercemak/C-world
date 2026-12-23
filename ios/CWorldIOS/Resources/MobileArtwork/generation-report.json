@@ -2370,8 +2370,34 @@
       "height": 3072,
       "format": "jpg",
       "psnr": 49.97662271724681
+    },
+    {
+      "url": "https://cearaworld.com/images/cardimages/serialexperimentslainLogo.svg",
+      "titles": [
+        "Serial Experiments Lain"
+      ],
+      "sourceBytes": 4860277,
+      "outputBytes": 433814,
+      "thumbnailBytes": 64088,
+      "width": 1024,
+      "height": 1024,
+      "format": "jpg",
+      "psnr": 40.90102835828665
+    },
+    {
+      "url": "https://cearaworld.com/images/serialexperimentslain/covers/serialexperimentslain_backdrop.svg",
+      "titles": [
+        "Serial Experiments Lain"
+      ],
+      "sourceBytes": 1915838,
+      "outputBytes": 1283853,
+      "thumbnailBytes": 50525,
+      "width": 1728,
+      "height": 3072,
+      "format": "jpg",
+      "psnr": 48.488336825171416
     }
   ],
-  "sourceBytes": 972116179,
-  "outputBytes": 124184385
+  "sourceBytes": 978892294,
+  "outputBytes": 126016665
 }

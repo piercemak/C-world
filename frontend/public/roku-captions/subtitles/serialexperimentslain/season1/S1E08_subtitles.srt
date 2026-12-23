@@ -1,0 +1,1015 @@
+1
+00:00:00,000 --> 00:00:00,460
+P
+
+2
+00:00:00,000 --> 00:00:00,460
+P
+
+3
+00:00:00,460 --> 00:00:00,710
+Pre
+
+4
+00:00:00,460 --> 00:00:00,710
+Pre
+
+5
+00:00:00,710 --> 00:00:00,960
+Prese
+
+6
+00:00:00,710 --> 00:00:00,960
+Prese
+
+7
+00:00:00,960 --> 00:00:01,170
+Presen
+
+8
+00:00:00,960 --> 00:00:01,170
+Presen
+
+9
+00:00:01,170 --> 00:00:01,630
+Present
+
+10
+00:00:01,170 --> 00:00:01,630
+Present
+
+11
+00:00:01,630 --> 00:00:01,880
+Present Da
+
+12
+00:00:01,630 --> 00:00:01,880
+Present Da
+
+13
+00:00:01,880 --> 00:00:02,130
+Present Day
+
+14
+00:00:01,880 --> 00:00:02,130
+Present Day
+
+15
+00:00:02,130 --> 00:00:02,800
+Present Day_
+
+16
+00:00:02,130 --> 00:00:02,800
+Present Day_
+
+17
+00:00:02,800 --> 00:00:02,920
+Present Day_
+
+18
+00:00:02,800 --> 00:00:02,920
+Present Day_
+
+19
+00:00:02,920 --> 00:00:03,050
+Present Day
+
+20
+00:00:02,920 --> 00:00:03,050
+Present Day
+
+21
+00:00:03,050 --> 00:00:03,500
+Present Day_
+
+22
+00:00:03,050 --> 00:00:03,500
+Present Day_
+
+23
+00:00:03,500 --> 00:00:03,750
+P
+
+24
+00:00:03,500 --> 00:00:03,750
+P
+
+25
+00:00:03,750 --> 00:00:03,960
+Pre
+
+26
+00:00:03,750 --> 00:00:03,960
+Pre
+
+27
+00:00:03,960 --> 00:00:04,210
+Prese
+
+28
+00:00:03,960 --> 00:00:04,210
+Prese
+
+29
+00:00:04,210 --> 00:00:04,420
+Presen
+
+30
+00:00:04,210 --> 00:00:04,420
+Presen
+
+31
+00:00:04,420 --> 00:00:04,880
+Present
+
+32
+00:00:04,420 --> 00:00:04,880
+Present
+
+33
+00:00:04,880 --> 00:00:05,130
+Present T
+
+34
+00:00:04,880 --> 00:00:05,130
+Present T
+
+35
+00:00:05,130 --> 00:00:05,380
+Present Ti
+
+36
+00:00:05,130 --> 00:00:05,380
+Present Ti
+
+37
+00:00:05,380 --> 00:00:05,590
+Present Time
+
+38
+00:00:05,380 --> 00:00:05,590
+Present Time
+
+39
+00:00:05,590 --> 00:00:05,710
+Present Time_
+
+40
+00:00:05,590 --> 00:00:05,710
+Present Time_
+
+41
+00:00:05,710 --> 00:00:05,840
+Present Time
+
+42
+00:00:05,710 --> 00:00:05,840
+Present Time
+
+43
+00:00:05,840 --> 00:00:06,260
+Present Time_
+
+44
+00:00:05,840 --> 00:00:06,260
+Present Time_
+
+45
+00:00:06,260 --> 00:00:06,300
+Present Time
+
+46
+00:00:06,260 --> 00:00:06,300
+Present Time
+
+47
+00:00:06,300 --> 00:00:06,340
+Present Time_
+
+48
+00:00:06,300 --> 00:00:06,340
+Present Time_
+
+49
+00:00:14,970 --> 00:00:21,310
+And you don't seem to understand
+
+50
+00:00:20,060 --> 00:00:26,490
+A shame you seemed an honest man
+
+51
+00:00:24,730 --> 00:00:31,240
+And all the fears you hold so dear
+
+52
+00:00:29,860 --> 00:00:36,540
+will turn to whisper in your ear
+
+53
+00:00:35,330 --> 00:00:39,920
+And you know what they say might hurt you
+
+54
+00:00:38,080 --> 00:00:42,380
+And you know that it means so much
+
+55
+00:00:40,670 --> 00:00:47,130
+And you don't even feel a thing
+
+56
+00:00:45,840 --> 00:00:52,800
+I am falling, I am fading
+
+57
+00:00:51,010 --> 00:00:56,930
+I have lost it all
+
+58
+00:01:15,660 --> 00:01:24,960
+I am falling, I am fading, I am drowning
+
+59
+00:01:23,420 --> 00:01:27,590
+Help me to breathe
+
+60
+00:01:25,630 --> 00:01:32,800
+I am hurting, I have lost it all
+
+61
+00:01:31,180 --> 00:01:35,350
+I am losing
+
+62
+00:01:33,720 --> 00:01:39,560
+Help me to breathe
+
+63
+00:02:07,250 --> 00:02:10,260
+Do you want to be hurt, too?
+
+64
+00:02:10,260 --> 00:02:14,260
+Do you want your heart to feel like it's being scraped with a rasp?
+
+65
+00:02:14,930 --> 00:02:18,890
+If you do, don't look away, whatever you do.
+
+66
+00:02:35,930 --> 00:02:38,910
+Nobody knows if there is or not.
+
+67
+00:02:39,870 --> 00:02:45,090
+It doesn't matter to the user if God exists in the Wired.
+
+68
+00:02:45,870 --> 00:02:47,770
+Just a second, Lain.
+
+69
+00:02:47,770 --> 00:02:50,000
+Let me take out this guy first.
+
+70
+00:02:52,600 --> 00:02:56,400
+What's so fun about this? All you do is kill other players.
+
+71
+00:02:57,880 --> 00:03:02,890
+Nobody knows what's fun and why.
+
+72
+00:03:08,650 --> 00:03:12,440
+"Tachibana General Laboratories" was written on the door plate.
+
+73
+00:03:23,160 --> 00:03:27,470
+A company as big as Tachibana General Labs wouldn't do anything illegal.
+
+74
+00:03:27,470 --> 00:03:29,130
+I've heard some rumors, though...
+
+75
+00:03:30,260 --> 00:03:31,130
+Rumors?
+
+76
+00:03:31,130 --> 00:03:36,890
+Do you know how we're able to exchange information in the Wired like this?
+
+77
+00:03:36,890 --> 00:03:40,140
+Oh, so you're testing me, huh?
+
+78
+00:03:40,140 --> 00:03:42,100
+You're talking about the IP.
+
+79
+00:03:44,270 --> 00:03:46,150
+Sorry. You're right.
+
+80
+00:03:46,150 --> 00:03:49,960
+We aren't usually aware of the protocol's existence.
+
+81
+00:03:49,960 --> 00:03:56,030
+But the current 6th-gen protocol has reached its data throughput limit.
+
+82
+00:03:56,990 --> 00:04:00,280
+The 7th-gen protocol...
+
+83
+00:04:00,280 --> 00:04:03,530
+Yes. The 7th-gen protocol.
+
+84
+00:04:03,530 --> 00:04:06,820
+Big companies are the ones that're making it into the new infrastructure.
+
+85
+00:04:06,820 --> 00:04:12,960
+To control the protocol is to control the economy of the Wired.
+
+86
+00:04:12,960 --> 00:04:15,440
+I hear there's constant sabotage attempts going on.
+
+87
+00:04:15,440 --> 00:04:18,050
+And the party behind it is...
+
+88
+00:04:19,240 --> 00:04:20,730
+Tachibana General Labs.
+
+89
+00:04:43,250 --> 00:04:44,200
+Sis?
+
+90
+00:05:57,810 --> 00:06:00,360
+Mom? Dad?
+
+91
+00:06:01,120 --> 00:06:02,360
+I...
+
+92
+00:06:05,120 --> 00:06:09,380
+A while ago, somebody asked me something.
+
+93
+00:06:11,230 --> 00:06:16,130
+"Are you Iwakura Lain? Are your parents really your parents?"
+
+94
+00:06:17,960 --> 00:06:20,130
+Isn't that funny?
+
+95
+00:06:20,130 --> 00:06:22,740
+It's funny, isn't it?
+
+96
+00:06:23,920 --> 00:06:26,140
+People say the funniest things, huh?
+
+97
+00:06:27,610 --> 00:06:28,470
+Right?
+
+98
+00:07:12,310 --> 00:07:14,890
+Good morning!
+
+99
+00:07:22,560 --> 00:07:23,490
+Arisu...
+
+100
+00:07:24,300 --> 00:07:25,310
+Good morning.
+
+101
+00:07:27,490 --> 00:07:30,490
+W-What's wrong?
+
+102
+00:07:34,600 --> 00:07:37,250
+I don't believe it, but...
+
+103
+00:07:39,040 --> 00:07:41,250
+W-What?
+
+104
+00:07:41,830 --> 00:07:44,260
+Lain, you didn't do it, right?
+
+105
+00:07:45,270 --> 00:07:47,760
+D-Didn't do what?
+
+106
+00:07:48,320 --> 00:07:50,260
+She's just playing innocent!
+
+107
+00:07:50,260 --> 00:07:53,130
+Reika! You don't know that!
+
+108
+00:07:53,130 --> 00:07:55,730
+Lain, seriously. It wasn't you?
+
+109
+00:07:56,350 --> 00:07:59,270
+What are you talking about?
+
+110
+00:07:59,780 --> 00:08:03,190
+Lain, in the Wired, did you...
+
+111
+00:08:09,960 --> 00:08:12,910
+No, forget about it. It couldn't have been you, Lain.
+
+112
+00:08:15,540 --> 00:08:18,760
+I trust you. Okay?
+
+113
+00:08:19,980 --> 00:08:20,790
+Arisu!
+
+114
+00:08:46,640 --> 00:08:48,010
+Arisu!
+
+115
+00:09:24,280 --> 00:09:27,530
+It's too dangerous. Avoid approving any more bills.
+
+116
+00:09:27,530 --> 00:09:32,650
+I can't believe it! How can such a nice guy be into such weird stuff?
+
+117
+00:09:32,650 --> 00:09:35,690
+There's an extremely serious bug in Protocol 6.
+
+118
+00:09:35,690 --> 00:09:38,800
+Damage caused by this may prove disastrous in the Wired.
+
+119
+00:09:38,800 --> 00:09:44,210
+Every night, a small, child-like person in a red and green striped sweater appears in her room.
+
+120
+00:09:44,210 --> 00:09:49,070
+When she was in high school, that pop singer hit someone with her boyfriend's car and fled the scene!
+
+121
+00:09:49,070 --> 00:09:52,550
+It's gotta be true! I heard it firsthand!
+
+122
+00:09:54,010 --> 00:09:56,040
+That building's a famous haunted spot.
+
+123
+00:09:56,040 --> 00:09:59,950
+If you look at a terminal at night, internal email shows up, but there's nobody there!
+
+124
+00:09:59,950 --> 00:10:02,770
+The Knights don't exist! Some American students started it as a joke!
+
+125
+00:10:02,770 --> 00:10:06,480
+Shut up! Who cares about any of that?
+
+126
+00:10:06,480 --> 00:10:09,200
+Don't you find it interesting?
+
+127
+00:10:10,760 --> 00:10:11,630
+Who's there?
+
+128
+00:10:13,770 --> 00:10:16,180
+You're looking for me, aren't you?
+
+129
+00:10:17,380 --> 00:10:19,770
+So God makes His grand entrance, huh?
+
+130
+00:10:19,770 --> 00:10:22,210
+How do you define "God"?
+
+131
+00:10:22,210 --> 00:10:25,640
+If it's the creator of the world, that's not me.
+
+132
+00:10:25,640 --> 00:10:30,630
+The all-powerful ruler of the world? You give God too much credit.
+
+133
+00:10:31,150 --> 00:10:32,590
+Where are you?
+
+134
+00:10:33,580 --> 00:10:39,060
+But if you define God as one who exists everywhere in that other world?
+
+135
+00:10:40,000 --> 00:10:43,660
+If that's what you mean, then yes. I suppose you could call me that.
+
+136
+00:10:43,660 --> 00:10:47,110
+I have only a slight influence on the workings of the world, however.
+
+137
+00:10:47,680 --> 00:10:48,770
+Who the hell are you?!
+
+138
+00:10:49,570 --> 00:10:51,150
+I am you.
+
+139
+00:10:51,150 --> 00:10:57,780
+You must have realized that another you has always existed in the Wired.
+
+140
+00:10:59,710 --> 00:11:02,280
+You are merely a hologram of that other you.
+
+141
+00:11:02,280 --> 00:11:04,670
+You are just a body.
+
+142
+00:11:04,670 --> 00:11:07,210
+You expect me to believe that?
+
+143
+00:11:09,210 --> 00:11:11,540
+That's impossible. It's crazy.
+
+144
+00:11:13,060 --> 00:11:19,970
+But you don't think that the you in the real world is the same as the one standing here in the Wired, do you?
+
+145
+00:11:20,600 --> 00:11:23,730
+But I'm me...
+
+146
+00:11:54,170 --> 00:11:57,220
+Peeping Tom
+
+147
+00:12:01,510 --> 00:12:05,480
+Peeping Tom
+
+148
+00:13:02,890 --> 00:13:03,960
+Arisu?
+
+149
+00:13:04,950 --> 00:13:08,300
+Arisu? Where are you?
+
+150
+00:13:08,300 --> 00:13:09,320
+Arisu?
+
+151
+00:13:10,210 --> 00:13:11,540
+Arisu!
+
+152
+00:13:11,540 --> 00:13:13,110
+Arisu! Where are you?
+
+153
+00:13:13,110 --> 00:13:14,380
+Arisu!
+
+154
+00:13:17,170 --> 00:13:20,950
+Arisu, where are you? Arisu!
+
+155
+00:13:22,840 --> 00:13:25,450
+What did I do?
+
+156
+00:13:25,450 --> 00:13:27,980
+What did I do in the Wired?
+
+157
+00:13:28,510 --> 00:13:32,140
+What's the other me doing?
+
+158
+00:13:42,410 --> 00:13:46,410
+Don't worry about the rumors! Don't worry about it!
+
+159
+00:14:37,270 --> 00:14:40,450
+Is it all right for you to do this with a teacher?
+
+160
+00:14:41,440 --> 00:14:42,840
+N-No, it's not...
+
+161
+00:14:43,610 --> 00:14:46,850
+Why do it, then?
+
+162
+00:14:46,850 --> 00:14:49,110
+Because... I want to.
+
+163
+00:15:14,280 --> 00:15:19,750
+"Hey, do you know who Mizuki Arisu likes?"
+
+164
+00:15:23,670 --> 00:15:27,500
+"Do you know who she's thinking of when she plays with herself?"
+
+165
+00:15:31,580 --> 00:15:35,730
+It was you who told everyone! The rumors were true?!
+
+166
+00:15:37,860 --> 00:15:38,730
+Lain!
+
+167
+00:15:40,310 --> 00:15:43,110
+You've always been sitting there quietly, watching me?!
+
+168
+00:15:43,110 --> 00:15:48,550
+You saw what I didn't want anybody to know! When I didn't want anybody to see!
+
+169
+00:15:48,550 --> 00:15:49,710
+And when I...
+
+170
+00:15:51,360 --> 00:15:53,500
+Tell me it isn't true, Lain!
+
+171
+00:15:54,900 --> 00:15:56,250
+Lain!
+
+172
+00:15:57,750 --> 00:15:58,760
+You...
+
+173
+00:16:46,860 --> 00:16:48,370
+Who are you?
+
+174
+00:16:50,160 --> 00:16:52,180
+You're not me.
+
+175
+00:16:52,880 --> 00:16:55,730
+I'd never do what you do.
+
+176
+00:16:55,730 --> 00:16:57,160
+I...
+
+177
+00:16:57,160 --> 00:17:02,190
+Stop it! Why are you acting like the part of me that I hate?
+
+178
+00:17:11,400 --> 00:17:12,030
+You...
+
+179
+00:17:14,800 --> 00:17:18,390
+I'm committing suicide!
+
+180
+00:17:22,040 --> 00:17:25,050
+Why? Why are you warm?
+
+181
+00:17:25,050 --> 00:17:29,550
+Why do I have to feel your body heat?
+
+182
+00:17:30,040 --> 00:17:33,550
+Hey, I'm Lain, aren't I?
+
+183
+00:17:33,880 --> 00:17:34,810
+No!
+
+184
+00:17:34,810 --> 00:17:36,310
+No!
+
+185
+00:17:56,440 --> 00:17:58,750
+What are these things?
+
+186
+00:17:59,770 --> 00:18:01,570
+They're all you.
+
+187
+00:18:01,570 --> 00:18:04,650
+I said that you've always existed in the Wired, didn't I?
+
+188
+00:18:05,920 --> 00:18:07,850
+You're the same as me.
+
+189
+00:18:07,850 --> 00:18:09,860
+You're omnipresent in the Wired.
+
+190
+00:18:09,860 --> 00:18:15,800
+Wherever anyone is, wherever they go, you have always been there.
+
+191
+00:18:16,970 --> 00:18:20,350
+You've watched what they didn't want others to see.
+
+192
+00:18:20,350 --> 00:18:22,980
+You've told everyone about it, that's all.
+
+193
+00:18:23,910 --> 00:18:25,820
+It was the right thing to do.
+
+194
+00:18:25,820 --> 00:18:30,530
+The Wired's information should be shared, shouldn't it?
+
+195
+00:18:38,580 --> 00:18:42,930
+Everything you say is a lie.
+
+196
+00:18:42,930 --> 00:18:44,100
+Why is that?
+
+197
+00:18:44,100 --> 00:18:49,300
+Arisu and the others said that they saw me in the Wired when I wasn't there.
+
+198
+00:18:49,300 --> 00:18:55,280
+As long as I'm aware of myself, my true self is inside me!
+
+199
+00:18:57,490 --> 00:19:00,720
+You're telling me that these dupes are me?
+
+200
+00:19:01,100 --> 00:19:03,350
+What a load of garbage!
+
+201
+00:19:06,250 --> 00:19:07,490
+I...
+
+202
+00:19:08,150 --> 00:19:10,570
+If I'm really what you say I am, then...
+
+203
+00:19:12,000 --> 00:19:14,570
+Then what, Lain?
+
+204
+00:19:15,630 --> 00:19:20,790
+Their memories of being seen by Lain... I could delete that information!
+
+205
+00:19:23,510 --> 00:19:26,650
+That's true. Give it a try.
+
+206
+00:19:26,650 --> 00:19:30,420
+You were born with that kind of power.
+
+207
+00:19:49,650 --> 00:19:52,360
+Good morning!
+
+208
+00:20:00,760 --> 00:20:02,040
+Lain!
+
+209
+00:20:05,040 --> 00:20:06,670
+Hey, Lain!
+
+210
+00:20:09,530 --> 00:20:11,210
+They forgot?
+
+211
+00:20:14,210 --> 00:20:16,470
+They really forgot?
+
+212
+00:20:16,470 --> 00:20:18,390
+Lain!
+
+213
+00:20:21,000 --> 00:20:22,140
+They did!
+
+214
+00:20:23,150 --> 00:20:24,640
+Arisu!
+
+215
+00:20:30,450 --> 00:20:31,360
+What?
+
+216
+00:20:32,000 --> 00:20:33,520
+Arisu!
+
+217
+00:20:34,630 --> 00:20:37,360
+Hey, I wanna go to Cyberia today!
+
+218
+00:20:37,850 --> 00:20:39,580
+C'mon, let's go!
+
+219
+00:20:39,580 --> 00:20:40,540
+I second that!
+
+220
+00:20:40,540 --> 00:20:42,810
+Wow, this sure is unusual...
+
+221
+00:20:42,810 --> 00:20:45,650
+Sure. We can get changed at my place again and go from there.
+
+222
+00:20:45,650 --> 00:20:46,870
+Great!
+
+223
+00:20:51,980 --> 00:20:53,920
+Hey, what should I wear?
+
+224
+00:20:53,920 --> 00:20:57,420
+Stop it! I'm me!
+
+225
+00:21:04,460 --> 00:21:06,270
+I'm over here!
+
+226
+00:21:07,290 --> 00:21:08,190
+Come on, hurry up!
+
+227
+00:21:08,190 --> 00:21:09,980
+Hey, wait for me!
+
+228
+00:21:13,770 --> 00:21:18,660
+That's right! Lain is Lain, and I'm me.
+
+229
+00:21:40,540 --> 00:21:42,720
+Hello, Navi.
+
+230
+00:21:43,940 --> 00:21:46,130
+Hello, Lain.
+
+231
+00:21:53,330 --> 00:21:56,270
+I... I'm me, right?
+
+232
+00:21:57,590 --> 00:22:01,570
+There's no other me but me, right?
+
+233
+00:22:27,100 --> 00:22:35,900
+nan no tsumi mo nai hazu na no ni nanraka no batsu wo uketeru
+
+234
+00:22:27,100 --> 00:22:35,900
+Although I must be innocent, now I am punished
+
+235
+00:22:35,900 --> 00:22:42,490
+jibun de maita tane de mo nai no ni
+
+236
+00:22:35,900 --> 00:22:42,490
+I wasn't the one who sowed those seeds, but nevertheless
+
+237
+00:22:42,490 --> 00:22:48,660
+sakimidareta hana tsumasareru
+
+238
+00:22:42,490 --> 00:22:48,660
+I have to pull up the flowers that bloomed from them
+
+239
+00:22:55,210 --> 00:22:59,840
+shiranai koto to mo ienai ga
+
+240
+00:22:55,210 --> 00:22:59,840
+I can't say I didn't know about it
+
+241
+00:22:59,840 --> 00:23:04,300
+katabou katsuida oboe wa nai
+
+242
+00:22:59,840 --> 00:23:04,300
+but I don't remember taking any part in it
+
+243
+00:23:04,300 --> 00:23:10,600
+jiyuu wo takaku kawasareta ki mo suru ga
+
+244
+00:23:04,300 --> 00:23:10,600
+I think my freedom cost me dearly
+
+245
+00:23:11,020 --> 00:23:17,940
+kokoro made yasuku utta oboe wa nai
+
+246
+00:23:11,020 --> 00:23:17,940
+but I don't remember selling my soul so cheaply
+
+247
+00:23:18,110 --> 00:23:25,950
+hey hey kutabatte osaraba suru made
+
+248
+00:23:18,110 --> 00:23:25,950
+Hey hey, until I die and say farewell...
+
+249
+00:23:26,820 --> 00:23:35,710
+hey hey dare no te ni mo kakaranai
+
+250
+00:23:26,820 --> 00:23:35,710
+Hey hey... no one can touch me
+
+251
+00:23:37,080 --> 00:23:41,300
+tooi yoru wo urotsuiteiru
+
+252
+00:23:37,080 --> 00:23:41,300
+You probably don't know
+
+253
+00:23:41,300 --> 00:23:50,310
+shiranai darou eien no narazu monotachi wo
+
+254
+00:23:41,300 --> 00:23:50,310
+the eternal outlaws prowling in the distant night

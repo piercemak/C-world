@@ -70,7 +70,8 @@ const SERIES_SUBTITLE_PATTERNS = {
   "mononoke": "/subtitles/mononoke/season{season}/S{season}E{episode2}_subtitles.vtt",
   "finalspace": "/subtitles/finalspace/season{season}/S{season}E{episode2}_subtitles.vtt",
   "nathanforyou": "/subtitles/nathanforyou/season{season}/S{season}E{episode2}_subtitles.vtt",
-  "foolnight": "/subtitles/foolnight/season{season}/S{season}E{episode2}_subtitles.vtt"
+  "foolnight": "/subtitles/foolnight/season{season}/S{season}E{episode2}_subtitles.vtt",
+  "serialexperimentslain": "/subtitles/serialexperimentslain/season{season}/S{season}E{episode2}_subtitles.vtt"
 };
 const SUBTITLE_DEFAULTS = {
   "steven-universe": false,
@@ -176,7 +177,8 @@ const SUBTITLE_DEFAULTS = {
   "clayface": false,
   "nathanforyou": false,
   "foolnight": true,
-  "battleroyale": true
+  "battleroyale": true,
+  "serialexperimentslain": true
 };
 export const getSubtitleDefaultEnabled = showId => SUBTITLE_DEFAULTS[showId] === true;
 

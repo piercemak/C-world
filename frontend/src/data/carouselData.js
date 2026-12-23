@@ -449,5 +449,10 @@ export const CAROUSEL_COVERS = [
     "id": "battleroyale",
     "src": "/images/battleroyale/covers/battleroyaleCover.svg",
     "title": "Battle Royale"
+  },
+  {
+    "id": "serialexperimentslain",
+    "src": "/images/serialexperimentslain/covers/serialexperimentslainCover.svg",
+    "title": "Serial Experiments Lain"
   }
 ];

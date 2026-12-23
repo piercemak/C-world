@@ -1,6 +1,16 @@
 // Generated from src/data/mediaRegistry.json. Edit the registry, then run npm run media:generate.
 export const newMedia = [
   {
+    "kind": "episode",
+    "showSlug": "serialexperimentslain",
+    "season": 1,
+    "episode": 1,
+    "episodeTitle": "Layer:01 – WEIRD",
+    "placeholder": "https://d20honz3pkzrs8.cloudfront.net/serialexperimentslain/placeholders/season1/S1E1_serialexperimentslain_placeholder.png",
+    "to": "/video-library/serialexperimentslain?season=1&episode=1",
+    "showTitle": "Serial Experiments Lain"
+  },
+  {
     "kind": "movie",
     "showSlug": "battleroyale",
     "placeholder": "/images/battleroyale/placeholders/battleroyale_placeholder.png",

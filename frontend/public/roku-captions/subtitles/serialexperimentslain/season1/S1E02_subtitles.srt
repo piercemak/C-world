@@ -1,0 +1,1071 @@
+1
+00:00:00,000 --> 00:00:00,460
+P
+
+2
+00:00:00,000 --> 00:00:00,460
+P
+
+3
+00:00:00,460 --> 00:00:00,710
+Pre
+
+4
+00:00:00,460 --> 00:00:00,710
+Pre
+
+5
+00:00:00,710 --> 00:00:00,960
+Prese
+
+6
+00:00:00,710 --> 00:00:00,960
+Prese
+
+7
+00:00:00,960 --> 00:00:01,170
+Presen
+
+8
+00:00:00,960 --> 00:00:01,170
+Presen
+
+9
+00:00:01,170 --> 00:00:01,630
+Present
+
+10
+00:00:01,170 --> 00:00:01,630
+Present
+
+11
+00:00:01,630 --> 00:00:01,880
+Present Da
+
+12
+00:00:01,630 --> 00:00:01,880
+Present Da
+
+13
+00:00:01,880 --> 00:00:02,130
+Present Day
+
+14
+00:00:01,880 --> 00:00:02,130
+Present Day
+
+15
+00:00:02,130 --> 00:00:02,800
+Present Day_
+
+16
+00:00:02,130 --> 00:00:02,800
+Present Day_
+
+17
+00:00:02,800 --> 00:00:02,920
+Present Day_
+
+18
+00:00:02,800 --> 00:00:02,920
+Present Day_
+
+19
+00:00:02,920 --> 00:00:03,050
+Present Day
+
+20
+00:00:02,920 --> 00:00:03,050
+Present Day
+
+21
+00:00:03,050 --> 00:00:03,500
+Present Day_
+
+22
+00:00:03,050 --> 00:00:03,500
+Present Day_
+
+23
+00:00:03,500 --> 00:00:03,750
+P
+
+24
+00:00:03,500 --> 00:00:03,750
+P
+
+25
+00:00:03,750 --> 00:00:03,960
+Pre
+
+26
+00:00:03,750 --> 00:00:03,960
+Pre
+
+27
+00:00:03,960 --> 00:00:04,210
+Prese
+
+28
+00:00:03,960 --> 00:00:04,210
+Prese
+
+29
+00:00:04,210 --> 00:00:04,420
+Presen
+
+30
+00:00:04,210 --> 00:00:04,420
+Presen
+
+31
+00:00:04,420 --> 00:00:04,880
+Present
+
+32
+00:00:04,420 --> 00:00:04,880
+Present
+
+33
+00:00:04,880 --> 00:00:05,130
+Present T
+
+34
+00:00:04,880 --> 00:00:05,130
+Present T
+
+35
+00:00:05,130 --> 00:00:05,380
+Present Ti
+
+36
+00:00:05,130 --> 00:00:05,380
+Present Ti
+
+37
+00:00:05,380 --> 00:00:05,590
+Present Time
+
+38
+00:00:05,380 --> 00:00:05,590
+Present Time
+
+39
+00:00:05,590 --> 00:00:05,710
+Present Time_
+
+40
+00:00:05,590 --> 00:00:05,710
+Present Time_
+
+41
+00:00:05,710 --> 00:00:05,840
+Present Time
+
+42
+00:00:05,710 --> 00:00:05,840
+Present Time
+
+43
+00:00:05,840 --> 00:00:06,260
+Present Time_
+
+44
+00:00:05,840 --> 00:00:06,260
+Present Time_
+
+45
+00:00:06,260 --> 00:00:06,300
+Present Time
+
+46
+00:00:06,260 --> 00:00:06,300
+Present Time
+
+47
+00:00:06,300 --> 00:00:06,340
+Present Time_
+
+48
+00:00:06,300 --> 00:00:06,340
+Present Time_
+
+49
+00:00:14,970 --> 00:00:21,310
+And you don't seem to understand
+
+50
+00:00:20,060 --> 00:00:26,490
+A shame you seemed an honest man
+
+51
+00:00:24,730 --> 00:00:31,240
+And all the fears you hold so dear
+
+52
+00:00:29,860 --> 00:00:36,540
+will turn to whisper in your ear
+
+53
+00:00:35,330 --> 00:00:39,920
+And you know what they say might hurt you
+
+54
+00:00:38,080 --> 00:00:42,380
+And you know that it means so much
+
+55
+00:00:40,670 --> 00:00:47,130
+And you don't even feel a thing
+
+56
+00:00:45,840 --> 00:00:52,800
+I am falling, I am fading
+
+57
+00:00:51,010 --> 00:00:56,930
+I have lost it all
+
+58
+00:01:15,660 --> 00:01:24,960
+I am falling, I am fading, I am drowning
+
+59
+00:01:23,420 --> 00:01:27,590
+Help me to breathe
+
+60
+00:01:25,630 --> 00:01:32,800
+I am hurting, I have lost it all
+
+61
+00:01:31,180 --> 00:01:35,350
+I am losing
+
+62
+00:01:33,720 --> 00:01:39,560
+Help me to breathe
+
+63
+00:02:07,250 --> 00:02:10,260
+What are you scared of?
+
+64
+00:02:10,260 --> 00:02:12,260
+Just try it for a little bit.
+
+65
+00:02:36,320 --> 00:02:39,240
+Cyberia?
+
+66
+00:02:39,240 --> 00:02:42,250
+I don't come here because I want to.
+
+67
+00:03:05,270 --> 00:03:08,270
+10,000 yen?! What a ripoff!
+
+68
+00:03:08,270 --> 00:03:12,150
+The going price is only around 4000!
+
+69
+00:03:14,900 --> 00:03:20,450
+We call it Accela.
+
+70
+00:03:20,450 --> 00:03:23,000
+It's not exactly a drug...
+
+71
+00:03:23,000 --> 00:03:26,920
+but you have to jump through the same kinds of hoops to get it.
+
+72
+00:04:19,340 --> 00:04:22,350
+I feel...
+
+73
+00:04:22,350 --> 00:04:24,270
+accelerated.
+
+74
+00:05:10,480 --> 00:05:15,440
+Hurry up, come to me.
+
+75
+00:05:21,090 --> 00:05:22,950
+No, that's not it.
+
+76
+00:05:27,770 --> 00:05:29,270
+I don't have any mail...
+
+77
+00:05:32,950 --> 00:05:34,320
+I don't get it...
+
+78
+00:05:37,600 --> 00:05:38,800
+Oh.
+
+79
+00:05:41,400 --> 00:05:43,300
+I thought somebody was here.
+
+80
+00:05:45,100 --> 00:05:46,640
+Who?
+
+81
+00:05:47,220 --> 00:05:52,440
+Your imaginary friend.
+
+82
+00:05:54,980 --> 00:05:56,360
+Or something like that.
+
+83
+00:06:03,020 --> 00:06:04,970
+You're gonna be late again.
+
+84
+00:07:13,800 --> 00:07:14,940
+Lain!
+
+85
+00:07:19,060 --> 00:07:20,230
+Good morning.
+
+86
+00:07:21,210 --> 00:07:23,240
+G-Good morning.
+
+87
+00:07:23,240 --> 00:07:26,450
+See what I mean? It couldn't have been her.
+
+88
+00:07:26,450 --> 00:07:29,240
+You think so? But...
+
+89
+00:07:31,160 --> 00:07:32,180
+What?
+
+90
+00:07:35,310 --> 00:07:38,550
+Cut it out. I feel sorry for her.
+
+91
+00:07:39,920 --> 00:07:42,470
+It's nothing. Come on, let's go.
+
+92
+00:07:43,150 --> 00:07:44,010
+Okay.
+
+93
+00:07:44,010 --> 00:07:45,410
+But...
+
+94
+00:07:45,410 --> 00:07:46,930
+Oh, let it go.
+
+95
+00:07:50,790 --> 00:07:53,560
+Have you gotten any more email?
+
+96
+00:07:54,630 --> 00:07:55,850
+Email?
+
+97
+00:07:57,940 --> 00:07:59,610
+From Chisa.
+
+98
+00:08:00,040 --> 00:08:03,500
+Oh, that. No, I haven't gotten any more.
+
+99
+00:08:03,500 --> 00:08:06,260
+You got that prank mail, too, Lain?
+
+100
+00:08:06,260 --> 00:08:07,450
+What?
+
+101
+00:08:07,450 --> 00:08:08,610
+Really?
+
+102
+00:08:10,450 --> 00:08:13,370
+I was just curious.
+
+103
+00:08:13,780 --> 00:08:15,160
+Huh?
+
+104
+00:08:15,160 --> 00:08:18,140
+You know, maybe she does look a little like her...
+
+105
+00:08:19,050 --> 00:08:21,380
+Lain, what were you doing last night?
+
+106
+00:08:22,550 --> 00:08:24,090
+Yeah, yeah!
+
+107
+00:08:24,520 --> 00:08:26,130
+Come on, I'm telling you it wasn't her!
+
+108
+00:08:26,130 --> 00:08:29,690
+I guess not. She doesn't look like her at all.
+
+109
+00:08:32,300 --> 00:08:33,430
+What?
+
+110
+00:08:33,770 --> 00:08:39,150
+There was a girl at Cyberia last night who looked just like you, Lain.
+
+111
+00:08:41,180 --> 00:08:42,650
+Cyberia?
+
+112
+00:08:42,650 --> 00:08:47,620
+We finally worked up the nerve to go there last night.
+
+113
+00:08:47,620 --> 00:08:49,660
+Come on, it wasn't such a big deal.
+
+114
+00:08:50,030 --> 00:08:52,050
+You were the one who was all nervous!
+
+115
+00:08:53,420 --> 00:08:57,660
+Oh. It's a club. Young people go there at night.
+
+116
+00:09:00,370 --> 00:09:03,840
+There was a girl there who looked a little like you, Lain.
+
+117
+00:09:04,990 --> 00:09:07,550
+Last night, I...
+
+118
+00:09:07,920 --> 00:09:10,960
+We know. It wasn't you.
+
+119
+00:09:10,960 --> 00:09:13,640
+We didn't get a good look at her,
+
+120
+00:09:13,640 --> 00:09:17,900
+but she had on these wild clothes, and chewed people out left and right.
+
+121
+00:09:17,900 --> 00:09:22,330
+Yeah, it was like she was your total opposite.
+
+122
+00:09:22,330 --> 00:09:25,570
+But she did look like her...
+
+123
+00:09:25,890 --> 00:09:29,140
+Hey, I know! Let's take her with us next time!
+
+124
+00:09:29,830 --> 00:09:31,530
+You want to make sure, huh?
+
+125
+00:09:31,530 --> 00:09:34,160
+Cut it out! You're just making fun of her.
+
+126
+00:09:34,160 --> 00:09:40,540
+I bet when a girl like Lain goes to a club, her personality does a 180!
+
+127
+00:09:40,540 --> 00:09:44,540
+Maybe Lain would liven up a bit.
+
+128
+00:09:44,540 --> 00:09:47,550
+Right! Let's go, Lain!
+
+129
+00:09:48,070 --> 00:09:49,720
+It might be fun.
+
+130
+00:09:49,720 --> 00:09:54,720
+You'd have more fun if you were a little more sociable.
+
+131
+00:09:54,720 --> 00:09:56,140
+Right, Lain?
+
+132
+00:09:59,480 --> 00:10:02,800
+Accela, a type of smart supplement,
+
+133
+00:10:02,800 --> 00:10:08,510
+uses nano-mechanisms to oscillate at a specific frequency within the body,
+
+134
+00:10:08,510 --> 00:10:11,840
+triggering the secretion of a specific hormone.
+
+135
+00:10:12,600 --> 00:10:17,710
+It is said that when secreted, this hormone affects the time-sense
+
+136
+00:10:17,710 --> 00:10:22,540
+of the human mind, making it seem as if one's awareness is accelerated.
+
+137
+00:10:23,580 --> 00:10:28,410
+Not only the consciousness, but the workings of the brain itself are altered,
+
+138
+00:10:28,410 --> 00:10:33,550
+multiplying the brain's operational capacity by 2 to 12 times.
+
+139
+00:10:34,410 --> 00:10:40,540
+The nano-mechanism itself is destroyed by digestive juices within 24 hours,
+
+140
+00:10:40,540 --> 00:10:42,720
+but it is unknown how long its effectiveness...
+
+141
+00:10:59,910 --> 00:11:03,830
+Let's have fun at Cyberia tonight! From, Arisu
+
+142
+00:11:15,090 --> 00:11:21,020
+I'll pass on tonight.
+
+143
+00:11:25,060 --> 00:11:29,520
+Everyone is connected.
+
+144
+00:13:03,530 --> 00:13:04,870
+Is this your place?
+
+145
+00:13:07,040 --> 00:13:10,700
+Great! I have a delivery for you.
+
+146
+00:13:10,700 --> 00:13:13,350
+I'll start unloading it. Could you get the gate for me?
+
+147
+00:13:27,000 --> 00:13:29,310
+Could you sign this, please?
+
+148
+00:13:32,940 --> 00:13:36,520
+This thing is so cool!
+
+149
+00:13:36,520 --> 00:13:38,730
+I wish I had one of these...
+
+150
+00:13:38,730 --> 00:13:39,570
+Thanks.
+
+151
+00:13:40,520 --> 00:13:43,030
+All this is yours?
+
+152
+00:13:44,410 --> 00:13:45,240
+I'm not sure.
+
+153
+00:13:46,250 --> 00:13:48,750
+Then you don't know what this is?
+
+154
+00:13:51,250 --> 00:13:53,110
+It's a top of the line Navi!
+
+155
+00:13:53,110 --> 00:13:54,880
+Fully loaded, too!
+
+156
+00:13:55,300 --> 00:14:01,680
+With this kind of horsepower, you can move around freely without any stress at all, even in the Wired.
+
+157
+00:14:02,950 --> 00:14:05,540
+I use a homebrew system myself.
+
+158
+00:14:05,540 --> 00:14:07,390
+It doesn't hold a candle to this.
+
+159
+00:14:07,710 --> 00:14:12,900
+No, it's not like that. I don't know anything about it, either.
+
+160
+00:14:14,540 --> 00:14:15,730
+You will soon enough.
+
+161
+00:14:16,250 --> 00:14:17,580
+Have a good one.
+
+162
+00:14:57,440 --> 00:14:59,900
+Your Navi came, right?
+
+163
+00:15:01,180 --> 00:15:04,490
+Get that mess cleaned up soon, all right? It's in the way.
+
+164
+00:15:05,940 --> 00:15:08,760
+I'll set it up for you after dinner.
+
+165
+00:15:10,200 --> 00:15:13,320
+This Navi's good enough that I'd want to take it for a spin.
+
+166
+00:15:13,720 --> 00:15:14,780
+Dad...
+
+167
+00:15:16,260 --> 00:15:20,550
+I want you to set it up now.
+
+168
+00:15:21,750 --> 00:15:24,380
+Hey, why are you in such a hurry?
+
+169
+00:15:28,230 --> 00:15:29,380
+Lain...
+
+170
+00:15:31,070 --> 00:15:32,080
+I'll do it.
+
+171
+00:15:35,860 --> 00:15:40,190
+You can't keep using that children's Navi forever.
+
+172
+00:15:41,190 --> 00:15:51,000
+For communication, you need a powerful system that will mature alongside your relationships with people.
+
+173
+00:15:51,000 --> 00:15:52,700
+Understand, Lain?
+
+174
+00:16:04,250 --> 00:16:05,090
+Come here.
+
+175
+00:16:09,570 --> 00:16:11,970
+Register yourself as the machine's user.
+
+176
+00:16:18,690 --> 00:16:19,980
+Try talking to it.
+
+177
+00:16:21,160 --> 00:16:23,230
+Hello, Navi.
+
+178
+00:16:27,760 --> 00:16:30,900
+Now this Navi's yours, Lain.
+
+179
+00:16:30,900 --> 00:16:32,820
+You can show off to your friends now.
+
+180
+00:16:39,880 --> 00:16:41,380
+Oops.
+
+181
+00:16:41,380 --> 00:16:43,610
+Hey, Mika. Something wrong?
+
+182
+00:16:53,180 --> 00:16:55,580
+Navi, do I have mail?
+
+183
+00:16:55,580 --> 00:16:57,830
+Lain has no mail.
+
+184
+00:17:16,660 --> 00:17:20,290
+Lain, where are you? Everybody's waiting! You have to come!
+
+185
+00:17:27,710 --> 00:17:32,970
+Why won't you come?
+
+186
+00:17:37,690 --> 00:17:39,940
+Okay, turn left at that corner!
+
+187
+00:17:40,880 --> 00:17:42,700
+Then go straight ahead.
+
+188
+00:17:44,280 --> 00:17:45,270
+See it?
+
+189
+00:17:46,480 --> 00:17:47,690
+Yeah.
+
+190
+00:17:47,690 --> 00:17:49,690
+We're in the basement! Got it?
+
+191
+00:18:00,200 --> 00:18:02,280
+Hey! You!
+
+192
+00:18:02,280 --> 00:18:04,100
+You're blocking the stairs.
+
+193
+00:18:05,170 --> 00:18:06,660
+Sorry.
+
+194
+00:18:06,660 --> 00:18:11,850
+If you do it that way, you'll get spotted by the Info-Guard Center right off the bat!
+
+195
+00:18:11,850 --> 00:18:13,640
+What's the big deal? I'd just be attacking it.
+
+196
+00:18:14,340 --> 00:18:16,860
+Hey, next time we go over to that game center, let's...
+
+197
+00:18:21,140 --> 00:18:24,230
+What took you so long, Lain?
+
+198
+00:18:24,230 --> 00:18:26,980
+You're usually in bed now, aren't you, Lain?
+
+199
+00:18:28,650 --> 00:18:33,740
+Lain, don't you have anything better to wear out at night?
+
+200
+00:18:36,750 --> 00:18:39,700
+We'll pick out something a little more grown-up for you next time, Lain.
+
+201
+00:18:40,330 --> 00:18:42,660
+You think she'd look good in grown-up clothes?
+
+202
+00:18:42,660 --> 00:18:43,750
+Reika!
+
+203
+00:18:44,190 --> 00:18:45,460
+Hey...
+
+204
+00:18:45,460 --> 00:18:46,370
+What?
+
+205
+00:18:46,370 --> 00:18:50,260
+I guess the girl we saw really wasn't Lain.
+
+206
+00:18:51,090 --> 00:18:53,520
+That's what I've been telling you!
+
+207
+00:18:53,520 --> 00:18:57,420
+Lain doesn't dress like that or talk like that.
+
+208
+00:18:57,420 --> 00:18:59,640
+She doesn't look like that, either.
+
+209
+00:18:59,640 --> 00:19:04,480
+Did she really look like me?
+
+210
+00:19:04,480 --> 00:19:08,150
+Yeah! I was positive it was you!
+
+211
+00:19:08,960 --> 00:19:10,080
+Oh.
+
+212
+00:19:16,700 --> 00:19:17,820
+What the...?!
+
+213
+00:19:18,450 --> 00:19:20,490
+He's got a gun!
+
+214
+00:19:24,750 --> 00:19:26,290
+Help me!
+
+215
+00:19:28,760 --> 00:19:30,140
+Juri!
+
+216
+00:20:00,620 --> 00:20:01,410
+Lain!
+
+217
+00:20:04,160 --> 00:20:06,430
+What's she doing?
+
+218
+00:20:06,430 --> 00:20:07,650
+Reika, take care of Juri.
+
+219
+00:20:07,650 --> 00:20:09,090
+Arisu?
+
+220
+00:20:09,090 --> 00:20:10,380
+Arisu!
+
+221
+00:20:15,380 --> 00:20:17,290
+What're you looking at?
+
+222
+00:20:18,840 --> 00:20:22,240
+Lain, what're you doing? Let's get out of here! Hurry!
+
+223
+00:20:22,240 --> 00:20:23,560
+Lain!
+
+224
+00:20:24,680 --> 00:20:26,180
+Lain!
+
+225
+00:20:26,180 --> 00:20:27,520
+Lain, please!
+
+226
+00:20:28,760 --> 00:20:30,460
+Go away!
+
+227
+00:20:39,740 --> 00:20:42,790
+Why are you making me do this?!
+
+228
+00:20:42,790 --> 00:20:46,410
+What right do you have?!
+
+229
+00:20:46,410 --> 00:20:49,910
+I just wanted to clear my head, that's all!
+
+230
+00:20:49,910 --> 00:20:52,960
+I don't know anything about it! Leave me out of it!
+
+231
+00:20:52,960 --> 00:20:55,690
+You're that scattered god's...
+
+232
+00:20:55,690 --> 00:20:58,430
+I don't want anything to do with it! Nothing!
+
+233
+00:20:58,430 --> 00:21:02,070
+The Wired can't be allowed to interfere with the real world!
+
+234
+00:21:02,070 --> 00:21:03,870
+I don't want anything to do with it!
+
+235
+00:21:03,870 --> 00:21:06,470
+Who the hell are you?!
+
+236
+00:21:06,470 --> 00:21:08,310
+L-Lain...
+
+237
+00:21:14,150 --> 00:21:16,180
+I don't want anything to do with it... Don't want anything to do with it...
+
+238
+00:21:16,180 --> 00:21:19,740
+Don't want... I don't want... Don't want anything to do with it...
+
+239
+00:21:19,740 --> 00:21:21,190
+Don't want anything to...
+
+240
+00:21:21,190 --> 00:21:23,060
+Don't want...
+
+241
+00:21:23,060 --> 00:21:24,200
+Don't want anything...
+
+242
+00:21:24,200 --> 00:21:25,730
+Don't want anything to do with it...
+
+243
+00:21:25,940 --> 00:21:29,350
+Don't want... Don't want anything to do with it...
+
+244
+00:21:29,350 --> 00:21:30,420
+I don't want...
+
+245
+00:21:30,790 --> 00:21:32,420
+No matter where you go,
+
+246
+00:21:33,270 --> 00:21:36,250
+everyone's connected.
+
+247
+00:22:26,930 --> 00:22:35,730
+nan no tsumi mo nai hazu na no ni nanraka no batsu wo uketeru
+
+248
+00:22:26,930 --> 00:22:35,730
+Although I must be innocent, now I am punished
+
+249
+00:22:35,730 --> 00:22:42,320
+jibun de maita tane de mo nai no ni
+
+250
+00:22:35,730 --> 00:22:42,320
+I wasn't the one who sowed those seeds, but nevertheless
+
+251
+00:22:42,320 --> 00:22:48,490
+sakimidareta hana tsumasareru
+
+252
+00:22:42,320 --> 00:22:48,490
+I have to pull up the flowers that bloomed from them
+
+253
+00:22:55,040 --> 00:22:59,670
+shiranai koto to mo ienai ga
+
+254
+00:22:55,040 --> 00:22:59,670
+I can't say I didn't know about it
+
+255
+00:22:59,670 --> 00:23:04,130
+katabou katsuida oboe wa nai
+
+256
+00:22:59,670 --> 00:23:04,130
+but I don't remember taking any part in it
+
+257
+00:23:04,130 --> 00:23:10,430
+jiyuu wo takaku kawasareta ki mo suru ga
+
+258
+00:23:04,130 --> 00:23:10,430
+I think my freedom cost me dearly
+
+259
+00:23:10,850 --> 00:23:17,770
+kokoro made yasuku utta oboe wa nai
+
+260
+00:23:10,850 --> 00:23:17,770
+but I don't remember selling my soul so cheaply
+
+261
+00:23:17,940 --> 00:23:25,780
+hey hey kutabatte osaraba suru made
+
+262
+00:23:17,940 --> 00:23:25,780
+Hey hey, until I die and say farewell...
+
+263
+00:23:26,660 --> 00:23:35,540
+hey hey dare no te ni mo kakaranai
+
+264
+00:23:26,660 --> 00:23:35,540
+Hey hey... no one can touch me
+
+265
+00:23:36,920 --> 00:23:41,130
+tooi yoru wo urotsuiteiru
+
+266
+00:23:36,920 --> 00:23:41,130
+You probably don't know
+
+267
+00:23:41,130 --> 00:23:50,140
+shiranai darou eien no narazu monotachi wo
+
+268
+00:23:41,130 --> 00:23:50,140
+the eternal outlaws prowling in the distant night

@@ -1,0 +1,928 @@
+1
+00:00:00,000 --> 00:00:00,460
+P
+
+2
+00:00:00,000 --> 00:00:00,460
+P
+
+3
+00:00:00,460 --> 00:00:00,710
+Pre
+
+4
+00:00:00,460 --> 00:00:00,710
+Pre
+
+5
+00:00:00,710 --> 00:00:00,960
+Prese
+
+6
+00:00:00,710 --> 00:00:00,960
+Prese
+
+7
+00:00:00,960 --> 00:00:01,170
+Presen
+
+8
+00:00:00,960 --> 00:00:01,170
+Presen
+
+9
+00:00:01,170 --> 00:00:01,630
+Present
+
+10
+00:00:01,170 --> 00:00:01,630
+Present
+
+11
+00:00:01,630 --> 00:00:01,880
+Present Da
+
+12
+00:00:01,630 --> 00:00:01,880
+Present Da
+
+13
+00:00:01,880 --> 00:00:02,130
+Present Day
+
+14
+00:00:01,880 --> 00:00:02,130
+Present Day
+
+15
+00:00:02,130 --> 00:00:02,800
+Present Day_
+
+16
+00:00:02,130 --> 00:00:02,800
+Present Day_
+
+17
+00:00:02,800 --> 00:00:02,920
+Present Day_
+
+18
+00:00:02,800 --> 00:00:02,920
+Present Day_
+
+19
+00:00:02,920 --> 00:00:03,050
+Present Day
+
+20
+00:00:02,920 --> 00:00:03,050
+Present Day
+
+21
+00:00:03,050 --> 00:00:03,500
+Present Day_
+
+22
+00:00:03,050 --> 00:00:03,500
+Present Day_
+
+23
+00:00:03,500 --> 00:00:03,750
+P
+
+24
+00:00:03,500 --> 00:00:03,750
+P
+
+25
+00:00:03,750 --> 00:00:03,960
+Pre
+
+26
+00:00:03,750 --> 00:00:03,960
+Pre
+
+27
+00:00:03,960 --> 00:00:04,210
+Prese
+
+28
+00:00:03,960 --> 00:00:04,210
+Prese
+
+29
+00:00:04,210 --> 00:00:04,420
+Presen
+
+30
+00:00:04,210 --> 00:00:04,420
+Presen
+
+31
+00:00:04,420 --> 00:00:04,880
+Present
+
+32
+00:00:04,420 --> 00:00:04,880
+Present
+
+33
+00:00:04,880 --> 00:00:05,130
+Present T
+
+34
+00:00:04,880 --> 00:00:05,130
+Present T
+
+35
+00:00:05,130 --> 00:00:05,380
+Present Ti
+
+36
+00:00:05,130 --> 00:00:05,380
+Present Ti
+
+37
+00:00:05,380 --> 00:00:05,590
+Present Time
+
+38
+00:00:05,380 --> 00:00:05,590
+Present Time
+
+39
+00:00:05,590 --> 00:00:05,710
+Present Time_
+
+40
+00:00:05,590 --> 00:00:05,710
+Present Time_
+
+41
+00:00:05,710 --> 00:00:05,840
+Present Time
+
+42
+00:00:05,710 --> 00:00:05,840
+Present Time
+
+43
+00:00:05,840 --> 00:00:06,260
+Present Time_
+
+44
+00:00:05,840 --> 00:00:06,260
+Present Time_
+
+45
+00:00:06,260 --> 00:00:06,300
+Present Time
+
+46
+00:00:06,260 --> 00:00:06,300
+Present Time
+
+47
+00:00:06,300 --> 00:00:06,340
+Present Time_
+
+48
+00:00:06,300 --> 00:00:06,340
+Present Time_
+
+49
+00:00:14,970 --> 00:00:21,310
+And you don't seem to understand
+
+50
+00:00:20,060 --> 00:00:26,490
+A shame you seemed an honest man
+
+51
+00:00:24,730 --> 00:00:31,240
+And all the fears you hold so dear
+
+52
+00:00:29,860 --> 00:00:36,540
+will turn to whisper in your ear
+
+53
+00:00:35,330 --> 00:00:39,920
+And you know what they say might hurt you
+
+54
+00:00:38,080 --> 00:00:42,380
+And you know that it means so much
+
+55
+00:00:40,670 --> 00:00:47,130
+And you don't even feel a thing
+
+56
+00:00:45,840 --> 00:00:52,800
+I am falling, I am fading
+
+57
+00:00:51,010 --> 00:00:56,930
+I have lost it all
+
+58
+00:01:15,660 --> 00:01:24,960
+I am falling, I am fading, I am drowning
+
+59
+00:01:23,420 --> 00:01:27,590
+Help me to breathe
+
+60
+00:01:25,630 --> 00:01:32,800
+I am hurting, I have lost it all
+
+61
+00:01:31,180 --> 00:01:35,350
+I am losing
+
+62
+00:01:33,720 --> 00:01:39,560
+Help me to breathe
+
+63
+00:02:07,300 --> 00:02:12,300
+If you want to be free of suffering, you should believe in God.
+
+64
+00:02:13,590 --> 00:02:18,680
+Whether or not you believe in Him, God is always by your side.
+
+65
+00:02:36,990 --> 00:02:46,000
+On July 4, 1947, a strange craft crashed in the desert in New Mexico, America.
+
+66
+00:02:49,710 --> 00:02:54,340
+What it was has yet to be proven.
+
+67
+00:02:54,340 --> 00:02:59,430
+Conjecture has become fact, and rumor has become history.
+
+68
+00:03:49,360 --> 00:03:50,940
+Who's there?
+
+69
+00:04:59,300 --> 00:05:05,310
+In 1984, a manila envelope arrived at the home of TV producer Jaime Shandera.
+
+70
+00:05:05,310 --> 00:05:10,560
+The envelope, from an anonymous source, contained a roll of undeveloped film.
+
+71
+00:05:11,730 --> 00:05:17,320
+The film contained what is called the MJ-12 Document.
+
+72
+00:05:21,910 --> 00:05:29,080
+Roscoe Hillenkoetter, head of the CIA at the time of the
+Roswell Incident, was at the top of the list of 12 members.
+
+73
+00:05:29,080 --> 00:05:33,040
+It stated that these men concluded a secret treaty with extraterrestrials
+
+74
+00:05:33,040 --> 00:05:36,880
+as a special organization answerable only to the president.
+
+75
+00:05:38,880 --> 00:05:46,680
+It is now accepted that President Truman's signature on the document was in fact copied carefully from another document.
+
+76
+00:05:49,390 --> 00:05:53,480
+Named as a member of MJ-12 was Vannevar Bush,
+
+77
+00:05:53,480 --> 00:05:57,780
+head of MIT's Department of Electrical Engineering.
+
+78
+00:06:06,700 --> 00:06:08,490
+Connect to Wired.
+
+79
+00:06:27,560 --> 00:06:32,890
+How could I turn something that did happen into something that didn't?
+
+80
+00:06:33,690 --> 00:06:36,770
+Are you Lain? I see, I see...
+
+81
+00:06:36,770 --> 00:06:40,900
+I don't know you.
+
+82
+00:06:40,900 --> 00:06:43,610
+But you know me...
+
+83
+00:06:44,240 --> 00:06:48,620
+The flow of information doesn't always go both ways.
+
+84
+00:06:49,370 --> 00:06:54,540
+Since the moment of the Wired's creation, you have always been here.
+
+85
+00:06:54,540 --> 00:06:57,540
+Here, you are free.
+
+86
+00:06:57,540 --> 00:07:00,630
+I'm trying to tell you that that's not me!
+
+87
+00:07:00,630 --> 00:07:02,590
+I suppose.
+
+88
+00:07:02,590 --> 00:07:05,550
+How long have we been here, then?
+
+89
+00:07:06,590 --> 00:07:11,220
+At the very least, we cannot have been here since this world was created.
+
+90
+00:07:11,220 --> 00:07:13,640
+That has nothing to do with it!
+
+91
+00:07:13,640 --> 00:07:18,980
+If a being is remembered, that proves that it's part of a record!
+
+92
+00:07:19,690 --> 00:07:22,570
+That's preposterous.
+
+93
+00:07:22,570 --> 00:07:27,240
+How old do you think this "Lain" girl is? She's still a child!
+
+94
+00:07:27,240 --> 00:07:29,200
+Let's not worry about me now, okay? I...
+
+95
+00:07:45,880 --> 00:07:53,060
+The MEMEX memory expansion concept unveiled by Vannevar Bush in 1945
+
+96
+00:07:53,060 --> 00:07:58,310
+was a system whereby information recorded on microfilm was projected onto a translucent screen.
+
+97
+00:08:00,650 --> 00:08:06,320
+What he envisioned was the compression and rapid access of information.
+
+98
+00:08:06,320 --> 00:08:13,330
+Even before the advent of computers, Bush had already created the basis for our current multimedia
+
+99
+00:08:13,330 --> 00:08:17,460
+while he led the Manhattan Project atom bomb experiments.
+
+100
+00:08:41,310 --> 00:08:42,690
+You forgot this.
+
+101
+00:08:44,400 --> 00:08:47,070
+You forgot this on the floor here yesterday.
+
+102
+00:08:48,650 --> 00:08:50,740
+If you don't need it, I'll toss it.
+
+103
+00:08:51,450 --> 00:08:53,740
+I left that here?
+
+104
+00:08:53,740 --> 00:08:55,330
+That's what I'm sayin'.
+
+105
+00:09:12,890 --> 00:09:15,010
+Conducting sensory deprivation experiments using
+
+106
+00:09:15,010 --> 00:09:21,690
+Native American narcotics and isolation tanks to probe the human unconscious,
+
+107
+00:09:21,690 --> 00:09:29,650
+John C. Lilly believed his experiments connected him to cosmic entities by way of a communication network.
+
+108
+00:09:30,660 --> 00:09:38,040
+Lilly dubbed the beings that guided him E.C.C.O., Earth Coincidence Control Office.
+
+109
+00:09:45,880 --> 00:09:50,130
+Afterwards, Lilly began work on communication with dolphins.
+
+110
+00:09:51,760 --> 00:09:59,270
+Dolphins are creatures which are able to conduct wide-range networking in the water via ultrasonic waves.
+
+111
+00:10:14,700 --> 00:10:16,160
+What?
+
+112
+00:10:19,000 --> 00:10:21,500
+You promised me earlier.
+
+113
+00:10:23,120 --> 00:10:24,170
+Promised what?
+
+114
+00:10:24,920 --> 00:10:26,590
+That you'd go out with me.
+
+115
+00:10:28,590 --> 00:10:30,460
+You said you'd go out with me!
+
+116
+00:10:30,460 --> 00:10:32,510
+W-What're you talking about?
+
+117
+00:10:33,220 --> 00:10:34,800
+Taro, is that true?
+
+118
+00:10:35,430 --> 00:10:38,010
+Did I?
+
+119
+00:10:38,010 --> 00:10:40,640
+You didn't! You didn't!
+
+120
+00:10:40,640 --> 00:10:46,650
+Even if I did, you aren't the you I want to go out with right now, Lain.
+
+121
+00:10:46,650 --> 00:10:48,610
+Taro, you moron!
+
+122
+00:10:49,280 --> 00:10:53,780
+We're the same. I'm me. I'm the only me.
+
+123
+00:11:16,470 --> 00:11:17,970
+Awesome!
+
+124
+00:11:19,890 --> 00:11:21,930
+I can't believe you put together something like this!
+
+125
+00:11:21,930 --> 00:11:26,690
+Oh, okay! This syncs up the parallel processors!
+
+126
+00:11:26,690 --> 00:11:32,070
+It's not pretty, but you can keep on expanding it this way.
+
+127
+00:11:32,070 --> 00:11:34,490
+What're you using as coolant?
+
+128
+00:11:34,490 --> 00:11:35,780
+Taro...
+
+129
+00:11:35,780 --> 00:11:38,030
+Is this liquid carbon?
+
+130
+00:11:38,030 --> 00:11:39,200
+Sit down over there.
+
+131
+00:11:41,490 --> 00:11:43,200
+Damn...
+
+132
+00:11:48,210 --> 00:11:51,550
+I think you know what this is.
+
+133
+00:11:54,720 --> 00:11:56,180
+It's you, isn't it, Taro?
+
+134
+00:12:00,050 --> 00:12:01,680
+You're with the Knights, aren't you?
+
+135
+00:12:10,310 --> 00:12:12,610
+You're... the real Lain.
+
+136
+00:12:13,530 --> 00:12:19,120
+I don't know whether or not there's another me in the Wired.
+
+137
+00:12:19,120 --> 00:12:24,950
+But there's definitely no other me here in the real world.
+
+138
+00:12:27,160 --> 00:12:31,250
+The other one with a body has only appeared in the club.
+
+139
+00:12:32,550 --> 00:12:36,300
+You only need to manipulate the memories of the people there, right?
+
+140
+00:12:36,300 --> 00:12:38,050
+I... I can't...
+
+141
+00:12:49,810 --> 00:12:52,310
+Play track 44.
+
+142
+00:13:03,490 --> 00:13:06,450
+It's almost over, isn't it?
+
+143
+00:13:09,290 --> 00:13:10,880
+Finally.
+
+144
+00:13:12,790 --> 00:13:15,750
+So while we still can, we should...
+
+145
+00:13:42,990 --> 00:13:44,120
+Roger.
+
+146
+00:13:46,990 --> 00:13:49,080
+Now communicating.
+
+147
+00:14:07,640 --> 00:14:08,470
+Stop.
+
+148
+00:14:11,940 --> 00:14:13,650
+It's not me!
+
+149
+00:14:13,650 --> 00:14:20,190
+But I knew the data coming into JJ's place had this kind of effect.
+
+150
+00:14:23,030 --> 00:14:27,080
+If I had installed this chip, what would've happened to me?
+
+151
+00:14:27,080 --> 00:14:31,370
+Would I have killed myself? Gone insane?
+
+152
+00:14:31,370 --> 00:14:32,830
+I said I don't know!
+
+153
+00:14:32,830 --> 00:14:36,880
+There's no way a kid like me could be a formal Knights member!
+
+154
+00:14:36,880 --> 00:14:38,340
+I'm just a...
+
+155
+00:14:38,340 --> 00:14:40,050
+I wonder what this will do?
+
+156
+00:14:41,220 --> 00:14:48,640
+I-It's non-volatile memory! It'll overwrite existing memories!
+
+157
+00:14:49,810 --> 00:14:51,270
+What kind of memories?
+
+158
+00:14:51,890 --> 00:14:53,890
+I-I don't know.
+
+159
+00:15:03,700 --> 00:15:06,240
+The Knights aren't just ordinary crackers, Lain.
+
+160
+00:15:13,660 --> 00:15:16,710
+There's something strange about you. That's for sure.
+
+161
+00:15:16,710 --> 00:15:19,840
+That's why the Knights are so interested.
+
+162
+00:15:19,840 --> 00:15:25,720
+The Knights are users who are fighting to make the only truth there is into a reality.
+
+163
+00:15:28,050 --> 00:15:32,770
+I don't understand. What do you mean, "one truth"?
+
+164
+00:15:32,770 --> 00:15:36,100
+Like I said, I'm not a formal Knights member.
+
+165
+00:15:36,100 --> 00:15:38,520
+They never explained it to me.
+
+166
+00:15:38,940 --> 00:15:43,740
+But it's true. The truth has power because it's the truth.
+
+167
+00:15:44,450 --> 00:15:47,240
+And because it's the truth, that makes it just.
+
+168
+00:15:47,240 --> 00:15:51,490
+It's persuasive, isn't it? Don't you want truth like that?
+
+169
+00:15:55,120 --> 00:15:57,120
+I'm going.
+
+170
+00:15:57,790 --> 00:16:01,710
+Myu-Myu is jealous of you.
+
+171
+00:16:04,090 --> 00:16:06,510
+Taro? Thank you.
+
+172
+00:16:08,510 --> 00:16:09,800
+You...
+
+173
+00:16:22,780 --> 00:16:26,450
+Hey, this is a date, you know? I'm a guy. I had to do that.
+
+174
+00:16:39,250 --> 00:16:46,630
+Ted Nelson, who studied under the two cult pioneers Vannevar Bush and John C. Lilly,
+
+175
+00:16:46,630 --> 00:16:51,140
+proposed a giant electronic library in satellites in stationary orbit
+
+176
+00:16:51,140 --> 00:16:57,020
+which could be used at any terminal on Earth via radio or phone lines.
+
+177
+00:16:57,020 --> 00:17:02,650
+He called this concept that would make this database "Xanadu."
+
+178
+00:17:06,490 --> 00:17:12,280
+The Mongolian utopia where all written cultures would never be lost.
+
+179
+00:17:12,280 --> 00:17:15,830
+This was Xanadu.
+
+180
+00:17:15,830 --> 00:17:20,960
+It was the concept of Hypertext that would make it real,
+
+181
+00:17:20,960 --> 00:17:26,300
+and Ted Nelson's name would go down in history as its originator.
+
+182
+00:17:34,720 --> 00:17:36,060
+Hello, Navi.
+
+183
+00:17:39,520 --> 00:17:44,980
+Click, click... Memory check...
+
+184
+00:17:44,980 --> 00:17:46,780
+Click, click...
+
+185
+00:17:46,780 --> 00:17:49,450
+Click, click...
+
+186
+00:18:39,040 --> 00:18:41,460
+That's... That's me?
+
+187
+00:18:41,460 --> 00:18:45,000
+Yes. This is me.
+
+188
+00:18:45,000 --> 00:18:49,000
+Then who are they?
+
+189
+00:18:50,170 --> 00:18:53,260
+I'm you, so I wouldn't know.
+
+190
+00:18:53,260 --> 00:18:56,050
+This is a lie.
+
+191
+00:19:00,770 --> 00:19:03,350
+It's a lie. It's all a lie.
+
+192
+00:19:03,940 --> 00:19:07,270
+Why are you doing this?
+
+193
+00:19:07,270 --> 00:19:12,320
+The Earth has its own specific electromagnetic waves.
+
+194
+00:19:13,530 --> 00:19:21,450
+Between the ionosphere and the Earth's surface, there is a constant resonance at a frequency of 8hz in the ELF band.
+
+195
+00:19:21,450 --> 00:19:24,210
+This is called the Schumann Resonance.
+
+196
+00:19:30,340 --> 00:19:40,390
+The extent of the effect on humans of these "Earth Brain Waves" that the planet constantly gives off remains unknown.
+
+197
+00:19:42,060 --> 00:19:47,190
+The Earth's human population is approaching the number of neurons in the brain.
+
+198
+00:19:48,270 --> 00:19:52,150
+Douglas Rushkoff proposes that the consciousness of the Earth itself
+
+199
+00:19:52,150 --> 00:19:59,450
+might be awakened when all humans on Earth become collectively networked.
+
+200
+00:20:03,540 --> 00:20:11,130
+The network's evolution would follow a neural model, and just as neurons within the human brain are connected by synapses,
+
+201
+00:20:11,130 --> 00:20:15,760
+the Earth itself would become a neural network.
+
+202
+00:20:41,240 --> 00:20:45,250
+There is only one truth. God.
+
+203
+00:20:45,830 --> 00:20:48,460
+Yes. Me.
+
+204
+00:20:50,170 --> 00:20:59,090
+Eiri Masami, Chief Researcher at Tachibana General Labs, further developed the hypothesis of a worldwide neural network.
+
+205
+00:20:59,090 --> 00:21:03,680
+His hypothesis proposed a wireless network whereby all humanity
+
+206
+00:21:03,680 --> 00:21:08,480
+would be plugged in at an unconscious level without the need for any device.
+
+207
+00:21:09,810 --> 00:21:13,820
+Furthermore, he encoded the Schumann Resonance Factor
+
+208
+00:21:13,820 --> 00:21:18,450
+and inserted it into the 7th-gen Wired Protocol on his own initiative.
+
+209
+00:21:22,910 --> 00:21:26,330
+Upon discovering this, Tachibana General Labs dismissed Eiri.
+
+210
+00:21:26,330 --> 00:21:33,340
+One week later, Eiri Masami's body was found on the Yamanote train line.
+
+211
+00:22:26,390 --> 00:22:35,190
+nan no tsumi mo nai hazu na no ni nanraka no batsu wo uketeru
+
+212
+00:22:26,390 --> 00:22:35,190
+Although I must be innocent, now I am punished
+
+213
+00:22:35,190 --> 00:22:41,780
+jibun de maita tane de mo nai no ni
+
+214
+00:22:35,190 --> 00:22:41,780
+I wasn't the one who sowed those seeds, but nevertheless
+
+215
+00:22:41,780 --> 00:22:47,950
+sakimidareta hana tsumasareru
+
+216
+00:22:41,780 --> 00:22:47,950
+I have to pull up the flowers that bloomed from them
+
+217
+00:22:54,500 --> 00:22:59,130
+shiranai koto to mo ienai ga
+
+218
+00:22:54,500 --> 00:22:59,130
+I can't say I didn't know about it
+
+219
+00:22:59,130 --> 00:23:03,590
+katabou katsuida oboe wa nai
+
+220
+00:22:59,130 --> 00:23:03,590
+but I don't remember taking any part in it
+
+221
+00:23:03,590 --> 00:23:09,890
+jiyuu wo takaku kawasareta ki mo suru ga
+
+222
+00:23:03,590 --> 00:23:09,890
+I think my freedom cost me dearly
+
+223
+00:23:10,310 --> 00:23:17,230
+kokoro made yasuku utta oboe wa nai
+
+224
+00:23:10,310 --> 00:23:17,230
+but I don't remember selling my soul so cheaply
+
+225
+00:23:17,400 --> 00:23:25,240
+hey hey kutabatte osaraba suru made
+
+226
+00:23:17,400 --> 00:23:25,240
+Hey hey, until I die and say farewell...
+
+227
+00:23:26,110 --> 00:23:35,000
+hey hey dare no te ni mo kakaranai
+
+228
+00:23:26,110 --> 00:23:35,000
+Hey hey... no one can touch me
+
+229
+00:23:36,370 --> 00:23:40,590
+tooi yoru wo urotsuiteiru
+
+230
+00:23:36,370 --> 00:23:40,590
+You probably don't know
+
+231
+00:23:40,590 --> 00:23:49,600
+shiranai darou eien no narazu monotachi wo
+
+232
+00:23:40,590 --> 00:23:49,600
+the eternal outlaws prowling in the distant night

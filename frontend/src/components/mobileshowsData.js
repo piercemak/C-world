@@ -989,5 +989,16 @@ export const SHOWS = [
     "keyart": "/images/battleroyale/covers/battleroyale_mobileLogo.jpg",
     "card": "/images/cardimages/battleroyaleLogo.svg",
     "dateadded": "12-16-26"
+  },
+  {
+    "id": "serialexperimentslain",
+    "title": "Serial Experiments Lain",
+    "creator": "Yasuyuki Ueda",
+    "background": "/images/serialexperimentslain/covers/serialexperimentslain_backdrop.svg",
+    "ratings": "8.0",
+    "type": "TV",
+    "keyart": "/images/serialexperimentslain/covers/serialexperimentslain_mobileLogo.jpg",
+    "card": "/images/cardimages/serialexperimentslainLogo.svg",
+    "dateadded": "12-22-26"
   }
 ];

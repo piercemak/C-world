@@ -89,9 +89,15 @@
     "clayface",
     "nathanforyou",
     "foolnight",
-    "battleroyale"
+    "battleroyale",
+    "serialexperimentslain"
   ],
   "newMedia": [
+    {
+      "id": "serialexperimentslain",
+      "season": 1,
+      "episode": 1
+    },
     {
       "id": "battleroyale"
     },

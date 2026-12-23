@@ -2516,5 +2516,22 @@
       "Ivy",
       "Passion_Flower"
     ]
+  },
+  "serialexperimentslain": {
+    "1": [
+      "Layer_01_WEIRD",
+      "Layer_02_GIRLS",
+      "Layer_03_PSYCHE",
+      "Layer_04_RELIGION",
+      "Layer_05_DISTORTION",
+      "Layer_06_KIDS",
+      "Layer_07_SOCIETY",
+      "Layer_08_RUMORS",
+      "Layer_09_PROTOCOL",
+      "Layer_10_LOVE",
+      "Layer_11_INFORNOGRAPHY",
+      "Layer_12_LANDSCAPE",
+      "Layer_13_EGO"
+    ]
   }
 }

@@ -966,6 +966,18 @@ const metadata = {
     "description": "In a dystopian future, a group of students from a Japanese high school are forced by the government to compete in a battle, killing one another until only one is left standing.",
     "background": "/images/battleroyale/covers/battleroyaleCover.svg",
     "subtitles": "yes"
+  },
+  "serialexperimentslain": {
+    "type": "show",
+    "title": "Serial Experiments Lain",
+    "agerating": "13+",
+    "release_year": "1998",
+    "genre": "Animation",
+    "season_total_number": "1 season",
+    "season_digit": 1,
+    "description": "Strange things start happening when a withdrawn girl named Lain becomes obsessed with an interconnected virtual realm known as \"The Wired\".",
+    "background": "/images/serialexperimentslain/covers/serialexperimentslainCover.svg",
+    "subtitles": "yes"
   }
 };
 export const buildLibraryShows = ({ videoDataByShow, generateSeasonVideos }) => Object.fromEntries(
