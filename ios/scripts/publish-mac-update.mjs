@@ -140,7 +140,7 @@ if (!release && editions[0].feedFile !== 'appcast.xml') throw new Error('Publish
 if (!release) {
   release = await api('/releases', 'POST', {
     tag_name: tag, target_commitish: process.env.GITHUB_SHA || 'main', name: `SeedSpace Mac ${version} (build ${build})`,
-    body: fs.readFileSync(path.join(root, 'ios/LocalMac/release-notes.txt'), 'utf8') + '\n\nCearaWorld-for-Mac.dmg installs the CearaWorld edition. CearaWorld.dmg installs SeedSpace. Both support macOS 14+ (Intel and Apple Silicon). SeedSpace-Monterey.dmg supports macOS 12+ (Intel). Locally signed; not Apple-notarized. CWorld login required.\n',
+    body: fs.readFileSync(path.join(root, 'ios/LocalMac/release-notes.txt'), 'utf8') + '\n\nCearaWorld-for-Mac.dmg installs the CearaWorld edition. CearaWorld.dmg installs SeedSpace. Both support macOS 14+ (Intel and Apple Silicon).' + (editions.some(e => e.feedFile === 'monterey.xml') ? ' SeedSpace-Monterey.dmg supports macOS 12+ (Intel).' : '') + ' Locally signed; not Apple-notarized. CWorld login required.\n',
     draft: true, prerelease: false
   });
 }

@@ -14,7 +14,6 @@ on:
       - "frontend/src/components/perch/catalog.json"
       - "frontend/src/components/perch/posts.json"
       - "frontend/public/videos/Intro/CworldIntro.mp4"
-      - "compatibility/monterey/**"
       - ".github/workflows/catalyst-release.yml"
       - "ios/LocalMac/**"
       - "ios/scripts/package-local-mac.sh"
@@ -41,6 +40,8 @@ concurrency:
 jobs:
   publish-catalyst:
     runs-on: macos-26-intel
+    env:
+      INCLUDE_MONTEREY: ${{ vars.INCLUDE_MONTEREY == 'true' }}
     steps:
       - name: Check out source
         uses: actions/checkout@v4
@@ -114,6 +115,7 @@ jobs:
         run: bash ios/scripts/package-local-mac.sh "$GITHUB_WORKSPACE/dist/cearaworld"
 
       - name: Build Intel Monterey DMG from the same checkout
+        if: env.INCLUDE_MONTEREY == 'true'
         env:
           CWORLD_UPDATE_CONFIG: /tmp/cworld-updates.json
         run: bash compatibility/monterey/build.sh "$GITHUB_WORKSPACE/dist/monterey"
@@ -144,6 +146,12 @@ jobs:
             echo "Catalyst DMG was not produced" >&2
             exit 1
           fi
-          monterey="$(find "$GITHUB_WORKSPACE/dist/monterey" -maxdepth 1 -name '*.dmg' -print -quit)"
           cearaworld="$(find "$GITHUB_WORKSPACE/dist/cearaworld" -maxdepth 1 -name '*.dmg' -print -quit)"
-          node ios/scripts/publish-mac-update.mjs "$dmg" "$monterey" "$cearaworld" --publish
+          [[ -n "$cearaworld" ]] || { echo "CearaWorld DMG was not produced" >&2; exit 1; }
+          installers=("$dmg" "$cearaworld")
+          if [[ "$INCLUDE_MONTEREY" == "true" ]]; then
+            monterey="$(find "$GITHUB_WORKSPACE/dist/monterey" -maxdepth 1 -name '*.dmg' -print -quit)"
+            [[ -n "$monterey" ]] || { echo "Monterey DMG was not produced" >&2; exit 1; }
+            installers+=("$monterey")
+          fi
+          node ios/scripts/publish-mac-update.mjs "${installers[@]}" --publish
