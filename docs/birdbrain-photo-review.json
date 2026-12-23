@@ -2660,5 +2660,17 @@
   "reason": "Blurry or pixelated",
   "sha256": "9d1e9ff486db076b171e858bdda589c0adcdce95343498129c0b572640bfbdb7",
   "replacedBy": "4dc5c60b38548fe09058423cd890c220.webp"
+ },
+ {
+  "file": "06c68b8e2e7742b3daed0abfc68194e3.webp",
+  "photographer": "(c) Rodolfo Salinas Villarreal, some rights reserved (CC BY)",
+  "source": "https://www.inaturalist.org/photos/85503922",
+  "license": "cc-by",
+  "variant_label": null,
+  "index": 0,
+  "species": "clay-colored-thrush",
+  "reason": "Bird not visible",
+  "sha256": "b2853d2d5dd9360445d374434474cb2ac29e84636478f2372766da13ee808c24",
+  "replacedBy": "d2185ca968d2535d158a2e6bf451ac7a.webp"
  }
 ]
