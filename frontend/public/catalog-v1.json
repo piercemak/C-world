@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "catalogRevision": "2026-12-23T01:05:50.067Z",
-  "generatedAt": "2026-12-23T01:05:50.067Z",
+  "catalogRevision": "2026-12-23T01:10:14.324Z",
+  "generatedAt": "2026-12-23T01:10:14.324Z",
   "items": [
     {
       "id": "steven-universe",
@@ -43965,6 +43965,43 @@
       ],
       "movieAsset": {
         "mediaId": "tetsuotheironman",
+        "season": null,
+        "episode": null
+      }
+    },
+    {
+      "id": "incantation",
+      "assetId": "incantation",
+      "type": "movie",
+      "title": "Incantation",
+      "dateAdded": "12-22-26",
+      "description": "Six years ago, Li Ronan was cursed after breaking a religious taboo. Now, she must protect her daughter from the consequences of her actions.",
+      "artwork": {
+        "card": "https://cearaworld.com/images/cardimages/incantationLogo.svg",
+        "poster": "https://cearaworld.com/images/incantation/covers/incantation_mobileLogo.jpg",
+        "backdrop": "https://cearaworld.com/images/incantation/covers/incantation_backdrop.svg",
+        "mobileBackdrop": "https://cearaworld.com/images/incantation/covers/incantation_backdrop.svg"
+      },
+      "metadata": {
+        "creator": "Kevin Ko",
+        "rating": "6.3",
+        "year": "2022",
+        "genres": [
+          "Horror"
+        ],
+        "duration": "1h 50m",
+        "ageRating": "18+"
+      },
+      "subtitles": true,
+      "subtitlesDefaultEnabled": true,
+      "subtitleTracks": [
+        "https://cearaworld.com/videos/incantation/incantation_subtitles.vtt"
+      ],
+      "rokuSubtitleTracks": [
+        "https://cearaworld.com/roku-captions/videos/incantation/incantation_subtitles.srt"
+      ],
+      "movieAsset": {
+        "mediaId": "incantation",
         "season": null,
         "episode": null
       }

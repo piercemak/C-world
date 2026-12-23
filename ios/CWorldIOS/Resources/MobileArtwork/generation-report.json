@@ -2422,8 +2422,34 @@
       "height": 3072,
       "format": "jpg",
       "psnr": 48.7717657675038
+    },
+    {
+      "url": "https://cearaworld.com/images/cardimages/incantationLogo.svg",
+      "titles": [
+        "Incantation"
+      ],
+      "sourceBytes": 10346934,
+      "outputBytes": 583861,
+      "thumbnailBytes": 68435,
+      "width": 1024,
+      "height": 1024,
+      "format": "jpg",
+      "psnr": 39.065324884435825
+    },
+    {
+      "url": "https://cearaworld.com/images/incantation/covers/incantation_backdrop.svg",
+      "titles": [
+        "Incantation"
+      ],
+      "sourceBytes": 11677005,
+      "outputBytes": 869274,
+      "thumbnailBytes": 22422,
+      "width": 1728,
+      "height": 3072,
+      "format": "jpg",
+      "psnr": 48.01218790613401
     }
   ],
-  "sourceBytes": 983039126,
-  "outputBytes": 128105186
+  "sourceBytes": 1005063065,
+  "outputBytes": 129649178
 }

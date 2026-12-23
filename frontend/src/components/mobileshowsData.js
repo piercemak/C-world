@@ -1011,5 +1011,16 @@ export const SHOWS = [
     "keyart": "/images/tetsuotheironman/covers/tetsuotheironman_mobileLogo.jpg",
     "card": "/images/cardimages/tetsuotheironmanLogo.svg",
     "dateadded": "12-22-26"
+  },
+  {
+    "id": "incantation",
+    "title": "Incantation",
+    "creator": "Kevin Ko",
+    "background": "/images/incantation/covers/incantation_backdrop.svg",
+    "ratings": "6.3",
+    "type": "Movies",
+    "keyart": "/images/incantation/covers/incantation_mobileLogo.jpg",
+    "card": "/images/cardimages/incantationLogo.svg",
+    "dateadded": "12-22-26"
   }
 ];

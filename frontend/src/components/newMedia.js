@@ -2,6 +2,13 @@
 export const newMedia = [
   {
     "kind": "movie",
+    "showSlug": "incantation",
+    "placeholder": "/images/incantation/placeholders/incantation_placeholder.png",
+    "to": "/video-library/incantation?movie=1",
+    "showTitle": "Incantation"
+  },
+  {
+    "kind": "movie",
     "showSlug": "tetsuotheironman",
     "placeholder": "/images/tetsuotheironman/placeholders/tetsuotheironman_placeholder.png",
     "to": "/video-library/tetsuotheironman?movie=1",

@@ -35635,9 +35635,50 @@
         "movie": "/videos/tetsuotheironman/tetsuotheironman_subtitles.vtt",
         "defaultEnabled": true
       }
+    },
+    "incantation": {
+      "assetId": "incantation",
+      "library": {
+        "type": "movie",
+        "title": "Incantation",
+        "agerating": "18+",
+        "release_year": "2022",
+        "genre": "Horror",
+        "duration": "1h 50m",
+        "description": "Six years ago, Li Ronan was cursed after breaking a religious taboo. Now, she must protect her daughter from the consequences of her actions.",
+        "background": "/images/incantation/covers/incantationCover.svg",
+        "subtitles": "yes"
+      },
+      "mobile": {
+        "creator": "Kevin Ko",
+        "background": "/images/incantation/covers/incantation_backdrop.svg",
+        "ratings": "6.3",
+        "type": "Movies",
+        "keyart": "/images/incantation/covers/incantation_mobileLogo.jpg",
+        "card": "/images/cardimages/incantationLogo.svg",
+        "dateadded": "12-22-26"
+      },
+      "mobileOrder": 92,
+      "sidebar": {
+        "cardId": "card-93",
+        "order": 92
+      },
+      "carousel": {
+        "order": 92
+      },
+      "captions": {
+        "movie": "/videos/incantation/incantation_subtitles.vtt",
+        "defaultEnabled": true
+      }
     }
   },
   "newMedia": [
+    {
+      "kind": "movie",
+      "showSlug": "incantation",
+      "placeholder": "/images/incantation/placeholders/incantation_placeholder.png",
+      "to": "/video-library/incantation?movie=1"
+    },
     {
       "kind": "movie",
       "showSlug": "tetsuotheironman",

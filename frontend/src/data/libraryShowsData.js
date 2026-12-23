@@ -989,6 +989,17 @@ const metadata = {
     "description": "A businessman accidentally kills The Metal Fetishist, who gets his revenge by slowly turning the man into a grotesque hybrid of flesh and rusty metal.",
     "background": "/images/tetsuotheironman/covers/tetsuotheironmanCover.svg",
     "subtitles": "yes"
+  },
+  "incantation": {
+    "type": "movie",
+    "title": "Incantation",
+    "agerating": "18+",
+    "release_year": "2022",
+    "genre": "Horror",
+    "duration": "1h 50m",
+    "description": "Six years ago, Li Ronan was cursed after breaking a religious taboo. Now, she must protect her daughter from the consequences of her actions.",
+    "background": "/images/incantation/covers/incantationCover.svg",
+    "subtitles": "yes"
   }
 };
 export const buildLibraryShows = ({ videoDataByShow, generateSeasonVideos }) => Object.fromEntries(

@@ -91,7 +91,8 @@ export const mediaAssetIds = {
   "foolnight": "foolnight",
   "battleroyale": "battleroyale",
   "serialexperimentslain": "serialexperimentslain",
-  "tetsuotheironman": "tetsuotheironman"
+  "tetsuotheironman": "tetsuotheironman",
+  "incantation": "incantation"
 };
 export const skipTimes = {
   "stevenuniverse": {

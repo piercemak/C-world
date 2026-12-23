@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "catalogRevision": "2026-12-23T01:05:50.067Z",
+  "catalogRevision": "2026-12-23T01:10:14.324Z",
   "assets": {
     "https://cearaworld.com/images/cardimages/stevenUniverseLogo1.svg": {
       "image": "964ab5dc6c99-23f200b96447.jpg",
@@ -1473,6 +1473,22 @@
       "height": 3072,
       "thumbnailMaxPixelSize": 320,
       "sourceSHA256": "b51ad134eb96e1a4633098ee7d0238713075fe6b4dea6b9660e8a23f3d556c1c"
+    },
+    "https://cearaworld.com/images/cardimages/incantationLogo.svg": {
+      "image": "456ad40aefd2-e97f9d25bc35.jpg",
+      "thumbnail": "456ad40aefd2-e97f9d25bc35-thumb.jpg",
+      "width": 1024,
+      "height": 1024,
+      "thumbnailMaxPixelSize": 320,
+      "sourceSHA256": "e97f9d25bc351f0c7eece91c3617bb48ea42c745c2c4e99406d5de4c879803d9"
+    },
+    "https://cearaworld.com/images/incantation/covers/incantation_backdrop.svg": {
+      "image": "2f5049458abd-9e910ffb0ebe.jpg",
+      "thumbnail": "2f5049458abd-9e910ffb0ebe-thumb.jpg",
+      "width": 1728,
+      "height": 3072,
+      "thumbnailMaxPixelSize": 320,
+      "sourceSHA256": "9e910ffb0ebe811993dda17eadbd928bba1bd26726926ac1370e56f31e5b0806"
     }
   }
 }

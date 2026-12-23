@@ -828,6 +828,15 @@
       "width": 1920,
       "height": 1080,
       "meta": "1989 • Horror • 1h 7m"
+    },
+    "incantation": {
+      "image": "incantation-6aba726dcbde.jpg",
+      "thumbnail": "incantation-6aba726dcbde-thumb.jpg",
+      "source": "/images/incantation/covers/incantationCover.svg",
+      "sourceSHA256": "6aba726dcbde5b13368cb19f7affe348fdf090c4a5f201204c4cbc920f1f0600",
+      "width": 1920,
+      "height": 1080,
+      "meta": "2022 • Horror • 1h 50m"
     }
   }
 }

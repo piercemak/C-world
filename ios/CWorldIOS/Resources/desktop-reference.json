@@ -91,9 +91,13 @@
     "foolnight",
     "battleroyale",
     "serialexperimentslain",
-    "tetsuotheironman"
+    "tetsuotheironman",
+    "incantation"
   ],
   "newMedia": [
+    {
+      "id": "incantation"
+    },
     {
       "id": "tetsuotheironman"
     },

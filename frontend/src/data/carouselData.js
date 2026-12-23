@@ -459,5 +459,10 @@ export const CAROUSEL_COVERS = [
     "id": "tetsuotheironman",
     "src": "/images/tetsuotheironman/covers/tetsuotheironmanCover.svg",
     "title": "Tetsuo: The Iron Man"
+  },
+  {
+    "id": "incantation",
+    "src": "/images/incantation/covers/incantationCover.svg",
+    "title": "Incantation"
   }
 ];
