@@ -978,6 +978,17 @@ const metadata = {
     "description": "Strange things start happening when a withdrawn girl named Lain becomes obsessed with an interconnected virtual realm known as \"The Wired\".",
     "background": "/images/serialexperimentslain/covers/serialexperimentslainCover.svg",
     "subtitles": "yes"
+  },
+  "tetsuotheironman": {
+    "type": "movie",
+    "title": "Tetsuo: The Iron Man",
+    "agerating": "13+",
+    "release_year": "1989",
+    "genre": "Horror",
+    "duration": "1h 7m",
+    "description": "A businessman accidentally kills The Metal Fetishist, who gets his revenge by slowly turning the man into a grotesque hybrid of flesh and rusty metal.",
+    "background": "/images/tetsuotheironman/covers/tetsuotheironmanCover.svg",
+    "subtitles": "yes"
   }
 };
 export const buildLibraryShows = ({ videoDataByShow, generateSeasonVideos }) => Object.fromEntries(

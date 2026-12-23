@@ -90,9 +90,13 @@
     "nathanforyou",
     "foolnight",
     "battleroyale",
-    "serialexperimentslain"
+    "serialexperimentslain",
+    "tetsuotheironman"
   ],
   "newMedia": [
+    {
+      "id": "tetsuotheironman"
+    },
     {
       "id": "serialexperimentslain",
       "season": 1,

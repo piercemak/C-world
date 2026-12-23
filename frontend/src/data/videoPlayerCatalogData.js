@@ -363,6 +363,10 @@ export const VIDEO_PLAYER_SIDEBAR_ITEMS = [
   {
     "title": "Serial Experiments Lain",
     "cardId": "card-91"
+  },
+  {
+    "title": "Tetsuo: The Iron Man",
+    "cardId": "card-92"
   }
 ];
 export const VIDEO_PLAYER_CARD_ID_TO_SLUG = {
@@ -456,5 +460,6 @@ export const VIDEO_PLAYER_CARD_ID_TO_SLUG = {
   "card-88": "nathanforyou",
   "card-89": "foolnight",
   "card-90": "battleroyale",
-  "card-91": "serialexperimentslain"
+  "card-91": "serialexperimentslain",
+  "card-92": "tetsuotheironman"
 };

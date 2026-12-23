@@ -2396,8 +2396,34 @@
       "height": 3072,
       "format": "jpg",
       "psnr": 48.488336825171416
+    },
+    {
+      "url": "https://cearaworld.com/images/cardimages/tetsuotheironmanLogo.svg",
+      "titles": [
+        "Tetsuo: The Iron Man"
+      ],
+      "sourceBytes": 3555797,
+      "outputBytes": 436336,
+      "thumbnailBytes": 67008,
+      "width": 1024,
+      "height": 1024,
+      "format": "jpg",
+      "psnr": 42.1308361145963
+    },
+    {
+      "url": "https://cearaworld.com/images/tetsuotheironman/covers/tetsuotheironman_backdrop.svg",
+      "titles": [
+        "Tetsuo: The Iron Man"
+      ],
+      "sourceBytes": 591035,
+      "outputBytes": 1521619,
+      "thumbnailBytes": 63558,
+      "width": 1728,
+      "height": 3072,
+      "format": "jpg",
+      "psnr": 48.7717657675038
     }
   ],
-  "sourceBytes": 978892294,
-  "outputBytes": 126016665
+  "sourceBytes": 983039126,
+  "outputBytes": 128105186
 }

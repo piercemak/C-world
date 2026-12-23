@@ -35600,9 +35600,50 @@
           }
         }
       }
+    },
+    "tetsuotheironman": {
+      "assetId": "tetsuotheironman",
+      "library": {
+        "type": "movie",
+        "title": "Tetsuo: The Iron Man",
+        "agerating": "13+",
+        "release_year": "1989",
+        "genre": "Horror",
+        "duration": "1h 7m",
+        "description": "A businessman accidentally kills The Metal Fetishist, who gets his revenge by slowly turning the man into a grotesque hybrid of flesh and rusty metal.",
+        "background": "/images/tetsuotheironman/covers/tetsuotheironmanCover.svg",
+        "subtitles": "yes"
+      },
+      "mobile": {
+        "creator": "Shin&apos;ya Tsukamoto",
+        "background": "/images/tetsuotheironman/covers/tetsuotheironman_backdrop.svg",
+        "ratings": "6.9",
+        "type": "Movies",
+        "keyart": "/images/tetsuotheironman/covers/tetsuotheironman_mobileLogo.jpg",
+        "card": "/images/cardimages/tetsuotheironmanLogo.svg",
+        "dateadded": "12-22-26"
+      },
+      "mobileOrder": 91,
+      "sidebar": {
+        "cardId": "card-92",
+        "order": 91
+      },
+      "carousel": {
+        "order": 91
+      },
+      "captions": {
+        "movie": "/videos/tetsuotheironman/tetsuotheironman_subtitles.vtt",
+        "defaultEnabled": true
+      }
     }
   },
   "newMedia": [
+    {
+      "kind": "movie",
+      "showSlug": "tetsuotheironman",
+      "placeholder": "/images/tetsuotheironman/placeholders/tetsuotheironman_placeholder.png",
+      "to": "/video-library/tetsuotheironman?movie=1"
+    },
     {
       "kind": "episode",
       "showSlug": "serialexperimentslain",

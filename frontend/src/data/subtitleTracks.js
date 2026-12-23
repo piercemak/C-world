@@ -44,7 +44,8 @@ const MOVIE_SUBTITLE_TRACKS = {
   "theodyssey": "/videos/theodyssey/theodyssey_subtitles.vtt",
   "youcanseeeverything": "/videos/youcanseeeverything/youcanseeeverything_subtitles.vtt",
   "clayface": "/videos/clayface/clayface_subtitles.vtt",
-  "battleroyale": "/videos/battleroyale/battleroyale_subtitles.vtt"
+  "battleroyale": "/videos/battleroyale/battleroyale_subtitles.vtt",
+  "tetsuotheironman": "/videos/tetsuotheironman/tetsuotheironman_subtitles.vtt"
 };
 const SERIES_SUBTITLE_PATTERNS = {
   "neon-genesis": "/subtitles/neongenesis/season{season}/S{season}E{episode2}_subtitles.vtt",
@@ -178,7 +179,8 @@ const SUBTITLE_DEFAULTS = {
   "nathanforyou": false,
   "foolnight": true,
   "battleroyale": true,
-  "serialexperimentslain": true
+  "serialexperimentslain": true,
+  "tetsuotheironman": true
 };
 export const getSubtitleDefaultEnabled = showId => SUBTITLE_DEFAULTS[showId] === true;
 

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "catalogRevision": "2026-12-23T00:58:36.993Z",
+  "catalogRevision": "2026-12-23T01:05:50.067Z",
   "assets": {
     "https://cearaworld.com/images/cardimages/stevenUniverseLogo1.svg": {
       "image": "964ab5dc6c99-23f200b96447.jpg",
@@ -1457,6 +1457,22 @@
       "height": 3072,
       "thumbnailMaxPixelSize": 320,
       "sourceSHA256": "6bf023f2f3508b3e39f63844a19f5b960d428b8668a955687ff3e608d7ed0137"
+    },
+    "https://cearaworld.com/images/cardimages/tetsuotheironmanLogo.svg": {
+      "image": "f45e2a582cd7-70a5435ab581.jpg",
+      "thumbnail": "f45e2a582cd7-70a5435ab581-thumb.jpg",
+      "width": 1024,
+      "height": 1024,
+      "thumbnailMaxPixelSize": 320,
+      "sourceSHA256": "70a5435ab5816d504cf499980b5df8de5739204eea6c1ceb1ad5cff84f5e7db4"
+    },
+    "https://cearaworld.com/images/tetsuotheironman/covers/tetsuotheironman_backdrop.svg": {
+      "image": "50bbaa6e975b-b51ad134eb96.jpg",
+      "thumbnail": "50bbaa6e975b-b51ad134eb96-thumb.jpg",
+      "width": 1728,
+      "height": 3072,
+      "thumbnailMaxPixelSize": 320,
+      "sourceSHA256": "b51ad134eb96e1a4633098ee7d0238713075fe6b4dea6b9660e8a23f3d556c1c"
     }
   }
 }

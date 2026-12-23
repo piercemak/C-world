@@ -1000,5 +1000,16 @@ export const SHOWS = [
     "keyart": "/images/serialexperimentslain/covers/serialexperimentslain_mobileLogo.jpg",
     "card": "/images/cardimages/serialexperimentslainLogo.svg",
     "dateadded": "12-22-26"
+  },
+  {
+    "id": "tetsuotheironman",
+    "title": "Tetsuo: The Iron Man",
+    "creator": "Shin&apos;ya Tsukamoto",
+    "background": "/images/tetsuotheironman/covers/tetsuotheironman_backdrop.svg",
+    "ratings": "6.9",
+    "type": "Movies",
+    "keyart": "/images/tetsuotheironman/covers/tetsuotheironman_mobileLogo.jpg",
+    "card": "/images/cardimages/tetsuotheironmanLogo.svg",
+    "dateadded": "12-22-26"
   }
 ];

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "catalogRevision": "2026-12-23T00:58:36.993Z",
-  "generatedAt": "2026-12-23T00:58:36.993Z",
+  "catalogRevision": "2026-12-23T01:05:50.067Z",
+  "generatedAt": "2026-12-23T01:05:50.067Z",
   "items": [
     {
       "id": "steven-universe",
@@ -43931,6 +43931,43 @@
           ]
         }
       ]
+    },
+    {
+      "id": "tetsuotheironman",
+      "assetId": "tetsuotheironman",
+      "type": "movie",
+      "title": "Tetsuo: The Iron Man",
+      "dateAdded": "12-22-26",
+      "description": "A businessman accidentally kills The Metal Fetishist, who gets his revenge by slowly turning the man into a grotesque hybrid of flesh and rusty metal.",
+      "artwork": {
+        "card": "https://cearaworld.com/images/cardimages/tetsuotheironmanLogo.svg",
+        "poster": "https://cearaworld.com/images/tetsuotheironman/covers/tetsuotheironman_mobileLogo.jpg",
+        "backdrop": "https://cearaworld.com/images/tetsuotheironman/covers/tetsuotheironman_backdrop.svg",
+        "mobileBackdrop": "https://cearaworld.com/images/tetsuotheironman/covers/tetsuotheironman_backdrop.svg"
+      },
+      "metadata": {
+        "creator": "Shin&apos;ya Tsukamoto",
+        "rating": "6.9",
+        "year": "1989",
+        "genres": [
+          "Horror"
+        ],
+        "duration": "1h 7m",
+        "ageRating": "13+"
+      },
+      "subtitles": true,
+      "subtitlesDefaultEnabled": true,
+      "subtitleTracks": [
+        "https://cearaworld.com/videos/tetsuotheironman/tetsuotheironman_subtitles.vtt"
+      ],
+      "rokuSubtitleTracks": [
+        "https://cearaworld.com/roku-captions/videos/tetsuotheironman/tetsuotheironman_subtitles.srt"
+      ],
+      "movieAsset": {
+        "mediaId": "tetsuotheironman",
+        "season": null,
+        "episode": null
+      }
     }
   ]
 }

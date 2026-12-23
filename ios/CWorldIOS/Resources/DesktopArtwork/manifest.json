@@ -819,6 +819,15 @@
       "width": 1920,
       "height": 1080,
       "meta": "1998 • Animation • 1 season"
+    },
+    "tetsuotheironman": {
+      "image": "tetsuotheironman-abb4627d4728.jpg",
+      "thumbnail": "tetsuotheironman-abb4627d4728-thumb.jpg",
+      "source": "/images/tetsuotheironman/covers/tetsuotheironmanCover.svg",
+      "sourceSHA256": "abb4627d472863b9db3d5133335e46285860d9e3d804596d6f51a41f7d70c4d9",
+      "width": 1920,
+      "height": 1080,
+      "meta": "1989 • Horror • 1h 7m"
     }
   }
 }
