@@ -113,7 +113,7 @@ export default function Study({ profileId, close }) {
   useEffect(() => {
     if (!needsAtlas || atlas) return;
     const controller = new AbortController();
-    fetch('/perch/atlas.json?v=3', { signal: controller.signal })
+    fetch('/perch/atlas.json?v=4', { signal: controller.signal })
       .then(r => { if (!r.ok) throw Error(); return r.json(); })
       .then(data => {
         if (!data.continentalLists || !data.continents || !data.taxonomy) throw Error('Outdated atlas');
@@ -248,7 +248,7 @@ function Region({settings, save}) {
   return <select aria-label="Practice region" value={settings.region || ''}
     onChange={e => save({...settings,region:e.target.value,habitat:''})}>
     <option value="">All regions</option>
-    <optgroup label="Continents"><option>North America</option><option>Europe</option></optgroup>
+    <optgroup label="Continents"><option>North America</option><option>Europe</option><option>South America</option></optgroup>
     {['Countries','US states & DC'].map((name,i) => <optgroup key={name} label={name}>
       {regions.filter(r => r.id.startsWith('US-') === Boolean(i)).map(r =>
         <option value={r.id} key={r.id}>{r.name}</option>)}
@@ -288,6 +288,8 @@ function Species({bird,atlas,close,initialFile,settings,save,records}) {
   const favorite = favorites.includes(bird.id);
   const taxon = atlas?.taxonomy?.[bird.id];
   const places = useMemo(()=>atlas ? coverage(atlas,bird.id) : [],[atlas,bird.id]);
+  const covered = Object.entries(atlas?.continents ?? {}).filter(([,ids])=>places.some(r=>ids.includes(r.country)));
+  const center = covered.length===1 ? covered[0][0] : covered.some(([name])=>name==='South America') ? 'Americas' : 'Atlantic';
   const level = rank(records[bird.id]);
   const ref = useRef(null);
   const [index,setIndex] = useState(() => Math.max(0,bird.photos.findIndex(p => p.file === initialFile)));
@@ -315,7 +317,7 @@ function Species({bird,atlas,close,initialFile,settings,save,records}) {
     <h3>{bird.group}</h3><p>{bird.field_cue}</p><p>{taxon && bird.description?.startsWith(taxon.name+' · '+taxon.family) ? atlas.habitats[bird.id]?.join(' · ') : bird.description}</p>
     <Recording bird={bird} atlas={atlas}/>
     {atlas && <div className="coverage">
-      {places.length>0 && <Suspense fallback={null}><EarthView atlas={atlas} coverage={places} continent={places.some(r=>atlas.continents.Europe.includes(r.country)) ? (places.some(r=>atlas.continents['North America'].includes(r.country)) ? 'Atlantic' : 'Europe') : 'North America'}/></Suspense>}
+      {places.length>0 && <Suspense fallback={null}><EarthView atlas={atlas} coverage={places} continent={center}/></Suspense>}
       <section><h3>Study coverage · {places.length} areas</h3>
         <small>Highlights show appearances in seasonal study lists. Actual ranges may extend beyond these areas.</small>
         <p>{places.map(r=>r.name).join(', ')}</p>
@@ -384,7 +386,7 @@ function Directory({explore,settings,save,records,atlas,start,inspect}) {
           <option value={active.country}>All regions</option>{states.map(r=><option key={r.id} value={r.id}>{r.name}</option>)}
         </select>}
         <select aria-label="Season" value={settings.period || 0} onChange={e=>change({...settings,period:Number(e.target.value)})}>
-          {['Current season','Spring · Mar–May','Summer · Jun–Aug','Fall · Sep–Nov','Winter · Dec–Feb'].map((label,i)=><option key={label} value={i*3}>{label}</option>)}
+          {(areaNameForSelection==='South America' ? ['Current season','Mar–May','Jun–Aug','Sep–Nov','Dec–Feb'] : ['Current season','Spring · Mar–May','Summer · Jun–Aug','Fall · Sep–Nov','Winter · Dec–Feb']).map((label,i)=><option key={label} value={i*3}>{label}</option>)}
         </select>
         <select aria-label="Habitat" value={settings.habitat || ''} onChange={e=>change({...settings,habitat:e.target.value})}>
           <option value="">All habitats</option>

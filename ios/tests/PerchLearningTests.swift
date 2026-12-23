@@ -67,8 +67,10 @@ import Foundation
         precondition(Set(atlas.regions.map(\.id)).count == atlas.regions.count)
         precondition(atlas.regions.filter { $0.country == "US" }.count >= 51)
         precondition(atlas.recordings.count >= 2)
+        let audioHashes = hashes.filter { $0.key.hasPrefix("clips/") }.values
+        precondition(Set(audioHashes).count == audioHashes.count)
         for (id, recording) in atlas.recordings {
-            let file = ("clips/\(id).m4a")
+            let file = "clips/" + (recording.file ?? id) + ".m4a"
             precondition(ids.contains(id) && hashes[file]?.count == 64)
             precondition(!recording.artist.isEmpty && recording.source.scheme == "https" && recording.terms.scheme == "https")
         }

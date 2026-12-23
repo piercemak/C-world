@@ -1,5 +1,5 @@
 import { rank } from './collection.js';
-import { question, shuffled } from './quiz.js';
+import { question, shuffled, taxon } from './quiz.js';
 import pairs from './pairs.json' with { type: 'json' };
 
 export const dayKey = date => [date.getFullYear(), date.getMonth()+1, date.getDate()].join('-');
@@ -94,7 +94,7 @@ export function draw(birds, settings, records, mode, atlas, number, lastId) {
   const beginner = regional && !records[target.id] && targets.filter(b=>records[b.id]?.correct).length < targets.length * 0.25;
   const card = question(pool, beginner ? {...settings,difficulty:"easy"} : settings, lastId, target);
   const wrong = pool.find(b => b.id === records[card.bird.id]?.confusion);
-  if (wrong && !card.options.includes(wrong)) {
+  if (wrong && !card.options.some(option => taxon(option.id) === taxon(wrong.id))) {
     card.options[card.options.findIndex(b => b !== card.bird)] = wrong;
   }
   return { ...card, audio };

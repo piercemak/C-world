@@ -16,6 +16,8 @@ function destination(area,continent) {
     const zoom = area.zoom || (area.id.startsWith('US-') ? 4 : 1.6);
     return [-area.longitude,-area.latitude,zoom];
   }
+  if (continent === 'South America') return [60,19,1.42];
+  if (continent === 'Americas') return [78,-12,1];
   if (continent === 'Europe') return [-10,-52,2.45];
   if (continent === 'Atlantic') return [45,-48,1];
   return [97,-36,continent ? 1.45 : 1];

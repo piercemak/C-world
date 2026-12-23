@@ -16,11 +16,11 @@ The picker and globe share ISO country and subdivision IDs. The current atlas ha
 
 Boundaries use simplified outer rings from [Natural Earth](https://www.naturalearthdata.com/about/terms-of-use/) 10m admin 1 US states and DC, 10m admin 0 study countries and 110m admin 0 elsewhere. They are public domain. Geographic coverage reflects available teaching material. The seasonal layer counts species in the current filtered list that did not clear the listing criteria in the preceding period. A threshold crossing does not establish migration. Use localized season labels before adding the Southern Hemisphere.
 
-Each period key is the first month of a three-month window. December includes January and February. The ranked lists use aggregate research-grade bird observations across available years from the iNaturalist API. No observer locations are stored. For each place and window, query /v1/observations/species_counts with place_id, taxon_id=3, quality_grade=research, locale=en, per_page=500 and comma-separated month numbers. Match common names to the local catalog, combining split labels such as the scrub-jays into their historical deck entry. Retain matches with at least ten observations and sort by count. These lists reflect reporting effort and catalog coverage. They do not measure probability of sighting. Habitat tags are broad hand-assigned study categories. Filter by habitat and available media before limiting a regional deck to 40 entries.
+Each period key is the first month of a three-month window. December includes January and February. The ranked lists use aggregate research-grade bird observations across available years from the iNaturalist API. No observer locations are stored. For each place and window, query /v1/observations/species_counts with place_id, taxon_id=3, quality_grade=research, locale=en, per_page=500 and comma-separated month numbers. Match common names to the local catalog, combining split labels such as the scrub-jays into their historical deck entry. Retain matches with at least ten observations and sort by count. These lists reflect reporting effort and catalog coverage. They do not measure probability of sighting. Habitat tags are broad hand-assigned study categories. Filter by habitat and available media before sampling the complete regional deck.
 
 ## Lessons and photos
 
-The original 800 species include established, introduced and occasional North American records. Some species are rare locally. Five photos per original species support the browser quiz and both Mac editions. Original NABirds IDs remain unchanged. The 1,980 additional North American images come from research-grade observations on iNaturalist and were converted to WebP. Each new photo includes its original source, attribution and media license. Preserve those fields with exports. The applicable licenses are [CC0](https://creativecommons.org/publicdomain/zero/1.0/), [CC BY](https://creativecommons.org/licenses/by/4.0/) and [CC BY-SA](https://creativecommons.org/licenses/by-sa/4.0/). Converted media retain their individual licenses.
+The original 800 species include established, introduced and occasional North American records. Some species are rare locally. Originally five photos per original species support the browser quiz and both Mac editions. Original NABirds IDs remain unchanged. The 1,980 additional North American images come from research-grade observations on iNaturalist and were converted to WebP. Each new photo includes its original source, attribution and media license. Preserve those fields with exports. The applicable licenses are [CC0](https://creativecommons.org/publicdomain/zero/1.0/), [CC BY](https://creativecommons.org/licenses/by/4.0/) and [CC BY-SA](https://creativecommons.org/licenses/by-sa/4.0/). Converted media retain their individual licenses.
 
 The European expansion adds 331 species with three reviewed photos each, bringing the shared catalog to 1,131 species and 4,993 photos. Both apps show up to the requested photo count without repeating a photo. The 993 new WebP photos carry individual iNaturalist credits and licenses.
 
@@ -30,7 +30,7 @@ The Mac daily lesson samples the selected groups when at least two distinct bird
 
 ## Audio
 
-Each recordings entry lists the original recording title or sound ID, contributor, source URL, license and terms URL. Clips were shortened to at most 20 seconds, level adjusted and converted to mono AAC. Wikimedia Commons clips by Jonathon Jongsma remain licensed under CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/). The iNaturalist clips have individual licenses as described above. The recordings dictionary contains 460 primary tracks. The alternates dictionary adds 121 more, with the file field specifying the filename without its extension. Song and call tags are hints from observation descriptions. They have not been independently classified. Keep attribution with the files. Each key must map to an recording in the media manifest. Check the species and sound license independently of the observation license when adding more.
+Each recordings entry lists the original recording title or sound ID, contributor, source URL, license and terms URL. Clips were shortened to at most 20 seconds, level adjusted and converted to mono AAC. Wikimedia Commons clips by Jonathon Jongsma remain licensed under CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/). The iNaturalist clips have individual licenses as described above. The recordings dictionary contains the primary tracks. The alternates dictionary adds other recordings, with the file field specifying the filename without its extension. Song and call tags are hints from observation descriptions. They have not been independently classified. Keep attribution with the files. Each key must map to a recording in the media manifest. Check the species and sound license independently of the observation license when adding more.
 
 Run sh ios/tests/test-perch.sh after updates.
 
@@ -78,3 +78,22 @@ Keep the following entries when refreshing frontend/public/perch/atlas.json.
 - Favorites belong to local profiles. Browser ranks use correct counts and accuracy, while Catalyst maps the existing spaced review levels to collection ranks. Progress is not synchronized between clients.
 
 Run node --test scripts/perch.test.mjs from frontend and sh ios/tests/test-perch.sh from the repository root after editing the atlas.
+
+## Media audit
+
+From frontend, run `node scripts/audit-birdbrain.mjs > audit.json` with ffmpeg available.
+Set BIRDBRAIN_MEDIA to override the local v1 directory. To compare the remote inventory, add
+`--inventory /path/to/inventory.json` using the output of
+`aws s3api list-objects-v2 --bucket all-shows --prefix perch/v1/ --region us-east-2 --query 'Contents[].[Key,Size,ETag]' --output json`.
+Local checks use SHA-256. Remote ETags are an additional comparison for single-part MD5 objects only.
+Review flags are heuristics. Inspect the subject, scale and diagnostic markings before excluding a photo.
+After review, 17 photos were set aside in birdbrain-photo-review.json with original credits, hashes
+and zero-based indices. Keep their local and hosted files for older clients. Each active entry retains
+at least three photos. To preflight a replacement, use that JSON in place of the exported flag queue.
+
+iNaturalist sounds 2259901 and 2259576 contain identical source bytes under different species.
+Neither is used for identification. Brown Creeper now uses sound 2260612. Preserve old S3 keys.
+
+## South America
+
+The 12 sovereign countries use the same four three-month windows, shown by month to avoid assigning northern seasons across the equator. Each window uses the first 500 iNaturalist research-grade species counts with at least ten reports, matched by scientific name. The continent deck combines all matching IDs. Reporting varies widely by country. These are study lists, not range maps. MediaScraper keeps prospective species separate until three photos pass human review.

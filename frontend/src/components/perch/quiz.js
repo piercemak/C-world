@@ -8,12 +8,26 @@ export function shuffled(items) {
   return copy;
 }
 
+// Preserve historical IDs for progress, but never pit the same taxon against itself.
+const aliases = new Map([
+  ['hoary-redpoll', 'common-redpoll'],
+  ['northwestern-crow', 'american-crow'],
+  ['pacific-slope-flycatcher', 'cordilleran-flycatcher'],
+]);
+export const taxon = id => aliases.get(id) ?? id;
+
 export function question(birds, settings, lastId, target) {
   const pool = birds.filter(b => !settings.selectedGroups.length || settings.selectedGroups.includes(b.groupId));
   const eligible = pool.length ? pool : birds;
   const choices = eligible.length > 1 ? eligible.filter(b => b.id !== lastId) : eligible;
   const bird = target ?? choices[Math.floor(Math.random() * choices.length)];
-  const others = shuffled(birds.filter(b => b !== bird));
+  const seen = new Set([taxon(bird.id)]);
+  const others = shuffled(birds).filter(candidate => {
+    const key = taxon(candidate.id);
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
   // As on Perch, small groups can borrow distractors from the rest of the deck.
   if (settings.difficulty === 'normal') {
     others.sort((a, b) => Number(b.group === bird.group) - Number(a.group === bird.group));

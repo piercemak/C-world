@@ -1118,10 +1118,10 @@ struct MacPerchView: View {
                 }
                 Picker("Season", selection: localSetting(\.period)) {
                     Text("Current season").tag(0)
-                    Text("Spring · Mar–May").tag(3)
-                    Text("Summer · Jun–Aug").tag(6)
-                    Text("Fall · Sep–Nov").tag(9)
-                    Text("Winter · Dec–Feb").tag(12)
+                    Text(continentName == "South America" ? "Mar–May" : "Spring · Mar–May").tag(3)
+                    Text(continentName == "South America" ? "Jun–Aug" : "Summer · Jun–Aug").tag(6)
+                    Text(continentName == "South America" ? "Sep–Nov" : "Fall · Sep–Nov").tag(9)
+                    Text(continentName == "South America" ? "Dec–Feb" : "Winter · Dec–Feb").tag(12)
                 }
                 Picker("Habitat", selection: localSetting(\.habitat)) {
                     Text("All habitats").tag("")
@@ -1155,7 +1155,8 @@ struct MacPerchView: View {
             }
             Divider()
             if let region = region {
-                let period = [3: "Spring", 6: "Summer", 9: "Fall", 12: "Winter"][filter.month(at: Date())] ?? ""
+                let labels = continentName == "South America" ? [3: "Mar–May", 6: "Jun–Aug", 9: "Sep–Nov", 12: "Dec–Feb"] : [3: "Spring", 6: "Summer", 9: "Fall", 12: "Winter"]
+                let period = labels[filter.month(at: Date())] ?? ""
                 Text(period + " sightings").font(.headline).foregroundColor(PerchPalette.cream)
                 Text("Historical iNaturalist observations vary with observer activity. Habitat categories are approximate.").font(.footnote)
                 Link("View observations on iNaturalist", destination: URL(string: "https://www.inaturalist.org/observations?place_id=\(region.place)&taxon_id=3&quality_grade=research")!)
@@ -1647,7 +1648,7 @@ struct MacPerchView: View {
                 if let error = audio.error { Text(error) }
                 Text("By ear · " + earProgress.mastery(bird.id).rawValue).foregroundColor(PerchPalette.cream)
             }
-            if let atlas = atlas { StudyCoverage(areas: atlas.coverage(bird.id), europe: Set(atlas.continents?["Europe"] ?? [])) }
+            if let atlas = atlas { StudyCoverage(areas: atlas.coverage(bird.id), continents: atlas.continents ?? [:]) }
             Text("Identification cue").perchHeading(22)
             Text(bird.cueHeading)
             if let tips = bird.identificationTips { Text("Field marks").perchHeading(22); Text(tips) }
@@ -2285,10 +2286,13 @@ import SceneKit
 
 private struct StudyCoverage: View {
     let areas: [PerchAtlas.Region]
-    let europe: Set<String>
+    let continents: [String: [String]]
     private var center: String {
-        if !areas.contains(where: { europe.contains($0.country) }) { return "North America" }
-        return areas.allSatisfy { europe.contains($0.country) } ? "Europe" : "Atlantic"
+        let covered = continents.keys.filter { name in
+            areas.contains { continents[name]?.contains($0.country) == true }
+        }
+        if covered.count == 1 { return covered[0] }
+        return covered.contains("South America") ? "Americas" : "Atlantic"
     }
     @Environment(\.accessibilityReduceMotion) private var reduce
     @State private var arrived = false
@@ -2389,10 +2393,12 @@ private struct PerchGlobe: View {
                 }
             }
             .accessibilityLabel("Interactive bird atlas. Select a region using the menu below.")
+            ScrollView(.horizontal, showsIndicators: false) {
             HStack(spacing: 6) {
                 Button("World") { region = ""; fly("") }
-                Button("North America") { region = "North America"; fly(region) }
-                Button("Europe") { region = "Europe"; fly(region) }
+                ForEach((atlas.continentalLists ?? [:]).keys.sorted(), id: \.self) { name in
+                    Button(name) { region = name; fly(name) }
+                }
                 Spacer()
                 if mapHeight >= 420 {
                     Text("Drag to turn · Pinch to zoom").font(.caption).lineLimit(2)
@@ -2400,6 +2406,7 @@ private struct PerchGlobe: View {
             }
 
             .buttonStyle(PerchButtonStyle(compact: mapHeight < 360))
+            }
             HStack {
                 LinearGradient(colors: [Color(uiColor: PerchPalette.terrain(0)), Color(uiColor: PerchPalette.terrain(1))], startPoint: .leading, endPoint: .trailing)
                     .frame(width: 68, height: 7).clipShape(Capsule())
@@ -2462,7 +2469,11 @@ private struct GlobeSurface: UIViewRepresentable {
                 return PerchGlobeFrame.fit(.init(id: id, rings: rings), aspect: aspect)
             }
             let frame: PerchGlobeFrame
-            if id == "Europe" {
+            if id == "South America" {
+                frame = .init(longitude: -60 * .pi / 180, latitude: -19 * .pi / 180, distance: 2.85)
+            } else if id == "Americas" {
+                frame = .init(longitude: -78 * .pi / 180, latitude: 12 * .pi / 180, distance: 3.25)
+            } else if id == "Europe" {
                 frame = .init(longitude: 10 * .pi / 180, latitude: 52 * .pi / 180, distance: 2.15)
             } else if id == "Atlantic" {
                 frame = .init(longitude: -45 * .pi / 180, latitude: 48 * .pi / 180, distance: 3.25)

@@ -33,13 +33,17 @@ async function check() {
   if (!source) throw Error('Usage: node scripts/check-birdbrain-photo.mjs flags.json old.webp candidate.webp https://source/photo');
   const { birds } = await json(new URL('../src/components/perch/catalog.json', import.meta.url));
   const manifest = await json(new URL('../public/perch/media-v1.json', import.meta.url));
+  const held = await json(new URL('../../docs/birdbrain-photo-review.json', import.meta.url));
   const flag = (await json(queue)).find(row => row.file === target);
   const bird = birds.find(b => b.id === flag?.species && b.photos.some(p => p.file === target));
-  if (!bird) throw Error('Flag missing or no longer current. Export the latest review list.');
+  const archived = held.find(row => row.file === target);
+  if (!bird && !archived) throw Error('Flag missing or no longer current. Export the latest review list.');
   const photos = birds.flatMap(b => b.photos);
   const bytes = await readFile(candidate);
   const hash = digest(bytes);
   const key = identity(source);
+  if (held.some(p => p.sha256 === hash || (p.source && identity(p.source) === key)))
+    throw Error('Candidate matches a quarantined photo or source.');
   const match = photos.find(p => manifest['photos/' + p.file] === hash || (p.source && identity(p.source) === key));
   if (match) throw Error('Duplicate file or source already in catalog: ' + match.file);
   const {width,height,format} = await sharp(bytes).metadata();
@@ -60,7 +64,7 @@ async function check() {
   }
   await Promise.all(Array.from({length:4},scan));
   if (closest.distance <= 12) throw Error('Possible visual duplicate: ' + closest.file + '. Select a different image.');
-  console.log({species: bird.name, reason: flag.reason, target, source, hash, width, height, checked:photos.length, closest});
+  console.log({species: bird?.name ?? archived.species, reason: flag?.reason ?? archived.reason, target, source, hash, width, height, checked:photos.length, closest});
   console.log('Ready for human review. Verify identity, visibility, field marks, credit and license before publication.');
 }
 check().catch(error => { console.error(error.message); process.exitCode=1; });

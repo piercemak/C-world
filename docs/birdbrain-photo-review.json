@@ -1,0 +1,187 @@
+[
+ {
+  "species": "palila",
+  "index": 2,
+  "file": "fab7adac64c8b5edf886859110fa0c57.webp",
+  "photographer": "no rights reserved",
+  "source": "https://www.inaturalist.org/photos/606808279",
+  "license": "cc0",
+  "variant_label": null,
+  "sha256": "6dfe2c1030f8cc61354c01b51d435c65e802975dea514fb775685a843aa8aba7",
+  "reason": "Too distant for identification"
+ },
+ {
+  "species": "least-tern",
+  "index": 1,
+  "file": "9ca6dbed6f3c9b985e1dbc1094b80249.webp",
+  "photographer": "(c) Eric Schmidt, some rights reserved (CC BY)",
+  "source": "https://www.inaturalist.org/photos/247327116",
+  "license": "cc-by",
+  "variant_label": null,
+  "sha256": "20393d9d3e55cdb4f1a8fc5721268430d28a4bd37a705366b9d73fcfd3236daf",
+  "reason": "Too distant for identification"
+ },
+ {
+  "species": "short-tailed-hawk",
+  "index": 4,
+  "file": "e27a7253ee90c19dec263014fae93de3.webp",
+  "photographer": "(c) Eduardo Luis Beltrocco, some rights reserved (CC BY)",
+  "source": "https://www.inaturalist.org/photos/278664177",
+  "license": "cc-by",
+  "variant_label": null,
+  "sha256": "87bbf0007df946fb5993e3415ef33694cbcf2e31f0510ad78f7723e271b34fc3",
+  "reason": "Too distant for identification"
+ },
+ {
+  "species": "black-swift",
+  "index": 2,
+  "file": "faf2c46cf83de9cbd6f9515ed1c9d78e.webp",
+  "photographer": "(c) Oscar Alejandro Morales Juárez, some rights reserved (CC BY-SA)",
+  "source": "https://www.inaturalist.org/photos/17336503",
+  "license": "cc-by-sa",
+  "variant_label": null,
+  "sha256": "b7d6cf7d7c7cc503a13ca9b1217d3ff2644c7562e1d13e35d6e1929b65215bcd",
+  "reason": "Too distant for identification"
+ },
+ {
+  "species": "red-avadavat",
+  "index": 1,
+  "file": "1fee1ba8358b2f2bcfbf54b2ae2bce41.webp",
+  "photographer": "(c) Jagdish Supekar, some rights reserved (CC BY)",
+  "source": "https://www.inaturalist.org/photos/25211765",
+  "license": "cc-by",
+  "variant_label": null,
+  "sha256": "188f1ffe9083d66aeb8c3106863781438e8e519c40329283b9b8fa38bc0cf02d",
+  "reason": "Blurred subject"
+ },
+ {
+  "species": "least-bittern",
+  "index": 4,
+  "file": "bcd93986cc9444bfba01d0f850ba5fd2.webp",
+  "photographer": "(c) Matt Schenck, some rights reserved (CC BY)",
+  "source": "https://www.inaturalist.org/photos/195913094",
+  "license": "cc-by",
+  "variant_label": null,
+  "sha256": "fa31d178844a2d49c929cb3efef5a20d52d8cbb61b3124f32d73924451d1a8f3",
+  "reason": "Subject obscured in dark vegetation"
+ },
+ {
+  "species": "black-scoter",
+  "index": 2,
+  "file": "c38b83d5f46244a791bbf885a12d0ca8.webp",
+  "photographer": "Dustin Welch",
+  "variant_label": "Male",
+  "sha256": "94952652cff92930d5015138f21378dbfbc8c25247a2fa446ba5df1065cd47e2",
+  "reason": "Too distant for identification"
+ },
+ {
+  "species": "pacific-golden-plover",
+  "index": 3,
+  "file": "330714b3334ec32f55bfa2e2511c7963.webp",
+  "photographer": "(c) white_cheeked_barbet, some rights reserved (CC BY)",
+  "source": "https://www.inaturalist.org/photos/603289786",
+  "license": "cc-by",
+  "variant_label": null,
+  "sha256": "b6bb649bc7998ff50d7e49b4d3d74a2d2c9660ffac99cec0ce21b97d64217530",
+  "reason": "Too distant for identification"
+ },
+ {
+  "species": "thick-billed-kingbird",
+  "index": 0,
+  "file": "f02496c6326eb4885d02a8bfaf509463.webp",
+  "photographer": "(c) Archer Silverman, some rights reserved (CC BY)",
+  "source": "https://www.inaturalist.org/photos/354093888",
+  "license": "cc-by",
+  "variant_label": null,
+  "sha256": "fa8c4b659d46f7afb51ed5357e651054ca83699ce57484bc0c72e9f08c791536",
+  "reason": "Too distant for identification"
+ },
+ {
+  "species": "marbled-murrelet",
+  "index": 3,
+  "file": "1fa4e1eae0183982083ab6220f6f37b7.webp",
+  "photographer": "(c) Therese Phillips, some rights reserved (CC BY)",
+  "source": "https://www.inaturalist.org/photos/437466903",
+  "license": "cc-by",
+  "variant_label": null,
+  "sha256": "fdf331e427770354799f4d2b0aa2500e7eb7ae277aa8e79454cdc1fd67166ce7",
+  "reason": "Phone screenshot"
+ },
+ {
+  "species": "ringed-kingfisher",
+  "index": 1,
+  "file": "b003474e1a9ece19453056df0fdeb8eb.webp",
+  "photographer": "(c) Matt Muir, some rights reserved (CC BY)",
+  "source": "https://www.inaturalist.org/photos/53458449",
+  "license": "cc-by",
+  "variant_label": null,
+  "sha256": "65a0b79e9961fd97448497bef59d8bc7c6de7ff3598046c2b1ff8c36c34b1037",
+  "reason": "Field sketch"
+ },
+ {
+  "species": "leachs-storm-petrel",
+  "index": 2,
+  "file": "893b3c37a0d6bf8ea2c9912a534b3d63.webp",
+  "photographer": "(c) Ryan Menchion, some rights reserved (CC BY)",
+  "source": "https://www.inaturalist.org/photos/434194484",
+  "license": "cc-by",
+  "variant_label": null,
+  "sha256": "b65ba2a6edf0d5f258e6fd8d849e86b24e25faa0e21509bc2215edc21756fee0",
+  "reason": "Phone screenshot"
+ },
+ {
+  "species": "white-wagtail",
+  "index": 2,
+  "file": "b4de682ac9f108cca8a86162f47e108d.webp",
+  "photographer": "no rights reserved",
+  "source": "https://www.inaturalist.org/photos/420541227",
+  "license": "cc0",
+  "variant_label": null,
+  "sha256": "49b6e7e4896512c0561ef1a26d21fb229af7faa82931529815d6dc618b159952",
+  "reason": "Too distant for identification"
+ },
+ {
+  "species": "gunnison-sage-grouse",
+  "index": 1,
+  "file": "50fca3b5b58b819ccab80d7468b0d8f3.webp",
+  "photographer": "(c) Jared Shorma, some rights reserved (CC BY)",
+  "source": "https://www.inaturalist.org/photos/485035385",
+  "license": "cc-by",
+  "variant_label": null,
+  "sha256": "5d02c8bddf1ef79ef75fb62bc296c644ea6a4c8592add1878690703f64a9f305",
+  "reason": "Too distant for identification"
+ },
+ {
+  "species": "lecontes-thrasher",
+  "index": 4,
+  "file": "281d6522945b76cd351c942bae5a50f1.webp",
+  "photographer": "(c) Danny Mccamish, some rights reserved (CC BY)",
+  "source": "https://www.inaturalist.org/photos/12129247",
+  "license": "cc-by",
+  "variant_label": null,
+  "sha256": "aaac64e419e5b0767bac2319755fb5d272b2f7582c09415027e7d39b281f1d76",
+  "reason": "Too distant for identification"
+ },
+ {
+  "species": "erckels-spurfowl",
+  "index": 1,
+  "file": "7f07634b0c491fabbe5f62d5d85d8825.webp",
+  "photographer": "(c) Petra Holland, some rights reserved (CC BY)",
+  "source": "https://www.inaturalist.org/photos/469511070",
+  "license": "cc-by",
+  "variant_label": null,
+  "sha256": "d4510a2cecabd33478666111a76d2c2fcbdc278dde271d0497365eea943ae8c1",
+  "reason": "Too distant for identification"
+ },
+ {
+  "species": "buff-breasted-sandpiper",
+  "index": 2,
+  "file": "2fd8bcf391898534594a06cbd68e8253.webp",
+  "photographer": "(c) Bill Levine, some rights reserved (CC BY)",
+  "source": "https://www.inaturalist.org/photos/101078642",
+  "license": "cc-by",
+  "variant_label": null,
+  "sha256": "c29509bdc642fded2e2661ffac6372a95096710a408b30c3f64ba4a40bce5005",
+  "reason": "Too distant for identification"
+ }
+]

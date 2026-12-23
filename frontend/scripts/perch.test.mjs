@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
-import { question, regionalBirds } from '../src/components/perch/quiz.js';
+import { question, regionalBirds, taxon } from '../src/components/perch/quiz.js';
 
 const {birds, groups} = JSON.parse(readFileSync(new URL('../src/components/perch/catalog.json', import.meta.url)));
 
@@ -28,7 +28,7 @@ test('every original group and gallery is playable without the Perch API', () =>
     }
   }
   for (const bird of birds) {
-    assert.ok([3, 5].includes(bird.photos.length));
+    assert.ok([3, 4, 5].includes(bird.photos.length));
     for (const photo of bird.photos) {
       assert.match(photo.file, /^[a-f0-9]+\.webp$/);
       assert.match(media['photos/' + photo.file], /^[a-f0-9]{64}$/);
@@ -54,6 +54,7 @@ test('the regional atlas has four seasons, map geometry and credited media', () 
     }
   }
   const tracks = new Set();
+  const clipHashes = new Map();
   for (const [id, main] of Object.entries(atlas.recordings)) {
     assert.ok(ids.has(id));
     for (const track of [main, ...(atlas.alternates[id] ?? [])]) {
@@ -61,7 +62,10 @@ test('the regional atlas has four seasons, map geometry and credited media', () 
       const name = track.file ?? id;
       assert.ok(!tracks.has(name));
       tracks.add(name);
-      assert.match(media['clips/' + name + '.m4a'], /^[a-f0-9]{64}$/);
+      const digest = media['clips/' + name + '.m4a'];
+      assert.match(digest, /^[a-f0-9]{64}$/);
+      assert.ok(!clipHashes.has(digest), 'Duplicate sound: ' + name + ' and ' + clipHashes.get(digest));
+      clipHashes.set(digest, name);
     }
   }
   assert.ok(tracks.size >= 340);
@@ -216,4 +220,35 @@ test('regional progression reaches the last bird and redistributes empty categor
   assert.equal(regionalPick(pool,records,()=>.99),pool[98]);
   records[pool[0].id]={correct:0,incorrect:2,mixups:{other:2}};
   for (const roll of [.36,.65,.81]) assert.equal(regionalPick(pool,records,()=>roll),pool[0]);
+});
+
+test('historical aliases never compete and quarantined photos stay out of practice', () => {
+  const atlas = JSON.parse(readFileSync(new URL('../public/perch/atlas.json', import.meta.url)));
+  const taxa = new Map();
+  for (const bird of birds) {
+    const name = atlas.taxonomy[bird.id].name;
+    if (taxa.has(name)) assert.equal(taxa.get(name), taxon(bird.id));
+    taxa.set(name, taxon(bird.id));
+  }
+  const sample = birds.filter(b => ['hoary-redpoll','common-redpoll','house-sparrow','song-sparrow','american-crow'].includes(b.id));
+  for (const target of sample) {
+    const card = question(sample, {selectedGroups:[], imageCount:1}, null, target);
+    assert.equal(new Set(card.options.map(b => taxon(b.id))).size, 4);
+  }
+  const held = JSON.parse(readFileSync(new URL('../../docs/birdbrain-photo-review.json', import.meta.url)));
+  const hashes = new Set(Object.values(media));
+  for (const photo of held) assert.ok(!hashes.has(photo.sha256), photo.file);
+});
+
+test('South America covers each country in every month range without truncating the deck', async () => {
+  const atlas = JSON.parse(readFileSync(new URL('../public/perch/atlas.json', import.meta.url)));
+  const region = 'South America';
+  const countries = atlas.regions.filter(r => atlas.continents[region].includes(r.id));
+  assert.equal(countries.length, 12);
+  for (const period of [3,6,9,12]) {
+    const ids = new Set(countries.flatMap(c=>c.periods[period]));
+    assert.ok(ids.size>100);
+    assert.deepEqual(new Set(atlas.continentalLists[region][period]),ids);
+    assert.deepEqual(new Set((await import('../src/components/perch/learning.js')).studyList(birds, atlas, {region, period}).map(b=>b.id)),ids);
+  }
 });

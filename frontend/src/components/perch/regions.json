@@ -290,5 +290,53 @@
   {
     "name": "Finland",
     "id": "FI"
+  },
+  {
+    "name": "Brazil",
+    "id": "BR"
+  },
+  {
+    "name": "Colombia",
+    "id": "CO"
+  },
+  {
+    "name": "Peru",
+    "id": "PE"
+  },
+  {
+    "name": "Argentina",
+    "id": "AR"
+  },
+  {
+    "name": "Ecuador",
+    "id": "EC"
+  },
+  {
+    "name": "Chile",
+    "id": "CL"
+  },
+  {
+    "name": "Bolivia",
+    "id": "BO"
+  },
+  {
+    "name": "Uruguay",
+    "id": "UY"
+  },
+  {
+    "name": "Paraguay",
+    "id": "PY"
+  },
+  {
+    "name": "Venezuela",
+    "id": "VE"
+  },
+  {
+    "name": "Guyana",
+    "id": "GY"
+  },
+  {
+    "name": "Suriname",
+    "id": "SR"
   }
 ]
