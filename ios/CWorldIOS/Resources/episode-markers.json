@@ -1,7 +1,7 @@
 {
   "version": 1,
   "source": "frontend/src/data/mediaRegistry.json",
-  "sourceSHA256": "def78e7a8c366a7b9b36df2a4d22f93bac6f8d22a6daa11238a3506d59d50eb6",
+  "sourceSHA256": "377d25df00684859a9cd865870b1444dfad8db16cb348df67e4ded864d27430c",
   "episodes": {
     "stevenuniverse:1:1": {
       "introStart": 0,
@@ -10844,69 +10844,69 @@
       "outroStart": 1399.85
     },
     "serialexperimentslain:1:1": {
-      "introStart": null,
-      "introEnd": null,
-      "outroStart": null
+      "introStart": 16.5,
+      "introEnd": 119.05,
+      "outroStart": 1338.2
     },
     "serialexperimentslain:1:2": {
-      "introStart": null,
-      "introEnd": null,
-      "outroStart": null
+      "introStart": 0,
+      "introEnd": 117.2,
+      "outroStart": 1335.75
     },
     "serialexperimentslain:1:3": {
-      "introStart": null,
-      "introEnd": null,
-      "outroStart": null
+      "introStart": 0,
+      "introEnd": 119.05,
+      "outroStart": 1337.55
     },
     "serialexperimentslain:1:4": {
-      "introStart": null,
-      "introEnd": null,
-      "outroStart": null
+      "introStart": 0,
+      "introEnd": 119,
+      "outroStart": 1338.02
     },
     "serialexperimentslain:1:5": {
-      "introStart": null,
-      "introEnd": null,
-      "outroStart": null
+      "introStart": 0,
+      "introEnd": 119,
+      "outroStart": 1336.05
     },
     "serialexperimentslain:1:6": {
-      "introStart": null,
-      "introEnd": null,
-      "outroStart": null
+      "introStart": 0,
+      "introEnd": 119,
+      "outroStart": 1335.64
     },
     "serialexperimentslain:1:7": {
-      "introStart": null,
-      "introEnd": null,
-      "outroStart": null
+      "introStart": 0,
+      "introEnd": 119,
+      "outroStart": 1335.97
     },
     "serialexperimentslain:1:8": {
-      "introStart": null,
-      "introEnd": null,
-      "outroStart": null
+      "introStart": 0,
+      "introEnd": 119,
+      "outroStart": 1335.43
     },
     "serialexperimentslain:1:9": {
-      "introStart": null,
-      "introEnd": null,
-      "outroStart": null
+      "introStart": 0,
+      "introEnd": 119,
+      "outroStart": 1334.72
     },
     "serialexperimentslain:1:10": {
-      "introStart": null,
-      "introEnd": null,
-      "outroStart": null
+      "introStart": 0,
+      "introEnd": 119,
+      "outroStart": 1335.64
     },
     "serialexperimentslain:1:11": {
-      "introStart": null,
-      "introEnd": null,
-      "outroStart": null
+      "introStart": 0,
+      "introEnd": 119,
+      "outroStart": 1339.14
     },
     "serialexperimentslain:1:12": {
-      "introStart": null,
-      "introEnd": null,
-      "outroStart": null
+      "introStart": 0,
+      "introEnd": 119,
+      "outroStart": 1334.54
     },
     "serialexperimentslain:1:13": {
-      "introStart": null,
-      "introEnd": null,
-      "outroStart": null
+      "introStart": 52.3,
+      "introEnd": 145,
+      "outroStart": 1321.62
     }
   }
 }

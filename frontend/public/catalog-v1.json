@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "catalogRevision": "2026-12-23T01:10:14.324Z",
-  "generatedAt": "2026-12-23T01:10:14.324Z",
+  "catalogRevision": "2026-12-23T18:19:30.234Z",
+  "generatedAt": "2026-12-23T18:19:30.234Z",
   "items": [
     {
       "id": "steven-universe",
@@ -43672,9 +43672,9 @@
               "rokuSubtitles": [
                 "https://cearaworld.com/roku-captions/subtitles/serialexperimentslain/season1/S1E01_subtitles.srt"
               ],
-              "skipIntroStart": null,
-              "skipIntroEnd": null,
-              "skipOutroStart": null
+              "skipIntroStart": 16.5,
+              "skipIntroEnd": 119.05,
+              "skipOutroStart": 1338.2
             },
             {
               "number": 2,
@@ -43693,9 +43693,9 @@
               "rokuSubtitles": [
                 "https://cearaworld.com/roku-captions/subtitles/serialexperimentslain/season1/S1E02_subtitles.srt"
               ],
-              "skipIntroStart": null,
-              "skipIntroEnd": null,
-              "skipOutroStart": null
+              "skipIntroStart": 0,
+              "skipIntroEnd": 117.2,
+              "skipOutroStart": 1335.75
             },
             {
               "number": 3,
@@ -43714,9 +43714,9 @@
               "rokuSubtitles": [
                 "https://cearaworld.com/roku-captions/subtitles/serialexperimentslain/season1/S1E03_subtitles.srt"
               ],
-              "skipIntroStart": null,
-              "skipIntroEnd": null,
-              "skipOutroStart": null
+              "skipIntroStart": 0,
+              "skipIntroEnd": 119.05,
+              "skipOutroStart": 1337.55
             },
             {
               "number": 4,
@@ -43735,9 +43735,9 @@
               "rokuSubtitles": [
                 "https://cearaworld.com/roku-captions/subtitles/serialexperimentslain/season1/S1E04_subtitles.srt"
               ],
-              "skipIntroStart": null,
-              "skipIntroEnd": null,
-              "skipOutroStart": null
+              "skipIntroStart": 0,
+              "skipIntroEnd": 119,
+              "skipOutroStart": 1338.02
             },
             {
               "number": 5,
@@ -43756,9 +43756,9 @@
               "rokuSubtitles": [
                 "https://cearaworld.com/roku-captions/subtitles/serialexperimentslain/season1/S1E05_subtitles.srt"
               ],
-              "skipIntroStart": null,
-              "skipIntroEnd": null,
-              "skipOutroStart": null
+              "skipIntroStart": 0,
+              "skipIntroEnd": 119,
+              "skipOutroStart": 1336.05
             },
             {
               "number": 6,
@@ -43777,9 +43777,9 @@
               "rokuSubtitles": [
                 "https://cearaworld.com/roku-captions/subtitles/serialexperimentslain/season1/S1E06_subtitles.srt"
               ],
-              "skipIntroStart": null,
-              "skipIntroEnd": null,
-              "skipOutroStart": null
+              "skipIntroStart": 0,
+              "skipIntroEnd": 119,
+              "skipOutroStart": 1335.64
             },
             {
               "number": 7,
@@ -43798,9 +43798,9 @@
               "rokuSubtitles": [
                 "https://cearaworld.com/roku-captions/subtitles/serialexperimentslain/season1/S1E07_subtitles.srt"
               ],
-              "skipIntroStart": null,
-              "skipIntroEnd": null,
-              "skipOutroStart": null
+              "skipIntroStart": 0,
+              "skipIntroEnd": 119,
+              "skipOutroStart": 1335.97
             },
             {
               "number": 8,
@@ -43819,9 +43819,9 @@
               "rokuSubtitles": [
                 "https://cearaworld.com/roku-captions/subtitles/serialexperimentslain/season1/S1E08_subtitles.srt"
               ],
-              "skipIntroStart": null,
-              "skipIntroEnd": null,
-              "skipOutroStart": null
+              "skipIntroStart": 0,
+              "skipIntroEnd": 119,
+              "skipOutroStart": 1335.43
             },
             {
               "number": 9,
@@ -43840,9 +43840,9 @@
               "rokuSubtitles": [
                 "https://cearaworld.com/roku-captions/subtitles/serialexperimentslain/season1/S1E09_subtitles.srt"
               ],
-              "skipIntroStart": null,
-              "skipIntroEnd": null,
-              "skipOutroStart": null
+              "skipIntroStart": 0,
+              "skipIntroEnd": 119,
+              "skipOutroStart": 1334.72
             },
             {
               "number": 10,
@@ -43861,9 +43861,9 @@
               "rokuSubtitles": [
                 "https://cearaworld.com/roku-captions/subtitles/serialexperimentslain/season1/S1E10_subtitles.srt"
               ],
-              "skipIntroStart": null,
-              "skipIntroEnd": null,
-              "skipOutroStart": null
+              "skipIntroStart": 0,
+              "skipIntroEnd": 119,
+              "skipOutroStart": 1335.64
             },
             {
               "number": 11,
@@ -43882,9 +43882,9 @@
               "rokuSubtitles": [
                 "https://cearaworld.com/roku-captions/subtitles/serialexperimentslain/season1/S1E11_subtitles.srt"
               ],
-              "skipIntroStart": null,
-              "skipIntroEnd": null,
-              "skipOutroStart": null
+              "skipIntroStart": 0,
+              "skipIntroEnd": 119,
+              "skipOutroStart": 1339.14
             },
             {
               "number": 12,
@@ -43903,9 +43903,9 @@
               "rokuSubtitles": [
                 "https://cearaworld.com/roku-captions/subtitles/serialexperimentslain/season1/S1E12_subtitles.srt"
               ],
-              "skipIntroStart": null,
-              "skipIntroEnd": null,
-              "skipOutroStart": null
+              "skipIntroStart": 0,
+              "skipIntroEnd": 119,
+              "skipOutroStart": 1334.54
             },
             {
               "number": 13,
@@ -43924,9 +43924,9 @@
               "rokuSubtitles": [
                 "https://cearaworld.com/roku-captions/subtitles/serialexperimentslain/season1/S1E13_subtitles.srt"
               ],
-              "skipIntroStart": null,
-              "skipIntroEnd": null,
-              "skipOutroStart": null
+              "skipIntroStart": 52.3,
+              "skipIntroEnd": 145,
+              "skipOutroStart": 1321.62
             }
           ]
         }
