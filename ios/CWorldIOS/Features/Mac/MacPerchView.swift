@@ -220,11 +220,12 @@ private actor PerchMedia {
     private var sizes: [String: Int] = [:]
     private var used = 0
     private var indexed = false
-    private let hashes: [String: String] = {
-        guard let url = Bundle.main.url(forResource: "media-v1", withExtension: "json", subdirectory: "perch"),
-              let bytes = try? Data(contentsOf: url) else { return [:] }
-        return (try? JSONDecoder().decode([String: String].self, from: bytes)) ?? [:]
-    }()
+    private var hashes: [String: String] = [:]
+
+    func register(_ media: [String: String]) {
+        // Older windows may still display a previous, content-addressed photo.
+        hashes.merge(media) { _, latest in latest }
+    }
 
     private func store(_ data: Data, at url: URL) throws {
         let fm = FileManager.default
@@ -253,7 +254,7 @@ private actor PerchMedia {
     func load(_ file: String) async throws -> Data {
         try Task.checkCancellation()
         guard let hash = hashes[file] else { throw URLError(.fileDoesNotExist) }
-        if let task = pending[file] { return try await task.value }
+        if let task = pending[hash] { return try await task.value }
         let local = folder.appendingPathComponent(hash)
         if let data = try? Data(contentsOf: local), SHA256.hash(data: data).hexString == hash {
             try? FileManager.default.setAttributes([.modificationDate: Date()], ofItemAtPath: local.path)
@@ -270,8 +271,8 @@ private actor PerchMedia {
             try? store(bytes, at: local)
             return bytes
         }
-        pending[file] = task
-        defer { pending[file] = nil }
+        pending[hash] = task
+        defer { pending[hash] = nil }
         return try await task.value
     }
 }
@@ -952,18 +953,28 @@ struct MacPerchView: View {
         }
         .onChange(of: photo) { _ in selectionTick() }
         .onChange(of: locationFilter.region) { _ in selectionTick() }
-        .task {
-            do {
-                let result = try await Task.detached {
-                    let deck: PerchCatalog = try PerchCatalog.load("catalog")
-                    let articles: [PerchCatalog.Post] = try PerchCatalog.load("posts")
-                    return (deck, articles, try? PerchAtlas.load())
-                }.value
-                atlas = result.2
-                catalog = result.0
-                posts = result.1.sorted { $0.date > $1.date }
-            } catch { loadFailed = true }
+        .task(id: page == .home) {
+            guard page == .home else { return }
+            if let local = try? await BirdBrainUpdates.shared.local() {
+                await displayLibrary(local)
+            } else {
+                loadFailed = true
+            }
+            // Checking the small release pointer never delays the first screen.
+            if let update = try? await BirdBrainUpdates.shared.refresh() {
+                await displayLibrary(update)
+            }
         }
+    }
+
+    @MainActor private func displayLibrary(_ library: BirdBrainLibrary) async {
+        guard !Task.isCancelled, page == .home else { return }
+        await PerchMedia.shared.register(library.media)
+        guard !Task.isCancelled, page == .home else { return }
+        atlas = library.atlas
+        catalog = library.catalog
+        posts = library.posts.sorted { $0.date > $1.date }
+        loadFailed = false
     }
 
     private var returnLabel: String {
@@ -1621,7 +1632,7 @@ struct MacPerchView: View {
             Text(bird.group + "   ·   " + progress.mastery(bird.id).rawValue).foregroundColor(PerchPalette.cream)
             if bird.photos.indices.contains(guidePhoto) {
                 let image = bird.photos[guidePhoto]
-                StudyPhoto(photo: image, mark: FieldGuide.marks[image.file])
+                StudyPhoto(photo: image, mark: image.primaryMark)
                     .id(image.file).frame(height: min(460, max(230, size.height * 0.44)))
                     .saturation(score.correct > 0 ? 1 : 0)
                     .background(.black.opacity(0.22), in: RoundedRectangle(cornerRadius: 16))
@@ -1633,7 +1644,7 @@ struct MacPerchView: View {
                     Spacer()
                     credit(image).font(.caption)
                 }
-                if let mark = FieldGuide.marks[image.file] { Text(mark.note).foregroundColor(PerchPalette.cream) }
+                if let mark = image.primaryMark { Text(mark.note).foregroundColor(PerchPalette.cream) }
             }
             if score.correct == 0 { Text("Identify this bird correctly in practice to unlock color.") }
             if score.total > 0 {
@@ -1976,8 +1987,8 @@ struct MacPerchView: View {
         let reference = alternative.flatMap { other in
             comparison?.alternative ?? other.photos.first { $0.variantLabel == image.variantLabel } ?? other.photos.first
         }
-        let actualMark = comparison?.actualMark ?? FieldGuide.marks[image.file]
-        let otherMark = comparison?.alternativeMark ?? reference.flatMap { FieldGuide.marks[$0.file] }
+        let actualMark = comparison?.actualMark ?? image.primaryMark
+        let otherMark = comparison?.alternativeMark ?? reference?.primaryMark
         let columns = alternative != nil && size.width >= 650 ? 2 : 1
         let height = min(350, max(190, size.height * 0.39))
         return VStack(alignment: .leading, spacing: 14) {

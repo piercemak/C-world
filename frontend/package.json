@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "node scripts/generate-media-registry.mjs && node scripts/generate-offline-assets.mjs && node scripts/generate-roku-captions.mjs && node scripts/generate-catalog-v1.mjs && vite",
-    "build": "node scripts/generate-media-registry.mjs --check && node scripts/generate-offline-assets.mjs && node scripts/generate-roku-captions.mjs && node scripts/generate-catalog-v1.mjs && vite build",
+    "build": "node scripts/generate-media-registry.mjs --check && node scripts/generate-offline-assets.mjs && node scripts/generate-roku-captions.mjs && node scripts/generate-catalog-v1.mjs && vite build && node scripts/generate-birdbrain.mjs && node scripts/generate-roku-library.mjs",
     "catalog:generate": "node scripts/generate-catalog-v1.mjs",
     "captions:generate": "node scripts/generate-roku-captions.mjs",
     "lint": "eslint .",
@@ -50,6 +50,7 @@
     "react-dom": "^19.0.0",
     "react-router-dom": "^7.5.1",
     "regl": "^2.1.1",
+    "sharp": "0.33.5",
     "swiper": "^11.2.10",
     "tailwind-scrollbar-hide": "^2.0.0",
     "tailwindcss": "^4.1.4",

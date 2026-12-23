@@ -244,7 +244,7 @@ import Foundation
                 }
                 let c = FieldGuide.compare(b, photo: image, with: other)!
                 precondition(c.actualMark.feature == c.alternativeMark.feature)
-                precondition(c.actual.file == image.file || FieldGuide.marks[image.file] == nil)
+                precondition(c.actual.file == image.file || image.primaryMark == nil)
                 precondition(other.photos.contains { $0.file == c.alternative.file })
             }
         }

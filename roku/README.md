@@ -12,7 +12,7 @@ This is a standalone Roku SceneGraph client for the Phase 2 rollout. It reads th
 2. `source/Config.local.brs.example` is a reference template for local configuration; it is not loaded automatically by Roku.
 3. Package the contents of this directory as a Roku channel, or sideload it from the Roku developer web page.
 
-To create a sideload package from the repository, run `sh package-roku.sh`. Open the generated `dist/cworld-roku.zip` in the Roku developer installer. The package script includes only the manifest, BrightScript source, and SceneGraph components.
+To create a sideload package from the repository, run `sh package-roku.sh`. Open the generated `dist/cworld-roku.zip` in the Roku developer installer. The package contains the manifest, source, components, fonts and local fallback images.
 
 The default API host is `https://cearaworld.com`. For local testing, set `CWORLD_API_BASE` to a host reachable from the Roku, such as your computer's LAN IP. `localhost` will refer to the Roku itself and will not reach a development server running on the computer.
 
@@ -43,7 +43,7 @@ This first slice has six square card images, a focused-title sidebar, animated
 focus, a library entrance transition, and the existing authenticated episode player.
 It is not the completed Catalyst feature set. It uses a 1280×720 logical TV canvas.
 The packager prepares rounded PNGs from existing native artwork for the Roku package;
-rerun packaging after adding titles or updating artwork. It does not modify native
+these serve as fallbacks when the website is unavailable. It does not modify native
 artwork or web catalogs. Python 3 and Pillow are required; the packager uses the backend virtual environment when available.
 
 ### Physical Roku acceptance test
@@ -64,8 +64,7 @@ The native iOS/Catalyst apps, backend, S3 objects and browser are unchanged.
 ### Build 10: browsing and details
 
 - Browse menu: Movies, Shows, newest ten titles, artwork view toggle, local title
-  search and profile switching. New-title references and bundled artwork refresh
-  when the package is rebuilt; the main catalog still comes from the live API.
+  search and profile switching. The live API supplies playable titles. The website supplies ordering, recent additions and artwork.
 - Continue Watching: up to ten distinct titles ordered by their latest resumable
   episode's progress timestamp.
 - Episode details: four landscape placeholder tiles per visible row, a scrollable
@@ -109,3 +108,12 @@ page. Rounded corners are baked into the bundled PNGs; runtime MaskGroups are go
 The player now uses `SeedPlayer` over the native Roku video decoder. See
 [PLAYER-PARITY.md](PLAYER-PARITY.md) for the Catalyst comparison, controls, implemented
 behavior, and features that remain platform-specific or unported.
+
+
+## Live library (build 22 and later)
+
+The frontend production build writes `dist/roku/library.json` and content-addressed PNG cards and JPEG covers. Deploy the complete website build together with the corresponding API catalog. The Roku app requests this small public feed alongside the catalog on profile selection. Only visible images are requested. No profile credentials go to the feed.
+
+Select a profile again or relaunch to refresh the library. The first ten distinct available titles from the newest-first list populate New on SeedSpace. Unranked API titles remain visible. If the feed is unavailable or invalid, the app uses bundled lists and artwork, with catalog posters for newer titles. This fallback can temporarily show older artwork and ordering.
+
+Run `brs components/MainScene.brs tests/live-library.brs` from the Roku directory to test feed handling. For hardware verification, compare the first page and New on SeedSpace with Catalyst, then test the artwork toggle and details for a title added after sideloading.

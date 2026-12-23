@@ -605,6 +605,14 @@ sub onCatalogLoaded()
         return
     end if
     reference = ParseJson(ReadAsciiFile("pkg:/images/library-order.json"))
+    m.newMedia = ParseJson(ReadAsciiFile("pkg:/images/new-media.json"))
+    feed = invalid
+    if m.catalogTask.libraryJson <> "" then feed = ParseJson(m.catalogTask.libraryJson)
+    if not validLibraryFeed(feed) then feed = {}
+    if feed.order <> invalid then reference = feed.order
+    if feed.newMedia <> invalid then m.newMedia = feed.newMedia
+    m.liveCards = libraryImages(feed.cards, "png")
+    m.liveDetails = libraryImages(feed.details, "jpg")
     m.catalogItems = desktopOrder(m.catalogItems, reference)
     print "[Roku catalog] Loaded titles="; m.catalogItems.Count()
     m.catalogLoaded = true
@@ -729,13 +737,71 @@ sub showContinueWatching()
     setCatalogGridContent(m.activeItems, m.continueSelections)
 end sub
 
-function cardUrl(item as Object) as String
+function validLibraryFeed(feed as Dynamic) as Boolean
+    if type(feed) <> "roAssociativeArray" then return false
+    if feed.version <> 1 then return false
+    if type(feed.order) <> "roArray" or type(feed.newMedia) <> "roArray" then return false
+    if feed.order.count() = 0 then return false
+    for each slug in feed.order
+        if type(slug) <> "roString" and type(slug) <> "String" then return false
+    end for
+    for each entry in feed.newMedia
+        if type(entry) <> "roAssociativeArray" then return false
+        if type(entry.id) <> "roString" and type(entry.id) <> "String" then return false
+    end for
+    return true
+end function
+
+function libraryImages(files as Dynamic, extension as String) as Object
+    urls = {}
+    if type(files) <> "roAssociativeArray" then return urls
+    pattern = CreateObject("roRegex", "^[a-f0-9]{24}[.]" + extension + "$", "")
+    for each slug in files
+        value = files[slug]
+        if type(value) = "roString" or type(value) = "String"
+            if pattern.isMatch(value) then urls[slug] = "https://cearaworld.com/roku/" + value
+        end if
+    end for
+    return urls
+end function
+
+function newestTitles(items as Object, entries as Dynamic) as Object
+    result = []
+    if type(entries) <> "roArray" then return result
+    punctuation = CreateObject("roRegex", "[^a-z0-9]", "i")
+    available = {}
+    for each item in items
+        key = LCase(punctuation.replaceAll(item.id, ""))
+        if not available.doesExist(key) then available[key] = item
+    end for
+    for each entry in entries
+        key = LCase(punctuation.replaceAll(entry.id, ""))
+        if available.doesExist(key)
+            result.push(available[key])
+            available.delete(key)
+            if result.count() = 10 then exit for
+        end if
+    end for
+    return result
+end function
+
+function catalogPoster(item as Object) as String
     if item.artwork = invalid then return ""
     url = item.artwork.poster
-    if url = invalid then url = ""
-    if m.posterMode and url <> "" and instr(1,url,".svg") = 0 then return url
-    if m.artworkMap[item.id] <> invalid then return m.artworkMap[item.id]
+    if url = invalid then return ""
+    if instr(1,LCase(url),".svg") > 0 then return ""
     return url
+end function
+
+function cardFallback(item as Object) as String
+    if m.artworkMap[item.id] <> invalid then return m.artworkMap[item.id]
+    return catalogPoster(item)
+end function
+
+function cardUrl(item as Object) as String
+    if m.posterMode and catalogPoster(item) <> "" then return catalogPoster(item)
+    if m.liveCards[item.id] <> invalid then return m.liveCards[item.id]
+    return cardFallback(item)
 end function
 
 sub setCatalogGridContent(items as Object, selections as Object)
@@ -757,6 +823,7 @@ sub setCatalogGridContent(items as Object, selections as Object)
             end if
         else
             tile.title = item.title
+            tile.addFields({fallbackUrl: cardFallback(item)})
             tile.HDPosterUrl = cardUrl(item)
         end if
     end for
@@ -979,6 +1046,7 @@ sub showSelectedDetail()
     m.detailView.visible = true
     m.detailStatus.text = ""
     m.seasonIndex = 0
+    m.top.findNode("detailBackdrop").fallbackUrl = detailFallback(m.selectedItem)
     m.top.findNode("detailBackdrop").uri = detailCover(m.selectedItem)
     m.detailPoster.fallbackUrl = detailCover(m.selectedItem)
     if m.selectedItem.type <> "movie" then m.detailPoster.uri = m.detailPoster.fallbackUrl
@@ -1114,9 +1182,15 @@ sub populateEpisodes(item as Object)
 end sub
 
 function detailCover(item as Object) as String
+    if m.liveDetails <> invalid
+        if m.liveDetails[item.id] <> invalid then return m.liveDetails[item.id]
+    end if
+    return detailFallback(item)
+end function
+
+function detailFallback(item as Object) as String
     if m.detailArtwork[item.id] <> invalid then return m.detailArtwork[item.id]
-    if m.artworkMap[item.id] <> invalid then return m.artworkMap[item.id]
-    return item.artwork.poster
+    return cardFallback(item)
 end function
 
 function placeholderUrl(item as Object, season as Integer, episode as Integer) as String
@@ -1756,14 +1830,7 @@ sub filterLibrary(wantedType as String)
     m.gridMode = "filtered"
     m.activeItems = []
     if wantedType = "new"
-        recent = ParseJson(ReadAsciiFile("pkg:/images/new-media.json"))
-        if recent <> invalid
-            for each entry in recent
-                for each item in m.catalogItems
-                    if item.id = entry.id then m.activeItems.Push(item)
-                end for
-            end for
-        end if
+        m.activeItems = newestTitles(m.catalogItems, m.newMedia)
         m.status.text = "New on SeedSpace"
     else
         for each item in m.catalogItems

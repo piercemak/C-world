@@ -20,6 +20,17 @@ sub executeTask()
         return
     end if
 
+    ' Separate public request: never send the profile token to the artwork host.
+    m.top.libraryJson = ""
+    library = CreateObject("roUrlTransfer")
+    libraryPort = CreateObject("roMessagePort")
+    library.SetPort(libraryPort)
+    library.SetCertificatesFile("common:/certs/ca-bundle.crt")
+    library.EnableEncodings(true)
+    library.SetUrl("https://cearaworld.com/roku/library.json")
+    library.AddHeader("Cache-Control", "no-cache")
+    fetchingLibrary = library.AsyncGetToString()
+
     event = wait(15000, port)
     if event = invalid
         transfer.AsyncCancel()
@@ -44,5 +55,17 @@ sub executeTask()
         return
     end if
 
+    ' A missing or slow artwork feed must never block playback.
+    if fetchingLibrary
+        reply = wait(1800, libraryPort)
+        if type(reply) = "roUrlEvent"
+            if reply.GetResponseCode() = 200
+                body = reply.GetString()
+                if Len(body) < 524288 and Left(body, 1) = "{" then m.top.libraryJson = body
+            end if
+        else
+            library.AsyncCancel()
+        end if
+    end if
     m.top.resultJson = payload
 end sub

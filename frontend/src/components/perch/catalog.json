@@ -8312,21 +8312,69 @@
      "photographer": "no rights reserved",
      "source": "https://www.inaturalist.org/photos/251130666",
      "license": "cc0",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Nape",
+       "x": 0.53,
+       "y": 0.19,
+       "diameter": 0.23,
+       "note": "Compare the nape of the Carrion Crow with the other bird."
+      },
+      {
+       "feature": "Eye",
+       "x": 0.61,
+       "y": 0.14,
+       "diameter": 0.23,
+       "note": "Compare the eye of the Carrion Crow with the other bird."
+      }
+     ]
     },
     {
      "file": "1878254ab005def2d42da03c58b629d3.webp",
      "photographer": "(c) Luciano 95, some rights reserved (CC BY)",
      "source": "https://www.inaturalist.org/photos/1628225",
      "license": "cc-by",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Nape",
+       "x": 0.37,
+       "y": 0.26,
+       "diameter": 0.23,
+       "note": "Compare the nape of the Carrion Crow with the other bird."
+      },
+      {
+       "feature": "Eye",
+       "x": 0.44,
+       "y": 0.22,
+       "diameter": 0.23,
+       "note": "Compare the eye of the Carrion Crow with the other bird."
+      }
+     ]
     },
     {
      "file": "f9f72bd3bc2b6aef89e0befb74117fd4.webp",
      "photographer": "(c) Dr. Nasser Halaweh, some rights reserved (CC BY)",
      "source": "https://www.inaturalist.org/photos/28800755",
      "license": "cc-by",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Nape",
+       "x": 0.59,
+       "y": 0.4,
+       "diameter": 0.23,
+       "note": "Compare the nape of the Carrion Crow with the other bird."
+      },
+      {
+       "feature": "Eye",
+       "x": 0.65,
+       "y": 0.34,
+       "diameter": 0.23,
+       "note": "Compare the eye of the Carrion Crow with the other bird."
+      }
+     ]
     }
    ]
   },
@@ -10288,21 +10336,69 @@
      "photographer": "(c) egorbirder, some rights reserved (CC BY)",
      "source": "https://www.inaturalist.org/photos/115614247",
      "license": "cc-by",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Crown",
+       "x": 0.51,
+       "y": 0.29,
+       "diameter": 0.23,
+       "note": "Compare the crown of the Common Firecrest with the other bird."
+      },
+      {
+       "feature": "Face",
+       "x": 0.52,
+       "y": 0.38,
+       "diameter": 0.23,
+       "note": "Compare the face of the Common Firecrest with the other bird."
+      }
+     ]
     },
     {
      "file": "ac3645fa253929cce2c53682632d6eb4.webp",
      "photographer": "(c) Shane Austin, some rights reserved (CC BY)",
      "source": "https://www.inaturalist.org/photos/620951398",
      "license": "cc-by",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Crown",
+       "x": 0.48,
+       "y": 0.36,
+       "diameter": 0.23,
+       "note": "Compare the crown of the Common Firecrest with the other bird."
+      },
+      {
+       "feature": "Face",
+       "x": 0.47,
+       "y": 0.44,
+       "diameter": 0.23,
+       "note": "Compare the face of the Common Firecrest with the other bird."
+      }
+     ]
     },
     {
      "file": "c9a5f53bf57af1c95e523ef5d220539b.webp",
      "photographer": "(c) Codrin Bucur, some rights reserved (CC BY)",
      "source": "https://www.inaturalist.org/photos/167806418",
      "license": "cc-by",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Crown",
+       "x": 0.55,
+       "y": 0.34,
+       "diameter": 0.23,
+       "note": "Compare the crown of the Common Firecrest with the other bird."
+      },
+      {
+       "feature": "Face",
+       "x": 0.54,
+       "y": 0.42,
+       "diameter": 0.23,
+       "note": "Compare the face of the Common Firecrest with the other bird."
+      }
+     ]
     }
    ]
   },
@@ -11441,21 +11537,69 @@
      "photographer": "(c) hedera.baltica, some rights reserved (CC BY-SA)",
      "source": "https://www.inaturalist.org/photos/108521205",
      "license": "cc-by-sa",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Neck",
+       "x": 0.49,
+       "y": 0.28,
+       "diameter": 0.23,
+       "note": "Compare the neck of the Common Wood-Pigeon with the other bird."
+      },
+      {
+       "feature": "Eye",
+       "x": 0.57,
+       "y": 0.2,
+       "diameter": 0.23,
+       "note": "Compare the eye of the Common Wood-Pigeon with the other bird."
+      }
+     ]
     },
     {
      "file": "12c2df427682ff936c68fe1eb3706a45.webp",
      "source": "https://www.inaturalist.org/photos/742161872",
      "photographer": "(c) Stephen M., some rights reserved (CC BY-SA)",
      "license": "cc-by-sa",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Neck",
+       "x": 0.38,
+       "y": 0.43,
+       "diameter": 0.16,
+       "note": "Compare the neck of the Common Wood-Pigeon with the other bird."
+      },
+      {
+       "feature": "Eye",
+       "x": 0.32,
+       "y": 0.3,
+       "diameter": 0.12,
+       "note": "Compare the eye of the Common Wood-Pigeon with the other bird."
+      }
+     ]
     },
     {
      "file": "57223342a840ca535565630c418306af.webp",
      "photographer": "(c) RussellHarryLee, some rights reserved (CC BY-SA)",
      "source": "https://www.inaturalist.org/photos/120083883",
      "license": "cc-by-sa",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Neck",
+       "x": 0.38,
+       "y": 0.28,
+       "diameter": 0.23,
+       "note": "Compare the neck of the Common Wood-Pigeon with the other bird."
+      },
+      {
+       "feature": "Eye",
+       "x": 0.47,
+       "y": 0.21,
+       "diameter": 0.23,
+       "note": "Compare the eye of the Common Wood-Pigeon with the other bird."
+      }
+     ]
     }
    ]
   },
@@ -11552,27 +11696,72 @@
     {
      "file": "76649029070c49939fdcd58b660e91d1.webp",
      "photographer": "Dominic Sherony",
-     "variant_label": "Immature"
+     "variant_label": "Immature",
+     "guideMarks": [
+      {
+       "feature": "Chest",
+       "x": 0.51,
+       "y": 0.42,
+       "diameter": 0.2,
+       "note": "Fine brown streaks taper down the pale chest. This is a supporting clue on young birds."
+      }
+     ]
     },
     {
      "file": "5eedcac51a5b45eaada98ef5b9308ae3.webp",
      "photographer": "Brian E Kushner, Brian Kushner",
-     "variant_label": "Immature"
+     "variant_label": "Immature",
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "x": 0.6,
+       "y": 0.15,
+       "diameter": 0.25,
+       "note": "The broad crown and projecting head give this young hawk an angular profile."
+      }
+     ]
     },
     {
      "file": "f63b2acaa1274a3f84b48b307977f1f4.webp",
      "photographer": "Ryan Schain",
-     "variant_label": "Immature"
+     "variant_label": "Immature",
+     "guideMarks": [
+      {
+       "feature": "Chest",
+       "x": 0.55,
+       "y": 0.33,
+       "diameter": 0.26,
+       "note": "The streaks are narrow against a pale background. A head-on view makes head shape harder to judge."
+      }
+     ]
     },
     {
      "file": "ebaa57c23381482898aee8ae962ddd54.webp",
      "photographer": "Cory Gregory",
-     "variant_label": "Adult"
+     "variant_label": "Adult",
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "x": 0.55,
+       "y": 0.18,
+       "diameter": 0.26,
+       "note": "The dark cap and lighter nape make the adult’s head look more angular."
+      }
+     ]
     },
     {
      "file": "d90a7389ea3d42abb6b32d65335c2c1a.webp",
      "photographer": "Ned Harris",
-     "variant_label": "Immature"
+     "variant_label": "Immature",
+     "guideMarks": [
+      {
+       "feature": "Chest",
+       "x": 0.41,
+       "y": 0.47,
+       "diameter": 0.23,
+       "note": "Notice the long, fairly fine dark streaks on the pale underside of this young hawk."
+      }
+     ]
     }
    ],
    "field_cue": "large projecting head and graduated tail"
@@ -12567,22 +12756,58 @@
     {
      "file": "62889b5ecc9b4e0caea97fed7fb73d0c.webp",
      "photographer": "Peg Yates",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Wings",
+       "x": 0.68,
+       "y": 0.51,
+       "diameter": 0.16,
+       "note": "White spots stand out against the dark wing. This pattern helps narrow the choices, but both species share it."
+      }
+     ]
     },
     {
      "file": "8c31d976edc24c91a24b1215d572f662.webp",
      "photographer": "Tim Lenz",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Bill",
+       "x": 0.65,
+       "y": 0.32,
+       "diameter": 0.13,
+       "note": "The bill projects only a short distance compared with the length of the head."
+      }
+     ]
     },
     {
      "file": "3d4fb84edfa94179a4d786494a8764cb.webp",
      "photographer": "Stephen Ramirez www.birdsiview.org",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Bill",
+       "x": 0.69,
+       "y": 0.2,
+       "diameter": 0.14,
+       "note": "The pointed bill is small relative to the round head. A side view makes this easier to judge."
+      }
+     ]
     },
     {
      "file": "60d6b72fc45646bc9afd738409e46cca.webp",
      "photographer": "Jim McCree",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Bill",
+       "x": 0.16,
+       "y": 0.44,
+       "diameter": 0.19,
+       "note": "Compare the short tip projecting out from the bristles with the much longer head behind it."
+      }
+     ]
     }
    ],
    "field_cue": "short bill relative to head length"
@@ -13739,21 +13964,69 @@
      "photographer": "(c) pete beard, some rights reserved (CC BY)",
      "source": "https://www.inaturalist.org/photos/405357261",
      "license": "cc-by",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Crown",
+       "x": 0.59,
+       "y": 0.26,
+       "diameter": 0.23,
+       "note": "Compare the crown of the Eurasian Blue Tit with the other bird."
+      },
+      {
+       "feature": "Breast",
+       "x": 0.49,
+       "y": 0.65,
+       "diameter": 0.23,
+       "note": "Compare the breast of the Eurasian Blue Tit with the other bird."
+      }
+     ]
     },
     {
      "file": "0d6301ff127b595379a1bd3c19671a7b.webp",
      "photographer": "(c) hedera.baltica, some rights reserved (CC BY-SA)",
      "source": "https://www.inaturalist.org/photos/355702420",
      "license": "cc-by-sa",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Crown",
+       "x": 0.42,
+       "y": 0.32,
+       "diameter": 0.23,
+       "note": "Compare the crown of the Eurasian Blue Tit with the other bird."
+      },
+      {
+       "feature": "Breast",
+       "x": 0.5,
+       "y": 0.57,
+       "diameter": 0.23,
+       "note": "Compare the breast of the Eurasian Blue Tit with the other bird."
+      }
+     ]
     },
     {
      "file": "7bb8afe43fab20be20b3d6c9ad0e83c2.webp",
      "photographer": "(c) Vladimir Kharuk, some rights reserved (CC BY)",
      "source": "https://www.inaturalist.org/photos/112107217",
      "license": "cc-by",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Crown",
+       "x": 0.59,
+       "y": 0.2,
+       "diameter": 0.23,
+       "note": "Compare the crown of the Eurasian Blue Tit with the other bird."
+      },
+      {
+       "feature": "Breast",
+       "x": 0.63,
+       "y": 0.45,
+       "diameter": 0.23,
+       "note": "Compare the breast of the Eurasian Blue Tit with the other bird."
+      }
+     ]
     }
    ]
   },
@@ -13800,27 +14073,72 @@
     {
      "file": "055f9618a7f6482cb470af43987ee250.webp",
      "photographer": "Ken Schneider",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Neck",
+       "x": 0.39,
+       "y": 0.3,
+       "diameter": 0.12,
+       "note": "The black crescent curves across the nape."
+      }
+     ]
     },
     {
      "file": "58cf8f8a74e447dfabcb510eb86cc308.webp",
      "photographer": "Bill Benish",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Neck",
+       "x": 0.43,
+       "y": 0.25,
+       "diameter": 0.11,
+       "note": "Follow the dark half-collar behind the head."
+      }
+     ]
     },
     {
      "file": "988bf58d157c4aaa81d17096615cb9d7.webp",
      "photographer": "Gaurav Jain",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Neck",
+       "x": 0.32,
+       "y": 0.42,
+       "diameter": 0.12,
+       "note": "The black mark runs around the back of the neck."
+      }
+     ]
     },
     {
      "file": "fff0b2c35ab34c64b160a77398fe5a46.webp",
      "photographer": "Tripp Davenport",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Wing",
+       "x": 0.46,
+       "y": 0.6,
+       "diameter": 0.16,
+       "note": "This smooth patch lacks the bold black spots of Mourning Dove."
+      }
+     ]
     },
     {
      "file": "b426a631dbfb445eb6c92cc62bf8c3af.webp",
      "photographer": "Tom Murray",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Neck",
+       "x": 0.28,
+       "y": 0.24,
+       "diameter": 0.13,
+       "note": "From this angle only a short stretch of the collar shows."
+      }
+     ]
     }
    ],
    "field_cue": "black half-collar and plain folded wings"
@@ -13839,21 +14157,69 @@
      "photographer": "(c) Alexis Lours, some rights reserved (CC BY)",
      "source": "https://www.inaturalist.org/photos/524130502",
      "license": "cc-by",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Shield",
+       "x": 0.47,
+       "y": 0.22,
+       "diameter": 0.23,
+       "note": "Compare the shield of the Eurasian Coot with the other bird."
+      },
+      {
+       "feature": "Bill",
+       "x": 0.48,
+       "y": 0.33,
+       "diameter": 0.23,
+       "note": "Compare the bill of the Eurasian Coot with the other bird."
+      }
+     ]
     },
     {
      "file": "76770d54ad353659d494fded45671a4d.webp",
      "photographer": "(c) Alexis Tinker-Tsavalas, some rights reserved (CC BY)",
      "source": "https://www.inaturalist.org/photos/27400305",
      "license": "cc-by",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Shield",
+       "x": 0.6,
+       "y": 0.32,
+       "diameter": 0.23,
+       "note": "Compare the shield of the Eurasian Coot with the other bird."
+      },
+      {
+       "feature": "Bill",
+       "x": 0.68,
+       "y": 0.51,
+       "diameter": 0.23,
+       "note": "Compare the bill of the Eurasian Coot with the other bird."
+      }
+     ]
     },
     {
      "file": "b32e6d6a81ae736dbb5080ed605716de.webp",
      "photographer": "no rights reserved",
      "source": "https://www.inaturalist.org/photos/484542849",
      "license": "cc0",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Shield",
+       "x": 0.34,
+       "y": 0.31,
+       "diameter": 0.23,
+       "note": "Compare the shield of the Eurasian Coot with the other bird."
+      },
+      {
+       "feature": "Bill",
+       "x": 0.28,
+       "y": 0.47,
+       "diameter": 0.23,
+       "note": "Compare the bill of the Eurasian Coot with the other bird."
+      }
+     ]
     }
    ]
   },
@@ -13903,21 +14269,69 @@
      "photographer": "(c) Thomas Ebner, some rights reserved (CC BY)",
      "source": "https://www.inaturalist.org/photos/66772724",
      "license": "cc-by",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "x": 0.46,
+       "y": 0.43,
+       "diameter": 0.23,
+       "note": "Compare the head of the Eurasian Curlew with the other bird."
+      },
+      {
+       "feature": "Bill",
+       "x": 0.37,
+       "y": 0.49,
+       "diameter": 0.23,
+       "note": "Compare the bill of the Eurasian Curlew with the other bird."
+      }
+     ]
     },
     {
      "file": "d0e94fbc04f041edd2991c321c4d2d8a.webp",
      "photographer": "(c) William Stephens, some rights reserved (CC BY)",
      "source": "https://www.inaturalist.org/photos/60541594",
      "license": "cc-by",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "x": 0.63,
+       "y": 0.36,
+       "diameter": 0.23,
+       "note": "Compare the head of the Eurasian Curlew with the other bird."
+      },
+      {
+       "feature": "Bill",
+       "x": 0.74,
+       "y": 0.43,
+       "diameter": 0.23,
+       "note": "Compare the bill of the Eurasian Curlew with the other bird."
+      }
+     ]
     },
     {
      "file": "3fb9b9e19e1fdbe1edac399e5c0a2d74.webp",
      "photographer": "(c) harry beaman, some rights reserved (CC BY)",
      "source": "https://www.inaturalist.org/photos/348454686",
      "license": "cc-by",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "x": 0.23,
+       "y": 0.46,
+       "diameter": 0.23,
+       "note": "Compare the head of the Eurasian Curlew with the other bird."
+      },
+      {
+       "feature": "Bill",
+       "x": 0.17,
+       "y": 0.51,
+       "diameter": 0.23,
+       "note": "Compare the bill of the Eurasian Curlew with the other bird."
+      }
+     ]
     }
    ]
   },
@@ -14127,21 +14541,69 @@
      "photographer": "(c) hedera.baltica, some rights reserved (CC BY-SA)",
      "source": "https://www.inaturalist.org/photos/106125742",
      "license": "cc-by-sa",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Nape",
+       "x": 0.5,
+       "y": 0.31,
+       "diameter": 0.23,
+       "note": "Compare the nape of the Eurasian Jackdaw with the other bird."
+      },
+      {
+       "feature": "Eye",
+       "x": 0.44,
+       "y": 0.26,
+       "diameter": 0.23,
+       "note": "Compare the eye of the Eurasian Jackdaw with the other bird."
+      }
+     ]
     },
     {
      "file": "8ecb404cd8e054132cab6fad38861891.webp",
      "photographer": "(c) Gergely Nigg, some rights reserved (CC BY)",
      "source": "https://www.inaturalist.org/photos/66946657",
      "license": "cc-by",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Nape",
+       "x": 0.6,
+       "y": 0.31,
+       "diameter": 0.23,
+       "note": "Compare the nape of the Eurasian Jackdaw with the other bird."
+      },
+      {
+       "feature": "Eye",
+       "x": 0.67,
+       "y": 0.26,
+       "diameter": 0.23,
+       "note": "Compare the eye of the Eurasian Jackdaw with the other bird."
+      }
+     ]
     },
     {
      "file": "4a4260aa0e2c7f03ab9c3e29f594ea62.webp",
      "photographer": "(c) Radu Teodoreanu, some rights reserved (CC BY)",
      "source": "https://www.inaturalist.org/photos/620283278",
      "license": "cc-by",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Nape",
+       "x": 0.52,
+       "y": 0.28,
+       "diameter": 0.23,
+       "note": "Compare the nape of the Eurasian Jackdaw with the other bird."
+      },
+      {
+       "feature": "Eye",
+       "x": 0.62,
+       "y": 0.25,
+       "diameter": 0.23,
+       "note": "Compare the eye of the Eurasian Jackdaw with the other bird."
+      }
+     ]
     }
    ]
   },
@@ -14287,21 +14749,69 @@
      "photographer": "(c) Alexis Lours, some rights reserved (CC BY), uploaded by Alexis Lours",
      "source": "https://www.inaturalist.org/photos/171773229",
      "license": "cc-by",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Shield",
+       "x": 0.7,
+       "y": 0.25,
+       "diameter": 0.23,
+       "note": "Compare the shield of the Eurasian Moorhen with the other bird."
+      },
+      {
+       "feature": "Bill",
+       "x": 0.73,
+       "y": 0.29,
+       "diameter": 0.23,
+       "note": "Compare the bill of the Eurasian Moorhen with the other bird."
+      }
+     ]
     },
     {
      "file": "77642bbe836251ad92c8c7d8bdea4174.webp",
      "photographer": "(c) Radu Teodoreanu, some rights reserved (CC BY)",
      "source": "https://www.inaturalist.org/photos/620282104",
      "license": "cc-by",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Shield",
+       "x": 0.6,
+       "y": 0.44,
+       "diameter": 0.23,
+       "note": "Compare the shield of the Eurasian Moorhen with the other bird."
+      },
+      {
+       "feature": "Bill",
+       "x": 0.62,
+       "y": 0.49,
+       "diameter": 0.23,
+       "note": "Compare the bill of the Eurasian Moorhen with the other bird."
+      }
+     ]
     },
     {
      "file": "b5a6d00e59797d8cd75e549ca92bc4d3.webp",
      "photographer": "(c) Евгений Маринкин, some rights reserved (CC BY)",
      "source": "https://www.inaturalist.org/photos/321023181",
      "license": "cc-by",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Shield",
+       "x": 0.39,
+       "y": 0.48,
+       "diameter": 0.23,
+       "note": "Compare the shield of the Eurasian Moorhen with the other bird."
+      },
+      {
+       "feature": "Bill",
+       "x": 0.36,
+       "y": 0.55,
+       "diameter": 0.23,
+       "note": "Compare the bill of the Eurasian Moorhen with the other bird."
+      }
+     ]
     }
    ]
   },
@@ -14795,21 +15305,69 @@
      "photographer": "(c) Pierre Dalous, some rights reserved (CC BY-SA)",
      "source": "https://www.inaturalist.org/photos/588065881",
      "license": "cc-by-sa",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "x": 0.47,
+       "y": 0.32,
+       "diameter": 0.23,
+       "note": "Compare the head of the Eurasian Whimbrel with the other bird."
+      },
+      {
+       "feature": "Bill",
+       "x": 0.38,
+       "y": 0.38,
+       "diameter": 0.23,
+       "note": "Compare the bill of the Eurasian Whimbrel with the other bird."
+      }
+     ]
     },
     {
      "file": "36d5a9b61be2f9f9e706e781f1fb6e4d.webp",
      "photographer": "(c) Sunny Joseph, some rights reserved (CC BY)",
      "source": "https://www.inaturalist.org/photos/738696882",
      "license": "cc-by",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "x": 0.57,
+       "y": 0.29,
+       "diameter": 0.23,
+       "note": "Compare the head of the Eurasian Whimbrel with the other bird."
+      },
+      {
+       "feature": "Bill",
+       "x": 0.65,
+       "y": 0.32,
+       "diameter": 0.23,
+       "note": "Compare the bill of the Eurasian Whimbrel with the other bird."
+      }
+     ]
     },
     {
      "file": "6c489404154332f034c59f6d60fa7bf1.webp",
      "photographer": "(c) Sunny Joseph, some rights reserved (CC BY)",
      "source": "https://www.inaturalist.org/photos/738696858",
      "license": "cc-by",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "x": 0.57,
+       "y": 0.4,
+       "diameter": 0.23,
+       "note": "Compare the head of the Eurasian Whimbrel with the other bird."
+      },
+      {
+       "feature": "Bill",
+       "x": 0.62,
+       "y": 0.46,
+       "diameter": 0.23,
+       "note": "Compare the bill of the Eurasian Whimbrel with the other bird."
+      }
+     ]
     }
    ]
   },
@@ -16575,21 +17133,69 @@
      "photographer": "(c) egorbirder, some rights reserved (CC BY)",
      "source": "https://www.inaturalist.org/photos/335936928",
      "license": "cc-by",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Crown",
+       "x": 0.55,
+       "y": 0.33,
+       "diameter": 0.23,
+       "note": "Compare the crown of the Goldcrest with the other bird."
+      },
+      {
+       "feature": "Face",
+       "x": 0.53,
+       "y": 0.45,
+       "diameter": 0.23,
+       "note": "Compare the face of the Goldcrest with the other bird."
+      }
+     ]
     },
     {
      "file": "56df17af67c09610b260082dab00d00e.webp",
      "photographer": "(c) Andrey Gulivanov, some rights reserved (CC BY)",
      "source": "https://www.inaturalist.org/photos/64936950",
      "license": "cc-by",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Crown",
+       "x": 0.51,
+       "y": 0.23,
+       "diameter": 0.23,
+       "note": "Compare the crown of the Goldcrest with the other bird."
+      },
+      {
+       "feature": "Face",
+       "x": 0.49,
+       "y": 0.33,
+       "diameter": 0.23,
+       "note": "Compare the face of the Goldcrest with the other bird."
+      }
+     ]
     },
     {
      "file": "a6a2a54a478edff1f963ffef4e7bc571.webp",
      "photographer": "(c) harry beaman, some rights reserved (CC BY)",
      "source": "https://www.inaturalist.org/photos/633832553",
      "license": "cc-by",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Crown",
+       "x": 0.42,
+       "y": 0.2,
+       "diameter": 0.23,
+       "note": "Compare the crown of the Goldcrest with the other bird."
+      },
+      {
+       "feature": "Face",
+       "x": 0.47,
+       "y": 0.22,
+       "diameter": 0.23,
+       "note": "Compare the face of the Goldcrest with the other bird."
+      }
+     ]
     }
    ]
   },
@@ -17652,27 +18258,72 @@
     {
      "file": "624818b4cc124301a227149e273cfa24.webp",
      "photographer": "Ryan Schain",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Bill",
+       "x": 0.4,
+       "y": 0.6,
+       "diameter": 0.17,
+       "note": "Trace the yellow bill out to the left of the head."
+      }
+     ]
     },
     {
      "file": "22c659a9d87f42ec820f3ab7fd16c0d6.webp",
      "photographer": "Andy Johnson",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Bill",
+       "x": 0.27,
+       "y": 0.4,
+       "diameter": 0.19,
+       "note": "The long downward-pointing bill is yellow along its length."
+      }
+     ]
     },
     {
      "file": "41a0e18195714668bf9b811a5a351d8b.webp",
      "photographer": "Gerry Dewaghe",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Legs",
+       "x": 0.55,
+       "y": 0.44,
+       "diameter": 0.14,
+       "note": "The legs are dark. Snowy can have dark legs too, so check the feet or bill."
+      }
+     ]
     },
     {
      "file": "d97506183e994037a0149a4cd7793a71.webp",
      "photographer": "Tim Lenz",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Bill",
+       "x": 0.33,
+       "y": 0.27,
+       "diameter": 0.15,
+       "note": "The yellow spear at the front of the head stands out in flight."
+      }
+     ]
     },
     {
      "file": "a11c96d0a4d24ef394a38a9c9db5c9f6.webp",
      "photographer": "Lois Manowitz",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Bill",
+       "x": 0.6,
+       "y": 0.4,
+       "diameter": 0.13,
+       "note": "Look for the sliver of yellow projecting from the head."
+      }
+     ]
     }
    ],
    "field_cue": "long yellow bill and dark feet"
@@ -18581,21 +19232,69 @@
      "photographer": "(c) hedera.baltica, some rights reserved (CC BY-SA)",
      "source": "https://www.inaturalist.org/photos/452217076",
      "license": "cc-by-sa",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Crown",
+       "x": 0.55,
+       "y": 0.18,
+       "diameter": 0.23,
+       "note": "Compare the crown of the Great Tit with the other bird."
+      },
+      {
+       "feature": "Breast",
+       "x": 0.57,
+       "y": 0.4,
+       "diameter": 0.23,
+       "note": "Compare the breast of the Great Tit with the other bird."
+      }
+     ]
     },
     {
      "file": "ac502f56fe40debf779fdab11629e0c8.webp",
      "photographer": "(c) hedera.baltica, some rights reserved (CC BY-SA)",
      "source": "https://www.inaturalist.org/photos/452217073",
      "license": "cc-by-sa",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Crown",
+       "x": 0.57,
+       "y": 0.2,
+       "diameter": 0.23,
+       "note": "Compare the crown of the Great Tit with the other bird."
+      },
+      {
+       "feature": "Breast",
+       "x": 0.6,
+       "y": 0.42,
+       "diameter": 0.23,
+       "note": "Compare the breast of the Great Tit with the other bird."
+      }
+     ]
     },
     {
      "file": "91538055ab437f24bdc86fa0f853cd00.webp",
      "photographer": "(c) William Stephens, some rights reserved (CC BY)",
      "source": "https://www.inaturalist.org/photos/248486851",
      "license": "cc-by",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Crown",
+       "x": 0.32,
+       "y": 0.26,
+       "diameter": 0.23,
+       "note": "Compare the crown of the Great Tit with the other bird."
+      },
+      {
+       "feature": "Breast",
+       "x": 0.44,
+       "y": 0.53,
+       "diameter": 0.23,
+       "note": "Compare the breast of the Great Tit with the other bird."
+      }
+     ]
     }
    ]
   },
@@ -19356,27 +20055,79 @@
     {
      "file": "79f85fbda220473cb7dae0a3b5c67d32.webp",
      "photographer": "Brian E Kushner, Brian Kushner",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Bill",
+       "x": 0.69,
+       "y": 0.26,
+       "diameter": 0.18,
+       "note": "Ignore the food at the tip. Look at the sturdy bill projecting from the face."
+      }
+     ]
     },
     {
      "file": "938a4ba50d624b689956d31d154b52ef.webp",
      "photographer": "N Houlihan",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Bill",
+       "x": 0.76,
+       "y": 0.44,
+       "diameter": 0.22,
+       "note": "The long, straight bill projects well beyond the feathers at its base."
+      }
+     ]
     },
     {
      "file": "e9a5fe6e8b7649ff88bf08c3aeac7049.webp",
      "photographer": "Jon Corcoran",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Bill",
+       "x": 0.46,
+       "y": 0.33,
+       "diameter": 0.17,
+       "note": "The bill points up the trunk. Compare its length with the head along the same diagonal."
+      }
+     ]
     },
     {
      "file": "16868442e93d4c4e9e02237c8dffbba9.webp",
      "photographer": "Ken Schneider",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Bill",
+       "x": 0.46,
+       "y": 0.32,
+       "diameter": 0.2,
+       "note": "Look at how far the bill extends toward the branch. It is nearly as long as the head."
+      },
+      {
+       "feature": "Wings",
+       "x": 0.59,
+       "y": 0.47,
+       "diameter": 0.18,
+       "note": "Hairy also has white markings on dark wings. Check the length of the bill before deciding."
+      }
+     ]
     },
     {
      "file": "12b2ab308ea14240987e4e0fe6e60293.webp",
      "photographer": "Jon Corcoran",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Bill",
+       "x": 0.68,
+       "y": 0.35,
+       "diameter": 0.19,
+       "note": "Even upside down, you can compare this long bill with the head behind it."
+      }
+     ]
     }
    ],
    "field_cue": "bill nearly as long as the head"
@@ -20636,27 +21387,72 @@
     {
      "file": "5d177b40a6704aa59637fa5df35670ac.webp",
      "photographer": "John R. Snapp",
-     "variant_label": "Adult Male"
+     "variant_label": "Adult Male",
+     "guideMarks": [
+      {
+       "feature": "Color",
+       "x": 0.56,
+       "y": 0.28,
+       "diameter": 0.23,
+       "note": "The male’s red face and chest contrast with a browner, streaked back and sides."
+      }
+     ]
     },
     {
      "file": "d040568106374ce5bf595a138273df11.webp",
      "photographer": "Michelle Lamberson",
-     "variant_label": "Female/immature"
+     "variant_label": "Female/immature",
+     "guideMarks": [
+      {
+       "feature": "Face",
+       "x": 0.29,
+       "y": 0.23,
+       "diameter": 0.23,
+       "note": "The brown face is relatively uniform. There’s no bold pale stripe above the eye."
+      }
+     ]
     },
     {
      "file": "daf5740c3f1f433490cbd3070a8d7686.webp",
      "photographer": "Jennifer Martin",
-     "variant_label": "Adult Male"
+     "variant_label": "Adult Male",
+     "guideMarks": [
+      {
+       "feature": "Color",
+       "x": 0.53,
+       "y": 0.56,
+       "diameter": 0.19,
+       "note": "Notice the contrast between the red head and breast and the streaked sides."
+      }
+     ]
     },
     {
      "file": "4028fd77e54a433b91b38579a29aeb85.webp",
      "photographer": "Gary D. Witt",
-     "variant_label": "Female/immature"
+     "variant_label": "Female/immature",
+     "guideMarks": [
+      {
+       "feature": "Face",
+       "x": 0.62,
+       "y": 0.17,
+       "diameter": 0.26,
+       "note": "The markings on this brown head are subtle. Compare the area above the eye."
+      }
+     ]
     },
     {
      "file": "a4181bbc86fa4c27908a0b0408ebf334.webp",
      "photographer": "Laurel Rezeau",
-     "variant_label": "Adult Male"
+     "variant_label": "Adult Male",
+     "guideMarks": [
+      {
+       "feature": "Color",
+       "x": 0.69,
+       "y": 0.41,
+       "diameter": 0.29,
+       "note": "The red is strongest around the face and chest. Brown streaks are visible along the sides."
+      }
+     ]
     }
    ],
    "field_cue": "curved bill edge and blurred flank streaks"
@@ -20672,27 +21468,79 @@
     {
      "file": "9c659f0bd6c04ebca09934c59aa09ca6.webp",
      "photographer": "Judith Davis or Jamie Gilson",
-     "variant_label": "Female/Juvenile"
+     "variant_label": "Female/Juvenile",
+     "guideMarks": [
+      {
+       "feature": "Breast",
+       "x": 0.34,
+       "y": 0.62,
+       "diameter": 0.18,
+       "note": "This female or young bird has a plain breast. The broad band across it is a shadow."
+      },
+      {
+       "feature": "Face",
+       "x": 0.32,
+       "y": 0.47,
+       "diameter": 0.17,
+       "note": "The pale eyebrow is subtle on this female or young bird. Notice how little contrast there is below the cheek."
+      }
+     ]
     },
     {
      "file": "e2e7feb40dcf42e090328c8308e115d5.webp",
      "photographer": "Matt Collins",
-     "variant_label": "Male"
+     "variant_label": "Male",
+     "guideMarks": [
+      {
+       "feature": "Breast",
+       "x": 0.6,
+       "y": 0.46,
+       "diameter": 0.15,
+       "note": "The male’s dark throat patch sits above a plain gray breast."
+      }
+     ]
     },
     {
      "file": "feeeefb054c148cf82e45d6bcf74e6ee.webp",
      "photographer": "Carol Rygiel English",
-     "variant_label": "Female/Juvenile"
+     "variant_label": "Female/Juvenile",
+     "guideMarks": [
+      {
+       "feature": "Breast",
+       "x": 0.42,
+       "y": 0.56,
+       "diameter": 0.17,
+       "note": "Look below the bill. The dull brown underparts lack the bold breast streaks of Song Sparrow."
+      }
+     ]
     },
     {
      "file": "8209d4ee6b3e45799fa7ce830a797ac9.webp",
      "photographer": "Dave Boltz",
-     "variant_label": "Male"
+     "variant_label": "Male",
+     "guideMarks": [
+      {
+       "feature": "Breast",
+       "x": 0.44,
+       "y": 0.43,
+       "diameter": 0.14,
+       "note": "Below the dark throat, this male’s pale breast is plain."
+      }
+     ]
     },
     {
      "file": "54302c57f7be44728ef608da1db12a18.webp",
      "photographer": "Evan Jackson",
-     "variant_label": "Male"
+     "variant_label": "Male",
+     "guideMarks": [
+      {
+       "feature": "Breast",
+       "x": 0.4,
+       "y": 0.33,
+       "diameter": 0.17,
+       "note": "The male’s bib is a solid black patch. The breast below it has no vertical streaks."
+      }
+     ]
     }
    ],
    "field_cue": "thick seed bill and usually plain breast below the throat"
@@ -25993,22 +26841,58 @@
     {
      "file": "5e4d41c8789e4b4cb9e4f1cfd839d32c.webp",
      "photographer": "Gerry Dewaghe",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Wing",
+       "x": 0.43,
+       "y": 0.52,
+       "diameter": 0.22,
+       "note": "Separate dark spots break up the brown wing."
+      }
+     ]
     },
     {
      "file": "6587d3b0314845e9b415409dfc71b326.webp",
      "photographer": "Kurt Kirchmeier",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Neck",
+       "x": 0.3,
+       "y": 0.33,
+       "diameter": 0.15,
+       "note": "The dark dot sits just below the cheek. It doesn’t wrap around the neck."
+      }
+     ]
     },
     {
      "file": "bbafb733abcb4b478a517ba51569f4ce.webp",
      "photographer": "Michael Woodruff",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Wing",
+       "x": 0.43,
+       "y": 0.51,
+       "diameter": 0.18,
+       "note": "Notice the black dots along the folded wing."
+      }
+     ]
     },
     {
      "file": "f521a55985b6445da4e39a50eec6b36a.webp",
      "photographer": "Miles Goldenberg",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Wing",
+       "x": 0.55,
+       "y": 0.54,
+       "diameter": 0.14,
+       "note": "Look for separate black spots on the wing coverts."
+      }
+     ]
     }
    ],
    "field_cue": "spotted wings and pointed tail"
@@ -29574,12 +30458,30 @@
     {
      "file": "68e022122ba743ca8e2009e4b2cf547a.webp",
      "photographer": "Gord Belyea",
-     "variant_label": "Female/immature"
+     "variant_label": "Female/immature",
+     "guideMarks": [
+      {
+       "feature": "Face",
+       "x": 0.5,
+       "y": 0.27,
+       "diameter": 0.22,
+       "note": "A pale stripe above the eye contrasts with a darker cheek. Look at the whole face pattern."
+      }
+     ]
     },
     {
      "file": "15ed70d2e6b54d068c8e40f963f0ad1e.webp",
      "photographer": "Vicki Miller",
-     "variant_label": "Adult Male"
+     "variant_label": "Adult Male",
+     "guideMarks": [
+      {
+       "feature": "Color",
+       "x": 0.38,
+       "y": 0.33,
+       "diameter": 0.3,
+       "note": "The raspberry wash extends from the crown into the nape and upper back."
+      }
+     ]
     },
     {
      "file": "2f5b5eaac7e54aca8c6ef7bd75c2e8b6.webp",
@@ -29589,12 +30491,30 @@
     {
      "file": "0b68f64b0e0d434a8368565aea055d8b.webp",
      "photographer": "Margaret Viens",
-     "variant_label": "Adult Male"
+     "variant_label": "Adult Male",
+     "guideMarks": [
+      {
+       "feature": "Color",
+       "x": 0.56,
+       "y": 0.4,
+       "diameter": 0.25,
+       "note": "Red extends past the head across the back and shoulders."
+      }
+     ]
     },
     {
      "file": "abadc088907e49d48355843107ac6344.webp",
      "photographer": "David L. Govoni",
-     "variant_label": "Adult Male"
+     "variant_label": "Adult Male",
+     "guideMarks": [
+      {
+       "feature": "Color",
+       "x": 0.7,
+       "y": 0.38,
+       "diameter": 0.29,
+       "note": "The rich rose color extends down the nape and across the upper back."
+      }
+     ]
     }
    ],
    "field_cue": "strong face pattern or extensive rosy wash"
@@ -30248,27 +31168,72 @@
     {
      "file": "e330f02170ae43b485c575569f681ce6.webp",
      "photographer": "Steven Mlodinow",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Breast",
+       "x": 0.52,
+       "y": 0.6,
+       "diameter": 0.21,
+       "note": "The warm rust color extends well up the breast."
+      }
+     ]
     },
     {
      "file": "371ea326e2984d27862c943a7a7e5a65.webp",
      "photographer": "Junior Barnes",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Face",
+       "x": 0.58,
+       "y": 0.33,
+       "diameter": 0.16,
+       "note": "A pale eyebrow separates the dark cap from the stripe through the eye."
+      }
+     ]
     },
     {
      "file": "49fc4f51676346929d17964681c88a6d.webp",
      "photographer": "Jeremiah Trimble",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Breast",
+       "x": 0.67,
+       "y": 0.52,
+       "diameter": 0.18,
+       "note": "Look at the orange wash below the throat."
+      }
+     ]
     },
     {
      "file": "ddf18cd3448e4551a23421cb6b6f616a.webp",
      "photographer": "Ryan Schain",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Face",
+       "x": 0.56,
+       "y": 0.36,
+       "diameter": 0.2,
+       "note": "Follow the dark stripe back from the eye beneath a white brow."
+      }
+     ]
     },
     {
      "file": "2a7b834223a24058bf3c996449e10848.webp",
      "photographer": "Kare Trabant",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Breast",
+       "x": 0.54,
+       "y": 0.5,
+       "diameter": 0.2,
+       "note": "The breast is warm buff rather than white."
+      }
+     ]
     }
    ],
    "field_cue": "dark stripe through the eye and rusty breast"
@@ -34670,27 +35635,72 @@
     {
      "file": "49df0cd659624c19a04c5c45805e9b4a.webp",
      "photographer": "Kim in MN",
-     "variant_label": "Adult"
+     "variant_label": "Adult",
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "x": 0.46,
+       "y": 0.24,
+       "diameter": 0.14,
+       "note": "The head looks small and rounded relative to the shoulders. Use this with other clues."
+      }
+     ]
     },
     {
      "file": "5355a27401c3417d8450696fb6d1a046.webp",
      "photographer": "Joe Turner",
-     "variant_label": "Immature"
+     "variant_label": "Immature",
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "x": 0.47,
+       "y": 0.43,
+       "diameter": 0.12,
+       "note": "In flight the small head projects only slightly beyond the leading edge of the wings."
+      }
+     ]
     },
     {
      "file": "2447c33733c44728b7164d4601b5bbd5.webp",
      "photographer": "Terry Gray",
-     "variant_label": "Immature"
+     "variant_label": "Immature",
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "x": 0.46,
+       "y": 0.32,
+       "diameter": 0.19,
+       "note": "The small rounded head sits close to the shoulders in this side view."
+      }
+     ]
     },
     {
      "file": "78d73f6c46254910a9dc5720d6b5e49b.webp",
      "photographer": "Terry Gray",
-     "variant_label": "Adult"
+     "variant_label": "Adult",
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "x": 0.48,
+       "y": 0.15,
+       "diameter": 0.18,
+       "note": "The adult’s small, rounded head blends into the dark nape. Posture can change this impression."
+      }
+     ]
     },
     {
      "file": "5c331bfaebd342e694ed748198de5aec.webp",
      "photographer": "Judith A Blakeley",
-     "variant_label": "Immature"
+     "variant_label": "Immature",
+     "guideMarks": [
+      {
+       "feature": "Chest",
+       "x": 0.61,
+       "y": 0.44,
+       "diameter": 0.24,
+       "note": "The dark markings are broader and more diffuse across the young bird’s warm-toned chest."
+      }
+     ]
     }
    ],
    "field_cue": "small head and thin legs"
@@ -35590,27 +36600,72 @@
     {
      "file": "8c9dde11b1744ac3b0703e2fd13be7c4.webp",
      "photographer": "Ruth Sullivan",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Bill",
+       "x": 0.32,
+       "y": 0.29,
+       "diameter": 0.17,
+       "note": "Follow the feeding bird’s dark bill all the way to its tip."
+      }
+     ]
     },
     {
      "file": "b6800fc05c30460596f03069545f955c.webp",
      "photographer": "Conrad Tan",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Bill",
+       "x": 0.51,
+       "y": 0.33,
+       "diameter": 0.11,
+       "note": "The angled bill looks black beyond the base."
+      }
+     ]
     },
     {
      "file": "9c78a5dbfba24cda9c339ac43a0169ec.webp",
      "photographer": "David Stephens",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Bill",
+       "x": 0.55,
+       "y": 0.3,
+       "diameter": 0.1,
+       "note": "Even at a distance the bill makes a dark line."
+      }
+     ]
     },
     {
      "file": "8f802e7ebbb24c3f8b2b2083d7af484b.webp",
      "photographer": "Dan Irizarry",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Bill",
+       "x": 0.6,
+       "y": 0.3,
+       "diameter": 0.11,
+       "note": "The bent neck leads to a narrow dark bill."
+      }
+     ]
     },
     {
      "file": "855758a1c5644b3881156a7338a8e980.webp",
      "photographer": "Conrad Tan",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Legs",
+       "x": 0.23,
+       "y": 0.85,
+       "diameter": 0.12,
+       "note": "Look at the bright yellow toes trailing behind the dark legs."
+      }
+     ]
     }
    ],
    "field_cue": "black adult bill and yellow feet"
@@ -35778,27 +36833,79 @@
     {
      "file": "af40b98b3d234d95b40149ba5783ce39.webp",
      "photographer": "Kelly Colgan Azar",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Breast",
+       "x": 0.54,
+       "y": 0.42,
+       "diameter": 0.19,
+       "note": "Follow the narrow stripes down from the throat. They separate into streaks across the pale breast."
+      }
+     ]
     },
     {
      "file": "417d8b4a3c724adcac78820e833316f2.webp",
      "photographer": "Rachel LeBlanc",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Breast",
+       "x": 0.51,
+       "y": 0.52,
+       "diameter": 0.23,
+       "note": "The brown streaks continue down the breast and onto the sides."
+      }
+     ]
     },
     {
      "file": "82331c40f7324f458b61225b7a77bef5.webp",
      "photographer": "Laura Erickson",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Breast",
+       "x": 0.6,
+       "y": 0.48,
+       "diameter": 0.13,
+       "note": "Even at this distance you can see dark lines across the pale chest."
+      }
+     ]
     },
     {
      "file": "71c0300303ef4b0f8229e0c857150a5d.webp",
      "photographer": "Dan Irizarry",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Breast",
+       "x": 0.64,
+       "y": 0.53,
+       "diameter": 0.2,
+       "note": "The bird is in shadow, but the separate pale and dark lines on its breast are still visible."
+      }
+     ]
     },
     {
      "file": "07437a163d0f4a5c89ec36d0efa4b3b8.webp",
      "photographer": "Alberto Lopez",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Breast",
+       "x": 0.67,
+       "y": 0.61,
+       "diameter": 0.21,
+       "note": "Several bold streaks run down the pale breast. You don’t need to see a central spot."
+      },
+      {
+       "feature": "Face",
+       "x": 0.66,
+       "y": 0.44,
+       "diameter": 0.18,
+       "note": "Follow the dark line below the pale cheek. The head has several bold, contrasting stripes."
+      }
+     ]
     }
    ],
    "field_cue": "heavy breast streaks and dark whiskers"
@@ -36715,21 +37822,69 @@
      "photographer": "(c) Paul Lewis, some rights reserved (CC BY), uploaded by Paul Lewis",
      "source": "https://www.inaturalist.org/photos/119807269",
      "license": "cc-by",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Neck",
+       "x": 0.4,
+       "y": 0.24,
+       "diameter": 0.23,
+       "note": "Compare the neck of the Stock Dove with the other bird."
+      },
+      {
+       "feature": "Eye",
+       "x": 0.32,
+       "y": 0.11,
+       "diameter": 0.23,
+       "note": "Compare the eye of the Stock Dove with the other bird."
+      }
+     ]
     },
     {
      "file": "bae32420719ad877382f08b788a741b8.webp",
      "photographer": "(c) Carles Pastor, some rights reserved (CC BY-SA), uploaded by Carles Pastor",
      "source": "https://www.inaturalist.org/photos/5718408",
      "license": "cc-by-sa",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Neck",
+       "x": 0.49,
+       "y": 0.4,
+       "diameter": 0.23,
+       "note": "Compare the neck of the Stock Dove with the other bird."
+      },
+      {
+       "feature": "Eye",
+       "x": 0.45,
+       "y": 0.3,
+       "diameter": 0.23,
+       "note": "Compare the eye of the Stock Dove with the other bird."
+      }
+     ]
     },
     {
      "file": "8176c4549b836975996e85f6e995c067.webp",
      "photographer": "(c) Frank Sengpiel, some rights reserved (CC BY), uploaded by Frank Sengpiel",
      "source": "https://www.inaturalist.org/photos/154906957",
      "license": "cc-by",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Neck",
+       "x": 0.64,
+       "y": 0.46,
+       "diameter": 0.23,
+       "note": "Compare the neck of the Stock Dove with the other bird."
+      },
+      {
+       "feature": "Eye",
+       "x": 0.7,
+       "y": 0.33,
+       "diameter": 0.23,
+       "note": "Compare the eye of the Stock Dove with the other bird."
+      }
+     ]
     }
    ]
   },
@@ -40094,17 +41249,44 @@
     {
      "file": "230693f5d7004c5da36ca54597aabac6.webp",
      "photographer": "Cory Gregory",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Face",
+       "x": 0.6,
+       "y": 0.46,
+       "diameter": 0.15,
+       "note": "The eye sits in a white cheek without a broad dark stripe."
+      }
+     ]
     },
     {
      "file": "c2acb46570604503aa0108de815f6e98.webp",
      "photographer": "Ian Davies",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Breast",
+       "x": 0.45,
+       "y": 0.67,
+       "diameter": 0.17,
+       "note": "Follow the white throat down onto the pale breast."
+      }
+     ]
     },
     {
      "file": "7be4613f106f457a93a1c7d9026f88a9.webp",
      "photographer": "Frode Jacobsen",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Face",
+       "x": 0.32,
+       "y": 0.56,
+       "diameter": 0.15,
+       "note": "Look for the clean white area around the eye."
+      }
+     ]
     },
     {
      "file": "a4065bbf3fd3414aacfc77afcda22275.webp",
@@ -40114,7 +41296,16 @@
     {
      "file": "6bba2cc87a114fa8a039dff1a5ff29bf.webp",
      "photographer": "Steven Mlodinow",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Breast",
+       "x": 0.39,
+       "y": 0.57,
+       "diameter": 0.13,
+       "note": "White extends down the chest. Check here instead of near the tail."
+      }
+     ]
     }
    ],
    "field_cue": "white face and pale breast"

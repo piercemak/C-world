@@ -4,6 +4,8 @@ nonisolated struct PerchCatalog: Decodable {
     struct Bird: Decodable, Identifiable {
         struct Photo: Decodable {
             let file, photographer: String
+            let guideMarks: [FieldGuide.Mark]?
+            var primaryMark: FieldGuide.Mark? { guideMarks?.first }
             let variantLabel: String?
             let detailOnly: Bool?
             let source: URL?
@@ -451,188 +453,24 @@ nonisolated enum FieldGuide {
     ]
     static func pair(for id: String) -> Pair? { pairs.first { $0.first == id || $0.second == id } }
 
-    struct Mark {
+    // Relative to the fitted photo. A missing clue uses a labelled reference photo.
+    struct Mark: Decodable {
         let feature: String
         let x, y, diameter: CGFloat
         let note: String
-        init(_ feature: String, _ x: CGFloat, _ y: CGFloat, _ diameter: CGFloat, _ note: String) {
-            self.feature = feature
-            self.x = x / 100
-            self.y = y / 100
-            self.diameter = diameter / 100
-            self.note = note
-        }
     }
-    // A nil mark means the angle obscures the diagnostic detail. Never draw
-    // an inferred ring on it. Use an explicitly labelled reference instead.
-    static let marks: [String: Mark] = [
-        "a43fa00922af4238b1b01e61aae1504a.webp": Mark("Crown", 59, 26, 23, "Compare the crown of the Eurasian Blue Tit with the other bird."),
-        "0d6301ff127b595379a1bd3c19671a7b.webp": Mark("Crown", 42, 32, 23, "Compare the crown of the Eurasian Blue Tit with the other bird."),
-        "7bb8afe43fab20be20b3d6c9ad0e83c2.webp": Mark("Crown", 59, 20, 23, "Compare the crown of the Eurasian Blue Tit with the other bird."),
-        "c6ab4876c46937dfaf2196113b711f2a.webp": Mark("Crown", 55, 18, 23, "Compare the crown of the Great Tit with the other bird."),
-        "ac502f56fe40debf779fdab11629e0c8.webp": Mark("Crown", 57, 20, 23, "Compare the crown of the Great Tit with the other bird."),
-        "91538055ab437f24bdc86fa0f853cd00.webp": Mark("Crown", 32, 26, 23, "Compare the crown of the Great Tit with the other bird."),
-        "644730319b9da9f2985742082c8d177b.webp": Mark("Neck", 49, 28, 23, "Compare the neck of the Common Wood-Pigeon with the other bird."),
-        "12c2df427682ff936c68fe1eb3706a45.webp": Mark("Neck", 38, 43, 16, "Compare the neck of the Common Wood-Pigeon with the other bird."),
-        "57223342a840ca535565630c418306af.webp": Mark("Neck", 38, 28, 23, "Compare the neck of the Common Wood-Pigeon with the other bird."),
-        "4ec460abfaa281dccd5611605720421d.webp": Mark("Neck", 40, 24, 23, "Compare the neck of the Stock Dove with the other bird."),
-        "bae32420719ad877382f08b788a741b8.webp": Mark("Neck", 49, 40, 23, "Compare the neck of the Stock Dove with the other bird."),
-        "8176c4549b836975996e85f6e995c067.webp": Mark("Neck", 64, 46, 23, "Compare the neck of the Stock Dove with the other bird."),
-        "76765e136a047f0440f70bfa302e8ce3.webp": Mark("Shield", 47, 22, 23, "Compare the shield of the Eurasian Coot with the other bird."),
-        "76770d54ad353659d494fded45671a4d.webp": Mark("Shield", 60, 32, 23, "Compare the shield of the Eurasian Coot with the other bird."),
-        "b32e6d6a81ae736dbb5080ed605716de.webp": Mark("Shield", 34, 31, 23, "Compare the shield of the Eurasian Coot with the other bird."),
-        "2575f85276850dc1c569511f7d868ef9.webp": Mark("Shield", 70, 25, 23, "Compare the shield of the Eurasian Moorhen with the other bird."),
-        "77642bbe836251ad92c8c7d8bdea4174.webp": Mark("Shield", 60, 44, 23, "Compare the shield of the Eurasian Moorhen with the other bird."),
-        "b5a6d00e59797d8cd75e549ca92bc4d3.webp": Mark("Shield", 39, 48, 23, "Compare the shield of the Eurasian Moorhen with the other bird."),
-        "cf55dcd72ebf791403938191c8e8f8de.webp": Mark("Crown", 55, 33, 23, "Compare the crown of the Goldcrest with the other bird."),
-        "56df17af67c09610b260082dab00d00e.webp": Mark("Crown", 51, 23, 23, "Compare the crown of the Goldcrest with the other bird."),
-        "a6a2a54a478edff1f963ffef4e7bc571.webp": Mark("Crown", 42, 20, 23, "Compare the crown of the Goldcrest with the other bird."),
-        "8e21a5eebdc1669463b2e30216f842e8.webp": Mark("Crown", 51, 29, 23, "Compare the crown of the Common Firecrest with the other bird."),
-        "ac3645fa253929cce2c53682632d6eb4.webp": Mark("Crown", 48, 36, 23, "Compare the crown of the Common Firecrest with the other bird."),
-        "c9a5f53bf57af1c95e523ef5d220539b.webp": Mark("Crown", 55, 34, 23, "Compare the crown of the Common Firecrest with the other bird."),
-        "d02498c2965c7ff3ef7a16374b976211.webp": Mark("Nape", 53, 19, 23, "Compare the nape of the Carrion Crow with the other bird."),
-        "1878254ab005def2d42da03c58b629d3.webp": Mark("Nape", 37, 26, 23, "Compare the nape of the Carrion Crow with the other bird."),
-        "f9f72bd3bc2b6aef89e0befb74117fd4.webp": Mark("Nape", 59, 40, 23, "Compare the nape of the Carrion Crow with the other bird."),
-        "62700f7b330459b9d5e093705d78525c.webp": Mark("Nape", 50, 31, 23, "Compare the nape of the Eurasian Jackdaw with the other bird."),
-        "8ecb404cd8e054132cab6fad38861891.webp": Mark("Nape", 60, 31, 23, "Compare the nape of the Eurasian Jackdaw with the other bird."),
-        "4a4260aa0e2c7f03ab9c3e29f594ea62.webp": Mark("Nape", 52, 28, 23, "Compare the nape of the Eurasian Jackdaw with the other bird."),
-        "337f67cc8169eddaf9c7a620f6196786.webp": Mark("Head", 46, 43, 23, "Compare the head of the Eurasian Curlew with the other bird."),
-        "d0e94fbc04f041edd2991c321c4d2d8a.webp": Mark("Head", 63, 36, 23, "Compare the head of the Eurasian Curlew with the other bird."),
-        "3fb9b9e19e1fdbe1edac399e5c0a2d74.webp": Mark("Head", 23, 46, 23, "Compare the head of the Eurasian Curlew with the other bird."),
-        "d9609a4b65973ea2d16faa5fa053cd10.webp": Mark("Head", 47, 32, 23, "Compare the head of the Eurasian Whimbrel with the other bird."),
-        "36d5a9b61be2f9f9e706e781f1fb6e4d.webp": Mark("Head", 57, 29, 23, "Compare the head of the Eurasian Whimbrel with the other bird."),
-        "6c489404154332f034c59f6d60fa7bf1.webp": Mark("Head", 57, 40, 23, "Compare the head of the Eurasian Whimbrel with the other bird."),
-        "624818b4cc124301a227149e273cfa24.webp": Mark("Bill", 40, 60, 17, "Trace the yellow bill out to the left of the head."),
-        "22c659a9d87f42ec820f3ab7fd16c0d6.webp": Mark("Bill", 27, 40, 19, "The long downward-pointing bill is yellow along its length."),
-        "41a0e18195714668bf9b811a5a351d8b.webp": Mark("Legs", 55, 44, 14, "The legs are dark. Snowy can have dark legs too, so check the feet or bill."),
-        "d97506183e994037a0149a4cd7793a71.webp": Mark("Bill", 33, 27, 15, "The yellow spear at the front of the head stands out in flight."),
-        "a11c96d0a4d24ef394a38a9c9db5c9f6.webp": Mark("Bill", 60, 40, 13, "Look for the sliver of yellow projecting from the head."),
-        "8c9dde11b1744ac3b0703e2fd13be7c4.webp": Mark("Bill", 32, 29, 17, "Follow the feeding bird’s dark bill all the way to its tip."),
-        "b6800fc05c30460596f03069545f955c.webp": Mark("Bill", 51, 33, 11, "The angled bill looks black beyond the base."),
-        "9c78a5dbfba24cda9c339ac43a0169ec.webp": Mark("Bill", 55, 30, 10, "Even at a distance the bill makes a dark line."),
-        "8f802e7ebbb24c3f8b2b2083d7af484b.webp": Mark("Bill", 60, 30, 11, "The bent neck leads to a narrow dark bill."),
-        "855758a1c5644b3881156a7338a8e980.webp": Mark("Legs", 23, 85, 12, "Look at the bright yellow toes trailing behind the dark legs."),
-        "5e4d41c8789e4b4cb9e4f1cfd839d32c.webp": Mark("Wing", 43, 52, 22, "Separate dark spots break up the brown wing."),
-        "6587d3b0314845e9b415409dfc71b326.webp": Mark("Neck", 30, 33, 15, "The dark dot sits just below the cheek. It doesn’t wrap around the neck."),
-        "bbafb733abcb4b478a517ba51569f4ce.webp": Mark("Wing", 43, 51, 18, "Notice the black dots along the folded wing."),
-        "f521a55985b6445da4e39a50eec6b36a.webp": Mark("Wing", 55, 54, 14, "Look for separate black spots on the wing coverts."),
-        "055f9618a7f6482cb470af43987ee250.webp": Mark("Neck", 39, 30, 12, "The black crescent curves across the nape."),
-        "58cf8f8a74e447dfabcb510eb86cc308.webp": Mark("Neck", 43, 25, 11, "Follow the dark half-collar behind the head."),
-        "988bf58d157c4aaa81d17096615cb9d7.webp": Mark("Neck", 32, 42, 12, "The black mark runs around the back of the neck."),
-        "fff0b2c35ab34c64b160a77398fe5a46.webp": Mark("Wing", 46, 60, 16, "This smooth patch lacks the bold black spots of Mourning Dove."),
-        "b426a631dbfb445eb6c92cc62bf8c3af.webp": Mark("Neck", 28, 24, 13, "From this angle only a short stretch of the collar shows."),
-        "e330f02170ae43b485c575569f681ce6.webp": Mark("Breast", 52, 60, 21, "The warm rust color extends well up the breast."),
-        "371ea326e2984d27862c943a7a7e5a65.webp": Mark("Face", 58, 33, 16, "A pale eyebrow separates the dark cap from the stripe through the eye."),
-        "49fc4f51676346929d17964681c88a6d.webp": Mark("Breast", 67, 52, 18, "Look at the orange wash below the throat."),
-        "ddf18cd3448e4551a23421cb6b6f616a.webp": Mark("Face", 56, 36, 20, "Follow the dark stripe back from the eye beneath a white brow."),
-        "2a7b834223a24058bf3c996449e10848.webp": Mark("Breast", 54, 50, 20, "The breast is warm buff rather than white."),
-        "230693f5d7004c5da36ca54597aabac6.webp": Mark("Face", 60, 46, 15, "The eye sits in a white cheek without a broad dark stripe."),
-        "c2acb46570604503aa0108de815f6e98.webp": Mark("Breast", 45, 67, 17, "Follow the white throat down onto the pale breast."),
-        "7be4613f106f457a93a1c7d9026f88a9.webp": Mark("Face", 32, 56, 15, "Look for the clean white area around the eye."),
-        "6bba2cc87a114fa8a039dff1a5ff29bf.webp": Mark("Breast", 39, 57, 13, "White extends down the chest. Check here instead of near the tail."),
-        // Song Sparrow
-        "af40b98b3d234d95b40149ba5783ce39.webp": Mark("Breast", 54, 42, 19, "Follow the narrow stripes down from the throat. They separate into streaks across the pale breast."),
-        "417d8b4a3c724adcac78820e833316f2.webp": Mark("Breast", 51, 52, 23, "The brown streaks continue down the breast and onto the sides."),
-        "82331c40f7324f458b61225b7a77bef5.webp": Mark("Breast", 60, 48, 13, "Even at this distance you can see dark lines across the pale chest."),
-        "71c0300303ef4b0f8229e0c857150a5d.webp": Mark("Breast", 64, 53, 20, "The bird is in shadow, but the separate pale and dark lines on its breast are still visible."),
-        "07437a163d0f4a5c89ec36d0efa4b3b8.webp": Mark("Breast", 67, 61, 21, "Several bold streaks run down the pale breast. You don’t need to see a central spot."),
-        // House Sparrow
-        "9c659f0bd6c04ebca09934c59aa09ca6.webp": Mark("Breast", 34, 62, 18, "This female or young bird has a plain breast. The broad band across it is a shadow."),
-        "e2e7feb40dcf42e090328c8308e115d5.webp": Mark("Breast", 60, 46, 15, "The male’s dark throat patch sits above a plain gray breast."),
-        "feeeefb054c148cf82e45d6bcf74e6ee.webp": Mark("Breast", 42, 56, 17, "Look below the bill. The dull brown underparts lack the bold breast streaks of Song Sparrow."),
-        "8209d4ee6b3e45799fa7ce830a797ac9.webp": Mark("Breast", 44, 43, 14, "Below the dark throat, this male’s pale breast is plain."),
-        "54302c57f7be44728ef608da1db12a18.webp": Mark("Breast", 40, 33, 17, "The male’s bib is a solid black patch. The breast below it has no vertical streaks."),
-        // Purple Finch
-        "68e022122ba743ca8e2009e4b2cf547a.webp": Mark("Face", 50, 27, 22, "A pale stripe above the eye contrasts with a darker cheek. Look at the whole face pattern."),
-        "15ed70d2e6b54d068c8e40f963f0ad1e.webp": Mark("Color", 38, 33, 30, "The raspberry wash extends from the crown into the nape and upper back."),
-        "0b68f64b0e0d434a8368565aea055d8b.webp": Mark("Color", 56, 40, 25, "Red extends past the head across the back and shoulders."),
-        "abadc088907e49d48355843107ac6344.webp": Mark("Color", 70, 38, 29, "The rich rose color extends down the nape and across the upper back."),
-        // House Finch
-        "5d177b40a6704aa59637fa5df35670ac.webp": Mark("Color", 56, 28, 23, "The male’s red face and chest contrast with a browner, streaked back and sides."),
-        "d040568106374ce5bf595a138273df11.webp": Mark("Face", 29, 23, 23, "The brown face is relatively uniform. There’s no bold pale stripe above the eye."),
-        "daf5740c3f1f433490cbd3070a8d7686.webp": Mark("Color", 53, 56, 19, "Notice the contrast between the red head and breast and the streaked sides."),
-        "4028fd77e54a433b91b38579a29aeb85.webp": Mark("Face", 62, 17, 26, "The markings on this brown head are subtle. Compare the area above the eye."),
-        "a4181bbc86fa4c27908a0b0408ebf334.webp": Mark("Color", 69, 41, 29, "The red is strongest around the face and chest. Brown streaks are visible along the sides."),
-        // Downy Woodpecker
-        "8c31d976edc24c91a24b1215d572f662.webp": Mark("Bill", 65, 32, 13, "The bill projects only a short distance compared with the length of the head."),
-        "3d4fb84edfa94179a4d786494a8764cb.webp": Mark("Bill", 69, 20, 14, "The pointed bill is small relative to the round head. A side view makes this easier to judge."),
-        "60d6b72fc45646bc9afd738409e46cca.webp": Mark("Bill", 16, 44, 19, "Compare the short tip projecting out from the bristles with the much longer head behind it."),
-        // Hairy Woodpecker
-        "79f85fbda220473cb7dae0a3b5c67d32.webp": Mark("Bill", 69, 26, 18, "Ignore the food at the tip. Look at the sturdy bill projecting from the face."),
-        "938a4ba50d624b689956d31d154b52ef.webp": Mark("Bill", 76, 44, 22, "The long, straight bill projects well beyond the feathers at its base."),
-        "e9a5fe6e8b7649ff88bf08c3aeac7049.webp": Mark("Bill", 46, 33, 17, "The bill points up the trunk. Compare its length with the head along the same diagonal."),
-        "16868442e93d4c4e9e02237c8dffbba9.webp": Mark("Bill", 46, 32, 20, "Look at how far the bill extends toward the branch. It is nearly as long as the head."),
-        "12b2ab308ea14240987e4e0fe6e60293.webp": Mark("Bill", 68, 35, 19, "Even upside down, you can compare this long bill with the head behind it."),
-        // Cooper's Hawk
-        "76649029070c49939fdcd58b660e91d1.webp": Mark("Chest", 51, 42, 20, "Fine brown streaks taper down the pale chest. This is a supporting clue on young birds."),
-        "5eedcac51a5b45eaada98ef5b9308ae3.webp": Mark("Head", 60, 15, 25, "The broad crown and projecting head give this young hawk an angular profile."),
-        "f63b2acaa1274a3f84b48b307977f1f4.webp": Mark("Chest", 55, 33, 26, "The streaks are narrow against a pale background. A head-on view makes head shape harder to judge."),
-        "ebaa57c23381482898aee8ae962ddd54.webp": Mark("Head", 55, 18, 26, "The dark cap and lighter nape make the adult’s head look more angular."),
-        "d90a7389ea3d42abb6b32d65335c2c1a.webp": Mark("Chest", 41, 47, 23, "Notice the long, fairly fine dark streaks on the pale underside of this young hawk."),
-        // Sharp-shinned Hawk
-        "49df0cd659624c19a04c5c45805e9b4a.webp": Mark("Head", 46, 24, 14, "The head looks small and rounded relative to the shoulders. Use this with other clues."),
-        "5355a27401c3417d8450696fb6d1a046.webp": Mark("Head", 47, 43, 12, "In flight the small head projects only slightly beyond the leading edge of the wings."),
-        "2447c33733c44728b7164d4601b5bbd5.webp": Mark("Head", 46, 32, 19, "The small rounded head sits close to the shoulders in this side view."),
-        "78d73f6c46254910a9dc5720d6b5e49b.webp": Mark("Head", 48, 15, 18, "The adult’s small, rounded head blends into the dark nape. Posture can change this impression."),
-        "5c331bfaebd342e694ed748198de5aec.webp": Mark("Chest", 61, 44, 24, "The dark markings are broader and more diffuse across the young bird’s warm-toned chest."),
-    ]
 
     struct Comparison {
         let pair: Pair
         let actual, alternative: PerchCatalog.Bird.Photo
         let actualMark, alternativeMark: Mark
     }
-    // Alternate angles illustrate a second clue without pretending it is
-    // visible on the question photo. Woodpecker wings show a shared trait.
-    static let additional: [String: Mark] = [
-        "a43fa00922af4238b1b01e61aae1504a.webp": Mark("Breast", 49, 65, 23, "Compare the breast of the Eurasian Blue Tit with the other bird."),
-        "0d6301ff127b595379a1bd3c19671a7b.webp": Mark("Breast", 50, 57, 23, "Compare the breast of the Eurasian Blue Tit with the other bird."),
-        "7bb8afe43fab20be20b3d6c9ad0e83c2.webp": Mark("Breast", 63, 45, 23, "Compare the breast of the Eurasian Blue Tit with the other bird."),
-        "c6ab4876c46937dfaf2196113b711f2a.webp": Mark("Breast", 57, 40, 23, "Compare the breast of the Great Tit with the other bird."),
-        "ac502f56fe40debf779fdab11629e0c8.webp": Mark("Breast", 60, 42, 23, "Compare the breast of the Great Tit with the other bird."),
-        "91538055ab437f24bdc86fa0f853cd00.webp": Mark("Breast", 44, 53, 23, "Compare the breast of the Great Tit with the other bird."),
-        "644730319b9da9f2985742082c8d177b.webp": Mark("Eye", 57, 20, 23, "Compare the eye of the Common Wood-Pigeon with the other bird."),
-        "12c2df427682ff936c68fe1eb3706a45.webp": Mark("Eye", 32, 30, 12, "Compare the eye of the Common Wood-Pigeon with the other bird."),
-        "57223342a840ca535565630c418306af.webp": Mark("Eye", 47, 21, 23, "Compare the eye of the Common Wood-Pigeon with the other bird."),
-        "4ec460abfaa281dccd5611605720421d.webp": Mark("Eye", 32, 11, 23, "Compare the eye of the Stock Dove with the other bird."),
-        "bae32420719ad877382f08b788a741b8.webp": Mark("Eye", 45, 30, 23, "Compare the eye of the Stock Dove with the other bird."),
-        "8176c4549b836975996e85f6e995c067.webp": Mark("Eye", 70, 33, 23, "Compare the eye of the Stock Dove with the other bird."),
-        "76765e136a047f0440f70bfa302e8ce3.webp": Mark("Bill", 48, 33, 23, "Compare the bill of the Eurasian Coot with the other bird."),
-        "76770d54ad353659d494fded45671a4d.webp": Mark("Bill", 68, 51, 23, "Compare the bill of the Eurasian Coot with the other bird."),
-        "b32e6d6a81ae736dbb5080ed605716de.webp": Mark("Bill", 28, 47, 23, "Compare the bill of the Eurasian Coot with the other bird."),
-        "2575f85276850dc1c569511f7d868ef9.webp": Mark("Bill", 73, 29, 23, "Compare the bill of the Eurasian Moorhen with the other bird."),
-        "77642bbe836251ad92c8c7d8bdea4174.webp": Mark("Bill", 62, 49, 23, "Compare the bill of the Eurasian Moorhen with the other bird."),
-        "b5a6d00e59797d8cd75e549ca92bc4d3.webp": Mark("Bill", 36, 55, 23, "Compare the bill of the Eurasian Moorhen with the other bird."),
-        "cf55dcd72ebf791403938191c8e8f8de.webp": Mark("Face", 53, 45, 23, "Compare the face of the Goldcrest with the other bird."),
-        "56df17af67c09610b260082dab00d00e.webp": Mark("Face", 49, 33, 23, "Compare the face of the Goldcrest with the other bird."),
-        "a6a2a54a478edff1f963ffef4e7bc571.webp": Mark("Face", 47, 22, 23, "Compare the face of the Goldcrest with the other bird."),
-        "8e21a5eebdc1669463b2e30216f842e8.webp": Mark("Face", 52, 38, 23, "Compare the face of the Common Firecrest with the other bird."),
-        "ac3645fa253929cce2c53682632d6eb4.webp": Mark("Face", 47, 44, 23, "Compare the face of the Common Firecrest with the other bird."),
-        "c9a5f53bf57af1c95e523ef5d220539b.webp": Mark("Face", 54, 42, 23, "Compare the face of the Common Firecrest with the other bird."),
-        "d02498c2965c7ff3ef7a16374b976211.webp": Mark("Eye", 61, 14, 23, "Compare the eye of the Carrion Crow with the other bird."),
-        "1878254ab005def2d42da03c58b629d3.webp": Mark("Eye", 44, 22, 23, "Compare the eye of the Carrion Crow with the other bird."),
-        "f9f72bd3bc2b6aef89e0befb74117fd4.webp": Mark("Eye", 65, 34, 23, "Compare the eye of the Carrion Crow with the other bird."),
-        "62700f7b330459b9d5e093705d78525c.webp": Mark("Eye", 44, 26, 23, "Compare the eye of the Eurasian Jackdaw with the other bird."),
-        "8ecb404cd8e054132cab6fad38861891.webp": Mark("Eye", 67, 26, 23, "Compare the eye of the Eurasian Jackdaw with the other bird."),
-        "4a4260aa0e2c7f03ab9c3e29f594ea62.webp": Mark("Eye", 62, 25, 23, "Compare the eye of the Eurasian Jackdaw with the other bird."),
-        "337f67cc8169eddaf9c7a620f6196786.webp": Mark("Bill", 37, 49, 23, "Compare the bill of the Eurasian Curlew with the other bird."),
-        "d0e94fbc04f041edd2991c321c4d2d8a.webp": Mark("Bill", 74, 43, 23, "Compare the bill of the Eurasian Curlew with the other bird."),
-        "3fb9b9e19e1fdbe1edac399e5c0a2d74.webp": Mark("Bill", 17, 51, 23, "Compare the bill of the Eurasian Curlew with the other bird."),
-        "d9609a4b65973ea2d16faa5fa053cd10.webp": Mark("Bill", 38, 38, 23, "Compare the bill of the Eurasian Whimbrel with the other bird."),
-        "36d5a9b61be2f9f9e706e781f1fb6e4d.webp": Mark("Bill", 65, 32, 23, "Compare the bill of the Eurasian Whimbrel with the other bird."),
-        "6c489404154332f034c59f6d60fa7bf1.webp": Mark("Bill", 62, 46, 23, "Compare the bill of the Eurasian Whimbrel with the other bird."),
-        "07437a163d0f4a5c89ec36d0efa4b3b8.webp": Mark("Face", 66, 44, 18, "Follow the dark line below the pale cheek. The head has several bold, contrasting stripes."),
-        "9c659f0bd6c04ebca09934c59aa09ca6.webp": Mark("Face", 32, 47, 17, "The pale eyebrow is subtle on this female or young bird. Notice how little contrast there is below the cheek."),
-        "62889b5ecc9b4e0caea97fed7fb73d0c.webp": Mark("Wings", 68, 51, 16, "White spots stand out against the dark wing. This pattern helps narrow the choices, but both species share it."),
-        "16868442e93d4c4e9e02237c8dffbba9.webp": Mark("Wings", 59, 47, 18, "Hairy also has white markings on dark wings. Check the length of the bill before deciding.")
-    ]
-
     static func compare(_ bird: PerchCatalog.Bird, photo: PerchCatalog.Bird.Photo,
                         with choice: PerchCatalog.Bird, feature: String? = nil) -> Comparison? {
         guard let pair = pair(for: bird.id), pair.other(bird.id) == choice.id else { return nil }
         func find(_ image: PerchCatalog.Bird.Photo, _ feature: String?) -> Mark? {
-            guard let feature = feature else { return marks[image.file] }
-            return [marks[image.file], additional[image.file]].compactMap { $0 }.first { $0.feature == feature }
+            guard let feature = feature else { return image.primaryMark }
+            return image.guideMarks?.first { $0.feature == feature }
         }
         for image in [photo] + bird.photos {
             guard let mark = find(image, feature) else { continue }
@@ -647,8 +485,7 @@ nonisolated enum FieldGuide {
     }
 
     static func features(for bird: PerchCatalog.Bird) -> [String] {
-        let names = bird.photos.flatMap { [marks[$0.file]?.feature, additional[$0.file]?.feature] }
-        return Set(names.compactMap { $0 }).sorted()
+        return Set(bird.photos.flatMap { $0.guideMarks?.map(\.feature) ?? [] }).sorted()
     }
 }
 
@@ -882,5 +719,136 @@ nonisolated struct PerchMapPatch {
             return [Self(x: left..<columns, y: rowsInView), Self(x: 0..<(right - columns), y: rowsInView)]
         }
         return [Self(x: left..<right, y: rowsInView)]
+    }
+}
+
+// A single revision travels from the website to disk to the UI. Never mix an
+// atlas or media allowlist from a failed download with a working catalog.
+import CryptoKit
+
+nonisolated struct BirdBrainLibrary: Decodable {
+    let version: Int
+    let catalog: PerchCatalog
+    let atlas: PerchAtlas
+    let posts: [PerchCatalog.Post]
+    let media: [String: String]
+
+    static func bundled() throws -> Self {
+        guard let url = Bundle.main.url(forResource: "media-v1", withExtension: "json", subdirectory: "perch") else {
+            throw CocoaError(.fileNoSuchFile)
+        }
+        return Self(version: 1, catalog: try PerchCatalog.load("catalog"), atlas: try PerchAtlas.load(),
+                    posts: try PerchCatalog.load("posts"), media: try JSONDecoder().decode([String:String].self, from: Data(contentsOf: url)))
+    }
+
+    static func digest(_ data: Data) -> String {
+        SHA256.hash(data: data).map { String(format: "%02x", $0) }.joined()
+    }
+
+    static func verified(_ bytes: Data, revision: String) throws -> Self {
+        let invalid = URLError(.cannotDecodeContentData)
+        guard digest(bytes) == revision else { throw invalid }
+        let decoder = JSONDecoder()
+        decoder.keyDecodingStrategy = .convertFromSnakeCase
+        let library = try decoder.decode(Self.self, from: bytes)
+        let deck = library.catalog, atlas = library.atlas
+        let ids = Set(deck.birds.map(\.id))
+        guard library.version == 1, ids.count == deck.birds.count, ids.count >= 4,
+              !deck.groups.isEmpty, !atlas.regions.isEmpty,
+              Set(deck.groups.map(\.id)).count == deck.groups.count,
+              Set(atlas.regions.map(\.id)).count == atlas.regions.count,
+              Set(library.posts.map(\.id)).count == library.posts.count else { throw invalid }
+        let hex = CharacterSet(charactersIn: "0123456789abcdef")
+        let paths = try NSRegularExpression(pattern: #"^(photos/[0-9a-f]{32}\.webp|clips/[a-zA-Z0-9_-]+\.m4a)\z"#)
+        for (key, hash) in library.media {
+            guard hash.utf8.count == 64, hash.unicodeScalars.allSatisfy(hex.contains),
+                  paths.firstMatch(in: key, range: NSRange(key.startIndex..., in: key)) != nil else { throw invalid }
+        }
+        var files = Set<String>()
+        for bird in deck.birds {
+            guard !bird.id.isEmpty, bird.photos.contains(where: { $0.detailOnly != true }) else { throw invalid }
+            for photo in bird.photos {
+                guard files.insert(photo.file).inserted, library.media["photos/" + photo.file] != nil else { throw invalid }
+                for mark in photo.guideMarks ?? [] {
+                    guard (0...1).contains(mark.x), (0...1).contains(mark.y),
+                          mark.diameter > 0, mark.diameter <= 1 else { throw invalid }
+                }
+            }
+        }
+        for id in atlas.recordings.keys {
+            for track in atlas.tracks(id) {
+                guard library.media["clips/" + (track.file ?? id) + ".m4a"] != nil else { throw invalid }
+            }
+        }
+        return library
+    }
+}
+
+actor BirdBrainUpdates {
+    static let shared = BirdBrainUpdates()
+    private let cache: URL
+    private var current: BirdBrainLibrary?
+    private var revision = ""
+    private var generation = 0
+    private let limit = 32 * 1024 * 1024
+    private let session = URLSession(configuration: .ephemeral)
+    private struct Release: Decodable { let sha256: String; let size: Int }
+
+    init(cache: URL = FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask)[0]
+        .appendingPathComponent("BirdBrain/apple-v1.data")) {
+        self.cache = cache
+    }
+
+    func local() throws -> BirdBrainLibrary {
+        if let current { return current }
+        if let data = try? Data(contentsOf: cache, options: .mappedIfSafe), data.count <= limit + 64,
+           let hash = String(data: data.prefix(64), encoding: .utf8),
+           let library = try? BirdBrainLibrary.verified(Data(data.dropFirst(64)), revision: hash) {
+            current = library
+            revision = hash
+            return library
+        }
+        let initial = try BirdBrainLibrary.bundled()
+        current = initial
+        return initial
+    }
+
+    private func download(_ name: String, maxBytes: Int) async throws -> Data {
+        let root = URL(string: "https://cearaworld.com/perch/apple-v1/")!
+        let request = URLRequest(url: root.appendingPathComponent(name), cachePolicy: .reloadIgnoringLocalCacheData,
+                                 timeoutInterval: name == "latest.json" ? 6 : 40)
+        let (url, response) = try await session.download(for: request)
+        defer { try? FileManager.default.removeItem(at: url) }
+        guard (response as? HTTPURLResponse)?.statusCode == 200, response.url?.scheme == "https",
+              let size = try url.resourceValues(forKeys: [.fileSizeKey]).fileSize, size <= maxBytes else {
+            throw URLError(.badServerResponse)
+        }
+        return try Data(contentsOf: url)
+    }
+
+    func refresh() async throws -> BirdBrainLibrary? {
+        try await refresh { name, limit in try await self.download(name, maxBytes: limit) }
+    }
+
+    func refresh(fetch: @Sendable (String, Int) async throws -> Data) async throws -> BirdBrainLibrary? {
+        generation += 1
+        let request = generation
+        let release = try JSONDecoder().decode(Release.self, from: await fetch("latest.json", 1024))
+        let hash = release.sha256
+        guard hash.utf8.count == 64, hash.allSatisfy({ "0123456789abcdef".contains($0) }),
+              (1...limit).contains(release.size) else { throw URLError(.badServerResponse) }
+        guard hash != revision, request == generation else { return nil }
+        let data = try await fetch(hash + ".json", release.size)
+        try Task.checkCancellation()
+        guard request == generation else { return nil }
+        guard data.count == release.size else { throw URLError(.badServerResponse) }
+        let next = try BirdBrainLibrary.verified(data, revision: hash)
+        try Task.checkCancellation()
+        // Persist the digest and payload together so an interrupted write leaves the last good copy intact.
+        try FileManager.default.createDirectory(at: cache.deletingLastPathComponent(), withIntermediateDirectories: true)
+        try (Data(hash.utf8) + data).write(to: cache, options: .atomic)
+        current = next
+        revision = hash
+        return next
     }
 }
