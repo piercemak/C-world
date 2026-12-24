@@ -1,5 +1,6 @@
 import { rank, ranks, coverage } from './collection.js';
 import { PhotoFlag, PhotoQueue } from './PhotoReview.jsx';
+import { automaticHabitat, loadHabitats, signedAsset } from './habitats.js';
 import Visitor from './Visitor.jsx';
 import { ArrowLeft, AudioLines, BookOpen, ChartColumn, Check, ChevronLeft, ChevronRight, Clock3,
   Columns2, Earth, Flame, Globe, Leaf, Play, SlidersHorizontal, Sparkles, Volume2, VolumeX, X } from 'lucide-react';
@@ -108,7 +109,25 @@ export default function Study({ profileId, close }) {
   const [origin, setOrigin] = useState('Home');
   const [species, setSpecies] = useState(null);
   const [reviewFile, setReviewFile] = useState(null);
-  const needsAtlas = page === 'Explore' || page === 'Guide' || !!species ||
+  const [habitats, setHabitats] = useState({});
+  const [poster, setPoster] = useState(null);
+  const choice = settings.background || 'auto';
+  const scene = habitats[choice === 'auto' ? automaticHabitat(settings.region, atlas) : choice];
+  useEffect(() => {
+    const controller = new AbortController();
+    loadHabitats(controller.signal).then(setHabitats).catch(()=>{});
+    return () => controller.abort();
+  }, []);
+  useEffect(() => {
+    setPoster(null);
+    if (!scene || navigator.connection?.saveData) return;
+    const controller = new AbortController();
+    signedAsset(scene.dir+'poster.jpg',controller.signal).then(url=>{
+      if (!controller.signal.aborted) setPoster({scene,url});
+    }).catch(()=>{});
+    return ()=>controller.abort();
+  }, [scene]);
+  const needsAtlas = (choice === 'auto' && !!settings.region && !!Object.keys(habitats).length) || page === 'Explore' || page === 'Guide' || !!species ||
     (page === 'Practice' && (['Lesson','Ear'].includes(mode) || settings.region || settings.habitat));
   useEffect(() => {
     if (!needsAtlas || atlas) return;
@@ -136,7 +155,8 @@ export default function Study({ profileId, close }) {
     <iframe title="BirdBrain" srcDoc={frameHtml} onLoad={e => setDoc(e.currentTarget.contentDocument)} />
     {doc && createPortal(<>
       <div aria-hidden="true" className={page === 'Home' ? 'woodland woodland-home' : 'woodland'}>
-        {page === 'Home' && <Visitor />}
+        {poster && poster.scene === scene && <img alt="" className="visitor" src={poster.url}/>}
+        {page === 'Home' && <Visitor scene={scene}/>}
       </div>
       <div className="workspace">
         <header className="toolbar">
@@ -155,7 +175,7 @@ export default function Study({ profileId, close }) {
           {page === 'Home' && <Home {...shared} inspect={setSpecies} />}
           {page === 'Practice' && <Practice {...shared} mode={mode} record={record} />}
           {page === 'Progress' && <Progress {...shared} clear={() => saveRecords({})} />}
-          {page === 'Settings' && <Settings {...shared} key={reviewFile || "settings"} inspect={(bird,file) => { setReviewFile(file); setSpecies(bird); }} />}
+          {page === 'Settings' && <Settings {...shared} habitats={habitats} scene={scene} key={reviewFile || "settings"} inspect={(bird,file) => { setReviewFile(file); setSpecies(bird); }} />}
           {page === 'Blog' && <Journal go={setPage} />}
           {['Explore','Guide'].includes(page) && <Directory {...shared} explore={page === 'Explore'} inspect={setSpecies} />}
           {needsAtlas && atlas === false && <button onClick={() => { setAtlas(null); retry(n => n+1); }}>Regional data unavailable · Retry</button>}
@@ -603,7 +623,7 @@ function PracticeRound({ settings, save, go, records, record, pool, mode, atlas 
   </div>;
 }
 
-function Settings({ go, settings, save, inspect }) {
+function Settings({ go, settings, save, inspect, habitats, scene }) {
   const selected = settings.selectedGroups;
   function toggle(id) {
     const next = selected.includes(id) ? selected.filter(g => g !== id) : [...selected, id];
@@ -622,6 +642,15 @@ function Settings({ go, settings, save, inspect }) {
   return <div className="settings-page">
     <Header title="Settings" go={go} />
     <div className="settings-list">
+      <section className="setting-item">
+        <div className="setting-info"><h3 className="setting-label">Living habitats</h3>
+          <small>{scene?.credit || 'Woodland plays until a matching habitat is available.'}</small></div>
+        <select aria-label="Background" value={settings.background || 'auto'} onChange={e=>save({...settings,background:e.target.value})}>
+          <option value="auto">Follow practice region</option>
+          <option value="woodland">Woodland</option>
+          {Object.entries(habitats).map(([id,h])=><option value={id} key={id}>{h.name}</option>)}
+        </select>
+      </section>
       {import.meta.env.DEV && <PhotoQueue inspect={inspect}/>}
       {choice('goal','Daily goal','Answers per day across photos and recordings.',[5,10,15,20,30])}
       {choice('chime', 'Correct answer chime', 'A soft two-note sound after a correct answer.', ['on', 'off'])}

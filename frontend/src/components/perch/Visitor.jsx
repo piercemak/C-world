@@ -1,7 +1,8 @@
+import { signedAsset } from './habitats.js';
 import { useEffect, useRef } from 'react';
 import { sceneQuality } from './quality.js';
 
-export default function Visitor() {
+export default function Visitor({scene}) {
   const stage = useRef(null);
   useEffect(() => {
     const doc = stage.current.ownerDocument;
@@ -40,8 +41,14 @@ export default function Visitor() {
       const { signal } = controller;
       const fail = () => { if (!signal.aborted) stop(); };
       try {
-        const response = await fetch('/perch/visits.json', { signal });
-        const names = await response.json();
+        const names = scene ? scene.species.map((_,i)=>String(i+1)) :
+          await (await fetch('/perch/visits.json', { signal })).json();
+        const links = new Map();
+        async function link(name) {
+          if (!scene) return '/perch-scenes/' + folder + name + '.mp4';
+          if (!links.has(name)) links.set(name, signedAsset(scene.dir + quality + '-' + (name === 'clearing' ? 0 : name) + '.mp4',signal));
+          return links.get(name);
+        }
         if (signal.aborted || !Array.isArray(names) || !names.length) return;
         let pauses = 0;
         function next() {
@@ -58,7 +65,7 @@ export default function Visitor() {
         }
 
         // Hold the outgoing frame until the next scene is playing.
-        function prepare(index) {
+        async function prepare(index) {
           const video = videos[index];
           const other = videos[1 - index];
           video.muted = true;
@@ -74,18 +81,22 @@ export default function Visitor() {
             if (!video.hidden) return;
             video.hidden = false;
             other.hidden = true;
-            if (quality > 360) prepare(1 - index);
+            if (quality > 360) upcoming = prepare(1 - index).catch(fail);
           };
-          video.onended = () => {
+          video.onended = async () => {
             if (signal.aborted) return;
-            if (quality === 360) prepare(1 - index);
+            if (quality === 360) upcoming = prepare(1 - index).catch(fail);
             watchBuffer();
-            other.play().catch(fail);
+            await upcoming;
+            if (!signal.aborted) other.play().catch(fail);
           };
-          video.src = '/perch-scenes/' + folder + next() + '.mp4';
+          const url = await link(next());
+          if (!signal.aborted) video.src = url;
         }
+        let upcoming;
         watchBuffer();
-        prepare(0);
+        await prepare(0);
+        if (signal.aborted) return;
         await videos[0].play();
       } catch {
         fail();
@@ -105,7 +116,7 @@ export default function Visitor() {
       reduce.removeEventListener('change', reset);
       stop();
     };
-  }, []);
+  }, [scene]);
   return <div ref={stage} className="visitor-stage" aria-hidden="true">
     {[0, 1].map(index => <video key={index} className="visitor" hidden muted playsInline
       preload="auto" disablePictureInPicture disableRemotePlayback />)}

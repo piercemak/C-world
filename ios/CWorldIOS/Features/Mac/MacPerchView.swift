@@ -35,14 +35,106 @@ import AVFoundation
 import CryptoKit
 
 // Full-frame, silent 4K scenes are bundled only for Catalyst.
+private struct HabitatEntry: Codable {
+    let version: String
+    let name: String
+    let credit: String
+    let species: [String]
+    let hashes: [String:String]
+
+    static func automatic(_ region: String, _ continent: String) -> String {
+        if ["GT","PA","BZ","CR","HN","NI","SV"].contains(region) { return "central-america" }
+        if ["US-AK","US-AZ","US-CA","US-CO","US-HI","US-ID","US-MT","US-NM","US-NV","US-OR","US-UT","US-WA","US-WY"].contains(region) { return "north-america-west" }
+        if region == "NZ" { return "new-zealand" }
+        if ["IN","LK","NP","BT","PK","BD"].contains(region) { return "south-asia" }
+        return ["North America":"north-america-east", "South America":"south-america", "Europe":"europe", "Oceania":"australia", "Asia":"east-asia", "Africa":"southern-africa"][continent] ?? ""
+    }
+}
+
+private actor HabitatStore {
+    static let shared = HabitatStore()
+    struct Index: Codable { let schema: Int; let habitats: [String:HabitatEntry] }
+    private let root = FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask)[0].appendingPathComponent("BirdBrainHabitats")
+    private let session: URLSession = {
+        let config = URLSessionConfiguration.ephemeral
+        config.allowsCellularAccess = false
+        config.allowsExpensiveNetworkAccess = false
+        config.allowsConstrainedNetworkAccess = false
+        config.timeoutIntervalForRequest = 18
+        config.timeoutIntervalForResource = 90
+        return URLSession(configuration: config)
+    }()
+
+    private func get(_ file: String) async throws -> Data {
+        try Task.checkCancellation()
+        let client = try await CWorldAPIClient(baseURLString: "https://c-world.onrender.com", session: session)
+        let url = try await client.signedURL(key: "perch/v1/habitats/" + file)
+        guard url.scheme == "https" else { throw URLError(.badURL) }
+        let (bytes,response) = try await session.data(from: url)
+        guard (response as? HTTPURLResponse)?.statusCode == 200 else { throw URLError(.badServerResponse) }
+        try Task.checkCancellation()
+        return bytes
+    }
+
+    func index() async -> [String:HabitatEntry] {
+        let file = root.appendingPathComponent("index.json")
+        func decode(_ data: Data) -> [String:HabitatEntry]? {
+            guard let result = try? JSONDecoder().decode(Index.self, from: data), result.schema == 1 else { return nil }
+            return result.habitats.filter { id, entry in
+                id.range(of: "^[a-z-]+$", options: .regularExpression) != nil &&
+                entry.version.range(of: "^[0-9a-f]{24}$", options: .regularExpression) != nil &&
+                (1...24).contains(entry.species.count)
+            }
+        }
+        if let bytes = try? await get("index.json"), let result = decode(bytes) {
+            try? FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
+            try? bytes.write(to: file, options: .atomic)
+            return result
+        }
+        return (try? Data(contentsOf: file)).flatMap(decode) ?? [:]
+    }
+
+    func asset(_ id: String, _ entry: HabitatEntry, _ name: String) async throws -> URL {
+        let directory = root.appendingPathComponent(id + "-" + entry.version)
+        let file = directory.appendingPathComponent(name)
+        let fm = FileManager.default
+        guard let expected = entry.hashes[name] else { throw URLError(.badServerResponse) }
+        if let data = try? Data(contentsOf: file, options: .mappedIfSafe), SHA256.hash(data: data).hexString == expected {
+            try? fm.setAttributes([.modificationDate: Date()], ofItemAtPath: directory.path)
+            return file
+        }
+        let bytes = try await get(id + "/" + entry.version + "/" + name)
+        guard SHA256.hash(data: bytes).hexString == expected else { throw URLError(.cannotDecodeContentData) }
+        try fm.createDirectory(at: directory, withIntermediateDirectories: true)
+        try bytes.write(to: file, options: .atomic)
+        let folders = try fm.contentsOfDirectory(at: root, includingPropertiesForKeys: [.contentModificationDateKey,.isDirectoryKey])
+        let older = folders.filter { $0.lastPathComponent != directory.lastPathComponent && $0.hasDirectoryPath }
+            .sorted { modified($0) > modified($1) }
+        for old in older.dropFirst(2) { try? fm.removeItem(at: old) }
+        return file
+    }
+
+    private func modified(_ url: URL) -> Date {
+        (try? url.resourceValues(forKeys: [.contentModificationDateKey]).contentModificationDate) ?? .distantPast
+    }
+}
+
+private struct HabitatFiles {
+    let clearing: URL
+    let visits: [URL]
+}
+
 private struct WoodlandVisitor: UIViewRepresentable {
+    let files: HabitatFiles?
     func makeUIView(context: Context) -> VisitView {
         let view = VisitView()
-        view.start()
+        view.start(files)
         return view
     }
 
-    func updateUIView(_ view: VisitView, context: Context) {}
+    func updateUIView(_ view: VisitView, context: Context) {
+        if let files = files { view.available = files.visits }
+    }
     static func dismantleUIView(_ view: VisitView, coordinator: ()) { view.stop() }
 
     final class VisitView: UIView {
@@ -50,13 +142,24 @@ private struct WoodlandVisitor: UIViewRepresentable {
         private let player = AVQueuePlayer()
         private var observation: NSKeyValueObservation?
 
-        func start() {
+        var available: [URL] = []
+
+        func start(_ files: HabitatFiles?) {
+            if let files = files {
+                play(files.clearing, files.visits)
+                return
+            }
             guard let clearing = Bundle.main.url(forResource: "clearing", withExtension: "mp4", subdirectory: woodlandFolder),
                   let manifest = Bundle.main.url(forResource: "visits", withExtension: "json", subdirectory: "perch"),
                   let data = try? Data(contentsOf: manifest),
                   let names = try? JSONDecoder().decode([String].self, from: data) else { return }
             let visits = names.compactMap { Bundle.main.url(forResource: $0, withExtension: "mp4", subdirectory: woodlandFolder) }
+            play(clearing, visits)
+        }
+
+        private func play(_ clearing: URL, _ visits: [URL]) {
             guard !visits.isEmpty else { return }
+            available = visits
             isOpaque = false
             backgroundColor = .clear
             player.isMuted = true
@@ -83,7 +186,7 @@ private struct WoodlandVisitor: UIViewRepresentable {
                             pauses -= 1
                         } else {
                             if remaining.isEmpty {
-                                remaining = visits.shuffled()
+                                remaining = self.available.shuffled()
                                 if remaining.count > 1, remaining.last == previous {
                                     remaining.swapAt(0, remaining.count - 1)
                                 }
@@ -151,6 +254,12 @@ private extension View {
 private struct PerchWoodland: View {
     @Environment(\.scenePhase) private var phase
     let home: Bool
+    let habitat: String
+    let entry: HabitatEntry?
+    @State private var custom: UIImage?
+    @State private var files: HabitatFiles?
+    @State private var lowPower = ProcessInfo.processInfo.isLowPowerModeEnabled
+    private var animate: Bool { home && !reduceMotion && phase == .active && !lowPower }
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var photo: UIImage?
 
@@ -159,7 +268,7 @@ private struct PerchWoodland: View {
             let size = proxy.size
             ZStack {
                 PerchPalette.charcoal
-                if let photo = photo {
+                if let photo = custom ?? photo {
                     // Keep the feeding stump in frame as the window changes shape.
                     let width = max(size.width, size.height * 16 / 9)
                     let height = width * 9 / 16
@@ -168,8 +277,9 @@ private struct PerchWoodland: View {
                         .frame(width: width, height: height)
                         .position(x: width / 2 + (size.width - width) * 0.43,
                                   y: height / 2 + (size.height - height) * 0.75)
-                    if home && !reduceMotion && phase == .active && !ProcessInfo.processInfo.isLowPowerModeEnabled {
-                        WoodlandVisitor()
+                    if animate && (custom == nil || files != nil) {
+                        WoodlandVisitor(files: files)
+                            .id(files?.clearing)
                             .saturation(0.82)
                             .frame(width: width, height: height)
                             .position(x: width / 2 + (size.width - width) * 0.43,
@@ -202,6 +312,34 @@ private struct PerchWoodland: View {
         }
         .allowsHitTesting(false)
         .accessibilityHidden(true)
+        .onReceive(NotificationCenter.default.publisher(for: .NSProcessInfoPowerStateDidChange)) { _ in
+            lowPower = ProcessInfo.processInfo.isLowPowerModeEnabled
+        }
+        .task(id: [habitat, entry?.version ?? "", String(animate)]) {
+            guard let entry = entry else { return }
+            do {
+                let store = HabitatStore.shared
+                let poster = try await store.asset(habitat, entry, "poster.jpg")
+                try Task.checkCancellation()
+                custom = UIImage(contentsOfFile: poster.path)
+                guard animate else { return }
+                #if targetEnvironment(macCatalyst)
+                let tier = "mac"
+                #else
+                let tier = "mobile"
+                #endif
+                let clearing = try await store.asset(habitat, entry, tier + "-0.mp4")
+                var visits: [URL] = []
+                for i in (1...entry.species.count).shuffled() {
+                    let url = try await store.asset(habitat, entry, tier + "-" + String(i) + ".mp4")
+                    try Task.checkCancellation()
+                    visits.append(url)
+                    if visits.count == 1 || visits.count == entry.species.count {
+                        files = HabitatFiles(clearing: clearing, visits: visits)
+                    }
+                }
+            } catch { /* The local poster or woodland remains usable offline. */ }
+        }
         .onAppear {
             if photo == nil, let url = Bundle.main.url(forResource: "woodland", withExtension: "webp", subdirectory: "perch") {
                 photo = UIImage(contentsOfFile: url.path)
@@ -781,6 +919,11 @@ struct MacPerchView: View {
     @State private var ascending = true
     @State private var clearing = false
     private let key: String
+    @AppStorage("birdbrain.habitat") private var habitatChoice = "auto"
+    @State private var habitats: [String:HabitatEntry] = [:]
+    private var habitatID: String {
+        habitatChoice == "auto" ? HabitatEntry.automatic(locationFilter.region, continentName) : habitatChoice
+    }
     @AppStorage("perch.answerSound") private var soundEnabled = true
     @AppStorage("perch.touchFeedback") private var touchEnabled = true
     @StateObject private var cues = BirdBrainCues()
@@ -929,8 +1072,11 @@ struct MacPerchView: View {
             .frame(maxWidth: .infinity)
         }
         .background {
-            PerchWoodland(home: page == .home).ignoresSafeArea()
+            PerchWoodland(home: page == .home, habitat: habitatID, entry: habitats[habitatID])
+                .id(habitatID + (habitats[habitatID]?.version ?? ""))
+                .ignoresSafeArea()
         }
+        .task { habitats = await HabitatStore.shared.index() }
         .foregroundStyle(PerchPalette.ivory)
         .environment(\.colorScheme, .dark)
         .accentColor(PerchPalette.cream)
@@ -2116,6 +2262,15 @@ struct MacPerchView: View {
             #endif
             BirdBrainStack(vertical: compact, spacing: 16) {
                 VStack(alignment: .leading, spacing: 16) {
+                    Text("Living habitats").perchHeading(23)
+                    Picker("Background", selection: $habitatChoice) {
+                        Text("Follow practice region").tag("auto")
+                        Text("Woodland").tag("woodland")
+                        ForEach(habitats.keys.sorted(), id: \.self) { id in
+                            Text(habitats[id]?.name ?? id).tag(id)
+                        }
+                    }
+                    Text(habitats[habitatID]?.credit ?? "Woodland plays until a matching habitat is available.").font(.caption)
                     Text("Daily routine").perchHeading(23)
                     Toggle("Answer and lesson sounds", isOn: $soundEnabled).tint(PerchPalette.gold)
                     Toggle("Haptic feedback on supported devices", isOn: $touchEnabled).tint(PerchPalette.gold)
