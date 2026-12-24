@@ -29,7 +29,9 @@ export function question(birds, settings, lastId, target) {
     return true;
   });
   // As on Perch, small groups can borrow distractors from the rest of the deck.
-  if (settings.difficulty === 'normal') {
+  if (settings.difficulty === 'diverse') {
+    others.sort((a,b) => Number(a.groupId === bird.groupId) - Number(b.groupId === bird.groupId));
+  } else if (settings.difficulty === 'normal') {
     others.sort((a, b) => Number(b.group === bird.group) - Number(a.group === bird.group));
   }
   return { bird, options: shuffled([bird, ...others.slice(0, 3)]),

@@ -282,7 +282,7 @@ struct MacDesktopView: View {
         .onKeyPress(.escape) {
             if showingColors { showingColors = false; return .handled }
             if expandedID != nil { withAnimation(reduceMotion ? nil : .spring(response: 0.4, dampingFraction: 0.85)) { expandedID = nil }; return .handled }
-            if showPerch && !showingRequest && !showingUsers { presentPerch(false); return .handled }
+            if showPerch { return .ignored } // BirdBrain owns Escape at each navigation level.
             if searchOpen { closeSearch(); return .handled }
             return .ignored
         }

@@ -1,0 +1,289 @@
+{
+  "contrasts": {
+    "american-crow fish-crow": {
+      "context": "Both are glossy black crows with overlapping sizes.",
+      "next": "Listen for Fish Crow’s nasal call. A still photo often leaves this one unresolved."
+    },
+    "american-crow common-raven": {
+      "context": "Both can look entirely black, and size is hard to judge alone.",
+      "next": "Check the tail in flight. Raven usually shows a wedge and American Crow a fan."
+    },
+    "canada-goose cackling-goose": {
+      "context": "Both have a black neck and white chinstrap.",
+      "next": "Compare bill length to the head. Cackling usually has a much shorter bill. Neck posture can fool you."
+    },
+    "greater-scaup lesser-scaup": {
+      "context": "The two scaup have very similar body patterns.",
+      "next": "Check the head on a relaxed bird from several angles. A rear peak favors Lesser. Diving can flatten that peak."
+    },
+    "greater-yellowlegs lesser-yellowlegs": {
+      "context": "Both are long-legged shorebirds with yellow legs.",
+      "next": "Use the head as a ruler for the bill in profile. Look for extra length and a slight upturn on Greater."
+    },
+    "eastern-meadowlark western-meadowlark": {
+      "context": "Both have yellow underparts and a dark chest V.",
+      "next": "Listen for Eastern’s clearer whistles or Western’s bubbling song. The cheek color is only supporting evidence."
+    },
+    "pacific-wren winter-wren": {
+      "context": "Both are tiny brown wrens with very short raised tails.",
+      "next": "Use breeding location and song. A single view of the plumage is rarely decisive."
+    },
+    "juniper-titmouse oak-titmouse": {
+      "context": "These nearly plain gray birds share a small crest.",
+      "next": "Check range and habitat. Interior juniper woodland favors Juniper and Pacific oak woodland favors Oak."
+    },
+    "loggerhead-shrike northern-shrike": {
+      "context": "Both have a dark mask and a hooked bill.",
+      "next": "Trace the mask toward the bill. Northern’s often narrows there. Check the longer hook too."
+    },
+    "louisiana-waterthrush northern-waterthrush": {
+      "context": "Both walk along water with streaked underparts and a pale eyebrow.",
+      "next": "Check the rear eyebrow and throat together. A widening stripe and cleaner throat favor Louisiana."
+    },
+    "bay-breasted-warbler blackpoll-warbler": {
+      "context": "Both can look olive in fall with two pale wing bars.",
+      "next": "Check beneath the tail for creamy Bay-breasted or white Blackpoll feathers, then check for Blackpoll’s yellow feet."
+    },
+    "eastern-towhee spotted-towhee": {
+      "context": "Both have rusty flanks framing a white belly.",
+      "next": "Look above the folded wing for white back spots on Spotted Towhee. Eastern has a plainer back."
+    },
+    "chipping-sparrow american-tree-sparrow": {
+      "context": "Both can show a rusty cap above a gray breast.",
+      "next": "Check for American Tree Sparrow’s two-tone bill and central breast spot. Chipping often has a stronger dark eye line."
+    },
+    "song-sparrow lincolns-sparrow": {
+      "context": "Both have streaky breasts and patterned faces.",
+      "next": "Compare streak width. Fine pencil lines through a buff band suggest Lincoln’s. Broader marks favor Song."
+    },
+    "golden-crowned-kinglet ruby-crowned-kinglet": {
+      "context": "Both are tiny olive birds with wing bars. The crown can be hidden.",
+      "next": "Start at the eye. Look for bold head stripes on Golden-crowned and a broken pale ring on Ruby-crowned."
+    },
+    "bohemian-waxwing cedar-waxwing": {
+      "context": "Both have swept crests, dark masks and yellow tail tips.",
+      "next": "Check beneath the tail for cinnamon on Bohemian or white on Cedar."
+    },
+    "black-tailed-gnatcatcher blue-gray-gnatcatcher": {
+      "context": "Both are tiny gray birds with long mobile tails.",
+      "next": "Wait for the underside of the tail. Mostly black favors Black-tailed and mostly white favors Blue-gray."
+    },
+    "bank-swallow northern-rough-winged-swallow": {
+      "context": "Both are brown-backed swallows with pale bellies.",
+      "next": "Check for a distinct brown collar on Bank or a gradual fade from dusky throat to white belly on Rough-winged."
+    },
+    "black-capped-chickadee carolina-chickadee": {
+      "context": "Both have a black cap and bib with a white cheek.",
+      "next": "Check the pale feather edges on the wing, usually broader on Black-capped. Listen for the song where ranges meet."
+    },
+    "scarlet-tanager summer-tanager": {
+      "context": "Breeding males can both look bright red and females yellowish.",
+      "next": "Look at the wings. Scarlet’s contrast strongly with the body, especially on males. Summer’s blend in."
+    },
+    "red-crossbill white-winged-crossbill": {
+      "context": "Both have crossing bill tips as adults.",
+      "next": "Look for two broad white wing bars on White-winged. Red usually has plain dark wings."
+    },
+    "hermit-thrush swainsons-thrush": {
+      "context": "Both have brown backs and spotted pale breasts.",
+      "next": "Look for buff spectacles on Swainson’s or a contrasting rusty tail on Hermit."
+    },
+    "black-billed-magpie yellow-billed-magpie": {
+      "context": "Both have long tails and white shoulder patches.",
+      "next": "Check the bill and the bare skin near the eye. Both are yellow on Yellow-billed Magpie."
+    }
+  },
+  "shared": {
+    "ducks-geese-and-swans": "A swimming profile can hide the legs and body shape. Compare the head and bill first.",
+    "grouse-quail-and-allies": "Both have compact bodies built for life on the ground. Check the head pattern and tail.",
+    "loons": "Both sit low with long necks. Check bill angle and the border between the cheek and throat.",
+    "grebes": "Both dive and sit low in the water. Compare the bill outline and where the cap meets the eye.",
+    "frigatebirds-boobies-cormorants-darters-and-allies": "Both catch fish. Compare the bill tip and the outline of the neck.",
+    "pelicans-herons-ibises-and-allies": "A long bill near water is only a starting point. Trace its shape from base to tip.",
+    "hawks-kites-eagles-and-allies": "Both have hooked bills. Check wing proportions and the tail before judging color.",
+    "caracaras-and-falcons": "Both have hooked bills. Compare face markings and the outline of the wings.",
+    "cranes-and-rails": "Wetland surroundings can fit both. Compare the bill and neck proportions.",
+    "plovers-sandpipers-and-allies": "Shorebird plumage changes with season. Compare the bill against the head and check the legs.",
+    "skuas-and-alcids": "Both show black and white in summer. Check the white wing patch for a dark intrusion.",
+    "gulls-terns-and-allies": "Both can show long pointed wings. Check the bill and wing tips, allowing for age.",
+    "pigeons-and-doves": "Both have small heads on plump bodies. Check the folded wing and tail outline.",
+    "cuckoos": "Both have long tails. Compare the bill and the tips of the tail feathers.",
+    "owls": "Both have forward-facing eyes. Compare the facial disk and markings below it.",
+    "swifts-and-hummingbirds": "Fast wingbeats can obscure shape. Compare the bill and the tail at rest.",
+    "woodpeckers": "A trunk-clinging pose fits both. Check the back pattern and bill length relative to the head.",
+    "tyrant-flycatchers": "Both can catch insects in flight. Check wing bars, eye markings and tail edges. Voice may be necessary.",
+    "vireos": "Both have sturdy bills with a slight hook. Compare the eye pattern and wing bars.",
+    "jays-magpies-and-crows": "Both have sturdy bills. Check the head outline and tail proportions.",
+    "swallows": "Long wings and fast flight fit both. Watch the rump and throat when the bird banks.",
+    "chickadees-and-titmice": "Both have short bills and compact bodies. Compare the crown and cheek pattern.",
+    "nuthatches": "Both climb headfirst down trunks. Check the cap, cheek and breast together.",
+    "wrens": "Brown plumage and a raised tail fit many wrens. Check eyebrow contrast and tail length.",
+    "thrushes": "Similar upright postures can be misleading. Check the eye surround, breast and tail.",
+    "mockingbirds-thrashers-and-allies": "Both have long tails. Compare the curve of the bill and the pattern below.",
+    "wood-warblers": "Small insect hunters can change dramatically with age and season. Compare face markings and wing bars.",
+    "new-world-sparrows-and-allies": "Both have seed bills. Compare the face pattern and how markings are distributed across the breast.",
+    "cardinals-grosbeaks-and-allies": "Both have substantial bills. Check bill shape and the folded wing, especially on duller birds.",
+    "blackbirds-and-allies": "Both have pointed bills. Compare head markings and tail length, allowing for differences between the sexes.",
+    "finches-and-allies": "Both have seed-opening bills. Compare bill depth and the pattern of the folded wing."
+  },
+  "overlaps": [
+    [
+      [
+        "american-goldfinch",
+        "lesser-goldfinch",
+        "pine-warbler",
+        "yellow-warbler",
+        "wilsons-warbler",
+        "yellow-throated-vireo",
+        "prairie-warbler",
+        "blue-winged-warbler",
+        "prothonotary-warbler",
+        "canada-warbler",
+        "hooded-warbler",
+        "yellow-breasted-chat",
+        "common-yellowthroat",
+        "nashville-warbler",
+        "magnolia-warbler",
+        "northern-parula",
+        "yellow-throated-warbler",
+        "yellow-headed-blackbird"
+      ],
+      "Both can flash yellow. Trace where the yellow ends, then compare bill thickness and the folded wing."
+    ],
+    [
+      [
+        "house-finch",
+        "purple-finch",
+        "cassins-finch",
+        "pine-grosbeak",
+        "red-crossbill",
+        "white-winged-crossbill",
+        "summer-tanager",
+        "scarlet-tanager",
+        "northern-cardinal",
+        "vermilion-flycatcher"
+      ],
+      "Both can show red in males. Look at the bill shape and where the red stops on the wing or belly."
+    ],
+    [
+      [
+        "indigo-bunting",
+        "blue-grosbeak",
+        "lazuli-bunting",
+        "eastern-bluebird",
+        "western-bluebird",
+        "mountain-bluebird",
+        "tree-swallow",
+        "barn-swallow",
+        "blue-jay",
+        "stellers-jay",
+        "florida-scrub-jay",
+        "mexican-jay",
+        "western-scrub-jay"
+      ],
+      "Blue upperparts alone can mislead. Check the underside, bill proportions and any wing bars."
+    ],
+    [
+      [
+        "american-crow",
+        "fish-crow",
+        "common-raven",
+        "chihuahuan-raven",
+        "boat-tailed-grackle",
+        "great-tailed-grackle",
+        "common-grackle",
+        "brewers-blackbird",
+        "rusty-blackbird",
+        "bronzed-cowbird",
+        "european-starling",
+        "black-vulture",
+        "brown-headed-cowbird",
+        "red-winged-blackbird"
+      ],
+      "Both can look nearly black at a distance. Check the tail outline, bill thickness and eye color."
+    ],
+    [
+      [
+        "cedar-waxwing",
+        "bohemian-waxwing",
+        "loggerhead-shrike",
+        "northern-shrike",
+        "common-yellowthroat",
+        "aberts-towhee",
+        "northern-cardinal"
+      ],
+      "Both can show a dark mask. Follow its edge around the eye and check the bill shape."
+    ],
+    [
+      [
+        "song-sparrow",
+        "savannah-sparrow",
+        "fox-sparrow",
+        "vesper-sparrow",
+        "lincolns-sparrow",
+        "pine-siskin",
+        "house-finch",
+        "purple-finch",
+        "cassins-finch",
+        "red-winged-blackbird",
+        "ovenbird",
+        "wood-thrush",
+        "swainsons-thrush",
+        "hermit-thrush",
+        "brown-thrasher",
+        "northern-waterthrush",
+        "louisiana-waterthrush"
+      ],
+      "Both can show dark marks on a pale chest. Compare the width of the marks, how far down they go and the bill shape."
+    ],
+    [
+      [
+        "blue-jay",
+        "stellers-jay",
+        "northern-cardinal",
+        "pyrrhuloxia",
+        "phainopepla",
+        "cedar-waxwing",
+        "bohemian-waxwing",
+        "tufted-titmouse",
+        "oak-titmouse",
+        "juniper-titmouse",
+        "bridled-titmouse",
+        "black-crested-titmouse",
+        "belted-kingfisher",
+        "pileated-woodpecker"
+      ],
+      "Both have a crest that can lie flat. Check the bill shape and the pattern immediately around the eye."
+    ],
+    [
+      [
+        "red-breasted-nuthatch",
+        "white-breasted-nuthatch",
+        "brown-headed-nuthatch",
+        "pygmy-nuthatch",
+        "black-and-white-warbler",
+        "brown-creeper",
+        "downy-woodpecker",
+        "hairy-woodpecker"
+      ],
+      "Both explore tree bark. A trunk-clinging pose alone is ambiguous. Check the bill, back pattern and tail support."
+    ],
+    [
+      [
+        "snowy-egret",
+        "great-egret",
+        "cattle-egret",
+        "little-blue-heron",
+        "white-ibis",
+        "wood-stork",
+        "american-white-pelican",
+        "snow-goose",
+        "rosss-goose",
+        "trumpeter-swan",
+        "mute-swan",
+        "tundra-swan"
+      ],
+      "Both can appear mostly white. Follow the bill to its tip, then check the legs and feet if visible."
+    ]
+  ]
+}

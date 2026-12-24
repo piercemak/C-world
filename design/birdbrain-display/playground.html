@@ -1,0 +1,79 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>BirdBrain Display · Type lab</title>
+<style>
+@font-face{font-family:Bird;src:url("build/BirdBrainDisplay-Bold.woff2");font-weight:700}
+@font-face{font-family:Bird;src:url("build/BirdBrainDisplay-Black.woff2");font-weight:900}
+@font-face{font-family:Bird;src:url("build/BirdBrainDisplay-Ultra.woff2");font-weight:950}
+*{box-sizing:border-box}body{margin:0;background:#eeeade;color:#23281f;font:15px/1.5 system-ui,sans-serif}
+main{width:min(94%,1430px);margin:auto;padding:26px 0}
+header,.bar,.row,.switch{display:flex;align-items:center;justify-content:space-between;gap:8px}
+header{border-bottom:1px solid #25261944;padding-bottom:18px}
+strong{font:900 32px/1 Bird}small,label,.number{font:600 11px/1.4 ui-monospace,monospace;letter-spacing:1px;text-transform:uppercase}
+section{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:24px;margin:25px 0}
+article{display:grid;grid-template-rows:auto 1fr auto;border-radius:18px;padding:28px 4%;overflow:hidden;transition:background .3s,color .3s}
+#board{overflow:auto;display:flex;align-items:center;padding:16px 0;min-height:310px}
+#sample{font:900 94px/1 Bird;white-space:pre;transform-origin:left center;flex:none}
+#ruler{font-size:12px;font-variant-numeric:tabular-nums}
+.bar{flex-wrap:wrap}
+aside{padding:6px 0}
+textarea,button,select{font:inherit;color:inherit;border:1px solid #23281f40;background:transparent;border-radius:9px;padding:9px 12px}
+textarea{display:block;width:100%;resize:vertical;height:84px;margin:7px 0 12px;background:#fff8}
+button,select,input{cursor:pointer}button{font-size:13px;font-weight:600}
+button:hover,select:hover{background:#2221}button[aria-pressed=true]{background:#252b20;color:#fff}
+select{width:100%;margin:8px 0 16px}
+.switch button{flex:1}
+.row{margin:15px 0 2px}
+input{width:100%;accent-color:#475534}
+#swatches button{width:33px;height:33px;flex:none;border-radius:50%;border:1px solid #0003}
+#swatches button[aria-pressed=true]{outline:2px solid #222;outline-offset:3px}
+#swatches{justify-content:flex-start;gap:14px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.grid div,footer{border-top:1px solid #2224;padding:14px 0}
+.grid span{display:block;font:900 clamp(26px,3.9vw,61px)/1.1 Bird;margin:12px 0}
+footer p{font:900 clamp(25px,3.4vw,54px)/1.25 Bird;margin:12px 0;overflow-wrap:anywhere}
+@media(max-width:800px){section{grid-template-columns:100%}#board{min-height:180px}article{padding:20px}strong{font-size:25px}.grid{gap:8px}.grid span{font-size:clamp(16px,4.6vw,30px)}}
+</style>
+<main>
+<header><strong>BirdBrain Display</strong><small>Field notes / 01 &nbsp; · &nbsp; Type lab</small></header>
+<section>
+<article id="stage"><div class="bar"><small>BirdBrain &nbsp; / &nbsp; Display series</small><small id="weight"></small></div>
+<div id="board"><div id="sample"></div></div>
+<div class="bar"><small>Specimen &nbsp; 01</small><span id="ruler"></span></div></article>
+<aside>
+<div class="bar"><label for="copy">Preview text</label><button id="reset">Reset</button></div>
+<textarea id="copy" maxlength="220" spellcheck="false">Learn to identify
+birds by sight.</textarea>
+<select aria-label="Sample phrases" id="phrases"><option>BirdBrain home</option><option>Regional study</option><option>Field guide</option><option>Practice</option><option>Custom text</option></select>
+<div class="switch" id="weights"><button data-value="700">Bold</button><button data-value="900">Black</button><button data-value="950">Ultra</button></div>
+<div id="controls"></div>
+<div class="row"><small>Paper & ink</small><button id="fit">Fit text</button></div>
+<div class="switch" id="swatches"></div>
+</aside>
+</section>
+<div class="grid"><div><small>01 / Bold</small><span style="font-weight:700">BirdBrain</span></div><div><small>02 / Black</small><span>BirdBrain</span></div><div><small>03 / Ultra</small><span style="font-weight:950">BirdBrain</span></div></div>
+<footer><small>Black / Character study</small><p>ABCDEFGHIJKLM&shy;NOPQRSTUVWXYZ<br>0123456789 &amp; # % ! ? , . “ ” — →<br>Hawaiʻi · Quetzal · São Paulo · Rüppell’s Vulture</p></footer>
+</main>
+<script>
+const el=id=>document.getElementById(id),sample=el('sample'),text=el('copy'),menu=el('phrases');
+const presets=[text.value,'South America\nFrom the canopy','Ruby-crowned\nKinglet','What bird\nis this?'];
+const axes=[['size','Size',16,210,1,110,' px'],['width','Width',65,125,1,100,'%'],['space','Tracking',-30,100,1,0,' / 1000'],['leading','Line height',84,140,1,102,'%']];
+for(const [id,label,min,max,step,value] of axes)el('controls').insertAdjacentHTML('beforeend','<div class="row"><label for="'+id+'">'+label+'</label><output class="number" id="'+id+'Out"></output></div><input id="'+id+'" type="range" min="'+min+'" max="'+max+'" step="'+step+'" value="'+value+'">');
+function choose(group,btn){for(const b of group.children)b.setAttribute('aria-pressed',b===btn)}
+const palette=[['Woodland','#211f1b','#faf6ed'],['Canopy','#163e34','#d8edaa'],['Ember','#eb563c','#271913'],['Sand','#edd59d','#342216']];
+for(const [label,bg,fg] of palette){
+ const b=document.createElement('button');b.title=label;b.setAttribute('aria-label',label);b.style.background=bg;
+ b.onclick=()=>{choose(el('swatches'),b);Object.assign(el('stage').style,{background:bg,color:fg})};el('swatches').append(b)
+}
+function update(){
+ sample.textContent=text.value||'BirdBrain';
+ for(const [id,,,,,,unit] of axes)el(id+'Out').value=el(id).value+unit;
+ Object.assign(sample.style,{fontSize:el('size').value+'px',lineHeight:el('leading').value/100,letterSpacing:el('space').value/1000+'em',transform:'scaleX('+el('width').value/100+')'});
+ el('ruler').textContent=el('size').value+' px · '+el('width').value+'% width · '+el('leading').value+'% leading';
+}
+function fit(){update();const ratio=el('board').clientWidth/Math.max(1,sample.getBoundingClientRect().width);el('size').value=Math.floor(Math.min(172,ratio*el('size').value*.97));update()}
+for(const b of el('weights').children)b.onclick=()=>{choose(el('weights'),b);sample.style.fontWeight=b.dataset.value;el('weight').textContent=b.textContent;update()};
+text.oninput=()=>{menu.selectedIndex=4;update()};
+menu.onchange=()=>{if(menu.selectedIndex===4)return text.focus();text.value=presets[menu.selectedIndex];fit()};
+el('controls').oninput=update;el('fit').onclick=fit;
+function reset(){for(const [id,,,,,value] of axes)el(id).value=value;text.value=presets[0];menu.selectedIndex=0;el('weights').children[1].click();el('swatches').firstChild.click();fit()}
+el('reset').onclick=reset;reset();document.fonts.ready.then(fit);window.addEventListener('resize',fit)
+</script></html>

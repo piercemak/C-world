@@ -3,6 +3,11 @@ export const ranks = ['Undiscovered','Discovered','Familiar','Mastered'];
 export function rank(record) {
   if (!record?.correct) return 0;
   const { correct, incorrect = 0 } = record;
+  if (record.memory) {
+    const accuracy = correct / (correct + incorrect);
+    if (record.memory.level >= 5 && accuracy >= 0.8) return 3;
+    return record.memory.level >= 3 ? 2 : 1;
+  }
   if (correct >= 5 && correct / (correct + incorrect) >= .8) return 3;
   return correct >= 3 ? 2 : 1;
 }

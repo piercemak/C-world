@@ -875,7 +875,23 @@
     {
      "file": "18cd032ca3f84c4689a2a0c261feed42.webp",
      "photographer": "Jim McCree",
-     "variant_label": "Female/Nonbreeding Male"
+     "variant_label": "Female/Nonbreeding Male",
+     "guideMarks": [
+      {
+       "feature": "Wing bars",
+       "x": 0.654,
+       "y": 0.637,
+       "diameter": 0.137,
+       "note": "Look for the bright white stripe crossing the folded black wing."
+      },
+      {
+       "feature": "Bill",
+       "x": 0.27,
+       "y": 0.2,
+       "diameter": 0.13,
+       "note": "The bill makes a short, broad triangle in profile."
+      }
+     ]
     },
     {
      "file": "67dccf8ec9e04a54a4c27d4746b7de09.webp",
@@ -1101,7 +1117,23 @@
     {
      "file": "09d5425df81d4bb6bc51347785d0bd52.webp",
      "photographer": "Mark Moore",
-     "variant_label": "Juvenile"
+     "variant_label": "Juvenile",
+     "guideMarks": [
+      {
+       "feature": "Breast",
+       "x": 0.532,
+       "y": 0.463,
+       "diameter": 0.176,
+       "note": "Notice the dark spots against the warm, rusty breast in this view."
+      },
+      {
+       "feature": "Eye",
+       "x": 0.546,
+       "y": 0.205,
+       "diameter": 0.06,
+       "note": "Look just above and below the dark eye for pale arcs."
+      }
+     ]
     },
     {
      "file": "1237da0714284120829903ed9ccff5ba.webp",
@@ -5535,7 +5567,25 @@
     {
      "file": "11cdad0a3607436a90e1b92b8d3c7ce0.webp",
      "photographer": "Michael Woodruff",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Crest",
+       "x": 0.47,
+       "y": 0.17,
+       "diameter": 0.133,
+       "note": "The blue crest sweeps backward almost flat in this view."
+      },
+      {
+       "feature": "Neck",
+       "x": 0.445,
+       "y": 0.26,
+       "diameter": 0.11,
+       "note": "Trace the dark band behind the white cheek toward the throat."
+      }
+     ],
+     "outlineHint": "Trace the low crest above the bill and the long, straight tail extending beyond the folded wings.",
+     "silhouette": [107,56,134,50,140,41,151,36,193,40,185,47,183,59,206,79,252,121,358,190,347,198,231,149,189,155,158,146,139,128,133,108,138,73,130,62]
     },
     {
      "file": "3bbf6039621948a48a26027900aee2a7.webp",
@@ -5903,7 +5953,25 @@
     {
      "file": "dec03cac445d44a4a1c8edaeaa5ac2e0.webp",
      "photographer": "Ryan Schain",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Undertail",
+       "x": 0.224,
+       "y": 0.778,
+       "diameter": 0.128,
+       "note": "The rusty cinnamon patch beneath the tail separates this bird from a Cedar Waxwing."
+      },
+      {
+       "feature": "Mask",
+       "x": 0.537,
+       "y": 0.27,
+       "diameter": 0.077,
+       "note": "A narrow dark mask runs from the bill through the eye. Both waxwings show it."
+      }
+     ],
+     "outlineHint": "Notice the swept-back crest, short bill and compact body. The outline alone can also fit a Cedar Waxwing.",
+     "silhouette": [225,61,211,74,208,88,188,116,174,148,148,176,92,188,49,220,40,217,79,175,58,181,114,123,146,99,175,67,151,69,173,59,192,60,205,63]
     },
     {
      "file": "64a07bd2de234149891347b3ff37c065.webp",
@@ -8823,7 +8891,23 @@
     {
      "file": "dea438e3abae418e93f895ec6020c241.webp",
      "photographer": "Glen Tepke",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Mask",
+       "x": 0.391,
+       "y": 0.293,
+       "diameter": 0.197,
+       "note": "Notice how the thin pale border outlines the dark mask."
+      },
+      {
+       "feature": "Belly",
+       "x": 0.457,
+       "y": 0.683,
+       "diameter": 0.214,
+       "note": "Look for a pale yellow wash below the smooth brown breast."
+      }
+     ]
     },
     {
      "file": "95c54cf2bb684854a5773330094080de.webp",
@@ -11553,7 +11637,9 @@
        "diameter": 0.23,
        "note": "Compare the eye of the Common Wood-Pigeon with the other bird."
       }
-     ]
+     ],
+     "outlineHint": "Compare the small head and short bill with the deep chest and broad, rounded tail.",
+     "silhouette": [24,237,54,190,90,142,123,93,162,77,181,43,197,31,215,31,228,39,233,54,242,67,225,63,216,71,218,90,232,132,228,148,208,180,184,197,185,222,179,223,176,199,157,204,163,217,157,216,147,201,104,203,69,236,54,240]
     },
     {
      "file": "12c2df427682ff936c68fe1eb3706a45.webp",
@@ -11705,7 +11791,9 @@
        "diameter": 0.2,
        "note": "Fine brown streaks taper down the pale chest. This is a supporting clue on young birds."
       }
-     ]
+     ],
+     "outlineHint": "Notice the hooked bill and the long tail extending below the folded wings. A lone outline can be hard to separate from a Sharp-shinned Hawk.",
+     "silhouette": [107,184,131,142,162,125,165,89,178,69,187,52,199,47,212,49,220,59,218,67,214,62,211,70,225,100,209,148,202,156,200,167,189,204,190,220,169,222,174,174,164,139,138,146,111,184]
     },
     {
      "file": "5eedcac51a5b45eaada98ef5b9308ae3.webp",
@@ -13900,7 +13988,25 @@
      "photographer": "(c) Luiz Lapa, some rights reserved (CC BY)",
      "source": "https://www.inaturalist.org/photos/356885346",
      "license": "cc-by",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Bill",
+       "x": 0.678,
+       "y": 0.331,
+       "diameter": 0.1,
+       "note": "The orange bill stands out sharply against the dark face."
+      },
+      {
+       "feature": "Eye",
+       "x": 0.62,
+       "y": 0.32,
+       "diameter": 0.052,
+       "note": "A thin golden ring circles the dark eye."
+      }
+     ],
+     "outlineHint": "Follow the straight bill, rounded breast and long tail held almost level.",
+     "silhouette": [17,165,111,146,164,116,192,93,211,71,222,67,240,73,246,79,266,82,242,88,232,98,212,145,193,159,168,174,179,206,196,210,180,210,171,208,160,183,151,202,143,203,159,173,129,174,153,163,99,175,114,160,24,168]
     },
     {
      "file": "6675bef3dfd558aae8a207961b089e97.webp",
@@ -14285,7 +14391,9 @@
        "diameter": 0.23,
        "note": "Compare the bill of the Eurasian Curlew with the other bird."
       }
-     ]
+     ],
+     "outlineHint": "Follow the long bill from the forehead to its downturned tip, then look at the slender legs.",
+     "silhouette": [114,148,119,140,131,131,147,124,161,118,165,112,174,109,181,111,188,134,195,136,222,137,264,151,310,161,300,166,247,179,265,190,268,209,264,207,261,193,241,181,228,182,230,207,227,207,224,187,215,178,195,170,183,158,174,145,170,125,162,123,143,129,127,136]
     },
     {
      "file": "d0e94fbc04f041edd2991c321c4d2d8a.webp",
@@ -15797,7 +15905,23 @@
      "photographer": "(c) Alexis Tinker-Tsavalas, some rights reserved (CC BY)",
      "source": "https://www.inaturalist.org/photos/30476100",
      "license": "cc-by",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Breast",
+       "x": 0.534,
+       "y": 0.664,
+       "diameter": 0.242,
+       "note": "Follow the orange from the face down onto the breast."
+      },
+      {
+       "feature": "Cheek",
+       "x": 0.37,
+       "y": 0.532,
+       "diameter": 0.128,
+       "note": "The gray edge frames the orange cheek and continues down the side of the breast."
+      }
+     ]
     },
     {
      "file": "e74f6247e6e10669bbbd6417b8e15cd3.webp",
@@ -18267,7 +18391,9 @@
        "diameter": 0.17,
        "note": "Trace the yellow bill out to the left of the head."
       }
-     ]
+     ],
+     "outlineHint": "The neck folds back in flight. Look for a straight, pointed bill ahead of the wings and long legs trailing behind.",
+     "silhouette": [119,144,159,142,170,145,180,139,175,119,161,98,162,78,173,53,174,63,181,50,180,62,188,52,185,65,198,56,193,67,206,62,202,72,214,69,209,82,250,47,243,59,267,51,247,69,269,66,246,77,265,79,244,87,268,98,245,96,264,108,243,105,259,121,242,114,255,133,243,129,249,149,244,150,254,164,304,178,316,190,245,171,190,171,165,177,150,168,151,152]
     },
     {
      "file": "22c659a9d87f42ec820f3ab7fd16c0d6.webp",
@@ -27416,7 +27542,23 @@
     {
      "file": "bbc15d2bfb4d41e4886c9a39ecbdc3eb.webp",
      "photographer": "Lois Manowitz",
-     "variant_label": "Adult Male"
+     "variant_label": "Adult Male",
+     "guideMarks": [
+      {
+       "feature": "Crest",
+       "x": 0.624,
+       "y": 0.176,
+       "diameter": 0.098,
+       "note": "The feathers on top of the head rise to a swept point."
+      },
+      {
+       "feature": "Bill",
+       "x": 0.561,
+       "y": 0.242,
+       "diameter": 0.076,
+       "note": "The thick red bill forms a triangle against the black face."
+      }
+     ]
     },
     {
      "file": "18f0333a11294cfbb51e69a207ae98fa.webp",
@@ -31177,7 +31319,9 @@
        "diameter": 0.21,
        "note": "The warm rust color extends well up the breast."
       }
-     ]
+     ],
+     "outlineHint": "Follow the short tail down the back to the pointed bill. The bird is facing headfirst down the trunk.",
+     "silhouette": [48,46,98,56,213,99,253,114,279,137,292,158,296,186,312,211,280,187,265,182,238,189,210,199,175,198,130,175,111,142,111,123,90,111,74,80]
     },
     {
      "file": "371ea326e2984d27862c943a7a7e5a65.webp",
@@ -36609,7 +36753,9 @@
        "diameter": 0.17,
        "note": "Follow the feeding bird’s dark bill all the way to its tip."
       }
-     ]
+     ],
+     "outlineHint": "Look for the thin bill and long legs under a tucked neck. Other egrets can share this outline.",
+     "silhouette": [89,102,129,87,138,80,149,78,162,82,176,97,181,115,194,104,211,103,236,115,303,174,275,174,240,181,232,179,230,238,227,238,227,205,220,175,210,174,213,211,207,242,203,243,208,211,204,187,196,167,162,156,150,147,144,129,146,113,136,102,123,100,89,108,131,94]
     },
     {
      "file": "b6800fc05c30460596f03069545f955c.webp",
@@ -36842,7 +36988,9 @@
        "diameter": 0.19,
        "note": "Follow the narrow stripes down from the throat. They separate into streaks across the pale breast."
       }
-     ]
+     ],
+     "outlineHint": "Look at the short triangular bill and the long, narrow tail. The breast pattern helps confirm the ID in the full photo.",
+     "silhouette": [164,76,171,56,181,45,183,34,194,29,207,31,224,46,254,65,296,105,365,141,307,123,282,130,287,146,275,139,247,146,222,185,236,185,210,190,219,181,241,147,217,143,199,134,181,114,167,93]
     },
     {
      "file": "417d8b4a3c724adcac78820e833316f2.webp",

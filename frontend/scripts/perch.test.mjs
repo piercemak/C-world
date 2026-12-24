@@ -252,3 +252,152 @@ test('South America covers each country in every month range without truncating 
     assert.deepEqual(new Set((await import('../src/components/perch/learning.js')).studyList(birds, atlas, {region, period}).map(b=>b.id)),ids);
   }
 });
+
+test('adaptive intervals match Apple across early, overdue, failed and recovered recalls', async () => {
+  const {updateRecord, recall, isDue, activity} = await import('../src/components/perch/learning.js');
+  const start = 1800000000000;
+  let record, count = 0;
+  for (const [elapsed, seconds] of [[0,86400],[5,86400],[86400,259200],[604800,703767],
+    [604801,600],[605401,1800],[607201,75130]]) {
+    const time = start+elapsed*1000;
+    record = JSON.parse(JSON.stringify(updateRecord(record,elapsed!==604801,false,'other',new Date(time),++count)));
+    assert.equal(record.memory.seconds,seconds);
+    assert.ok(Math.abs(recall(record,record.reviewAt)-0.9)<1e-8);
+    if (elapsed===5) assert.equal(record.memory.anchor,start);
+    if (elapsed===604801) {
+      assert.equal(isDue(record,count+2,time),false);
+      assert.equal(isDue(record,count+3,time),true);
+    }
+  }
+  const now = new Date(start);
+  const ear = updateRecord(undefined,true,true,null,now,1);
+  assert.equal(ear.memory.seconds,1800);
+  assert.equal(activity({record},now,{ear}).today,3);
+});
+
+test('listening reviews use only hearing history and rotate available recordings', async () => {
+  const {draw} = await import('../src/components/perch/learning.js');
+  const [a,b] = birds;
+  const atlas = {recordings:{[a.id]:{},[b.id]:{}},alternates:{[b.id]:[{file:'second'}]}};
+  const due = {correct:0,incorrect:1,reviewAt:0};
+  const card = draw([a,b],{selectedGroups:[],imageCount:1},{[a.id]:due},'EarDue',atlas,1,
+    undefined,{[b.id]:{...due,file:b.id}});
+  assert.equal(card.bird.id,b.id);
+  assert.equal(card.track,'second');
+});
+
+test('seasonal additions keep the selected order, skill and year boundary', async () => {
+  const {studyList, seasonalAdditions} = await import('../src/components/perch/learning.js');
+  const atlas = JSON.parse(readFileSync(new URL('../public/perch/atlas.json', import.meta.url)));
+  for (const region of atlas.regions) for (const period of [3,6,9,12]) for (const ear of [false,true]) {
+    const filter = {region:region.id,period};
+    const pool = studyList(birds,atlas,filter,ear);
+    const additions = seasonalAdditions(pool,atlas,filter);
+    const prior = new Set(region.periods[period===3 ? 12 : period-3]);
+    assert.deepEqual(additions,pool.filter(b=>!prior.has(b.id)));
+  }
+  assert.deepEqual(seasonalAdditions(birds,atlas,{}),[]);
+});
+
+test('early repeats preserve legacy deadlines and preloading skips the pending review', async () => {
+  const {updateRecord,draw} = await import('../src/components/perch/learning.js');
+  const now = new Date(1800000000000);
+  const old = {correct:2,incorrect:0,reviewAt:+now+86400000};
+  const updated = updateRecord(old,true,false,null,now,3);
+  assert.equal(updated.reviewAt,old.reviewAt);
+  assert.equal(updated.memory.level,2);
+  const [a,b] = birds;
+  const card = draw([a,b],{selectedGroups:[],imageCount:1},{[a.id]:{...old,reviewAt:0}},'Practice',null,3,a.id,{},false);
+  assert.equal(card.bird.id,b.id);
+});
+
+test('spectrogram bounds work, preserves time order and places silence at the floor', async () => {
+  const {spectrum} = await import('../src/components/perch/spectrum.js');
+  const samples = new Float32Array(16000);
+  samples[12000] = 1;
+  const {width,height,top,pixels} = spectrum(samples,16000);
+  assert.equal(width,80);
+  assert.equal(height,255);
+  assert.ok(top<=8);
+  for (let y=0; y<height; y++) {
+    assert.equal(pixels[y*width*4],28);
+    assert.ok(pixels[(y*width+60)*4]>28);
+  }
+  assert.equal(spectrum(new Float32Array(480000),48000).width,768);
+});
+
+test('answer feedback distinguishes repeated confusions from a successful comparison', async () => {
+  const {feedback} = await import('../src/components/perch/feedback.js');
+  const crow = birds.find(b=>b.id==='american-crow');
+  const raven = birds.find(b=>b.id==='common-raven');
+  const options = [crow,raven];
+  const record = {mixups:{[raven.id]:3}};
+  const wrong = feedback(crow,raven.id,options,record,false);
+  assert.match(wrong.personal,/3 times by sight/);
+  assert.match(wrong.next,/wedge/);
+  assert.match(feedback(raven,crow.id,options,{},false).next,/wedge/);
+  assert.match(feedback(crow,crow.id,options,record,false).personal,/previous mix-up/);
+  assert.equal(feedback(crow,crow.id,[crow],record,false).personal,'');
+  const ear = feedback(crow,raven.id,options,record,true);
+  assert.match(ear.personal,/by ear/);
+  assert.ok(!ear.next && ear.context.includes('pitch'));
+});
+
+test('field mark targets stay on the photo and can be individually selected', () => {
+  for (const photo of birds.flatMap(b=>b.photos)) {
+    const features = new Set();
+    for (const mark of photo.guideMarks || []) {
+      assert.ok(mark.feature && mark.note && !features.has(mark.feature),photo.file);
+      features.add(mark.feature);
+      assert.ok(mark.x>=0 && mark.x<=1 && mark.y>=0 && mark.y<=1 && mark.diameter>0 && mark.diameter<=1,photo.file);
+    }
+  }
+});
+
+test('ID challenge uses nine distinct birds, valid clues and four choices per question', async () => {
+  const {challenge,cropStyle} = await import('../src/components/perch/challenge.js');
+  for (let n=0;n<50;n++) {
+    const cards=challenge(birds);
+    assert.equal(cards.length,9);
+    assert.equal(new Set(cards.map(c=>taxon(c.bird.id))).size,9);
+    cards.forEach(({bird,options,photos,stage},i)=>{
+      assert.equal(stage,Math.floor(i/3));
+      assert.equal(photos.length,1);
+      assert.equal(new Set(options.map(b=>taxon(b.id))).size,4);
+      assert.ok(options.includes(bird));
+      if (stage===2) {
+        assert.ok(photos[0].outlineHint && photos[0].silhouette.length>=6);
+        assert.equal(photos[0].silhouette.length%2,0);
+        assert.ok(options.every(b=>b===bird || b.groupId!==bird.groupId));
+      } else {
+        const mark=photos[0].guideMarks[0];
+        for (const size of [{w:640,h:320},{w:320,h:640}]) {
+          const style = cropStyle(mark,stage,size);
+          for (const [axis,span,start] of [['x','width','left'],['y','height','top']]) {
+            const length=parseFloat(style[span]), origin=parseFloat(style[start]);
+            assert.ok(origin<=0 && length+origin>=99.999);
+            assert.ok(origin+mark[axis]*length>=0 && origin+mark[axis]*length<=100);
+          }
+        }
+      }
+    });
+  }
+});
+
+test('adaptive prompts respect the last photo, easy setting and audio mode', async () => {
+  const {draw,difficulty} = await import('../src/components/perch/learning.js');
+  const a = {...birds[0],photos:[{file:'adult',silhouette:[0,0,1,1,2,0]}, {file:'other',variant_label:'Juvenile',guideMarks:[{}]}]};
+  const b = birds[1];
+  const card = (level,file,easy=false,ear=false) => draw([a,b],{selectedGroups:[],imageCount:2,difficulty:easy?'easy':'normal'},
+    {[a.id]:{correct:6,memory:{level},file}},ear?'Ear':'Practice',
+    {recordings:{[a.id]:{file:'a'},[b.id]:{file:'b'}}},1,b.id);
+  assert.equal(card(0).photos[0].file,'adult');
+  assert.equal(card(2).difficulty,'Intermediate');
+  assert.equal(card(4).photos[0].file,'other');
+  assert.equal(card(5,'adult').stage,1);
+  assert.equal(card(5,'other').stage,2);
+  assert.equal(card(5,'other',true).stage,undefined);
+  assert.equal(card(5,'other',false,true).audio,true);
+  assert.equal(card(5,'other',false,true).stage,undefined);
+  assert.equal(difficulty({correct:1,incorrect:4,memory:{level:5}}),'Beginner');
+});

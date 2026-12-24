@@ -5,6 +5,9 @@ nonisolated struct PerchCatalog: Decodable {
         struct Photo: Decodable {
             let file, photographer: String
             let guideMarks: [FieldGuide.Mark]?
+            // Outline vertices in the reference photo's aspect ratio.
+            let silhouette: [Int]?
+            let outlineHint: String?
             var primaryMark: FieldGuide.Mark? { guideMarks?.first }
             let variantLabel: String?
             let detailOnly: Bool?
@@ -47,6 +50,14 @@ nonisolated struct PerchCatalog: Decodable {
         let options: [Bird]
         let photos: [Bird.Photo]
         let review: Bool
+        var challenge: ChallengeStage?
+        var adaptiveStage: ChallengeStage?
+        var difficulty: Difficulty?
+        var prompt: ChallengeStage? { challenge ?? adaptiveStage }
+    }
+
+    enum Difficulty: String {
+        case beginner = "Beginner", intermediate = "Intermediate", advanced = "Advanced", expert = "Expert"
     }
 
     enum Mode { case practice, lookalikes, mistakes }
@@ -101,7 +112,7 @@ nonisolated struct PerchCatalog: Decodable {
 
     func question(_ progress: PerchProgress, previous: String?, mode: Mode = .practice,
                   now: Date = Date(), retry: Question? = nil, avoid: String? = nil, target: Bird? = nil,
-                  anticipatingAnswer: Bool = false, regional: Bool = false) -> Question? {
+                  anticipatingAnswer: Bool = false, regional: Bool = false, hearing: Bool = false) -> Question? {
         let pool = candidates(progress, mode: mode)
         let eligible = pool.count > 1 ? pool.filter { $0.id != previous } : pool
         // With multiple choices of target, the current bird is excluded.
@@ -120,14 +131,14 @@ nonisolated struct PerchCatalog: Decodable {
         var others = birds.filter { FieldGuide.taxon($0.id) != FieldGuide.taxon(bird.id) }.shuffled()
         let pair = FieldGuide.pair(for: bird.id)?.other(bird.id)
         let mistakes = progress.confusions?[bird.id] ?? [:]
-        let beginner = regional && progress.scores[bird.id] == nil &&
-            pool.filter { progress.unlocked($0.id) }.count * 4 < pool.count
-        let targeted = !beginner && (mode != .practice || !progress.easy || !due.isEmpty || retry != nil)
+        let level = progress.difficulty(bird.id)
+        let beginner = !hearing && level == .beginner && mode == .practice && retry == nil
+        let targeted = beginner || mode != .practice || !progress.easy || retry != nil
         func rank(_ other: Bird) -> Int {
             if mode == .lookalikes && other.id == pair { return 5 }
             if mistakes[other.id] != nil { return 4 }
-            if pair == other.id { return 3 }
-            if bird.groupId == other.groupId { return 2 }
+            if !beginner && pair == other.id { return 3 }
+            if bird.groupId == other.groupId { return beginner ? 0 : 2 }
             return 1
         }
         if targeted {
@@ -149,13 +160,32 @@ nonisolated struct PerchCatalog: Decodable {
         if let index = photos.firstIndex(where: { $0.file == lastPhoto }) {
             photos.append(photos.remove(at: index))
         }
-        if photos.first?.detailOnly == true,
-           let index = photos.firstIndex(where: { $0.detailOnly != true }) {
-            photos.swapAt(0, index)
+        let usable = photos.filter { $0.detailOnly != true }
+        let fresh = usable.filter { $0.file != lastPhoto }
+        let availablePhotos = fresh.isEmpty ? usable : fresh
+        var preferred = availablePhotos.first
+        var prompt: ChallengeStage?
+        if !hearing && mode == .practice && retry == nil {
+            if level == .beginner {
+                preferred = availablePhotos.first { !$0.challenge } ?? preferred
+            } else if level == .advanced || level == .expert {
+                preferred = availablePhotos.first { $0.challenge } ?? preferred
+                if level == .expert {
+                    let marked = availablePhotos.filter { $0.primaryMark != nil || ($0.silhouette?.count ?? 0) >= 6 }
+                    if let image = marked.randomElement() {
+                        preferred = image
+                        prompt = (image.silhouette?.count ?? 0) >= 6 ? .silhouette : .detail
+                    }
+                }
+            }
+        }
+        if let preferred, let i = photos.firstIndex(where: { $0.file == preferred.file }) {
+            photos.swapAt(0, i)
         }
         return Question(bird: bird, options: ([bird] + options).shuffled(),
-                        photos: Array(photos.prefix(max(1, progress.imageCount))),
-                        review: retry != nil || progress.isDue(bird.id, now: now, count: clock))
+                        photos: Array(photos.prefix(prompt == nil ? max(1, progress.imageCount) : 1)),
+                        review: retry != nil || progress.isDue(bird.id, now: now, count: clock),
+                        adaptiveStage: prompt, difficulty: mode == .practice && !hearing && retry == nil ? level : nil)
     }
 }
 
@@ -175,6 +205,14 @@ nonisolated struct PerchProgress: Codable {
         let file: String
         let due: Date
         let after: Int?
+        var anchor: Date?
+        var seconds: Double?
+        var lapses: Int?
+
+        func recall(at now: Date) -> Double? {
+            guard let anchor, let seconds, seconds > 0 else { return nil }
+            return 1 / (1 + max(0, now.timeIntervalSince(anchor)) / (9 * seconds))
+        }
     }
     var easy = false
     var imageCount = 3
@@ -208,6 +246,14 @@ nonisolated struct PerchProgress: Codable {
     }
 
     func unlocked(_ id: String) -> Bool { (scores[id]?.correct ?? 0) > 0 }
+
+    func difficulty(_ id: String) -> PerchCatalog.Difficulty {
+        guard !easy, let score = scores[id], let review = reviews?[id],
+              review.level >= 2, score.accuracy >= 0.5 else { return .beginner }
+        if review.level >= 5 && score.accuracy >= 0.8 { return .expert }
+        if review.level >= 4 && score.accuracy >= 0.65 { return .advanced }
+        return .intermediate
+    }
 
     func mastery(_ id: String) -> Mastery {
         guard let score = scores[id], score.total > 0 else { return .unseen }
@@ -268,19 +314,23 @@ nonisolated struct PerchProgress: Codable {
             confusions?[id, default: [:]][choice, default: 0] += 1
         }
         let previous = reviews?[id]
+        // Keep the same clock, learning steps and retention curve as learning.js.
+        let level = previous?.level ?? 1
+        let lapses = (previous?.lapses ?? 0) + (!hit && level >= 2 ? 1 : 0)
+        let short = !hit || unsure || level == 0
         let review: Review
-        if !hit || unsure || previous?.level == 0 {
-            let gap = hit ? 6 : 3
-            review = Review(level: hit ? 1 : 0, last: count, file: file,
-                            due: now.addingTimeInterval(hit ? 1800 : 600), after: count + gap)
-        } else if let old = previous, !isDue(id, now: now, count: count - 1) {
-            // Voluntary early repeats should never advance a spaced interval.
-            review = Review(level: old.level, last: count, file: file, due: old.due, after: old.after)
+        if !short, let old = previous, !isDue(id, now: now, count: count - 1) {
+            review = Review(level: old.level, last: count, file: file, due: old.due, after: old.after,
+                            anchor: old.anchor, seconds: old.seconds, lapses: old.lapses)
         } else {
-            let days = [1, 3, 7, 14, 30]
-            let level = min(days.count + 1, max(2, (previous?.level ?? 1) + 1))
-            let date = Calendar.current.date(byAdding: .day, value: days[level - 2], to: now)!
-            review = Review(level: level, last: count, file: file, due: date, after: nil)
+            let next = short ? (hit ? 1 : 0) : min(6, max(2, level + 1))
+            let base: Double = [600, 1800, 86400, 259200, 604800, 1209600, 2592000][next]
+            let forgotten = level >= 2 ? max(0, 0.9 - (previous?.recall(at: now) ?? 0.9)) : 0
+            let growth = level == 6 ? max(base, (previous?.seconds ?? 0) * 1.6) : base
+            let penalty = 1 + Double(min(4, lapses)) * 0.15
+            let seconds = short ? base : min(15552000, (growth * (1 + min(0.5, forgotten * 2)) / penalty).rounded())
+            review = Review(level: next, last: count, file: file, due: now.addingTimeInterval(seconds),
+                            after: short ? count + (hit ? 6 : 3) : nil, anchor: now, seconds: seconds, lapses: lapses)
         }
         if reviews == nil { reviews = [:] }
         reviews?[id] = review
@@ -543,6 +593,17 @@ nonisolated struct PerchAtlas: Decodable {
         return try JSONDecoder().decode(Self.self, from: Data(contentsOf: url))
     }
 
+    // The supplied deck is already filtered by region, season, habitat and skill.
+    func seasonalAdditions(_ deck: PerchCatalog, filter: Filter, now: Date = Date()) -> PerchCatalog? {
+        guard !filter.region.isEmpty else { return nil }
+        let month = filter.month(at: now)
+        let prior = String(month == 3 ? 12 : month - 3)
+        let area = regions.first { $0.id == filter.region }
+        guard let list = area?.periods[prior] ?? continentalLists?[filter.region]?[prior] else { return nil }
+        let previous = Set(list)
+        return PerchCatalog(birds: deck.birds.filter { !previous.contains($0.id) }, groups: deck.groups)
+    }
+
     func selection(_ deck: PerchCatalog, filter: Filter, byEar: Bool, now: Date = Date()) -> PerchCatalog {
         let ordered: [PerchCatalog.Bird]
         if filter.region.isEmpty {
@@ -562,6 +623,20 @@ nonisolated struct PerchAtlas: Decodable {
     }
 }
 
+nonisolated enum ChallengeStage: String, CaseIterable {
+    case partial = "Partial view"
+    case detail = "Close-up"
+    case silhouette = "Silhouette"
+
+    var hint: String {
+        switch self {
+        case .partial: return "Use the visible colors and feather patterns."
+        case .detail: return "Study the shape and edges of this field mark."
+        case .silhouette: return "Compare the bill, posture, wings and tail."
+        }
+    }
+}
+
 // The two skills keep independent review clocks. The session tracks only this
 // run, so leaving early never discards a completed answer or records a skip.
 nonisolated struct PerchLesson {
@@ -576,6 +651,39 @@ nonisolated struct PerchLesson {
     let length: Int
     let photos: PerchCatalog
     let sounds: PerchCatalog
+    var challenges: [PerchCatalog.Question] = []
+
+    static func challenge(_ deck: PerchCatalog) -> PerchLesson? {
+        // Reserve the scarcer silhouettes first. Never repeat a target within a run.
+        let shapes = deck.birds.filter { $0.photos.contains { ($0.silhouette?.count ?? 0) >= 6 } }
+        let final = Array(shapes.shuffled().prefix(3))
+        let reserved = Set(final.map { FieldGuide.taxon($0.id) })
+        let marked = deck.birds.filter { !reserved.contains(FieldGuide.taxon($0.id)) &&
+            $0.photos.contains { $0.primaryMark != nil } }
+        guard marked.count >= 6, final.count == 3 else { return nil }
+        let targets = Array(marked.shuffled().prefix(6)) + final
+        var questions: [PerchCatalog.Question] = []
+        for (i, bird) in targets.enumerated() {
+            let stage = ChallengeStage.allCases[i/3]
+            let outline = stage == .silhouette
+            let photos = bird.photos.filter { outline ? ($0.silhouette?.count ?? 0) >= 6 : $0.primaryMark != nil }
+            guard let image = photos.randomElement() else { return nil }
+            let pool = outline ? shapes : deck.birds
+            var seen = Set([FieldGuide.taxon(bird.id)])
+            var choices = pool.shuffled().filter { seen.insert(FieldGuide.taxon($0.id)).inserted }
+            if outline {
+                // Similar species can be indistinguishable without plumage.
+                choices.removeAll { $0.groupId == bird.groupId }
+            } else if stage == .detail {
+                choices.sort { $0.groupId == bird.groupId && $1.groupId != bird.groupId }
+            }
+            guard choices.count >= 3 else { return nil }
+            questions.append(.init(bird: bird, options: ([bird] + choices.prefix(3)).shuffled(),
+                                   photos: [image], review: false, challenge: stage))
+        }
+        return PerchLesson(length: questions.count, photos: deck,
+                           sounds: PerchCatalog(birds: [], groups: []), challenges: questions)
+    }
     var regional = false
     var results: [Result] = []
     var skipped = Set<String>()
@@ -585,6 +693,7 @@ nonisolated struct PerchLesson {
     }
     func next(visual: PerchProgress, hearing: PerchProgress, now: Date = Date()) -> PerchCatalog.Question? {
         guard !complete else { return nil }
+        if !challenges.isEmpty { return challenges[results.count] }
         let byEar = nextIsAudio
         let deck = byEar ? PerchCatalog(birds: sounds.birds.filter { !skipped.contains($0.id) }, groups: sounds.groups) : photos
         let record = byEar ? hearing : visual
@@ -617,15 +726,11 @@ nonisolated struct PerchLesson {
         guard let target = adaptive ?? candidates.map({ ($0, weight($0)) }).max(by: { $0.1 < $1.1 })?.0 else { return nil }
         var settings = record
         settings.groups = []
-        settings.easy = !hard && record.confusions?[target.id] == nil && record.mastery(target.id) == .unseen
-        guard let q = deck.question(settings, previous: nil, now: now, target: target) else { return nil }
-        var images = q.photos
-        if plumage, let challenge = target.photos.filter(\.challenge).randomElement() {
-            images = [challenge] + images.filter { $0.file != challenge.file }.prefix(images.count - 1)
-        }
+        settings.easy = visual.easy || (!hard && record.confusions?[target.id] == nil && record.mastery(target.id) == .unseen)
+        guard let q = deck.question(settings, previous: nil, now: now, target: target, hearing: byEar) else { return nil }
         let simplify = settings.easy && due.isEmpty && q.options.count == 4
         let options = simplify ? ([target] + q.options.filter { $0.id != target.id }.prefix(2)).shuffled() : q.options
-        return .init(bird: target, options: options, photos: images, review: q.review)
+        return .init(bird: target, options: options, photos: q.photos, review: q.review, adaptiveStage: q.adaptiveStage, difficulty: q.difficulty)
     }
 }
 

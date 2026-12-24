@@ -48,7 +48,7 @@
 		<string>Poppins-Regular.ttf</string>
 		<string>Poppins-Semibold.ttf</string>
 		<string>Poppins-Bold.ttf</string>
-		<string>perch/ArchivoCondensed-Black.ttf</string>
+		<string>perch/BirdBrainDisplay-Black.ttf</string>
 	</array>
 	<key>UIApplicationSupportsIndirectInputEvents</key>
 	<true/>

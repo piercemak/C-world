@@ -1,4 +1,4 @@
-@font-face{font-family:ArchivoCondensed;src:url("/perch/ArchivoCondensed-Black.ttf") format("truetype");font-weight:900;font-display:swap}
+@font-face{font-family:BirdBrainDisplay;src:url("/fonts/BirdBrainDisplay-Black.woff2") format("woff2");font-weight:900;font-display:swap}
 @font-face{font-family:Poppins;src:url("POPPINS_URL") format("woff2");font-weight:600;font-display:swap}
 :root{
   --ink:#211f1b;--cream:#f1d9a7;--ivory:#faf6ed;--clay:#c98561;--gold:#d9ae68;
@@ -23,7 +23,7 @@ body{overflow:hidden;isolation:isolate}
 h1,h3,button,summary,th{font-family:Poppins,system-ui,sans-serif;font-weight:600}
 h1,h3,.today span{display:flex;align-items:center;gap:10px}
 h1{font-size:20px;margin-right:auto;outline:none}
-h2,.blog-post-title{font:900 30px/1.17 ArchivoCondensed,system-ui,sans-serif;letter-spacing:-.5px}
+h2,.blog-post-title{font:900 30px/1.1 BirdBrainDisplay,system-ui,sans-serif;letter-spacing:0}
 h3{font-size:16px}
 p{color:#faf6edd6}
 a,summary,.result-review,.filter-count,.accuracy-ok{color:var(--cream)}
@@ -44,7 +44,10 @@ option,optgroup{background:var(--ink);color:var(--ivory)}
 .compact,.daily button,.pagination button,.groups-controls button,.gallery-arrow,.section-head button{font-size:12px;padding:8px 11px}
 .toolbar button{height:38px;border-radius:24px;padding:0 16px;border:0}
 .toolbar .audio-switch{width:38px;padding:0;color:var(--cream)}
-.toolbar .home-back{background:none;color:var(--cream)}
+.toolbar .home-back{background:#f1d9a71a;color:var(--cream);font-size:13px}
+.home-back+h1{border-left:1px solid #faf6ed33;padding-left:14px;line-height:1.2}
+.toolbar button{flex:none}
+.toolbar .audio-switch[aria-pressed=false]{color:var(--dim)}
 main{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#faf6ed33 transparent;padding:18px 6px 40px}
 .row,.section-head,.stats-bar{flex-wrap:wrap}
 .section-head,.setting-item,.unsure,.lesson .row{justify-content:space-between}
@@ -54,7 +57,7 @@ main{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-wid
 }
 .opening{display:flex;align-items:flex-start;gap:20px;min-height:max(215px,80dvh - 116px)}
 .cover{flex:1;padding-top:12px}
-.cover h2{font-size:clamp(32px,3.7vw,57px);letter-spacing:-.8px;text-shadow:0 2px 8px #0006}
+.cover h2{font-size:clamp(32px,3.7vw,57px);line-height:1.02;letter-spacing:0;text-shadow:0 2px 8px #0006}
 .cover p{margin:14px 0;font-size:14px;font-weight:500}
 .cover select,.practice select{color:var(--cream);border:none;background:#211f1b66;max-width:180px}
 .lesson{width:min(500px,37vw);display:grid;gap:12px}
@@ -94,9 +97,13 @@ progress::-moz-progress-bar{background:var(--gold)}
 .photographer-credit,.gallery-counter,.variant-label,.gallery-arrow{position:absolute;background:#111b;border-radius:20px;padding:5px 10px;font-size:12px}
 .photographer-credit{right:12px;bottom:12px;max-width:80%}
 .photographer-credit a{color:white}
-.gallery-counter{top:12px;right:12px}
-.variant-label{top:12px;left:12px}
-.gallery-arrow{top:calc(50% - 20px);width:40px;height:40px;font:24px system-ui}
+.gallery-counter{top:12px;right:12px;text-align:center;font-variant-numeric:tabular-nums}
+.photo-dots{display:flex;gap:4px;justify-content:center;margin:3px auto 2px}
+.photo-dots i{width:5px;height:5px;border-radius:5px;background:var(--cream);opacity:.35;transition:width .2s,opacity .2s}
+.photo-dots .current{width:13px;opacity:1}
+.bird-image-container[data-slide]{touch-action:pan-y pinch-zoom}
+.variant-label{top:12px;left:12px;max-width:calc(100% - 105px);overflow-wrap:anywhere}
+.gallery-arrow{top:calc(50% - 22px);width:44px;height:44px;border-radius:50%;padding:0}
 .gallery-arrow-left{left:12px}
 .gallery-arrow-right,.gallery-arrow.right{right:12px}
 .result-correct,.accuracy-good,.col-correct{color:#c7dead}
@@ -117,7 +124,7 @@ progress::-moz-progress-bar{background:var(--gold)}
 .group-chip{justify-content:space-between;text-align:left;font-size:12px;padding:10px}
 .group-chip-count{font-weight:400;opacity:.7}
 .summary-cards{grid-template-columns:repeat(3,1fr);margin-bottom:16px}
-.summary-value{display:block;color:var(--cream);font:900 32px ArchivoCondensed,system-ui,sans-serif}
+.summary-value{display:block;color:var(--cream);font:900 32px BirdBrainDisplay,system-ui,sans-serif}
 .progress-empty{text-align:center}
 .progress-cta,.blog-list,.blog-post-content,.blog-card-read{margin-top:18px}
 .progress-table{width:100%;border-collapse:collapse}
@@ -158,15 +165,18 @@ th button{background:none;border:none;padding:0}
   .practice-content{gap:12px}.review-head h3{font-size:15px}
 }
 @media(hover:hover){
- button:enabled:hover:not(.option){background:#faf6ed29;transform:translateY(-1px) scale(1.015)}
- button.primary:hover,button.next-button:hover,button.progress-cta:hover{background:#ffe8bb}
+ .option:enabled:hover{background:#f1d9a72b;border-color:#f1d9a7cc}
+ .option:enabled:hover svg{opacity:1;transform:none}
+ button:enabled:hover:not(.option,.primary,.next-button,.progress-cta,.gallery-arrow){background:#faf6ed29;transform:translateY(-1px) scale(1.015)}
+ button:is(.primary,.next-button,.progress-cta):enabled:hover{background:#ffe8bb;transform:translateY(-1px)}
+ button.gallery-arrow:enabled:hover{background:#211f1bf0;border-color:var(--cream);color:var(--cream);transform:scale(1.05)}
 }
-.option:enabled:is(:hover,:focus-visible){background:#f1d9a72b;border-color:#f1d9a7cc;transform:none}
-.option:enabled:is(:hover,:focus-visible) svg{opacity:1;transform:none}
+.option:enabled:focus-visible{background:#f1d9a72b;border-color:#f1d9a7cc;transform:none}
+.option:enabled:focus-visible svg{opacity:1;transform:none}
 button:enabled:active:not(.option){transform:scale(.97)}
 @media(prefers-reduced-motion:no-preference){
  @keyframes arrive{from{opacity:0;transform:translateY(12px)}}
- .toolbar,main:not(:has(.home)),.cover,.lesson,.tools,.tiles button,.study-side,.result-section,.bird-grid button{animation:arrive .38s ease-out backwards}
+ .toolbar h1,.cover,.lesson,.tools,.tiles button,.study-side,.result-section,.bird-grid button{animation:arrive .38s ease-out backwards}
  .cover{animation-delay:.09s}.lesson{animation-delay:.16s}.tools{animation-delay:.32s}
  .tiles button{animation-delay:.43s}.tiles button:nth-child(2){animation-delay:.45s}.tiles button:nth-child(3){animation-delay:.51s}.tiles button:nth-child(4){animation-delay:.57s}
  .bird-grid button{animation-delay:calc(var(--i)*32ms)}
@@ -174,11 +184,15 @@ button:enabled:active:not(.option){transform:scale(.97)}
 @media(max-height:749px){.workspace{padding-top:12px}.cover{padding-top:0}}
 @media(max-width:1159px){.daily{display:grid}}
 @media(max-width:1079px){.opening{display:block}.cover{min-height:max(255px,80dvh - 116px)}.lesson{width:100%}}
-@media(max-width:929px){.tiles{grid-template-columns:repeat(2,1fr)}.practice-content,.atlas{grid-template-columns:1fr}.bird-image-container,.listening{height:42dvh}.crumb{display:none}}
+@media(max-width:929px){.tiles{grid-template-columns:repeat(2,1fr)}.practice-content,.atlas{grid-template-columns:1fr}.bird-image-container,.listening{height:42dvh}}
 @media(max-width:700px){
  .workspace{padding:12px 12px 0}.toolbar{gap:6px;padding-right:0;flex-wrap:wrap}.toolbar button{padding:0 10px;font-size:12px}
  h1{font-size:17px;gap:6px}.home-title-icon{width:34px;height:34px}.home-title-icon:before{width:20px;height:20px}
- .toolbar .home-back{order:4;height:26px;width:100%;justify-content:flex-start}
+ .toolbar{flex-wrap:nowrap;gap:9px;padding-bottom:8px}
+ .toolbar button{width:44px;height:44px;padding:0}
+ .toolbar button span{display:none}
+ .home-back+h1{border:0;padding:0;font-size:clamp(14px,4.3vw,17px)}
+ main{padding-top:10px}
  .cover .row,.today,.daily,.row,.tiles,.pagination,.setting-item,.summary-cards{gap:8px}
  .today{flex-wrap:wrap}.today>div{flex-basis:100%}.today button{margin-left:auto}
  button,select{font-size:12px;padding:9px 11px}
@@ -230,7 +244,12 @@ button:enabled:active:not(.option){transform:scale(.97)}
 .option:is(.hit,.miss,.reveal) span{background:#211f1b17}
 .option:is(.hit,.miss,.reveal) svg{opacity:1;transform:none;color:inherit;flex:none}
 .option svg{flex:none}
-.discovery{color:#c7dead;padding:10px 14px;border-radius:14px;background:#bcdca51a}
+.discovery{display:inline-flex;align-items:center;gap:10px;color:#c7dead;font-size:14px;padding:7px 16px 7px 9px;border-radius:24px;background:#bcdca51a;border:1px solid #bcdca538}
+.discovery-mark{position:relative;display:grid;place-items:center;flex:none;width:34px;height:34px;border-radius:50%;background:#d9ae682e}
+.discovery-mark:before{content:"";background:var(--cream);width:24px;height:24px;mask:url(/perch/birdbrain.svg) center/contain no-repeat;transform:translateY(-7.5%)}
+.discovery-mark i{position:absolute;opacity:0;color:var(--gold);font:11px system-ui}
+.discovery-mark i:nth-child(even){font-size:8px}
+@media(max-width:649px){.review-head .discovery{order:3;font-size:13px}}
 @media(max-width:600px){.coverage{grid-template-columns:1fr}.coverage .globe{max-width:225px}.world .toggle-group button{font-size:12px;padding:8px}}
 @media(prefers-reduced-motion:no-preference){
  .option.hit{animation:answerLift .34s ease-out}
@@ -239,8 +258,8 @@ button:enabled:active:not(.option){transform:scale(.97)}
  .option.reveal span{transition:background .12s .17s}
  .option:is(.hit,.miss,.reveal) svg{animation:answerStamp .26s ease-out backwards}
  .option.reveal svg{animation-delay:.17s}
- .unlocked .bird-image-container:first-of-type img,.unlocked .review-head+.bird-image-container img{animation:unveil .8s ease-out}
- .map-info,.discovery,.coverage{animation:arrive .35s ease-out}
+ .unlocked .bird-image-container[data-slide]{animation:unveil .8s ease-out}
+ .map-info,.coverage{animation:arrive .35s ease-out}
 }
 @keyframes answerLift{0%{transform:translateY(2px)}35%{transform:translateY(-3px)}70%{transform:translateY(1px)}100%{transform:none}}
 @keyframes answerShake{0%{transform:translateY(2px)}18%{transform:translateX(-5px)}38%{transform:translateX(4px)}58%{transform:translateX(-2px)}78%{transform:translateX(1px)}100%{transform:none}}
@@ -254,3 +273,96 @@ button:enabled:active:not(.option){transform:scale(.97)}
 @keyframes habitat-in{from{opacity:0}to{opacity:1}}
 .habitat-in{animation:habitat-in .65s ease-in-out}
 @media(prefers-reduced-motion:reduce){.habitat-in{animation-duration:1ms}}
+
+.species .bird-image,.paired .bird-image-container+.bird-image-container .bird-image{cursor:default}
+@media(prefers-reduced-motion:no-preference){
+ @keyframes photoIn{from{opacity:.45}to{opacity:1}}
+ .bird-image-container .bird-image{animation:photoIn .16s ease-out}
+}
+
+@media(max-width:540px){
+ .progress-table :is(th,td){font-size:12px;padding:9px 4px}
+ .progress-table th button{min-height:44px;white-space:nowrap}
+ .progress-table tbody td:first-child{overflow-wrap:anywhere}
+}
+@media(hover:hover){
+ .progress-table tbody tr:hover{background:#f1d9a710}
+ button:enabled:hover:active:not(.option){transform:scale(.97)}
+}
+
+@media(prefers-reduced-motion:no-preference){
+ @keyframes navigateIn{from{translate:var(--start) 0;opacity:0}}
+ main[data-motion=forward],.blog-post,.species[open]{--start:min(64px,9vw);animation:navigateIn .26s ease-out}
+ main[data-motion=back],.blog-list{--start:max(-64px,-9vw);animation:navigateIn .26s ease-out}
+ .bird-image-container[data-slide="1"]{--start:min(104px,18vw)}
+ .bird-image-container[data-slide="-1"]{--start:max(-104px,-18vw)}
+ .bird-image-container:is([data-slide="1"],[data-slide="-1"]) .bird-image.loaded{animation:navigateIn .23s ease-out}
+ @keyframes badgePop{0%{rotate:-16deg;scale:.52}60%{rotate:5deg;scale:1.14}100%{rotate:0deg;scale:1}}
+ @keyframes glint{0%{opacity:0;transform:rotate(var(--angle)) translateY(-9px)}22%{opacity:1}100%{opacity:0;transform:rotate(var(--angle)) translateY(-30px)}}
+ .discovery-mark:before{animation:badgePop .42s ease-out}
+ .discovery-mark i{animation:glint .66s .09s ease-out}
+}
+
+/* Use the same fitted viewport and zoom origin as the photograph. */
+.field-ring{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;fill:none;stroke:var(--cream);stroke-width:2.5;stroke-linecap:round;transition:transform .22s}
+.field-ring circle{transform-box:fill-box;transform-origin:center;transform:rotate(-90deg);filter:drop-shadow(0 0 2px #151412)}
+.zoom .field-ring{transform:scale(2)}
+.mark-controls{grid-column:1/-1;gap:8px}
+.species .mark-controls{margin-block:12px}
+.mark-controls button{font-size:13px;min-height:44px;padding:7px 12px}
+.mark-controls button[aria-pressed=true],.favorite[aria-pressed=true]{color:var(--ink);background:var(--cream)}
+.mark-note{margin-top:6px;color:var(--cream);font-size:14px}
+.mastery-meter{display:inline-flex;align-items:center;gap:6px;color:var(--tone,var(--dim));font-weight:600;font-size:13px}
+.mastery-meter>span:first-child{display:flex;gap:4px}
+.mastery-meter i{width:14px;height:6px;border-radius:4px;background:var(--line)}
+.mastery-meter .earned{background:currentColor}
+.favorite span{font:18px/1 system-ui}
+@media(hover:hover){
+ button.favorite[aria-pressed=true]:enabled:hover, .mark-controls button[aria-pressed=true]:enabled:hover{background:#ffe8bb}
+}
+@media(prefers-reduced-motion:no-preference){
+ @keyframes traceMark{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+ .field-ring circle{stroke-dasharray:1;animation:traceMark .42s ease-out both}
+ .favorite[aria-pressed=true] span{animation:badgePop .36s ease-out}
+ @keyframes levelFill{from{scale:0 1;opacity:0}}
+ .mastery-meter .earned{transform-origin:left;animation:levelFill .22s ease-out calc(var(--step)*55ms) backwards}
+ @keyframes countIn{from{translate:0 4px;opacity:.35}}
+ .answer-count,.rank-up{animation:countIn .22s ease-out}
+ .bird-image-container[data-slide="1"] .field-ring,.bird-image-container[data-slide="-1"] .field-ring{animation:navigateIn .23s ease-out}
+}
+
+.bird-player{width:100%;min-width:0;display:grid;gap:5px}
+.sound-levels,.bird-transport,.bird-position{display:flex;justify-content:center;align-items:center;gap:8px}
+.sound-levels{height:40px;gap:4px;color:var(--cream);opacity:.65}
+.sound-levels.live{opacity:1}
+.sound-levels i{width:5px;height:100%;background:currentColor;border-radius:5px;transition:transform 50ms linear}
+.bird-position{font-size:12px;font-variant-numeric:tabular-nums;color:var(--dim)}
+.bird-position input{appearance:none;min-width:0;flex:1;height:36px;margin:0;background:linear-gradient(to right,var(--gold) var(--played,0%),#faf6ed29 var(--played,0%)) center/100% 4px no-repeat}
+.bird-position input::-webkit-slider-thumb{appearance:none;background:var(--cream);width:12px;height:12px;border-radius:50%}
+.bird-position input::-moz-range-thumb{background:var(--cream);width:12px;height:12px;border:none;border-radius:50%}
+.bird-transport{flex-wrap:wrap}
+.bird-transport button,.bird-transport select{min-width:44px;height:44px;padding:0 10px}
+.bird-transport button svg{width:17px;height:17px;color:inherit}
+.listening .sound-levels{height:54px}
+.listening:has(.bird-player){height:auto;min-height:clamp(300px,56dvh,670px)}
+@media(max-width:929px){.listening:has(.bird-player){min-height:260px}}
+
+.bird-transport button[aria-pressed="true"]{background:#efdaa6;color:#252219}
+.bird-spectrum{width:100%;min-width:0;text-align:left}
+.bird-spectrum small{font-size:12px;color:var(--cream)}
+.bird-plot{position:relative;overflow:hidden;border-radius:8px;margin:4px 0}
+.bird-plot canvas{display:block;width:100%;height:88px;cursor:crosshair;touch-action:pan-y}
+.bird-plot i,.bird-plot:after{position:absolute;inset-block:0;pointer-events:none;background:#efdaa630}
+.bird-plot:after{content:"";left:min(var(--cursor,0%),calc(100% - 2px));width:2px;background:white}
+.challenge-view{container-type:size}
+.challenge-crop{width:min(100cqw,100cqh);aspect-ratio:1;overflow:hidden;position:relative;border-radius:16px}
+.challenge-crop .bird-image{cursor:default;max-width:none;max-height:none}
+.challenge-view.stage-2{background:var(--cream)}
+.challenge-outline{width:80%;height:80%;fill:#1f1c19}
+
+.coach-layer{position:absolute;inset:0;display:grid;place-items:center}
+.paired .coach-layer .bird-image,.coach-check .bird-image{cursor:default}
+.mark-controls input[type=range]{vertical-align:middle;accent-color:var(--cream)}
+.reviewed .coach-check .bird-image-container{height:210px;margin-block:10px}
+.coach-check .row{flex-wrap:wrap;gap:8px;margin-bottom:8px}
+@media(prefers-reduced-motion:no-preference){.coach-layer{transition:transform .16s ease-out}}

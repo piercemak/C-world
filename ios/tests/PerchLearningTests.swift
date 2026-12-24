@@ -143,6 +143,11 @@ import Foundation
                 precondition(local.birds.map(\.id) == ranked)
                 let ear = atlas.selection(deck, filter: regional, byEar: true)
                 precondition(ear.birds.map(\.id) == ranked.filter { atlas.recordings[$0] != nil })
+                let prior = Set(region.periods[String(month == 3 ? 12 : month - 3)]!)
+                for filtered in [local, ear] {
+                    let additions = atlas.seasonalAdditions(filtered, filter: regional)!
+                    precondition(additions.birds.map(\.id) == filtered.birds.map(\.id).filter { !prior.contains($0) })
+                }
                 if ear.birds.count > 1 {
                     let q = ear.question(.init(), previous: nil)!
                     precondition(q.options.count >= 2 && q.options.allSatisfy { atlas.recordings[$0.id] != nil })
@@ -166,6 +171,37 @@ import Foundation
         let decoder = JSONDecoder()
         decoder.keyDecodingStrategy = .convertFromSnakeCase
         let deck = try decoder.decode(PerchCatalog.self, from: Data(contentsOf: URL(fileURLWithPath: CommandLine.arguments[1])))
+        for _ in 0..<50 {
+            var round = PerchLesson.challenge(deck)!
+            precondition(round.length == 9 && Set(round.challenges.map { FieldGuide.taxon($0.bird.id) }).count == 9)
+            for i in 0..<9 {
+                let q = round.next(visual: .init(), hearing: .init())!
+                precondition(!round.nextIsAudio && q.photos.count == 1 && q.challenge == ChallengeStage.allCases[i/3])
+                precondition(q.options.contains { $0.id == q.bird.id } && Set(q.options.map { FieldGuide.taxon($0.id) }).count == 4)
+                if q.challenge == .silhouette {
+                    let shape = q.photos[0].silhouette!
+                    precondition(shape.count >= 6 && shape.count.isMultiple(of: 2) && q.photos[0].outlineHint != nil)
+                } else { precondition(q.photos[0].primaryMark != nil) }
+                round.results.append(.init(bird: q.bird, heard: false, choice: q.bird.id, improved: false, unsure: false))
+            }
+            precondition(round.complete && round.next(visual: .init(), hearing: .init()) == nil)
+        }
+        do {
+            let bird = deck.birds.first { $0.photos.contains { $0.silhouette != nil && $0.detailOnly != true } }!
+            var learner = PerchProgress()
+            var time = Date()
+            precondition(learner.difficulty(bird.id) == .beginner)
+            for expected in [PerchCatalog.Difficulty.intermediate, .intermediate, .advanced, .expert] {
+                learner.record(bird.id, choice: bird.id, file: "old", unsure: false, now: time)
+                time = learner.reviews![bird.id]!.due
+                precondition(learner.difficulty(bird.id) == expected)
+            }
+            let expert = deck.question(learner, previous: nil, target: bird)!
+            precondition(expert.adaptiveStage != nil && expert.challenge == nil && expert.photos.count == 1)
+            precondition(deck.question(learner, previous: nil, target: bird, hearing: true)!.prompt == nil)
+            learner.record(bird.id, choice: "wrong", file: expert.photos[0].file, unsure: false, now: time)
+            precondition(learner.difficulty(bird.id) == .beginner)
+        }
         try testAtlas(deck, url: URL(fileURLWithPath: CommandLine.arguments[2]))
         let old = #"{"easy":false,"groups":[],"imageCount":3,"scores":{"song-sparrow":{"correct":1,"total":2}}}"#
         var p = try JSONDecoder().decode(PerchProgress.self, from: Data(old.utf8))
@@ -173,6 +209,21 @@ import Foundation
         let photo = deck.birds.first { $0.id == song }!.photos[0].file
         let now = Date(timeIntervalSince1970: 1800000000)
         precondition(p.unlocked(song) && p.daily == nil && p.goal == 10)
+        // Same intervals and answer sequence as frontend/scripts/perch.test.mjs.
+        var adaptive = PerchProgress()
+        for (elapsed, seconds) in [(0,86400),(5,86400),(86400,259200),(604800,703767),
+                                   (604801,600),(605401,1800),(607201,75130)] {
+            adaptive.record(song, choice: elapsed == 604801 ? house : song, file: photo,
+                            unsure: false, now: now.addingTimeInterval(Double(elapsed)))
+            let check = adaptive.reviews![song]!
+            precondition(check.seconds == Double(seconds))
+            if elapsed == 5 { precondition(check.anchor == now) }
+            if elapsed == 604801 {
+                precondition(!adaptive.isDue(song, now: check.anchor!, count: adaptive.count + 2))
+                precondition(adaptive.isDue(song, now: check.anchor!, count: adaptive.count + 3))
+            }
+            adaptive = try JSONDecoder().decode(PerchProgress.self, from: JSONEncoder().encode(adaptive))
+        }
         var history = PerchProgress()
         history.goal = 15
         func day(_ offset: Int) -> Date { Calendar.current.date(byAdding: .day, value: offset, to: now)! }
@@ -205,9 +256,9 @@ import Foundation
         p = try JSONDecoder().decode(PerchProgress.self, from: data)
         precondition(p.scores[song]?.total == 4 && p.scores[song]?.correct == 2 && p.confusions?[song]?[house] == 1)
         var time = now.addingTimeInterval(1800)
-        for days in [1,3,7,14,30,30] {
+        for days in [1,3,7,14,30,48] {
             p.record(song, choice: song, file: photo, unsure: false, now: time)
-            let due = Calendar.current.date(byAdding: .day, value: days, to: time)!
+            let due = time.addingTimeInterval(Double(days * 86400))
             precondition(p.reviews?[song]?.due == due)
             p.record(song, choice: song, file: photo, unsure: false, now: time)
             precondition(p.reviews?[song]?.due == due)
