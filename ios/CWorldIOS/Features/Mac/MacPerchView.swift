@@ -142,11 +142,12 @@ private struct WoodlandVisitor: UIViewRepresentable {
         private let player = AVQueuePlayer()
         private var observation: NSKeyValueObservation?
 
+        private var readiness: NSKeyValueObservation?
         var available: [URL] = []
 
         func start(_ files: HabitatFiles?) {
             if let files = files {
-                play(files.clearing, files.visits)
+                play(files.clearing, files.visits, startWithPoster: true)
                 return
             }
             guard let clearing = Bundle.main.url(forResource: "clearing", withExtension: "mp4", subdirectory: woodlandFolder),
@@ -157,7 +158,7 @@ private struct WoodlandVisitor: UIViewRepresentable {
             play(clearing, visits)
         }
 
-        private func play(_ clearing: URL, _ visits: [URL]) {
+        private func play(_ clearing: URL, _ visits: [URL], startWithPoster: Bool = false) {
             guard !visits.isEmpty else { return }
             available = visits
             isOpaque = false
@@ -168,10 +169,21 @@ private struct WoodlandVisitor: UIViewRepresentable {
             (layer as? AVPlayerLayer)?.videoGravity = .resizeAspectFill
             (layer as? AVPlayerLayer)?.player = player
 
-            // Keep one scene ready. All files meet on the same empty frame.
+            // The habitat poster is exported from the first frame of clip zero.
+            // Keep it visible until the decoder actually presents that frame.
+            alpha = 0
+            readiness = (layer as? AVPlayerLayer)?.observe(\.isReadyForDisplay, options: [.initial, .new]) { [weak self] layer, _ in
+                guard layer.isReadyForDisplay else { return }
+                DispatchQueue.main.async {
+                    guard let self = self, self.readiness != nil else { return }
+                    self.readiness = nil
+                    UIView.animate(withDuration: UIAccessibility.isReduceMotionEnabled ? 0 : 0.35) { self.alpha = 1 }
+                }
+            }
+
             var remaining: [URL] = []
             var previous: URL?
-            var pauses = 0
+            var pauses = startWithPoster ? 1 : 0
             observation = player.observe(\.currentItem, options: [.initial, .new]) { [weak self] _, _ in
                 DispatchQueue.main.async {
                     guard let self = self, self.observation != nil else { return }
@@ -205,6 +217,7 @@ private struct WoodlandVisitor: UIViewRepresentable {
         }
 
         func stop() {
+            readiness = nil
             observation = nil
             player.pause()
             (layer as? AVPlayerLayer)?.player = nil
@@ -232,7 +245,7 @@ private enum PerchPalette {
 
 private extension View {
     func perchHeading(_ size: CGFloat) -> some View {
-        font(.system(size: size, weight: .medium, design: .serif))
+        font(.custom("ArchivoRoman-CondensedBlack", size: size))
             .foregroundColor(PerchPalette.ivory)
     }
 
@@ -251,12 +264,37 @@ private extension View {
     }
 }
 
+// Keep the old image on screen while the next signed poster loads.
+private struct HabitatPoster: UIViewRepresentable {
+    let image: UIImage
+    let reduceMotion: Bool
+
+    func makeUIView(context: Context) -> UIImageView {
+        let view = UIImageView(image: image)
+        view.contentMode = .scaleAspectFill
+        view.clipsToBounds = true
+        view.setContentCompressionResistancePriority(.defaultLow, for: .horizontal)
+        view.setContentCompressionResistancePriority(.defaultLow, for: .vertical)
+        return view
+    }
+
+    func updateUIView(_ view: UIImageView, context: Context) {
+        guard view.image !== image else { return }
+        UIView.transition(with: view, duration: reduceMotion ? 0 : 0.65,
+                          options: [.transitionCrossDissolve, .beginFromCurrentState, .allowUserInteraction]) {
+            view.image = image
+        }
+    }
+}
+
 private struct PerchWoodland: View {
     @Environment(\.scenePhase) private var phase
     let home: Bool
     let habitat: String
     let entry: HabitatEntry?
     @State private var custom: UIImage?
+    @State private var displayed: String = ""
+    private var requested: String { entry.map { habitat + $0.version } ?? "" }
     @State private var files: HabitatFiles?
     @State private var lowPower = ProcessInfo.processInfo.isLowPowerModeEnabled
     private var animate: Bool { home && !reduceMotion && phase == .active && !lowPower }
@@ -272,12 +310,12 @@ private struct PerchWoodland: View {
                     // Keep the feeding stump in frame as the window changes shape.
                     let width = max(size.width, size.height * 16 / 9)
                     let height = width * 9 / 16
-                    Image(uiImage: photo).resizable()
+                    HabitatPoster(image: photo, reduceMotion: reduceMotion)
                         .saturation(home ? 0.82 : 0.55)
                         .frame(width: width, height: height)
                         .position(x: width / 2 + (size.width - width) * 0.43,
                                   y: height / 2 + (size.height - height) * 0.75)
-                    if animate && (custom == nil || files != nil) {
+                    if animate && displayed == requested && (custom == nil || files != nil) {
                         WoodlandVisitor(files: files)
                             .id(files?.clearing)
                             .saturation(0.82)
@@ -316,12 +354,23 @@ private struct PerchWoodland: View {
             lowPower = ProcessInfo.processInfo.isLowPowerModeEnabled
         }
         .task(id: [habitat, entry?.version ?? "", String(animate)]) {
-            guard let entry = entry else { return }
+            guard let entry = entry else {
+                files = nil
+                custom = nil
+                displayed = ""
+                return
+            }
             do {
                 let store = HabitatStore.shared
                 let poster = try await store.asset(habitat, entry, "poster.jpg")
                 try Task.checkCancellation()
-                custom = UIImage(contentsOfFile: poster.path)
+                if displayed != requested {
+                    guard let image = UIImage(contentsOfFile: poster.path) else { throw URLError(.cannotDecodeContentData) }
+                    files = nil
+                    custom = image
+                    displayed = requested
+                    if !reduceMotion { try await Task.sleep(nanoseconds: 650_000_000) }
+                }
                 guard animate else { return }
                 #if targetEnvironment(macCatalyst)
                 let tier = "mac"
@@ -338,7 +387,13 @@ private struct PerchWoodland: View {
                         files = HabitatFiles(clearing: clearing, visits: visits)
                     }
                 }
-            } catch { /* The local poster or woodland remains usable offline. */ }
+            } catch {
+                if !Task.isCancelled && displayed != requested {
+                    files = nil
+                    custom = nil
+                    displayed = ""
+                }
+            }
         }
         .onAppear {
             if photo == nil, let url = Bundle.main.url(forResource: "woodland", withExtension: "webp", subdirectory: "perch") {
@@ -1073,7 +1128,6 @@ struct MacPerchView: View {
         }
         .background {
             PerchWoodland(home: page == .home, habitat: habitatID, entry: habitats[habitatID])
-                .id(habitatID + (habitats[habitatID]?.version ?? ""))
                 .ignoresSafeArea()
         }
         .task { habitats = await HabitatStore.shared.index() }
@@ -1551,7 +1605,7 @@ struct MacPerchView: View {
     private func cover(_ deck: PerchCatalog, size: CGSize) -> some View {
         VStack(alignment: .leading, spacing: 14) {
             Text("Learn to identify\nbirds by sight.")
-                .font(.system(size: min(57, max(32, size.width * 0.037)), weight: .medium, design: .serif))
+                .font(.custom("ArchivoRoman-CondensedBlack", size: min(57, max(32, size.width * 0.037))))
                 .tracking(-0.8).lineLimit(2).minimumScaleFactor(0.72)
                 .shadow(color: .black.opacity(0.36), radius: 8, y: 2)
             Text("\(deck.birds.count) species   ·   \(deck.groups.count) groups")

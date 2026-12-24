@@ -50,7 +50,9 @@ export default function Visitor({scene}) {
           return links.get(name);
         }
         if (signal.aborted || !Array.isArray(names) || !names.length) return;
-        let pauses = 0;
+        // The signed poster is frame zero of the clearing, which may itself contain a bird.
+        let pauses = scene ? 1 : 0;
+        let firstFrame = true;
         function next() {
           if (pauses > 0) {
             pauses--;
@@ -80,6 +82,10 @@ export default function Visitor({scene}) {
             clearTimeout(timeout);
             if (!video.hidden) return;
             video.hidden = false;
+            if (firstFrame && !reduce.matches) {
+              firstFrame = false;
+              video.animate([{opacity:0},{opacity:1}], {duration:600,easing:'ease-in-out'});
+            }
             other.hidden = true;
             if (quality > 360) upcoming = prepare(1 - index).catch(fail);
           };

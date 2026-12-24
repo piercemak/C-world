@@ -119,13 +119,20 @@ export default function Study({ profileId, close }) {
     return () => controller.abort();
   }, []);
   useEffect(() => {
-    setPoster(null);
-    if (!scene || navigator.connection?.saveData) return;
     const controller = new AbortController();
-    signedAsset(scene.dir+'poster.jpg',controller.signal).then(url=>{
-      if (!controller.signal.aborted) setPoster({scene,url});
-    }).catch(()=>{});
-    return ()=>controller.abort();
+    const { signal } = controller;
+    async function prepare() {
+      const selected = scene && !navigator.connection?.saveData ? scene : undefined;
+      const url = selected ? await signedAsset(selected.dir+'poster.jpg',signal) : '/perch/woodland.webp';
+      const image = new Image();
+      image.src = url;
+      await image.decode();
+      if (!signal.aborted) setPoster(old => old?.url === url ? old : {scene:selected, url, previous:old?.url});
+    }
+    prepare().catch(() => {
+      if (!signal.aborted) setPoster(old => ({url:'/perch/woodland.webp',previous:old?.url}));
+    });
+    return () => controller.abort();
   }, [scene]);
   const needsAtlas = (choice === 'auto' && !!settings.region && !!Object.keys(habitats).length) || page === 'Explore' || page === 'Guide' || !!species ||
     (page === 'Practice' && (['Lesson','Ear'].includes(mode) || settings.region || settings.habitat));
@@ -155,8 +162,10 @@ export default function Study({ profileId, close }) {
     <iframe title="BirdBrain" srcDoc={frameHtml} onLoad={e => setDoc(e.currentTarget.contentDocument)} />
     {doc && createPortal(<>
       <div aria-hidden="true" className={page === 'Home' ? 'woodland woodland-home' : 'woodland'}>
-        {poster && poster.scene === scene && <img alt="" className="visitor" src={poster.url}/>}
-        {page === 'Home' && <Visitor scene={scene}/>}
+        {poster?.previous && <img alt="" className="visitor habitat-poster" src={poster.previous}/>}
+        {poster && <img key={poster.url} alt="" className="visitor habitat-poster habitat-in" src={poster.url}
+          onAnimationEnd={() => setPoster(old => old === poster ? {...old,previous:null} : old)} />}
+        {page === 'Home' && poster && poster.scene === scene && <Visitor scene={scene}/>}
       </div>
       <div className="workspace">
         <header className="toolbar">

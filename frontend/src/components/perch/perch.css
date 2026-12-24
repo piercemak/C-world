@@ -1,3 +1,4 @@
+@font-face{font-family:ArchivoCondensed;src:url("/perch/ArchivoCondensed-Black.ttf") format("truetype");font-weight:900;font-display:swap}
 @font-face{font-family:Poppins;src:url("POPPINS_URL") format("woff2");font-weight:600;font-display:swap}
 :root{
   --ink:#211f1b;--cream:#f1d9a7;--ivory:#faf6ed;--clay:#c98561;--gold:#d9ae68;
@@ -22,7 +23,7 @@ body{overflow:hidden;isolation:isolate}
 h1,h3,button,summary,th{font-family:Poppins,system-ui,sans-serif;font-weight:600}
 h1,h3,.today span{display:flex;align-items:center;gap:10px}
 h1{font-size:20px;margin-right:auto;outline:none}
-h2,.blog-post-title{font:500 30px/1.17 ui-serif,Georgia,serif;letter-spacing:-.5px}
+h2,.blog-post-title{font:900 30px/1.17 ArchivoCondensed,system-ui,sans-serif;letter-spacing:-.5px}
 h3{font-size:16px}
 p{color:#faf6edd6}
 a,summary,.result-review,.filter-count,.accuracy-ok{color:var(--cream)}
@@ -116,7 +117,7 @@ progress::-moz-progress-bar{background:var(--gold)}
 .group-chip{justify-content:space-between;text-align:left;font-size:12px;padding:10px}
 .group-chip-count{font-weight:400;opacity:.7}
 .summary-cards{grid-template-columns:repeat(3,1fr);margin-bottom:16px}
-.summary-value{display:block;color:var(--cream);font:32px ui-serif,Georgia,serif}
+.summary-value{display:block;color:var(--cream);font:900 32px ArchivoCondensed,system-ui,sans-serif}
 .progress-empty{text-align:center}
 .progress-cta,.blog-list,.blog-post-content,.blog-card-read{margin-top:18px}
 .progress-table{width:100%;border-collapse:collapse}
@@ -248,3 +249,8 @@ button:enabled:active:not(.option){transform:scale(.97)}
 
 .regional-progress{display:grid;gap:8px}
 .regional-progress progress{width:100%;height:8px;accent-color:var(--gold)}
+
+.woodland:not(.woodland-home) .habitat-poster{filter:saturate(.55)}
+@keyframes habitat-in{from{opacity:0}to{opacity:1}}
+.habitat-in{animation:habitat-in .65s ease-in-out}
+@media(prefers-reduced-motion:reduce){.habitat-in{animation-duration:1ms}}
