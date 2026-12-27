@@ -60,12 +60,13 @@ nonisolated struct PerchCatalog: Decodable {
         case beginner = "Beginner", intermediate = "Intermediate", advanced = "Advanced", expert = "Expert"
     }
 
-    enum Mode { case practice, lookalikes, mistakes }
+    enum Mode { case practice, lookalikes, personal, mistakes }
 
     func candidates(_ progress: PerchProgress, mode: Mode) -> [Bird] {
         birds.filter { bird in
             switch mode {
             case .practice: return progress.groups.isEmpty || progress.groups.contains(bird.groupId)
+            case .personal: return false // Personal drills select a complete pair below.
             case .lookalikes: return FieldGuide.pair(for: bird.id) != nil
             case .mistakes: return progress.confusions?[bird.id]?.isEmpty == false
             }
@@ -110,48 +111,174 @@ nonisolated struct PerchCatalog: Decodable {
         return pool.randomElement()
     }
 
+    // Apply spacing before any regional or confusion weighting.
+    static func rotation(_ candidates: [Bird], _ progress: PerchProgress, now: Date, count: Int, reviewOnly: Bool = false, lesson: Bool = false) -> [Bird] {
+        // After repeated misses, make space for other birds without changing
+        // the stored due date. Explicit review remains available immediately.
+        let rested = lesson && !reviewOnly ? candidates.filter { bird in
+            guard let review = progress.reviews?[bird.id], (review.misses ?? 0) >= 2,
+                  let anchor = review.anchor else { return true }
+            return count - review.last >= 30 || now.timeIntervalSince(anchor) >= 6 * 86400
+        } : candidates
+        let pool = rested.isEmpty ? candidates : rested
+        let due = pool.filter { progress.isDue($0.id, now: now) }
+        // Only let a past mix-up break close ties. Older work must get a turn.
+        func oldestDue() -> [Bird] {
+            let cutoff = (due.compactMap { progress.reviews?[$0.id]?.due }.min() ?? now).addingTimeInterval(12 * 3600)
+            return due.filter { (progress.reviews?[$0.id]?.due ?? now) <= cutoff }
+        }
+        if reviewOnly { return oldestDue() }
+        let unseen = pool.filter { progress.scores[$0.id] == nil }
+        // Daily lessons have limited slots. Free practice retains its discovery cadence.
+        let interval = !lesson || due.count < 5 ? 2 : due.count < 16 ? 4 : 8
+        if !unseen.isEmpty && (due.isEmpty || count % interval == interval - 1) { return unseen }
+        if !due.isEmpty { return oldestDue() }
+        func last(_ bird: Bird) -> Int { progress.reviews?[bird.id]?.last ?? -1 }
+        let oldest = pool.map(last).min()
+        return pool.filter { last($0) == oldest }
+    }
+
+    struct Mixup {
+        let first, second: Bird
+        var misses: Int
+    }
+
+    // The catalog currently has up to five views. Prefer unused full views,
+    // then the least recent one. Keep detail crops out of identification prompts.
+    static func photoPool(_ photos: [Bird.Photo], review: PerchProgress.Review?,
+                          avoid: String?, vary: Bool) -> [Bird.Photo] {
+        let full = photos.filter { $0.detailOnly != true }
+        let recent = [avoid, review?.file].compactMap { $0 } + (review?.priorPhotos ?? [])
+        func age(_ photo: Bird.Photo) -> Int { recent.firstIndex(of: photo.file) ?? Int.max }
+        let oldest = full.map(age).max()
+        let fresh = full.filter { age($0) == oldest }
+        let prior = full.first { $0.file == recent.first }?.variantLabel?.lowercased()
+        let varied = fresh.filter { $0.variantLabel != nil && $0.variantLabel?.lowercased() != prior }
+        return vary && !varied.isEmpty ? varied : fresh
+    }
+
+    func personalPairs(_ progress: PerchProgress) -> [Mixup] {
+        guard let mistakes = progress.confusions, !mistakes.isEmpty else { return [] }
+        let index = Dictionary(uniqueKeysWithValues: birds.map { ($0.id, $0) })
+        var result = [String: Mixup]()
+        for (id, guesses) in mistakes {
+            for (other, count) in guesses where count > 0 {
+                guard let a = index[min(id, other)], let b = index[max(id, other)],
+                      FieldGuide.taxon(id) != FieldGuide.taxon(other) else { continue }
+                let key = a.id + " " + b.id
+                result[key, default: Mixup(first: a, second: b, misses: 0)].misses += count
+            }
+        }
+        return result.values.filter { $0.misses >= 2 }.sorted { $0.misses > $1.misses }
+    }
+
+    private func drill(_ progress: PerchProgress, previous: String?, retry: Question?, avoid: String?) -> Question? {
+        let pairs = personalPairs(progress)
+        let fresh = pairs.filter { $0.first.id != previous && $0.second.id != previous }
+        let pool = fresh.isEmpty ? pairs : fresh
+        guard !pool.isEmpty else { return nil }
+        // Favor frequent mix-ups while keeping every eligible pair reachable.
+        let roll = Double.random(in: 0..<1)
+        let pair = pool[Int(roll * roll * Double(pool.count))]
+        let options = retry?.options ?? [pair.first, pair.second].shuffled()
+        guard let bird = retry?.bird ?? options.randomElement() else { return nil }
+        let last = avoid ?? progress.reviews?[bird.id]?.file
+        var photos = bird.photos.shuffled().sorted {
+            func priority(_ photo: Bird.Photo) -> Int { photo.detailOnly == true ? 2 : photo.file == last ? 1 : 0 }
+            return priority($0) < priority($1)
+        }
+        if let first = Self.photoPool(photos, review: progress.reviews?[bird.id], avoid: avoid, vary: true).first,
+           let i = photos.firstIndex(where: { $0.file == first.file }) { photos.swapAt(0,i) }
+        return Question(bird: bird, options: options, photos: Array(photos.prefix(max(1, progress.imageCount))), review: false)
+    }
+
+    static func weaknesses(_ birds: [Bird], _ progress: PerchProgress) -> [(name: String, score: PerchProgress.Score)] {
+        var groups = [String: PerchProgress.Score]()
+        for bird in birds {
+            guard let score = progress.scores[bird.id] else { continue }
+            groups[bird.group, default: .init()].total += score.total
+            groups[bird.group, default: .init()].correct += score.correct
+        }
+        return groups.filter { $0.value.total >= 5 && $0.value.accuracy < 0.8 }
+            .map { (name: $0.key, score: $0.value) }
+            .sorted { $0.score.accuracy == $1.score.accuracy ? $0.name < $1.name : $0.score.accuracy < $1.score.accuracy }
+    }
+
+    private static let marks = Set("white black gray grey yellow brown blue red green pink orange purple buff pale dark rusty streaked spotted striped barred mask bib crest crown patch spots stripes streaks bars ring eyebrow long short curved pointed forked thick thin hooked rounded".split(separator: " "))
+    private static func traits(_ b: Bird) -> Set<Substring> {
+        marks.intersection((b.fieldCue + " " + (b.identificationTips ?? "")).lowercased().split { !$0.isLetter })
+    }
+
     func question(_ progress: PerchProgress, previous: String?, mode: Mode = .practice,
                   now: Date = Date(), retry: Question? = nil, avoid: String? = nil, target: Bird? = nil,
-                  anticipatingAnswer: Bool = false, regional: Bool = false, hearing: Bool = false) -> Question? {
+                  anticipatingAnswer: Bool = false, regional: Bool = false, hearing: Bool = false, reviewOnly: Bool = false, atlas: PerchAtlas? = nil) -> Question? {
+        if mode == .personal { return drill(progress, previous: previous, retry: retry, avoid: avoid) }
         let pool = candidates(progress, mode: mode)
         let eligible = pool.count > 1 ? pool.filter { $0.id != previous } : pool
         // With multiple choices of target, the current bird is excluded.
         // Its answer advances the review clock without altering any other score.
         if anticipatingAnswer && (previous == nil || pool.count < 2) { return nil }
         let clock = progress.count + (anticipatingAnswer ? 1 : 0)
-        let due = eligible.filter { progress.isDue($0.id, now: now, count: clock) }
-        // In a small, fully studied deck, revisit the least recently seen bird.
-        let available = eligible.filter { progress.reviews?[$0.id] == nil }
-        func last(_ bird: Bird) -> Int { progress.reviews?[bird.id]?.last ?? 0 }
+        let choices = Self.rotation(eligible, progress, now: now, count: clock, reviewOnly: reviewOnly)
         let adaptive = regional && target == nil && retry == nil
-            ? Self.regionalPick(eligible, progress: progress, now: now, clock: clock) : nil
-        let selected = target ?? retry?.bird ?? adaptive ?? due.shuffled().min(by: { last($0) < last($1) })
-            ?? available.randomElement() ?? eligible.shuffled().min(by: { last($0) < last($1) })
+            ? (atlas?.regionalTarget(choices, filter: progress.localFilter ?? .init(), history: progress, count: clock, now: now) ?? Self.regionalPick(choices, progress: progress, now: now, clock: clock)) : nil
+        let selected = target ?? retry?.bird ?? adaptive ?? choices.randomElement()
         guard let bird = selected, !bird.photos.isEmpty else { return nil }
         var others = birds.filter { FieldGuide.taxon($0.id) != FieldGuide.taxon(bird.id) }.shuffled()
         let pair = FieldGuide.pair(for: bird.id)?.other(bird.id)
         let mistakes = progress.confusions?[bird.id] ?? [:]
         let level = progress.difficulty(bird.id)
         let beginner = !hearing && level == .beginner && mode == .practice && retry == nil
-        let targeted = beginner || mode != .practice || !progress.easy || retry != nil
-        func rank(_ other: Bird) -> Int {
-            if mode == .lookalikes && other.id == pair { return 5 }
-            if mistakes[other.id] != nil { return 4 }
-            if !beginner && pair == other.id { return 3 }
-            if bird.groupId == other.groupId { return beginner ? 0 : 2 }
-            return 1
-        }
-        if targeted {
-            others.sort {
-                let a = rank($0), b = rank($1)
-                if a != b { return a > b }
-                return (mistakes[$0.id] ?? 0) > (mistakes[$1.id] ?? 0)
+        if mode == .lookalikes {
+            others = others.filter { $0.id == pair }
+        } else if !progress.easy || mode == .mistakes || retry != nil {
+            let traits = hearing ? [] : Self.traits(bird)
+            let habitats = Set(atlas?.habitats[bird.id] ?? [])
+            var nearby = Set<String>()
+            for seasons in (atlas?.continentalLists ?? [:]).values {
+                for ids in seasons.values where ids.contains(bird.id) { nearby.formUnion(ids) }
+            }
+            // Score once per candidate. Stable sorting keeps equally good alternatives varied.
+            let ranked = others.map { other -> (Bird, Int) in
+                let misses = mistakes[other.id] ?? 0
+                var score = misses > 0 ? 100 + min(10, misses) * 30 : 0
+                if bird.groupId == other.groupId { score += hearing ? 3 : 9 }
+                if hearing, let a = atlas?.recordings[bird.id]?.focus, let b = atlas?.recordings[other.id]?.focus {
+                    let match = a.similarity(b)
+                    score += level == .beginner ? (20 - match) / 2 : match
+                }
+                if !hearing && pair == other.id { score += 25 }
+                if !traits.isEmpty { score += min(8, traits.intersection(Self.traits(other)).count * 2) }
+                if !habitats.isDisjoint(with: atlas?.habitats[other.id] ?? []) { score += 3 }
+                if nearby.contains(other.id) { score += 4 }
+                return (other, score)
+            }.sorted { $0.1 > $1.1 }.map { $0.0 }
+            // Keep the strongest comparison, rotate the rest of the shortlist.
+            // Prefer four distinct groups or four peers over one telltale pair.
+            if let first = ranked.first {
+                let rest = ranked.dropFirst().prefix(10).shuffled()
+                let peers = ranked.filter { $0.groupId == bird.groupId }
+                let lock = (mistakes[first.id] ?? 0) > 0 || (!hearing && pair == first.id)
+                if !beginner && peers.count >= 3 && first.groupId == bird.groupId {
+                    others = [first] + peers.dropFirst().prefix(8).shuffled() + ranked
+                } else {
+                    var groups: Set<String> = [bird.groupId]
+                    var varied: [Bird] = []
+                    if lock {
+                        varied.append(first)
+                        groups.insert(first.groupId)
+                    }
+                    for other in [first] + rest + ranked {
+                        if varied.count == 3 { break }
+                        if groups.insert(other.groupId).inserted { varied.append(other) }
+                    }
+                    others = varied + [first] + rest + ranked
+                }
             }
         }
         var seen = Set<String>()
         var options: [Bird] = []
         for candidate in others {
-            if mode == .lookalikes && candidate.id != pair { continue }
             if seen.insert(FieldGuide.taxon(candidate.id)).inserted { options.append(candidate) }
             if options.count == (mode == .lookalikes ? 1 : 3) { break }
         }
@@ -160,9 +287,8 @@ nonisolated struct PerchCatalog: Decodable {
         if let index = photos.firstIndex(where: { $0.file == lastPhoto }) {
             photos.append(photos.remove(at: index))
         }
-        let usable = photos.filter { $0.detailOnly != true }
-        let fresh = usable.filter { $0.file != lastPhoto }
-        let availablePhotos = fresh.isEmpty ? usable : fresh
+        let availablePhotos = Self.photoPool(photos, review: progress.reviews?[bird.id],
+                                             avoid: avoid, vary: level != .beginner || mode == .lookalikes)
         var preferred = availablePhotos.first
         var prompt: ChallengeStage?
         if !hearing && mode == .practice && retry == nil {
@@ -170,7 +296,11 @@ nonisolated struct PerchCatalog: Decodable {
                 preferred = availablePhotos.first { !$0.challenge } ?? preferred
             } else if level == .advanced || level == .expert {
                 preferred = availablePhotos.first { $0.challenge } ?? preferred
-                if level == .expert {
+                if level == .advanced, preferred?.challenge != true, clock % 3 == 0,
+                   let image = availablePhotos.first(where: { $0.primaryMark != nil }) {
+                    preferred = image
+                    prompt = .partial
+                } else if level == .expert {
                     let marked = availablePhotos.filter { $0.primaryMark != nil || ($0.silhouette?.count ?? 0) >= 6 }
                     if let image = marked.randomElement() {
                         preferred = image
@@ -208,12 +338,20 @@ nonisolated struct PerchProgress: Codable {
         var anchor: Date?
         var seconds: Double?
         var lapses: Int?
+        var model: Int?
+        var difficulty: Double?
+        var misses: Int?
+        var grade: Int?
+        var priorPhotos: [String]?
+        static let factor = pow(0.9, -5.0) - 1
 
         func recall(at now: Date) -> Double? {
             guard let anchor, let seconds, seconds > 0 else { return nil }
-            return 1 / (1 + max(0, now.timeIntervalSince(anchor)) / (9 * seconds))
+            let elapsed = max(0, now.timeIntervalSince(anchor)) / seconds
+            return model == 6 ? pow(1 + Self.factor * elapsed, -0.2) : 1 / (1 + elapsed / 9)
         }
     }
+    var retention: Int?
     var easy = false
     var imageCount = 3
     var groups: Set<String> = []
@@ -221,6 +359,7 @@ nonisolated struct PerchProgress: Codable {
     // Optional additions allow profiles saved by the original Perch build to decode.
     var reviews: [String: Review]?
     var confusions: [String: [String: Int]]?
+    var lastCorrectDay: [String: String]?
     var daily: [String: Score]?
     var favorites: Set<String>?
     func collectionRank(_ id: String) -> String {
@@ -248,6 +387,11 @@ nonisolated struct PerchProgress: Codable {
     func unlocked(_ id: String) -> Bool { (scores[id]?.correct ?? 0) > 0 }
 
     func difficulty(_ id: String) -> PerchCatalog.Difficulty {
+        // Transfer confidence within one modality, never mastery or a review grade.
+        if !easy && scores[id] == nil && count >= 30 {
+            let hits = scores.values.reduce(0) { $0 + $1.correct }
+            if Double(hits) >= 0.85 * Double(count) { return .intermediate }
+        }
         guard !easy, let score = scores[id], let review = reviews?[id],
               review.level >= 2, score.accuracy >= 0.5 else { return .beginner }
         if review.level >= 5 && score.accuracy >= 0.8 { return .expert }
@@ -264,7 +408,7 @@ nonisolated struct PerchProgress: Codable {
         return .learning
     }
 
-    private static func dayKey(_ date: Date) -> String {
+    static func dayKey(_ date: Date) -> String {
         let parts = Calendar(identifier: .gregorian).dateComponents([.year, .month, .day], from: date)
         return "\(parts.year!)-\(parts.month!)-\(parts.day!)"
     }
@@ -297,13 +441,17 @@ nonisolated struct PerchProgress: Codable {
 
     func isDue(_ id: String, now: Date, count: Int? = nil) -> Bool {
         guard let review = reviews?[id] else { return false }
-        return review.due <= now || (review.after.map { (count ?? self.count) >= $0 } ?? false)
+        return review.due <= now
     }
 
-    mutating func record(_ id: String, choice: String, file: String, unsure: Bool, now: Date = Date()) {
+    mutating func record(_ id: String, choice: String, file: String, unsure: Bool, now: Date = Date(), effortless: Bool = false, target: Int? = nil) {
         let hit = id == choice
         if daily == nil { daily = [:] }
         daily?[Self.dayKey(now), default: Score()].add(hit)
+        if hit {
+            if lastCorrectDay == nil { lastCorrectDay = [:] }
+            lastCorrectDay?[id] = Self.dayKey(now)
+        }
         if hit && !unlocked(id) {
             if discoveries == nil { discoveries = [:] }
             discoveries?[id] = now
@@ -314,29 +462,59 @@ nonisolated struct PerchProgress: Codable {
             confusions?[id, default: [:]][choice, default: 0] += 1
         }
         let previous = reviews?[id]
-        // Keep the same clock, learning steps and retention curve as learning.js.
-        let level = previous?.level ?? 1
-        let lapses = (previous?.lapses ?? 0) + (!hit && level >= 2 ? 1 : 0)
-        let short = !hit || unsure || level == 0
-        let review: Review
-        if !short, let old = previous, !isDue(id, now: now, count: count - 1) {
-            review = Review(level: old.level, last: count, file: file, due: old.due, after: old.after,
-                            anchor: old.anchor, seconds: old.seconds, lapses: old.lapses)
-        } else {
-            let next = short ? (hit ? 1 : 0) : min(6, max(2, level + 1))
-            let base: Double = [600, 1800, 86400, 259200, 604800, 1209600, 2592000][next]
-            let forgotten = level >= 2 ? max(0, 0.9 - (previous?.recall(at: now) ?? 0.9)) : 0
-            let growth = level == 6 ? max(base, (previous?.seconds ?? 0) * 1.6) : base
-            let penalty = 1 + Double(min(4, lapses)) * 0.15
-            let seconds = short ? base : min(15552000, (growth * (1 + min(0.5, forgotten * 2)) / penalty).rounded())
-            review = Review(level: next, last: count, file: file, due: now.addingTimeInterval(seconds),
-                            after: short ? count + (hit ? 6 : 3) : nil, anchor: now, seconds: seconds, lapses: lapses)
+        let grade = !hit ? 1 : unsure ? 2 : effortless ? 4 : 3
+        var review = Self.schedule(previous, grade: grade, now: now, count: count, file: file,
+                                   retention: target ?? retention ?? 90)
+        if file.hasSuffix(".webp"), let previous {
+            review.priorPhotos = Array(([previous.file] + (previous.priorPhotos ?? [])).filter { $0 != file }.prefix(4))
         }
         if reviews == nil { reviews = [:] }
         reviews?[id] = review
     }
 
+    // FSRS-6 default parameters. Keep in sync with learning.js.
+    static func schedule(_ old: Review?, grade: Int, now: Date, count: Int, file: String, retention: Int) -> Review {
+        let day = 86400.0
+        let level = old?.level ?? 1
+        if grade >= 3, level > 0, let old, old.due > now {
+            return Review(level: level, last: count, file: file, due: old.due, after: nil,
+                          anchor: old.anchor, seconds: old.seconds, lapses: old.lapses,
+                          model: old.model, difficulty: old.difficulty, misses: old.misses, grade: old.grade)
+        }
+        func initial(_ n: Int) -> Double { 8.0114 - exp(0.57 * Double(n-1)) }
+        func clamp(_ x: Double) -> Double { min(10, max(1, x)) }
+        var difficulty = clamp(initial(grade))
+        var stability = [0.2172, 1.1771, 3.2602, 16.1507][grade-1]
+        if let old, let anchor = old.anchor, let seconds = old.seconds, let recall = old.recall(at: now) {
+            let s = seconds / day
+            let d = old.difficulty ?? clamp(initial(level < 2 ? level+1 : 3))
+            let adjusted = d - 2.0966 * Double(grade-3) * (10-d) / 9
+            difficulty = clamp(0.0069 * initial(4) + 0.9931 * adjusted)
+            if now.timeIntervalSince(anchor) < day {
+                let growth = exp(0.7536 * (Double(grade-3) + 0.3332)) * pow(s,-0.1437)
+                stability = s * (grade >= 3 ? max(1,growth) : growth)
+            } else if grade == 1 {
+                let forgotten = 1.849 * pow(d,-0.1133) * (pow(s+1,0.3127)-1) * exp((1-recall)*2.2934)
+                stability = min(forgotten, s / exp(0.7536 * 0.3332))
+            } else {
+                let bonus = grade == 2 ? 0.2191 : grade == 4 ? 3.0004 : 1.0
+                stability = s * (1 + exp(1.5261) * (11-d) * pow(s,-0.112) * expm1((1-recall)*1.0178) * bonus)
+            }
+        }
+        let seconds = max(0.001, stability) * day
+        let target = [85,90,95].contains(retention) ? Double(retention)/100 : 0.9
+        let misses = grade == 1 ? (old?.misses ?? 0)+1 : 0
+        let hours = grade == 1 ? [6,24,48][min(2,misses-1)] : (grade == 2 ? 12 : 24)
+        let proposed = (seconds * (pow(target,-5.0)-1) / Review.factor).rounded()
+        let interval = min(365*day, max(Double(hours)*3600, proposed))
+        let next = grade < 3 ? grade-1 : min(6, max(2,level+1))
+        return Review(level: next, last: count, file: file, due: now.addingTimeInterval(interval), after: nil,
+                      anchor: now, seconds: seconds, lapses: (old?.lapses ?? 0) + (grade == 1 && level >= 2 ? 1 : 0),
+                      model: 6, difficulty: difficulty, misses: misses, grade: grade)
+    }
+
     mutating func clearHistory() {
+        lastCorrectDay = nil
         daily = nil
         discoveries = nil
         scores.removeAll()
@@ -515,9 +693,65 @@ nonisolated enum FieldGuide {
         let actual, alternative: PerchCatalog.Bird.Photo
         let actualMark, alternativeMark: Mark
     }
+    // Keep these questions in sync with the browser's feedback.js.
+    private static let prompts: [String: [String: String]] = [
+        "song-sparrow": ["Breast": "Do separate streaks continue down the breast, or is it plain below the throat?", "Face": "Trace the cheek. How strong are the dark stripes around it?"],
+        "purple-finch": ["Face": "Compare the eyebrow and cheek pattern, especially on brown birds.", "Color": "On a male, how far does the red extend beyond the head?"],
+        "downy-woodpecker": ["Bill": "Use the head as a ruler. How far does the bill project?", "Wings": "Compare the wing markings, then confirm with the bill in profile."],
+        "coopers-hawk": ["Head": "Does the head look rounded or flatter across the top?", "Chest": "Compare the chest pattern, then check the head shape too."],
+        "great-egret": ["Bill": "Check the bill color before comparing size.", "Legs": "Follow the legs down. Can you see the color of the feet?"],
+        "mourning-dove": ["Wing": "Are there dark spots on the folded wing?", "Neck": "Look around the back of the neck for a half-collar."],
+        "red-breasted-nuthatch": ["Face": "Does a dark stripe run through the eye?", "Breast": "Compare the breast color with the pale areas of the face."],
+        "eurasian-blue-tit": ["Crown": "Does the cap look blue or like part of a black hood?", "Breast": "Trace the dark pattern from the chin toward the belly."],
+        "common-wood-pigeon": ["Neck": "Look for a white neck patch. Young birds may lack it.", "Eye": "Compare the iris color, then check the neck."],
+        "eurasian-coot": ["Shield": "What color is the shield just above the bill?", "Bill": "Is the bill one color, or does the tip contrast?"],
+        "goldcrest": ["Face": "Look below the crown. Is there a bold stripe through the eye?", "Crown": "Follow the edge of the cap down to the eyebrow."],
+        "carrion-crow": ["Nape": "Compare the back of the neck with the rest of the head.", "Eye": "Does the iris stand out against the dark face?"],
+        "eurasian-curlew": ["Head": "How bold are the stripes across the head?", "Bill": "Does the bill curve evenly or bend more near the tip?"],
+    ]
+    private static let axes: [(Set<String>, String)] = [
+        (["bill", "beak", "bills"], "Compare the bill’s shape and size against the head."),
+        (["breast", "chest", "belly", "underparts"], "Follow the pattern from the throat down the breast."),
+        (["eye", "eyes", "eyebrow", "mask", "face", "cheek"], "Trace the markings around the eye and cheek."),
+        (["wings", "wing", "wingbars"], "Look for contrasting bars or patches on the folded wing."),
+        (["tail", "undertail", "rump"], "Compare the shape and markings at the tail."),
+        (["crown", "crest", "head", "hood"], "Compare the outline and pattern on top of the head."),
+        (["legs", "feet"], "Compare the length and color of the legs."),
+    ]
+
+    static func focusPrompt(_ bird: PerchCatalog.Bird, other: PerchCatalog.Bird,
+                            comparison: Comparison?, misses: Int) -> String? {
+        if let comparison, let prompt = prompts[comparison.pair.first]?[comparison.actualMark.feature] { return prompt }
+        func words(_ cue: String) -> Set<String> {
+            Set(cue.lowercased().split { !$0.isLetter }.map(String.init))
+        }
+        let a = words(bird.fieldCue), b = words(other.fieldCue)
+        let common = axes.filter { !$0.0.isDisjoint(with: a) && !$0.0.isDisjoint(with: b) }
+        let step = max(0, misses - 1)
+        if step < common.count { return common[step].1 }
+        let parts = ["bill", "beak", "eyes", "eye", "eyebrow", "mask", "cheek", "face", "crown", "crest", "head", "throat", "nape", "neck", "chin", "breast", "chest", "belly", "wing", "wings", "tail", "rump", "legs", "feet", "back", "flank", "flanks", "underparts", "stripe", "spots", "streaks", "pattern", "silhouette", "shape", "size"]
+        func part(_ words: Set<String>) -> String? {
+            let matches = parts.filter { words.contains($0) }
+            return matches.isEmpty ? nil : matches[step % matches.count]
+        }
+        if let left = part(a), let right = part(b), left != right {
+            return step % 2 == 1
+                ? "Start with the \(right) on \(other.name). Then check the \(left) on \(bird.name)."
+                : "Check the \(left) on \(bird.name) and the \(right) on \(other.name)."
+        }
+        return common.isEmpty ? nil : common[step % common.count].1
+    }
+
     static func compare(_ bird: PerchCatalog.Bird, photo: PerchCatalog.Bird.Photo,
-                        with choice: PerchCatalog.Bird, feature: String? = nil) -> Comparison? {
+                        with choice: PerchCatalog.Bird, feature requested: String? = nil, misses: Int = 0) -> Comparison? {
         guard let pair = pair(for: bird.id), pair.other(bird.id) == choice.id else { return nil }
+        let names = features(for: bird).filter { features(for: choice).contains($0) }
+        var feature = requested
+        if feature == nil, misses > 1, !names.isEmpty {
+            let initial = photo.primaryMark ?? bird.photos.compactMap(\.primaryMark).first
+            let start = initial.flatMap { names.firstIndex(of: $0.feature) } ?? 0
+            feature = names[(start + misses - 1) % names.count]
+        }
         func find(_ image: PerchCatalog.Bird.Photo, _ feature: String?) -> Mark? {
             guard let feature = feature else { return image.primaryMark }
             return image.guideMarks?.first { $0.feature == feature }
@@ -525,7 +759,7 @@ nonisolated enum FieldGuide {
         for image in [photo] + bird.photos {
             guard let mark = find(image, feature) else { continue }
             let matches = choice.photos.filter { find($0, mark.feature) != nil }
-            let reference = matches.first { $0.variantLabel == image.variantLabel } ?? matches.first
+            let reference = matches.first { $0.variantLabel?.lowercased() == image.variantLabel?.lowercased() } ?? matches.first
             if let reference = reference, let other = find(reference, mark.feature) {
                 return Comparison(pair: pair, actual: image, alternative: reference,
                                   actualMark: mark, alternativeMark: other)
@@ -548,10 +782,39 @@ nonisolated struct PerchAtlas: Decodable {
         let place: Int
         let periods: [String: [String]]
     }
+    struct Focus: Decodable {
+        let start, end: Double
+        let low, high, activity: Int
+
+        var hint: String {
+            let band = low == high ? String(format: "%.1f", Double(low)/1000) :
+                String(format: "%.1f–%.1f", Double(low)/1000, Double(high)/1000)
+            return band + " kHz · " + (activity >= 70 ? "Listen for sustained sound" : "Listen for gaps between bursts")
+        }
+
+        // Compare the two band edges and the fraction of the excerpt containing sound.
+        func similarity(_ other: Focus) -> Int {
+            let edges = abs(low - other.low) + abs(high - other.high)
+            return max(0, 20 - edges / 200 - abs(activity - other.activity) / 5)
+        }
+
+        func compare(_ b: Focus) -> String {
+            let delta = (low + high - b.low - b.high) / 2
+            if abs(delta) >= 400 {
+                return "Listen for the higher band in " + (delta > 0 ? "A" : "B") + ". Trace the brightest notes in each highlighted phrase."
+            }
+            if abs(activity - b.activity) >= 15 {
+                return "Similar pitch bands. Listen for more space between sounds in " + (activity < b.activity ? "A" : "B") + "."
+            }
+            return "These phrases have similar energy patterns. Slow both down and compare how each note starts and ends."
+        }
+    }
+
     struct Recording: Decodable {
+        let focus: Focus?
         let artist, title, license: String
         let source, terms: URL
-        let file, kind: String?
+        let file, kind, region: String?
     }
     struct Filter: Codable {
         var region = ""
@@ -580,6 +843,36 @@ nonisolated struct PerchAtlas: Decodable {
     let habitats: [String: [String]]
     let recordings: [String: Recording]
     let alternates: [String: [Recording]]?
+
+    func comparison(for bird: PerchCatalog.Bird, in pool: [PerchCatalog.Bird], progress: PerchProgress) -> PerchCatalog.Bird? {
+        let a = recordings[bird.id]?.focus
+        func score(_ other: PerchCatalog.Bird) -> Int {
+            let misses = (progress.confusions?[bird.id]?[other.id] ?? 0) + (progress.confusions?[other.id]?[bird.id] ?? 0)
+            let similarity = recordings[other.id]?.focus.flatMap { a?.similarity($0) } ?? 0
+            return min(10, misses) * 30 + similarity + (bird.groupId == other.groupId ? 3 : 0)
+        }
+        return pool.filter { recordings[$0.id] != nil && FieldGuide.taxon($0.id) != FieldGuide.taxon(bird.id) }
+            .max { score($0) < score($1) }
+    }
+
+    // Input is already scoped to the chosen habitat, period, region and practice mode.
+    func recommendations(_ deck: PerchCatalog, filter: Filter, history: PerchProgress, now: Date = Date()) -> [PerchCatalog.Bird] {
+        guard !filter.region.isEmpty else { return [] }
+        let unseen = deck.birds.filter { history.scores[$0.id] == nil }
+        let additions = seasonalAdditions(deck, filter: filter, now: now)?.birds ?? []
+        guard let arrival = additions.first(where: { history.scores[$0.id] == nil }) else { return Array(unseen.prefix(3)) }
+        return [arrival] + unseen.filter { $0.id != arrival.id }.prefix(2)
+    }
+
+    func regionalTarget(_ eligible: [PerchCatalog.Bird], filter: Filter, history: PerchProgress, count: Int, now: Date) -> PerchCatalog.Bird? {
+        // Give seasonal arrivals an occasional turn only inside an already scheduled discovery slot.
+        if count % 4 == 3, !eligible.isEmpty, eligible.allSatisfy({ history.scores[$0.id] == nil }),
+           let arrivals = seasonalAdditions(PerchCatalog(birds: eligible, groups: []), filter: filter, now: now),
+           !arrivals.birds.isEmpty {
+            return PerchCatalog.regionalPick(arrivals.birds, progress: history, now: now, clock: count)
+        }
+        return PerchCatalog.regionalPick(eligible, progress: history, now: now, clock: count)
+    }
 
     func tracks(_ id: String) -> [Recording] {
         guard let first = recordings[id] else { return [] }
@@ -691,43 +984,31 @@ nonisolated struct PerchLesson {
     var nextIsAudio: Bool {
         results.count % 3 == 2 && sounds.birds.filter { !skipped.contains($0.id) }.count >= 2
     }
-    func next(visual: PerchProgress, hearing: PerchProgress, now: Date = Date()) -> PerchCatalog.Question? {
+    func next(visual: PerchProgress, hearing: PerchProgress, now: Date = Date(), atlas: PerchAtlas? = nil) -> PerchCatalog.Question? {
         guard !complete else { return nil }
         if !challenges.isEmpty { return challenges[results.count] }
         let byEar = nextIsAudio
         let deck = byEar ? PerchCatalog(birds: sounds.birds.filter { !skipped.contains($0.id) }, groups: sounds.groups) : photos
         let record = byEar ? hearing : visual
         let history = results.filter { $0.heard == byEar }
-        let recent = Set(history.suffix(3).map { $0.bird.id })
-        let unused = deck.birds.filter { !recent.contains($0.id) }
-        let pool = unused.isEmpty ? deck.birds : unused
+        let recent = Set(results.suffix(3).map { FieldGuide.taxon($0.bird.id) })
+        let previous = results.last.map { FieldGuide.taxon($0.bird.id) }
+        let eligible = deck.birds.filter { FieldGuide.taxon($0.id) != previous }
+        let unused = eligible.filter { !recent.contains(FieldGuide.taxon($0.id)) }
         let count = record.count
+        let fallback = eligible.isEmpty ? deck.birds : eligible
+        let pool = PerchCatalog.rotation(unused.isEmpty ? fallback : unused, record, now: now, count: count, lesson: true)
         let due = pool.filter { record.isDue($0.id, now: now, count: count) }
-        let newBirds = pool.filter { record.scores[$0.id] == nil }
         let hard = history.suffix(5).filter { $0.hit && !$0.unsure }.count >= 4
         let plumage = !byEar && (hard || results.count % 5 == 3)
         let variants = pool.filter { $0.photos.contains(where: \.challenge) }
-        let weak = pool.filter { bird in
-            guard let score = record.scores[bird.id] else { return false }
-            return score.accuracy < 0.8 || record.reviews?[bird.id]?.level == 1
-        }
-        func weight(_ bird: PerchCatalog.Bird) -> Double {
-            let mistakes = record.confusions?[bird.id]?.values.reduce(0,+) ?? 0
-            let misses = 1 - (record.scores[bird.id]?.accuracy ?? 0)
-            return misses * 5 + Double(min(5, mistakes)) + Double.random(in: 0..<1)
-        }
-        let candidates: [PerchCatalog.Bird]
-        if !due.isEmpty { candidates = due }
-        else if plumage && !variants.isEmpty { candidates = variants }
-        else if history.count % 2 == 0 && !weak.isEmpty { candidates = weak }
-        else if !newBirds.isEmpty { candidates = newBirds }
-        else { candidates = pool }
-        let adaptive = regional ? PerchCatalog.regionalPick(pool, progress: record, now: now, clock: count) : nil
-        guard let target = adaptive ?? candidates.map({ ($0, weight($0)) }).max(by: { $0.1 < $1.1 })?.0 else { return nil }
+        let candidates = due.isEmpty && plumage && !variants.isEmpty ? variants : pool
+        let adaptive = regional ? (atlas?.regionalTarget(pool, filter: visual.localFilter ?? .init(), history: record, count: count, now: now) ?? PerchCatalog.regionalPick(pool, progress: record, now: now, clock: count)) : nil
+        guard let target = adaptive ?? candidates.randomElement() else { return nil }
         var settings = record
         settings.groups = []
-        settings.easy = visual.easy || (!hard && record.confusions?[target.id] == nil && record.mastery(target.id) == .unseen)
-        guard let q = deck.question(settings, previous: nil, now: now, target: target, hearing: byEar) else { return nil }
+        settings.easy = visual.easy || (!hard && record.difficulty(target.id) == .beginner && record.scores[target.id] == nil)
+        guard let q = deck.question(settings, previous: nil, now: now, target: target, hearing: byEar, atlas: atlas) else { return nil }
         let simplify = settings.easy && due.isEmpty && q.options.count == 4
         let options = simplify ? ([target] + q.options.filter { $0.id != target.id }.prefix(2)).shuffled() : q.options
         return .init(bird: target, options: options, photos: q.photos, review: q.review, adaptiveStage: q.adaptiveStage, difficulty: q.difficulty)
@@ -955,5 +1236,74 @@ actor BirdBrainUpdates {
         current = next
         revision = hash
         return next
+    }
+}
+
+/// Derive rewards from the same profile history as the scheduler. No extra reward ledger.
+nonisolated struct BirdMissions {
+    struct Goal: Identifiable {
+        let id, title, symbol: String
+        let count: Int
+        let levels: [Int]
+        var tier: Int { levels.filter { count >= $0 }.count }
+        var target: Int { levels.first { $0 > count } ?? levels.last! }
+        var complete: Bool { count >= target }
+        var fraction: Double { min(1, Double(count) / Double(target)) }
+    }
+    let quests, badges: [Goal]
+    let week: [Bool]
+    let weekday, streak: Int
+    var days: Int { week.filter { $0 }.count }
+
+    init(_ birds: [PerchCatalog.Bird], sight: PerchProgress, ear: PerchProgress, now: Date) {
+        let calendar = Calendar(identifier: .gregorian)
+        let index = (calendar.component(.weekday, from: now) + 5) % 7
+        weekday = index
+        streak = sight.dayStreak(now, including: ear)
+        let active = Set((sight.daily ?? [:]).compactMap { $0.value.total > 0 ? $0.key : nil })
+            .union((ear.daily ?? [:]).compactMap { $0.value.total > 0 ? $0.key : nil })
+        week = (0..<7).map { offset in
+            guard offset <= index, let date = calendar.date(byAdding: .day, value: offset-index, to: now) else { return false }
+            return active.contains(PerchProgress.dayKey(date))
+        }
+        let key = PerchProgress.dayKey(now)
+        let seen = Set(sight.scores.compactMap { $0.value.correct > 0 ? $0.key : nil })
+        let heard = Set(ear.scores.compactMap { $0.value.correct > 0 ? $0.key : nil })
+        let hits = Set((sight.lastCorrectDay ?? [:]).compactMap { $0.value == key ? $0.key : nil })
+            .union((ear.lastCorrectDay ?? [:]).compactMap { $0.value == key ? $0.key : nil })
+        let groups = Set(birds.lazy.filter { hits.contains($0.id) }.map { $0.groupId })
+        let audio = ear.activity(now).total
+        quests = [
+            Goal(id: "goal", title: "Daily goal", symbol: "target", count: sight.activity(now).total + audio, levels: [sight.goal]),
+            Goal(id: "identify", title: "Identify 3 species", symbol: "eye", count: hits.count, levels: [3]),
+            calendar.component(.day, from: now).isMultiple(of: 2)
+                ? Goal(id: "ear", title: "Try 2 by ear", symbol: "waveform", count: audio, levels: [2])
+                : Goal(id: "groups", title: "Identify 3 groups", symbol: "leaf", count: groups.count, levels: [3])
+        ]
+        badges = [
+            Goal(id: "sight", title: "Sharp eyes", symbol: "eye", count: seen.count, levels: [1,10,25,50,100,250,500,1000]),
+            Goal(id: "sound", title: "Song finder", symbol: "waveform", count: heard.count, levels: [1,5,15,30,75,150,300]),
+            Goal(id: "both", title: "Sight & sound", symbol: "sparkles", count: seen.intersection(heard).count, levels: [1,5,10,25,50,100,200]),
+            Goal(id: "days", title: "Field regular", symbol: "calendar", count: active.count, levels: [3,7,14,30,60,100,365])
+        ]
+    }
+
+    func rewards(since old: BirdMissions) -> [String] {
+        var messages = zip(badges, old.badges).compactMap { badge, prior in
+            badge.tier > prior.tier ? "\(badge.title) · Level \(badge.tier)" : nil
+        }
+        if streak > old.streak {
+            let milestone = [3, 7, 14, 30, 60, 100, 365].contains(streak) || streak.isMultiple(of: 100)
+            let title = streak == 1 ? "Streak started" : "\(streak)-day streak"
+            messages.insert(milestone ? "\(title) · Milestone!" : title, at: 0)
+        }
+        if days >= 4 && old.days < 4 { messages.append("Weekly goal reached") }
+        let finished = zip(quests, old.quests).compactMap { goal, prior in
+            goal.complete && !prior.complete ? goal.title : nil
+        }
+        if !finished.isEmpty {
+            messages.append(quests.allSatisfy { $0.complete } ? "All daily quests complete" : "Quest complete · " + finished.joined(separator: " + "))
+        }
+        return messages
     }
 }

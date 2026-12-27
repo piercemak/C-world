@@ -24,3 +24,97 @@ export function feedback(bird, selected, options, record, audio, pair) {
   return {personal,context:shared || 'Compare the bill, head and tail shapes before checking color.',
     next:correct ? rival.name + ' · ' + rival.field_cue : ''};
 }
+
+// Short prompts name features. Only the individual photo owns ring coordinates.
+const prompts = {
+  "song-sparrow": {
+    "Breast": "Do separate streaks continue down the breast, or is it plain below the throat?",
+    "Face": "Trace the cheek. How strong are the dark stripes around it?"
+  },
+  "purple-finch": {
+    "Face": "Compare the eyebrow and cheek pattern, especially on brown birds.",
+    "Color": "On a male, how far does the red extend beyond the head?"
+  },
+  "downy-woodpecker": {
+    "Bill": "Use the head as a ruler. How far does the bill project?",
+    "Wings": "Compare the wing markings, then confirm with the bill in profile."
+  },
+  "coopers-hawk": {
+    "Head": "Does the head look rounded or flatter across the top?",
+    "Chest": "Compare the chest pattern, then check the head shape too."
+  },
+  "great-egret": {
+    "Bill": "Check the bill color before comparing size.",
+    "Legs": "Follow the legs down. Can you see the color of the feet?"
+  },
+  "mourning-dove": {
+    "Wing": "Are there dark spots on the folded wing?",
+    "Neck": "Look around the back of the neck for a half-collar."
+  },
+  "red-breasted-nuthatch": {
+    "Face": "Does a dark stripe run through the eye?",
+    "Breast": "Compare the breast color with the pale areas of the face."
+  },
+  "eurasian-blue-tit": {
+    "Crown": "Does the cap look blue or like part of a black hood?",
+    "Breast": "Trace the dark pattern from the chin toward the belly."
+  },
+  "common-wood-pigeon": {
+    "Neck": "Look for a white neck patch. Young birds may lack it.",
+    "Eye": "Compare the iris color, then check the neck."
+  },
+  "eurasian-coot": {
+    "Shield": "What color is the shield just above the bill?",
+    "Bill": "Is the bill one color, or does the tip contrast?"
+  },
+  "goldcrest": {
+    "Face": "Look below the crown. Is there a bold stripe through the eye?",
+    "Crown": "Follow the edge of the cap down to the eyebrow."
+  },
+  "carrion-crow": {
+    "Nape": "Compare the back of the neck with the rest of the head.",
+    "Eye": "Does the iris stand out against the dark face?"
+  },
+  "eurasian-curlew": {
+    "Head": "How bold are the stripes across the head?",
+    "Bill": "Does the bill curve evenly or bend more near the tip?"
+  }
+};
+const axes = [["bill beak bills", "Compare the bill’s shape and size against the head."], ["breast chest belly underparts", "Follow the pattern from the throat down the breast."], ["eye eyes eyebrow mask face cheek", "Trace the markings around the eye and cheek."], ["wings wing wingbars", "Look for contrasting bars or patches on the folded wing."], ["tail undertail rump", "Compare the shape and markings at the tail."], ["crown crest head hood", "Compare the outline and pattern on top of the head."], ["legs feet", "Compare the length and color of the legs."]];
+
+export function focusPrompt(bird,other,pair,feature,misses) {
+  const prompt = prompts[pair?.first]?.[feature];
+  if (prompt) return prompt;
+  const words = b=>new Set(b.field_cue.toLowerCase().split(/[^a-z]+/));
+  const a=words(bird), b=words(other);
+  const shared=axes.filter(([keys])=>keys.split(' ').some(k=>a.has(k)) && keys.split(' ').some(k=>b.has(k)));
+  const step=Math.max(0,misses-1);
+  if (shared.length && step<shared.length) return shared[step][1];
+  // When the two cues describe different features, direct attention to
+  // each bird separately. A missing detail is not proof of its absence.
+  const parts=["bill", "beak", "eyes", "eye", "eyebrow", "mask", "cheek", "face", "crown", "crest", "head", "throat", "nape", "neck", "chin", "breast", "chest", "belly", "wing", "wings", "tail", "rump", "legs", "feet", "back", "flank", "flanks", "underparts", "stripe", "spots", "streaks", "pattern", "silhouette", "shape", "size"];
+  function part(words) {
+    const matches=parts.filter(p=>words.has(p));
+    return matches.length ? matches[step%matches.length] : null;
+  }
+  const left=part(a), right=part(b);
+  if (left && right && left!==right) {
+    return step%2 ? 'Start with the '+right+' on '+other.name+'. Then check the '+left+' on '+bird.name+'.'
+      : 'Check the '+left+' on '+bird.name+' and the '+right+' on '+other.name+'.';
+  }
+  return shared.length ? shared[step%shared.length][1] : null;
+}
+
+export function comparisonPhotos(bird,original,other,pair,selected,misses=0) {
+  const features = b=>new Set(b.photos.flatMap(p=>(p.guideMarks||[]).map(m=>m.feature)));
+  const rival = features(other);
+  const names = pair ? [...features(bird)].filter(name=>rival.has(name)).sort() : [];
+  const first = original.guideMarks?.find(m=>names.includes(m.feature))?.feature;
+  const feature = names.includes(selected) ? selected : first && names.length ?
+    names[(names.indexOf(first)+Math.max(0,misses-1))%names.length] : undefined;
+  const supports = p=>p.guideMarks?.some(m=>m.feature===feature);
+  const actual = feature && !supports(original) ? bird.photos.find(supports) : original;
+  const candidates = feature ? other.photos.filter(supports) : other.photos.filter(p=>!p.detail_only);
+  const reference = candidates.find(p=>p.variant_label?.toLowerCase()===actual.variant_label?.toLowerCase()) || candidates[0] || other.photos[0];
+  return {actual,reference,feature,names};
+}

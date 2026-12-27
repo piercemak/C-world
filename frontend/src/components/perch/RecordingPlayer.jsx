@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { Pause, Play, Repeat, RotateCcw, Volume2, VolumeX } from 'lucide-react';
 
+import {describeFocus} from './listening.js';
+
 const idle = [2,5,3,7,9,6,3,5,2];
 const hz = 60;
 const clock = seconds => Math.floor(seconds / 60) + ':' + String(Math.floor(seconds % 60)).padStart(2,'0');
@@ -24,25 +26,36 @@ async function envelope(blob) {
   return {levels, samples, rate:audio.sampleRate};
 }
 
-export default function RecordingPlayer({ url, onError }) {
+export default function RecordingPlayer({ url, onError, focus, level=0 }) {
   const media = useRef(null);
   const graph = useRef(null);
   const [top,setTop] = useState(null);
   const phrase = useRef(null);
-  const [looping,setLooping] = useState(false);
+  const [loop,setLoop] = useState(null);
+  const [point,setPoint] = useState(null);
+  const [reveal,setReveal] = useState(false);
+  const looping = !!loop;
+  function repeatRange(a,b) {
+    const start = Math.max(0,Math.min(a,b));
+    const end = Math.min(media.current.duration,Math.max(a,b));
+    if (!(end-start >= .15)) return;
+    phrase.current = {start,end};
+    setLoop(phrase.current);
+    setPoint(null);
+    media.current.currentTime = start;
+    if (media.current.paused) play(false);
+  }
   function clearPhrase() {
     phrase.current = null;
-    setLooping(false);
+    setLoop(null);
+    setPoint(null);
   }
   function togglePhrase() {
     if (phrase.current) { clearPhrase(); return; }
     const audio = media.current;
     const end = Math.min(audio.duration,Math.max(2,audio.currentTime));
     const start = Math.max(0,end-2);
-    phrase.current = {start,end};
-    setLooping(true);
-    audio.currentTime = start;
-    if (audio.paused) play(false);
+    repeatRange(start,end);
   }
   const wave = useRef(null);
   const seek = useRef(null);
@@ -54,6 +67,7 @@ export default function RecordingPlayer({ url, onError }) {
 
   useEffect(() => {
     const audio = media.current;
+    audio.preservesPitch = true;
     const track = seek.current;
     const bars = Array.from(wave.current.children);
     const label = elapsed.current;
@@ -177,15 +191,16 @@ export default function RecordingPlayer({ url, onError }) {
   }
   return <div className="bird-player">
     <audio ref={media} preload="metadata" onError={onError}/>
-    <div aria-hidden="true" ref={wave} className={'sound-levels' + (playing ? ' live' : '')}>
+    <div aria-hidden="true" ref={wave} hidden={level>=2 && !reveal} className={'sound-levels' + (playing ? ' live' : '')}>
       {idle.map((value,i) => <i key={i} style={{transform:'scaleY(' + value/10 + ')'}}/>)}
     </div>
-    <div className="bird-spectrum" hidden={!top || !duration}>
+    <div className="bird-spectrum" hidden={!top || !duration || (level>0 && !reveal)}>
       <small>Spectrogram · 0–{top?.toFixed(1)} kHz</small>
       <div className="bird-plot">
         <canvas ref={graph} aria-hidden="true"
           onPointerDown={e=>{e.currentTarget.setPointerCapture(e.pointerId);scrubGraph(e);}}
           onPointerMove={e=>{if(e.currentTarget.hasPointerCapture(e.pointerId))scrubGraph(e);}}/>
+        {point!=null && <i style={{left:(100*point/duration)+'%',width:2,background:'var(--cream)'}}/>}
         {looping && duration > 0 && phrase.current && <i style={{
           left:(100*phrase.current.start/duration)+'%',width:(100*(phrase.current.end-phrase.current.start)/duration)+'%'
         }}/>}
@@ -216,6 +231,17 @@ export default function RecordingPlayer({ url, onError }) {
         {[0.5,0.75,1,1.25,1.5,2].map(rate=><option key={rate} value={rate}>{rate}×</option>)}
       </select>
     </div>
+    {level>0 && <button aria-pressed={reveal} onClick={()=>setReveal(!reveal)}>
+      {reveal ? 'Hide visual hints' : 'Show visual hints'}</button>}
+    <div className="bird-transport phrase-tools">
+      <button disabled={!duration} onClick={()=>{clearPhrase();setPoint(media.current.currentTime);}}>Set A</button>
+      <button disabled={point==null} onClick={()=>repeatRange(point,media.current.currentTime)}>Set B</button>
+      {(looping || point!=null) && <button onClick={clearPhrase}>Clear</button>}
+      {focus && (!level || reveal) && <button disabled={!duration} onClick={()=>repeatRange(focus.start,focus.end)}>Loop highlight</button>}
+    </div>
+    <small role="status">{loop ? 'Loop · '+loop.start.toFixed(2)+'–'+loop.end.toFixed(2)+' s' :
+      point!=null ? 'A · '+point.toFixed(2)+' s · Move at least 0.15 s, then set B' :
+      focus && (!level || reveal) ? describeFocus(focus) : 'Set A and B to repeat a phrase.'}</small>
     {error && <small role="alert">Playback interrupted. Press Play to try again.</small>}
   </div>;
 }
