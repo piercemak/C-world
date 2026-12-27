@@ -27645,9 +27645,9 @@
    "field_cue": "pale buff wing panels and a small rail-like stance",
    "photos": [
     {
-     "file": "8b49c856b6d874d55db18803826d49fd.webp",
-     "photographer": "(c) Matt Felperin, some rights reserved (CC BY)",
-     "source": "https://www.inaturalist.org/photos/305676176",
+     "file": "b287a1246eec65797be573d0bef7d1ae.webp",
+     "source": "https://www.inaturalist.org/photos/172579865",
+     "photographer": "(c) Tom Kennedy, some rights reserved (CC BY)",
      "license": "cc-by",
      "variant_label": null
     },
@@ -28559,18 +28559,18 @@
      "variant_label": null
     },
     {
-     "file": "78a3c74c28375f70593bedb61ccbd9c6.webp",
-     "photographer": "(c) Millie Basden, some rights reserved (CC BY)",
-     "source": "https://www.inaturalist.org/photos/244714165",
+     "file": "3879a0fa62593b8cd7680b8492561438.webp",
+     "source": "https://www.inaturalist.org/photos/237821666",
+     "photographer": "(c) Jason Alexander, some rights reserved (CC BY)",
      "license": "cc-by",
      "variant_label": null,
      "guideMarks": [
       {
        "feature": "Neck",
        "note": "Look for a pink belly and silvery collar.",
-       "x": 0.47569,
-       "y": 0.37323,
-       "diameter": 0.19
+       "x": 0.53,
+       "y": 0.41,
+       "diameter": 0.09
       }
      ]
     },
@@ -29225,10 +29225,10 @@
      "variant_label": null
     },
     {
-     "file": "010d15372effa76d03f41f0ddbe13f7a.webp",
-     "photographer": "(c) Валерия Ковалева, some rights reserved (CC BY)",
-     "source": "https://www.inaturalist.org/photos/700609768",
-     "license": "cc-by",
+     "file": "a9a5017baab0233847b4e04f8eca41a8.webp",
+     "source": "https://www.inaturalist.org/photos/129052015",
+     "photographer": "(c) Zinogre, some rights reserved (CC BY-SA)",
+     "license": "cc-by-sa",
      "variant_label": null
     }
    ]
@@ -29755,9 +29755,9 @@
    "field_cue": "a distinctly curved bill and forked male tail",
    "photos": [
     {
-     "file": "61193317c7088f1f896c9cce9cb390de.webp",
-     "photographer": "(c) William Harmon, some rights reserved (CC BY)",
-     "source": "https://www.inaturalist.org/photos/310760441",
+     "file": "721e9fa428fba8d4874b13a3e67c5c34.webp",
+     "source": "https://www.inaturalist.org/photos/438419082",
+     "photographer": "(c) Dan Riley, some rights reserved (CC BY)",
      "license": "cc-by",
      "variant_label": null
     },
@@ -29992,9 +29992,9 @@
    "field_cue": "a forked tail and angular soaring wings",
    "photos": [
     {
-     "file": "0878ea900742c8ac4e06b9530da7329f.webp",
-     "photographer": "(c) Megan Massa, some rights reserved (CC BY)",
-     "source": "https://www.inaturalist.org/photos/158806319",
+     "file": "a987abfd135a837e3b5ca514f2f61572.webp",
+     "source": "https://www.inaturalist.org/photos/316030798",
+     "photographer": "(c) Dean Hester, some rights reserved (CC BY)",
      "license": "cc-by",
      "variant_label": null
     },
@@ -30508,9 +30508,9 @@
      "variant_label": null
     },
     {
-     "file": "936d1ad1b33e8eb3fdb9d8be4d90c447.webp",
-     "photographer": "(c) Andrew Bazdyrev, some rights reserved (CC BY)",
-     "source": "https://www.inaturalist.org/photos/248864685",
+     "file": "7f99023010728b62793b1f3bd4f808af.webp",
+     "source": "https://www.inaturalist.org/photos/120840780",
+     "photographer": "(c) egorbirder, some rights reserved (CC BY)",
      "license": "cc-by",
      "variant_label": null
     }
@@ -35810,9 +35810,9 @@
      "variant_label": null
     },
     {
-     "file": "bd87d87b916ae72a03a5c66b95111c24.webp",
+     "file": "22538ffb4c869a1262a0dad87a703721.webp",
+     "source": "https://www.inaturalist.org/photos/580222497",
      "photographer": "no rights reserved",
-     "source": "https://www.inaturalist.org/photos/580222484",
      "license": "cc0",
      "variant_label": null
     }
@@ -45055,8 +45055,10 @@
      "variant_label": null
     },
     {
-     "file": "f1c8ac8d3cfc453393fbebd16acff075.webp",
-     "photographer": "Tony Leukering",
+     "file": "88cb606f14f7e25e528cd0127a430bff.webp",
+     "source": "https://www.inaturalist.org/photos/424946132",
+     "photographer": "no rights reserved",
+     "license": "cc0",
      "variant_label": null
     }
    ],
@@ -46344,18 +46346,18 @@
      "variant_label": null
     },
     {
-     "file": "a448da67d3e1c873b24ffbb1d09e93b4.webp",
-     "photographer": "(c) Attila Oláh, some rights reserved (CC BY)",
-     "source": "https://www.inaturalist.org/photos/234213980",
+     "file": "a17a9fb14ab6c72ad218d974d3cb2223.webp",
+     "source": "https://www.inaturalist.org/photos/776162608",
+     "photographer": "(c) Andrew Bazdyrev, some rights reserved (CC BY)",
      "license": "cc-by",
      "variant_label": null,
      "guideMarks": [
       {
        "feature": "Head",
        "note": "Look for a trailing head tuft and yellow adult eyes.",
-       "x": 0.32114,
-       "y": 0.47391,
-       "diameter": 0.21
+       "x": 0.556,
+       "y": 0.29,
+       "diameter": 0.14
       }
      ]
     },
@@ -48095,9 +48097,9 @@
      ]
     },
     {
-     "file": "b4e0536c57e3ca8c603d7801c7c955a3.webp",
-     "photographer": "(c) Mourad Harzallah, some rights reserved (CC BY)",
-     "source": "https://www.inaturalist.org/photos/728402247",
+     "file": "1789e59e6f803ebaabe314c1b09575de.webp",
+     "source": "https://www.inaturalist.org/photos/690072381",
+     "photographer": "(c) James Heal, some rights reserved (CC BY)",
      "license": "cc-by",
      "variant_label": null
     },
@@ -49883,8 +49885,10 @@
      "variant_label": null
     },
     {
-     "file": "a22bc2efc5d145e1ae9acee9d9500b86.webp",
-     "photographer": "Loch Kilpatrick",
+     "file": "d8f785d09e5d966bafa0e1ca15019075.webp",
+     "source": "https://www.inaturalist.org/photos/584994236",
+     "photographer": "(c) Kevin Floyd, some rights reserved (CC BY)",
+     "license": "cc-by",
      "variant_label": null
     },
     {

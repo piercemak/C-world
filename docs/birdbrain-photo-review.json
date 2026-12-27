@@ -3018,5 +3018,151 @@
   "reason": "Blurry or pixelated",
   "sha256": "fe5b6d976ea941f8b8d8f8e3d526ec17a1fc8ccc8e032820dd80cdf5b29c901d",
   "replacedBy": "4f2a9ef8e0b2723e26d851f68c229cb8.webp"
+ },
+ {
+  "file": "8b49c856b6d874d55db18803826d49fd.webp",
+  "photographer": "(c) Matt Felperin, some rights reserved (CC BY)",
+  "source": "https://www.inaturalist.org/photos/305676176",
+  "license": "cc-by",
+  "variant_label": null,
+  "index": 0,
+  "species": "least-bittern",
+  "reason": "Blurry or pixelated",
+  "sha256": "81fa02d1fab6614528bc76470f0beac9bf1cb2a91fdfc6ab712534c53d193f48",
+  "replacedBy": "b287a1246eec65797be573d0bef7d1ae.webp"
+ },
+ {
+  "file": "78a3c74c28375f70593bedb61ccbd9c6.webp",
+  "photographer": "(c) Millie Basden, some rights reserved (CC BY)",
+  "source": "https://www.inaturalist.org/photos/244714165",
+  "license": "cc-by",
+  "variant_label": null,
+  "guideMarks": [
+   {
+    "feature": "Neck",
+    "note": "Look for a pink belly and silvery collar.",
+    "x": 0.47569,
+    "y": 0.37323,
+    "diameter": 0.19
+   }
+  ],
+  "index": 2,
+  "species": "lewiss-woodpecker",
+  "reason": "Blurry or pixelated",
+  "sha256": "2ebd5b4816b96c5d44f227b9b25f12ea17b74d7db3e1a620778ce5ea43e0362b",
+  "replacedBy": "3879a0fa62593b8cd7680b8492561438.webp"
+ },
+ {
+  "file": "010d15372effa76d03f41f0ddbe13f7a.webp",
+  "photographer": "(c) Валерия Ковалева, some rights reserved (CC BY)",
+  "source": "https://www.inaturalist.org/photos/700609768",
+  "license": "cc-by",
+  "variant_label": null,
+  "index": 2,
+  "species": "little-tern",
+  "reason": "Blurry or pixelated",
+  "sha256": "010d15372effa76d03f41f0ddbe13f7a336cb6ccd2634aa182b5c2e83ea614e1",
+  "replacedBy": "a9a5017baab0233847b4e04f8eca41a8.webp"
+ },
+ {
+  "file": "61193317c7088f1f896c9cce9cb390de.webp",
+  "photographer": "(c) William Harmon, some rights reserved (CC BY)",
+  "source": "https://www.inaturalist.org/photos/310760441",
+  "license": "cc-by",
+  "variant_label": null,
+  "index": 0,
+  "species": "lucifer-hummingbird",
+  "reason": "Blurry or pixelated",
+  "sha256": "61193317c7088f1f896c9cce9cb390de23a2a513b5a3e2016f598659ae9a3f61",
+  "replacedBy": "721e9fa428fba8d4874b13a3e67c5c34.webp"
+ },
+ {
+  "file": "0878ea900742c8ac4e06b9530da7329f.webp",
+  "photographer": "(c) Megan Massa, some rights reserved (CC BY)",
+  "source": "https://www.inaturalist.org/photos/158806319",
+  "license": "cc-by",
+  "variant_label": null,
+  "index": 0,
+  "species": "magnificent-frigatebird",
+  "reason": "Blurry or pixelated",
+  "sha256": "0878ea900742c8ac4e06b9530da7329f40f426beffb3e8aefa0d69e1088a0116",
+  "replacedBy": "a987abfd135a837e3b5ca514f2f61572.webp"
+ },
+ {
+  "file": "936d1ad1b33e8eb3fdb9d8be4d90c447.webp",
+  "photographer": "(c) Andrew Bazdyrev, some rights reserved (CC BY)",
+  "source": "https://www.inaturalist.org/photos/248864685",
+  "license": "cc-by",
+  "variant_label": null,
+  "index": 2,
+  "species": "marsh-sandpiper",
+  "reason": "Blurry or pixelated",
+  "sha256": "936d1ad1b33e8eb3fdb9d8be4d90c4471d5a321e726bd27e39b1efed32afabaa",
+  "replacedBy": "7f99023010728b62793b1f3bd4f808af.webp"
+ },
+ {
+  "file": "bd87d87b916ae72a03a5c66b95111c24.webp",
+  "photographer": "no rights reserved",
+  "source": "https://www.inaturalist.org/photos/580222484",
+  "license": "cc0",
+  "variant_label": null,
+  "index": 4,
+  "species": "pomarine-jaeger",
+  "reason": "Blurry or pixelated",
+  "sha256": "bd87d87b916ae72a03a5c66b95111c2482a42953723cf93f58ee7dd2b6d8236e",
+  "replacedBy": "22538ffb4c869a1262a0dad87a703721.webp"
+ },
+ {
+  "file": "f1c8ac8d3cfc453393fbebd16acff075.webp",
+  "photographer": "Tony Leukering",
+  "variant_label": null,
+  "index": 4,
+  "species": "swallow-tailed-kite",
+  "reason": "Blurry or pixelated",
+  "sha256": "20c5134ade7199dff23ba64330d02baf2c3ab9808ebd12847ca2875359db5faa",
+  "replacedBy": "88cb606f14f7e25e528cd0127a430bff.webp"
+ },
+ {
+  "file": "a448da67d3e1c873b24ffbb1d09e93b4.webp",
+  "photographer": "(c) Attila Oláh, some rights reserved (CC BY)",
+  "source": "https://www.inaturalist.org/photos/234213980",
+  "license": "cc-by",
+  "variant_label": null,
+  "guideMarks": [
+   {
+    "feature": "Head",
+    "note": "Look for a trailing head tuft and yellow adult eyes.",
+    "x": 0.32114,
+    "y": 0.47391,
+    "diameter": 0.21
+   }
+  ],
+  "index": 3,
+  "species": "tufted-duck",
+  "reason": "Blurry or pixelated",
+  "sha256": "2e8ca25be4910d234d5be5a5d56e7eae6cd94648d5e4fc508e08faf2e0cfd26f",
+  "replacedBy": "a17a9fb14ab6c72ad218d974d3cb2223.webp"
+ },
+ {
+  "file": "b4e0536c57e3ca8c603d7801c7c955a3.webp",
+  "photographer": "(c) Mourad Harzallah, some rights reserved (CC BY)",
+  "source": "https://www.inaturalist.org/photos/728402247",
+  "license": "cc-by",
+  "variant_label": null,
+  "index": 1,
+  "species": "western-olivaceous-warbler",
+  "reason": "Blurry or pixelated",
+  "sha256": "4efa8bc5ce3cdbeda04b095f13240b40e7cd5506e98f0c675c9f5ba260b67b66",
+  "replacedBy": "1789e59e6f803ebaabe314c1b09575de.webp"
+ },
+ {
+  "file": "a22bc2efc5d145e1ae9acee9d9500b86.webp",
+  "photographer": "Loch Kilpatrick",
+  "variant_label": null,
+  "index": 3,
+  "species": "white-winged-dove",
+  "reason": "Blurry or pixelated",
+  "sha256": "619d2f113315117cdd86db384b12183ed72b12d9162fc041a63bdc5bd244895a",
+  "replacedBy": "d8f785d09e5d966bafa0e1ca15019075.webp"
  }
 ]
