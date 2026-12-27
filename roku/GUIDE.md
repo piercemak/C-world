@@ -1,7 +1,8 @@
-# SeedSpace Roku build 15
+# SeedSpace Roku build 23
 
 ## Using the remote
 
+- **Sign-in** — QR and password sign-ins are saved on this Roku until the server expires or revokes the session. Press * on the profile picker to sign out on this device. Press OK to retry a failed connection.
 - **Profiles** — Choose a portrait with Left or Right. For more than four profiles, use Up or Down to reach another row. OK opens the library. Browse → Switch profile lets Back return to the prior library before choosing someone else.
 - **Library** — OK opens details. Play starts the highlighted title. Up from a top card reaches the numbered rail when there are multiple pages. Left and Right move between numbers, OK jumps, and Down returns to the grid. Up again reaches All titles, Movies, Shows, Search and Browse. The first and last numbers stay available around a moving window. Rewind and Fast-forward change pages from the grid.
 - **Recently Watched** — Left at the start of page one or from All titles reaches the stacked thumbnails. OK opens the resume cards. Right returns to the grid. Back clears filters before returning to profiles.

@@ -462,3 +462,6 @@ button:enabled:active:not(.option){transform:scale(.97)}
 .contrast-guide summary{cursor:pointer;color:var(--cream);font-weight:600;padding:12px 0}
 .contrast-guide p,.contrast-guide strong{display:block;margin:0 0 10px;line-height:1.5}
 @media(prefers-reduced-motion:no-preference){.contrast-guide[open] p,.contrast-guide[open] strong{animation:arrive .22s ease-out both}}
+
+.study-side .sight-hint p { margin: 0 0 .45rem; line-height: 1.45; }
+.study-side .sight-hint button { min-height: 36px; font-size: .9em; }

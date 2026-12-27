@@ -17,6 +17,9 @@ function destination(area,continent) {
     return [-area.longitude,-area.latitude,zoom];
   }
   if (continent === 'South America') return [60,19,1.42];
+  if (continent === 'Africa') return [-21,3,1.39];
+  if (continent === 'Asia') return [-96,-34,1.15];
+  if (continent === 'Oceania') return [-151,26,1.58];
   if (continent === 'Americas') return [78,-12,1];
   if (continent === 'Europe') return [-10,-52,2.45];
   if (continent === 'Atlantic') return [45,-48,1];

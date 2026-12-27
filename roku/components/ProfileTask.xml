@@ -3,6 +3,7 @@
     <interface>
         <field id="apiBase" type="string" />
         <field id="authToken" type="string" />
+        <field id="responseCode" type="integer" />
         <field id="resultJson" type="string" alwaysNotify="true" />
         <field id="errorMessage" type="string" alwaysNotify="true" />
     </interface>

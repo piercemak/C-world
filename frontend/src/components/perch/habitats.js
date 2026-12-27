@@ -24,6 +24,7 @@ export function automaticHabitat(region, atlas) {
   if (!region) return '';
   if (['GT','PA','BZ','CR','HN','NI','SV'].includes(region)) return 'central-america';
   if (/^US-(AK|AZ|CA|CO|HI|ID|MT|NM|NV|OR|UT|WA|WY)$/.test(region)) return 'north-america-west';
+  if (region === 'KE') return 'east-africa';
   if (region === 'NZ') return 'new-zealand';
   if (['IN','LK','NP','BT','PK','BD'].includes(region)) return 'south-asia';
   const country = atlas?.regions?.find(r=>r.id===region)?.country ?? region;

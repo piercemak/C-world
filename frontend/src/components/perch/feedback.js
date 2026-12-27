@@ -108,13 +108,30 @@ export function focusPrompt(bird,other,pair,feature,misses) {
 export function comparisonPhotos(bird,original,other,pair,selected,misses=0) {
   const features = b=>new Set(b.photos.flatMap(p=>(p.guideMarks||[]).map(m=>m.feature)));
   const rival = features(other);
-  const names = pair ? [...features(bird)].filter(name=>rival.has(name)).sort() : [];
+  // Keep the quiz photo in place for uncurated pairs. Prefer an alternate
+  // of the chosen species that highlights the very same feature.
+  const names = pair ? [...features(bird)].filter(name=>rival.has(name)).sort() :
+    (original.guideMarks || []).map(m=>m.feature).filter(name=>
+      other.photos.some(p=>!p.detail_only && p.guideMarks?.some(m=>m.feature===name)));
   const first = original.guideMarks?.find(m=>names.includes(m.feature))?.feature;
   const feature = names.includes(selected) ? selected : first && names.length ?
     names[(names.indexOf(first)+Math.max(0,misses-1))%names.length] : undefined;
   const supports = p=>p.guideMarks?.some(m=>m.feature===feature);
   const actual = feature && !supports(original) ? bird.photos.find(supports) : original;
-  const candidates = feature ? other.photos.filter(supports) : other.photos.filter(p=>!p.detail_only);
+  const candidates = feature ? other.photos.filter(p=>(pair || !p.detail_only) && supports(p)) : other.photos.filter(p=>!p.detail_only);
   const reference = candidates.find(p=>p.variant_label?.toLowerCase()===actual.variant_label?.toLowerCase()) || candidates[0] || other.photos[0];
   return {actual,reference,feature,names};
+}
+
+// Prioritize a shared comparison axis without revealing the rival's identity.
+export function sightHints(bird, options, mistakes={}) {
+  const rival=options.filter(o=>o.id!==bird.id && mistakes[o.id]>0)
+    .sort((a,b)=>mistakes[b.id]-mistakes[a.id])[0];
+  const matches=(b,keys)=>keys.split(' ').some(key=>b?.field_cue?.toLowerCase().split(/[^a-z]+/).includes(key));
+  const relevant=axes.filter(([keys])=>matches(bird,keys));
+  const shared=relevant.filter(([keys])=>matches(rival,keys));
+  const count=mistakes[rival?.id]||0;
+  const pool=shared.length?shared:relevant;
+  const axis=pool.length?pool[count%pool.length][1]:'Start with the outline. Compare the proportions of the head, body and tail.';
+  return [axis, bird.field_cue];
 }

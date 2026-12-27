@@ -2,6 +2,7 @@
 <component name="SeedPlayer" extends="Group" focusable="true">
  <interface>
   <function name="playbackEnded" />
+  <function name="stoppedClock" />
   <field id="video" type="node" onChange="bindVideo" />
   <field id="playbackInfo" type="assocarray" onChange="configure" />
   <field id="active" type="boolean" onChange="activeChanged" />

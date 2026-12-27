@@ -267,5 +267,6 @@
     <Timer id="progressClock" duration="1" repeat="true" />
     <Timer id="devicePollTimer" duration="2" repeat="true" />
   </children>
+  <script type="text/brightscript" uri="pkg:/source/Session.brs" />
   <script type="text/brightscript" uri="pkg:/components/MainScene.brs" />
 </component>

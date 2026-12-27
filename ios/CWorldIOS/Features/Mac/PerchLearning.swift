@@ -719,6 +719,32 @@ nonisolated enum FieldGuide {
         (["legs", "feet"], "Compare the length and color of the legs."),
     ]
 
+    static func matchingFeature(_ image: PerchCatalog.Bird.Photo, other: PerchCatalog.Bird,
+                                selected: String?, misses: Int) -> String? {
+        let shared = (image.guideMarks ?? []).map(\.feature).filter { name in
+            other.photos.contains { photo in
+                photo.detailOnly != true && photo.guideMarks?.contains { $0.feature == name } == true
+            }
+        }
+        if let selected { return shared.contains(selected) ? selected : nil }
+        return shared.isEmpty ? nil : shared[max(0, misses - 1) % shared.count]
+    }
+
+    static func sightHints(_ bird: PerchCatalog.Bird, options: [PerchCatalog.Bird],
+                           mistakes: [String: Int]) -> [String] {
+        let rival = options.filter { $0.id != bird.id && (mistakes[$0.id] ?? 0) > 0 }
+            .max { (mistakes[$0.id] ?? 0) < (mistakes[$1.id] ?? 0) }
+        func words(_ cue: String) -> Set<String> {
+            Set(cue.lowercased().split { !$0.isLetter }.map(String.init))
+        }
+        let relevant = axes.filter { !$0.0.isDisjoint(with: words(bird.fieldCue)) }
+        let shared = relevant.filter { !$0.0.isDisjoint(with: words(rival?.fieldCue ?? "")) }
+        let pool = shared.isEmpty ? relevant : shared
+        let count = max(0, mistakes[rival?.id ?? ""] ?? 0)
+        let first = pool.isEmpty ? "Start with the outline. Compare the proportions of the head, body and tail." : pool[count % pool.count].1
+        return [first, bird.fieldCue]
+    }
+
     static func focusPrompt(_ bird: PerchCatalog.Bird, other: PerchCatalog.Bird,
                             comparison: Comparison?, misses: Int) -> String? {
         if let comparison, let prompt = prompts[comparison.pair.first]?[comparison.actualMark.feature] { return prompt }
@@ -798,6 +824,17 @@ nonisolated struct PerchAtlas: Decodable {
             return max(0, 20 - edges / 200 - abs(activity - other.activity) / 5)
         }
 
+        func drill(_ b: Focus) -> (prompt: String, answer: String)? {
+            let delta = (low + high - b.low - b.high) / 2
+            if abs(delta) >= 400 {
+                return ("Which highlight has the higher frequency band?", delta > 0 ? "A" : "B")
+            }
+            if abs(activity - b.activity) >= 15 {
+                return ("Which highlight has more gaps between sounds?", activity < b.activity ? "A" : "B")
+            }
+            return nil
+        }
+
         func compare(_ b: Focus) -> String {
             let delta = (low + high - b.low - b.high) / 2
             if abs(delta) >= 400 {
@@ -841,8 +878,19 @@ nonisolated struct PerchAtlas: Decodable {
     }
     let regions: [Region]
     let habitats: [String: [String]]
-    let recordings: [String: Recording]
-    let alternates: [String: [Recording]]?
+    var recordings: [String: Recording]
+    var alternates: [String: [Recording]]?
+
+    func playableAtlas() -> Self {
+        let held: Set<String> = ["iNaturalist sound 1266073", "iNaturalist sound 1585893", "iNaturalist sound 2259601"]
+        var result = self
+        for id in recordings.keys {
+            let usable = tracks(id).filter { !held.contains($0.title) }
+            result.recordings[id] = usable.first
+            result.alternates?[id] = usable.count > 1 ? Array(usable.dropFirst()) : nil
+        }
+        return result
+    }
 
     func comparison(for bird: PerchCatalog.Bird, in pool: [PerchCatalog.Bird], progress: PerchProgress) -> PerchCatalog.Bird? {
         let a = recordings[bird.id]?.focus

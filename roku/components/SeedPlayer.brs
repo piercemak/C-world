@@ -60,6 +60,8 @@ sub bindVideo()
     m.video.observeFieldScoped("position", "renderCaption")
 end sub
 sub configure()
+    m.lastPlayedTime = 0
+    m.lastPlayedDuration = 0
     m.info = m.top.playbackInfo
     if m.info = invalid then return
     m.outroCancelled = false
@@ -350,6 +352,10 @@ sub update()
     d = m.video.duration
     if t = invalid then t = 0
     if d = invalid then d = 0
+    if m.video.state = "playing" or m.video.state = "paused"
+        if t > 0 then m.lastPlayedTime = t
+        if d > 0 then m.lastPlayedDuration = d
+    end if
     if m.shown
         shownTime = t
         if m.preview <> invalid then shownTime = m.preview
@@ -804,9 +810,18 @@ sub saveCaptionStyle()
     savePreference("captionEffect",m.captionEffect)
 end sub
 
+function stoppedClock() as Object
+    return playerStoppedClock(m.video.position, m.video.duration, m.lastPlayedTime, m.lastPlayedDuration)
+end function
+
 sub playbackEnded()
     if m.info = invalid then return
     if m.autoSkip and not m.outroCancelled and m.info.hasNext and not m.advancing
+        clock = stoppedClock()
+        if playerEndedEarly(clock.position, clock.duration, m.info.outroStart)
+            m.top.failure = "Playback stopped early. Retry this episode to continue."
+            return
+        end if
         m.advancing = true
         m.top.action = "next"
     else

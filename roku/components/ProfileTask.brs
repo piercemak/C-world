@@ -34,6 +34,7 @@ sub executeTask()
     end if
 
     responseCode = event.GetResponseCode()
+    m.top.responseCode = responseCode
     payload = event.GetString()
     if responseCode < 200 or responseCode >= 300
         m.top.errorMessage = "Profiles request failed (HTTP " + responseCode.ToStr() + ")."

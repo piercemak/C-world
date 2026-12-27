@@ -7,7 +7,7 @@ import { ArrowLeft, AudioLines, BookOpen, ChartColumn, Check, ChevronLeft, Chevr
 import font from '@fontsource/poppins/files/poppins-latin-600-normal.woff2?url';
 import posts from './posts.json';
 import { challenge, stages, prompts, cropStyle } from './challenge.js';
-import { feedback, comparisonPhotos, focusPrompt } from './feedback.js';
+import { feedback, comparisonPhotos, focusPrompt, sightHints } from './feedback.js';
 import pairs from './pairs.json';
 import regions from './regions.json';
 import { comparison as songComparison, recommendations, missions, rewards, clock, draw, personalPairs, weaknesses, recall, seasonalAdditions, isDue, studyList, updateRecord } from './learning.js';
@@ -17,7 +17,7 @@ import catalog from './catalog.json';
 import styles from './perch.css?raw';
 const EarthView = lazy(() => import('./EarthView.jsx'));
 import Journal from './Journal.jsx';
-import {contrast} from './listening.js';
+import {contrast, listeningDrill, playableAtlas} from './listening.js';
 import RecordingPlayer from './RecordingPlayer.jsx';
 
 const { birds, groups } = catalog;
@@ -260,11 +260,11 @@ export default function Study({ profileId, close }) {
   useEffect(() => {
     if (!needsAtlas || atlas) return;
     const controller = new AbortController();
-    fetch('/perch/atlas.json?v=4', { signal: controller.signal })
+    fetch('/perch/atlas.json?v=5', { signal: controller.signal })
       .then(r => { if (!r.ok) throw Error(); return r.json(); })
       .then(data => {
         if (!data.continentalLists || !data.continents || !data.taxonomy) throw Error('Outdated atlas');
-        setAtlas(data);
+        setAtlas(playableAtlas(data));
       }).catch(() => { if (!controller.signal.aborted) setAtlas(false); });
     return () => controller.abort();
   }, [needsAtlas, attempt, atlas]);
@@ -487,7 +487,7 @@ function Region({settings, save}) {
   return <select aria-label="Practice region" value={settings.region || ''}
     onChange={e => save({...settings,region:e.target.value,habitat:''})}>
     <option value="">All regions</option>
-    <optgroup label="Continents"><option>North America</option><option>Europe</option><option>South America</option></optgroup>
+    <optgroup label="Continents"><option>North America</option><option>Europe</option><option>South America</option><option>Africa</option><option>Asia</option><option>Oceania</option></optgroup>
     {['Countries','US states & DC'].map((name,i) => <optgroup key={name} label={name}>
       {regions.filter(r => r.id.startsWith('US-') === Boolean(i)).map(r =>
         <option value={r.id} key={r.id}>{r.name}</option>)}
@@ -614,6 +614,29 @@ function ListeningReview({bird,alternative,atlas,track}) {
   </section>;
 }
 
+function EarCheck({cues,settings}) {
+  const [choice,pick]=useState(null);
+  const correctSound=useCorrectAnswer(settings);
+  const drill=listeningDrill(...cues);
+  if(!drill) return <p>{contrast(...cues)}</p>;
+  return <div className="clue" aria-live="polite">
+    {choice ? <>
+      <strong>{choice==='reveal'?'Answer':choice===drill.answer?'Correct':'Listen again'} · {drill.answer}</strong>
+      <p>{contrast(...cues)}</p>
+      <button onClick={()=>pick(null)}>Try again</button>
+    </> : <>
+      <strong>{drill.prompt}</strong>
+      <small>Loop both highlights. Follow the brightest band for pitch and the pauses for rhythm.</small>
+      <div className="toggle-group">
+        {['A','B'].map(letter=><button className="toggle-btn" key={letter} onClick={()=>{
+          pick(letter); tick(settings); if(letter===drill.answer) correctSound();
+        }}>{letter}</button>)}
+        <button onClick={()=>pick('reveal')}>Show comparison</button>
+      </div>
+    </>}
+  </div>;
+}
+
 function BirdsongStudio({pool,atlas,settings,earRecords}) {
   const suggest = bird => songComparison(bird,pool,atlas,earRecords) ?? pool.find(b=>b.id!==bird.id);
   const [ids,setIds] = useState(()=>[pool[0].id,suggest(pool[0]).id]);
@@ -627,7 +650,7 @@ function BirdsongStudio({pool,atlas,settings,earRecords}) {
     {!!atlas.alternates?.[ids[0]]?.length && <button aria-pressed={takes} onClick={()=>{
       tick(settings);setTakes(!takes);setTracks(takes?[0,0]:[0,1]);
     }}>{takes?'Compare two species':'Compare two recordings of A'}</button>}
-    <p aria-live="polite">{contrast(...cues)}</p>
+    <EarCheck key={JSON.stringify([ids,tracks,takes])} cues={cues} settings={settings}/>
     <div className="song-pair">{pair.map((bird,i)=><section key={i}>
       {takes ? <strong>{i?'B':'A'} · {bird.name}</strong> : <label>{i?'B':'A'} <select aria-label={'Bird '+(i?'B':'A')} value={bird.id} onChange={e=>{
         tick(settings);
@@ -706,7 +729,7 @@ function Directory({explore,settings,save,records:sightRecords,earRecords,atlas,
           <option value={active.country}>All regions</option>{states.map(r=><option key={r.id} value={r.id}>{r.name}</option>)}
         </select>}
         <select aria-label="Season" value={settings.period || 0} onChange={e=>change({...settings,period:Number(e.target.value)})}>
-          {(areaNameForSelection==='South America' ? ['Current season','Mar–May','Jun–Aug','Sep–Nov','Dec–Feb'] : ['Current season','Spring · Mar–May','Summer · Jun–Aug','Fall · Sep–Nov','Winter · Dec–Feb']).map((label,i)=><option key={label} value={i*3}>{label}</option>)}
+          {(['South America','Africa','Oceania'].includes(areaNameForSelection) ? ['Current season','Mar–May','Jun–Aug','Sep–Nov','Dec–Feb'] : ['Current season','Spring · Mar–May','Summer · Jun–Aug','Fall · Sep–Nov','Winter · Dec–Feb']).map((label,i)=><option key={label} value={i*3}>{label}</option>)}
         </select>
         <select aria-label="Habitat" value={settings.habitat || ''} onChange={e=>change({...settings,habitat:e.target.value})}>
           <option value="">All habitats</option>
@@ -832,6 +855,7 @@ function PracticeRound({ round, again, settings, save, go, records:sightRecords,
   const pending = useRef(null);
   useEffect(()=>()=>clearTimeout(pending.current),[]);
   const [score, setScore] = useState({ total: 0, correct: 0, streak: 0 });
+  const [hintStep,setHintStep]=useState(0);
   const [confidence,setConfidence] = useState('Good');
   const unsure = confidence==='Unsure';
   const [zoom,setZoom] = useState(false);
@@ -926,6 +950,7 @@ function PracticeRound({ round, again, settings, save, go, records:sightRecords,
     doc.querySelector('main').scrollTo(0,0);
     if((round || mode === 'Lesson') && score.total >= length) { setFinished(true); return; }
     setZoom(false); setCoachZoom(1);
+    setHintStep(0);
     setConfidence('Good');
     let nextCard = upcoming;
     if (reviewing) {
@@ -1015,6 +1040,14 @@ function PracticeRound({ round, again, settings, save, go, records:sightRecords,
           </button>;
         })}</div>
         {round ? <><strong>{prompts[card.stage]}</strong><small>Challenge only · No impact on reviews</small></> : <>
+        {!masked && !card.audio && <div className="sight-hint">
+          {hintStep>0 && <p role="status">{sightHints(bird,options,counts?.mixups)[hintStep-1]}</p>}
+          <button disabled={!!picked} onClick={()=>{
+            tick(settings);
+            setHintStep((hintStep+1)%3);
+            if(hintStep===0) setConfidence('Unsure');
+          }}>{['Hint','Show field clue','Hide hint'][hintStep]}</button>
+        </div>}
         <div className="toggle-group confidence" role="group" aria-label="Confidence before answering">
           {['Unsure','Good','Easy'].map(value=><button key={value} disabled={!!picked} aria-pressed={confidence===value}
             className={'toggle-btn'+(confidence===value?' toggle-active':'')} onClick={()=>setConfidence(value)}>{value}</button>)}
@@ -1031,7 +1064,7 @@ function PracticeRound({ round, again, settings, save, go, records:sightRecords,
           {otherMark && <p className="mark-note">{otherMark.feature} · {otherMark.note}</p>}</div>}
         {advice.personal && <small className="mark-note">{advice.personal}</small>}
         {advice.context && (alternative && !card.audio ?
-          <details className="contrast-guide" key={bird.id+alternative.id}>
+          <details className="contrast-guide" open={!correct && misses>1 || undefined} key={bird.id+alternative.id}>
             <summary>How to tell them apart</summary>
             <p>{advice.context}</p>{advice.next && <strong>{advice.next}</strong>}
           </details> : <div className="clue"><strong>{advice.context}</strong>{advice.next}</div>)}

@@ -614,3 +614,46 @@ test('full views rotate before repeating even after profile reload',async()=>{
     }
   }
 });
+
+test('listening checks use meaningful differences and omit held takes',async()=>{
+  const {listeningDrill,playableAtlas}=await import('../src/components/perch/listening.js');
+  const a={low:1000,high:2000,activity:20};
+  assert.equal(listeningDrill(a,{...a,low:2000}).answer,'B');
+  assert.equal(listeningDrill(a,{...a,activity:60}).answer,'A');
+  assert.equal(listeningDrill(a,a),null);
+  const safe=playableAtlas({recordings:{bird:{title:'iNaturalist sound 1585893'}},alternates:{bird:[{title:'ok',file:'other'}]}});
+  assert.equal(safe.recordings.bird.file,'other');
+});
+test('sight hints prefer a shared trait with the most confused option',async()=>{
+  const {sightHints}=await import('../src/components/perch/feedback.js');
+  const a={id:'a',field_cue:'yellow bill and short tail'},b={id:'b',field_cue:'long tail'};
+  const hints=sightHints(a,[a,b],{b:2});
+  assert.match(hints[0],/tail/);assert.equal(hints[1],a.field_cue);
+});
+
+test('Africa, Asia and Oceania use the union of seasonal reports and playable tracks', async()=>{
+  const {playableAtlas}=await import('../src/components/perch/listening.js');
+  const {studyList}=await import('../src/components/perch/learning.js');
+  const atlas=playableAtlas(JSON.parse(readFileSync(new URL('../public/perch/atlas.json', import.meta.url))));
+  for(const region of ['Africa','Asia','Oceania']){
+    const countries=atlas.regions.filter(r=>atlas.continents[region].includes(r.country));
+    assert.ok(countries.length>=2);
+    for(const period of [3,6,9,12]){
+      const ids=new Set(countries.flatMap(r=>r.periods[period]));
+      assert.deepEqual(new Set(studyList(birds,atlas,{region,period}).map(b=>b.id)),ids);
+      assert.deepEqual(new Set(studyList(birds,atlas,{region,period},true).map(b=>b.id)),
+        new Set([...ids].filter(id=>atlas.recordings[id])));
+    }
+  }
+});
+
+test('unlisted comparisons keep the original and find a matching marked photo',async()=>{
+ const {comparisonPhotos}=await import('../src/components/perch/feedback.js');
+ const photo={file:'a',guideMarks:[{feature:'Neck'}]};
+ const match={file:'c',guideMarks:[{feature:'Neck'}]};
+ const other={photos:[{file:'b'},match]};
+ const pair=comparisonPhotos({photos:[photo]},photo,other,null,null);
+ assert.equal(pair.actual,photo);
+ assert.equal(pair.reference,match);
+ assert.equal(pair.feature,'Neck');
+});

@@ -156,7 +156,10 @@ sub onConfigChanged()
     end if
 
     m.apiBase = config.apiBase
+    m.accountStore = CreateObject("roRegistrySection", "SeedSpaceAccount")
+    m.sessionSaved = true
     m.authToken = config.authToken
+    if m.authToken = "" then m.authToken = readSession(m.accountStore, m.apiBase)
     if m.authToken = ""
         startDeviceLogin("Scan the QR code with your phone to sign in.")
     else
@@ -260,7 +263,7 @@ sub onDeviceLoginReady()
     m.devicePollTimer.control = "stop"
     m.devicePollBusy = false
     m.devicePollToken = ""
-    m.authToken = payload.token
+    rememberLogin(payload.token)
     m.deviceStatus.text = "Connected. Loading profiles..."
     requestProfiles()
 end sub
@@ -397,6 +400,7 @@ sub onLoginSelected()
 end sub
 
 sub onLoginReady()
+    if m.view <> "login" or m.loginTask.resultJson = "" then return
     payload = ParseJson(m.loginTask.resultJson)
     if payload = invalid
         m.loginStatus.text = "Login response was not valid."
@@ -407,7 +411,7 @@ sub onLoginReady()
         return
     end if
 
-    m.authToken = payload.token
+    rememberLogin(payload.token)
     m.passwordValue = ""
     m.passwordInput.text = "Password"
     requestProfiles()
@@ -433,7 +437,9 @@ sub requestProfiles(allowReturn = false as Boolean)
     m.libraryInfo.visible = false
     m.status.visible = false
     m.detailView.visible = false
+    m.profileRetry = false
     m.profileStatus.text = "Loading profiles..."
+    m.profileTask.responseCode = 0
     m.profileTask.apiBase = m.apiBase
     m.profileTask.authToken = m.authToken
     m.profileTask.errorMessage = ""
@@ -445,12 +451,14 @@ sub onProfilesLoaded()
     if m.view <> "profiles" then return
     if m.profileTask.resultJson = "" then return
     payload = ParseJson(m.profileTask.resultJson)
-    if payload = invalid
-        m.profileStatus.text = "Profiles response was not valid."
+    if type(payload) <> "roArray"
+        m.profileRetry = true
+        m.profileStatus.text = "Invalid response. OK to retry   ·   * to sign out"
         return
     end if
     if payload.Count() = 0
-        m.profileStatus.text = "No CWorld profiles were found."
+        m.profileRetry = true
+        m.profileStatus.text = "No profiles found. OK to retry   ·   * to sign out"
         return
     end if
 
@@ -472,6 +480,8 @@ sub onProfilesLoaded()
     m.profileList.jumpToItem = selected
     m.profileStatus.text = "Press OK to enter your library"
     if payload.Count() > 4 then m.profileStatus.text = "Up and Down for more profiles   ·   OK to select"
+    if not m.sessionSaved then m.profileStatus.text = "Login could not be saved. OK to continue"
+    m.profileStatus.text = m.profileStatus.text + "   ·   * to sign out"
     m.profileList.setFocus(true)
     m.top.findNode("profilesIn").control = "start"
 end sub
@@ -496,12 +506,63 @@ sub setLoading(active as Boolean)
     end if
 end sub
 
+sub rememberLogin(token as String)
+    m.authToken = token
+    m.sessionSaved = storeSession(m.accountStore, m.apiBase, token)
+    m.loginTask.password = ""
+    m.loginTask.resultJson = ""
+    m.deviceTask.resultJson = ""
+    m.deviceTask.pollToken = ""
+end sub
+
 sub onProfilesError()
-    if m.view <> "profiles" then return
-    if m.profileTask.errorMessage <> ""
-        showLogin("Your CWorld session expired. Please sign in again.")
-        m.loginStatus.text = m.profileTask.errorMessage
+    if m.view <> "profiles" or m.profileTask.errorMessage = "" then return
+    if m.profileTask.responseCode = 401
+        endLocalSession("Session expired. Scan to sign in again.")
+        return
     end if
+    m.profileRetry = true
+    m.profileStatus.text = "Could not load profiles. OK to retry   ·   * to sign out"
+end sub
+
+sub confirmSignOut()
+    m.signOutDialog = CreateObject("roSGNode", "Dialog")
+    m.signOutDialog.title = "Sign out on this Roku?"
+    m.signOutDialog.buttons = ["Cancel", "Sign out"]
+    m.signOutDialog.observeField("buttonSelected", "onSignOutChoice")
+    m.top.dialog = m.signOutDialog
+end sub
+
+sub onSignOutChoice()
+    if m.signOutDialog = invalid then return
+    signOut = m.signOutDialog.buttonSelected = 1
+    m.top.dialog = invalid
+    m.signOutDialog = invalid
+    if signOut and m.view = "profiles" then endLocalSession("Signed out. Scan to sign in.")
+end sub
+
+sub endLocalSession(message as String)
+    if not forgetSession(m.accountStore)
+        m.profileStatus.text = "Could not clear saved login. Press * to retry."
+        return
+    end if
+    m.authToken = ""
+    m.usernameValue = ""
+    m.passwordValue = ""
+    m.profileId = ""
+    m.profiles = []
+    m.profileList.content = CreateObject("roSGNode", "ContentNode")
+    m.top.findNode("profileAvatar").uri = ""
+    m.top.findNode("profileName").text = ""
+    m.catalogLoaded = false
+    m.allowProfileReturn = false
+    m.progressByKey = {}
+    m.progressQueue = []
+    m.selectedItem = invalid
+    for each worker in [m.profileTask, m.catalogTask, m.progressTask, m.historyTask, m.playbackTask]
+        worker.authToken = ""
+    end for
+    startDeviceLogin(message)
 end sub
 
 sub onProfileSelected()
@@ -1416,7 +1477,7 @@ sub onVideoPositionChanged()
 end sub
 
 sub requestProgressPost()
-    if m.profileId = "" or m.playbackRef.mediaId = "" or currentVideoDuration() <= 0 then return
+    if m.profileId = "" or m.playbackRef.mediaId = "" then return
     body = {
         show_id: m.playbackRef.mediaId,
         season: m.playbackRef.season,
@@ -1424,6 +1485,14 @@ sub requestProgressPost()
         current_time: currentVideoPosition(),
         duration: currentVideoDuration()
     }
+    if m.video.state = "finished" or m.video.state = "error"
+        clock = m.playerOverlay.callFunc("stoppedClock")
+        if clock <> invalid
+            body.current_time = clock.position
+            body.duration = clock.duration
+        end if
+    end if
+    if body.duration <= 0 then return
     m.lastProgressPosition = body.current_time
     if m.progressOutro <> invalid
         if m.progressOutro > 0 and m.progressOutro < body.duration and body.current_time >= m.progressOutro then body.current_time = body.duration
@@ -1526,6 +1595,15 @@ function onKeyEvent(key as String, press as Boolean) as Boolean
     end if
 
     if m.top.dialog <> invalid then return false
+    if m.view = "profiles"
+        if key = "options"
+            confirmSignOut()
+            return true
+        else if key = "OK" and m.profileRetry
+            requestProfiles(m.allowProfileReturn)
+            return true
+        end if
+    end if
     if m.view = "loading"
         if key = "back"
             m.catalogTask.control = "STOP"
@@ -2056,6 +2134,10 @@ sub onPlayerAction()
             saveCurrentProgress()
         end if
         m.retryPosition = currentVideoPosition()
+        if action = "retry" and not m.playbackTransition and m.retryPosition <= 0
+            clock = m.playerOverlay.callFunc("stoppedClock")
+            if clock <> invalid then m.retryPosition = clock.position
+        end if
         if m.retryPosition <= 0 and m.playbackTransition then m.retryPosition = m.resumePosition
         m.playerOverlay.failure = ""
         m.video.control = "stop"

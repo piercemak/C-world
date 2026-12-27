@@ -30,6 +30,24 @@ import Foundation
         let clips = deck.birds.filter { atlas.recordings[$0.id]?.focus != nil }
         let focus = atlas.recordings[clips[0].id]!.focus!
         precondition(focus.similarity(focus) == 20)
+        let low = PerchAtlas.Focus(start: 0, end: 1, low: 1000, high: 1700, activity: 45)
+        let high = PerchAtlas.Focus(start: 0, end: 1, low: 2300, high: 2600, activity: 45)
+        precondition(low.drill(high)?.answer == "B" && high.drill(low)?.answer == "A")
+        precondition(low.drill(low) == nil)
+        let playable = atlas.playableAtlas()
+        let held = ["iNaturalist sound 1266073","iNaturalist sound 1585893","iNaturalist sound 2259601"]
+        precondition(playable.recordings.keys.allSatisfy { id in playable.tracks(id).allSatisfy { !held.contains($0.title) } })
+        precondition(FieldGuide.sightHints(clips[0], options: clips, mistakes: [clips[1].id:2]).last == clips[0].fieldCue)
+        for continent in ["Africa", "Asia", "Oceania"] {
+            let countries = Set(atlas.continents?[continent] ?? [])
+            precondition(countries.count >= 2)
+            for m in [3,6,9,12] {
+                let expected = Set(atlas.regions.filter { countries.contains($0.country) }.flatMap { $0.periods[String(m)] ?? [] })
+                let filter = PerchAtlas.Filter(region: continent, period: m)
+                let practice = playable.selection(deck, filter: filter, byEar: true)
+                precondition(Set(practice.birds.map(\.id)) == Set(expected.filter { playable.recordings[$0] != nil }))
+            }
+        }
         var past = PerchProgress()
         past.confusions = [clips[1].id: [clips[0].id: 1]]
         precondition(atlas.comparison(for: clips[0], in: clips, progress: past)?.id == clips[1].id)

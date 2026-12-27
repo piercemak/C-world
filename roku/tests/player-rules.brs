@@ -1,4 +1,17 @@
 sub main()
+    reset = playerStoppedClock(0,0,145,1289)
+    check(playerEndedEarly(reset.position,reset.duration,invalid), "lost playhead cannot advance before credits")
+    normal = playerStoppedClock(0,invalid,1288,1289)
+    check(not playerEndedEarly(normal.position,normal.duration,invalid), "normal completion with reset clock")
+    check(playerStoppedClock(190,190,189,1289).duration = 1289, "retain full duration after truncation")
+    check(playerStoppedClock(42,1289,189,1289).position = 42, "honor seek backwards")
+
+    check(playerEndedEarly(119,1432,1334.72), "early finish after intro")
+    check(playerEndedEarly(160,160,1334.72), "truncated stream before credits")
+    check(not playerEndedEarly(1431,1432,1334.72), "normal end")
+    check(playerEndedEarly(185,1432,invalid), "no credits marker")
+    check(not playerEndedEarly(0,1432,invalid), "playhead reset at finish")
+
     info = {introStart:70,introEnd:145,outroStart:1300,hasNext:true}
     check(playerSkipState(info,0,1440,true,false).kind = "", "cold open does not show intro")
     check(playerSkipState(info,70,1440,true,false).kind = "intro", "intro begins at saved start")

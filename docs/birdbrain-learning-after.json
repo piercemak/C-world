@@ -1,0 +1,2054 @@
+[
+  {
+    "engine": "bb",
+    "scenario": "global",
+    "profile": "Beginner",
+    "questions": 900,
+    "syntheticHits": 471,
+    "sight": 108,
+    "ear": 51,
+    "pool": [
+      1433,
+      459
+    ],
+    "miss": 429,
+    "rapid": 1,
+    "recentMiss": 0,
+    "within": 1,
+    "adjacent": 0,
+    "lowVariety": 0,
+    "duplicate": 0,
+    "outside": 0,
+    "topFivePct": 8.78,
+    "repeat": 741,
+    "early": 0,
+    "late": 158,
+    "repeatSet": 126,
+    "positions": {
+      "3": [
+        48,
+        47,
+        51
+      ],
+      "4": [
+        190,
+        169,
+        185,
+        210
+      ]
+    },
+    "chancePct": 26.35,
+    "groupGuessPct": 28.08,
+    "levels": {
+      "Beginner": 644,
+      "Intermediate": 247,
+      "Advanced": 9
+    },
+    "final30Levels": {
+      "Beginner": 193,
+      "Intermediate": 100,
+      "Advanced": 7
+    },
+    "advancedOrExpertPct": 1,
+    "backlog": [
+      [
+        {
+          "pending": 22,
+          "oldestDays": 3.7
+        },
+        {
+          "pending": 18,
+          "oldestDays": 7
+        }
+      ],
+      [
+        {
+          "pending": 25,
+          "oldestDays": 4
+        },
+        {
+          "pending": 23,
+          "oldestDays": 8.8
+        }
+      ],
+      [
+        {
+          "pending": 45,
+          "oldestDays": 5.8
+        },
+        {
+          "pending": 35,
+          "oldestDays": 12
+        }
+      ]
+    ]
+  },
+  {
+    "engine": "bb",
+    "scenario": "global",
+    "profile": "Intermediate",
+    "questions": 900,
+    "syntheticHits": 658,
+    "sight": 141,
+    "ear": 55,
+    "pool": [
+      1433,
+      459
+    ],
+    "miss": 242,
+    "rapid": 0,
+    "recentMiss": 0,
+    "within": 3,
+    "adjacent": 0,
+    "lowVariety": 0,
+    "duplicate": 0,
+    "outside": 0,
+    "topFivePct": 7.11,
+    "repeat": 704,
+    "early": 0,
+    "late": 83,
+    "repeatSet": 58,
+    "positions": {
+      "3": [
+        56,
+        55,
+        47
+      ],
+      "4": [
+        190,
+        189,
+        186,
+        177
+      ]
+    },
+    "chancePct": 26.46,
+    "groupGuessPct": 28.39,
+    "levels": {
+      "Beginner": 459,
+      "Intermediate": 405,
+      "Advanced": 34,
+      "Expert": 2
+    },
+    "final30Levels": {
+      "Beginner": 128,
+      "Intermediate": 146,
+      "Advanced": 25,
+      "Expert": 1
+    },
+    "advancedOrExpertPct": 4,
+    "backlog": [
+      [
+        {
+          "pending": 16,
+          "oldestDays": 3
+        },
+        {
+          "pending": 16,
+          "oldestDays": 6.1
+        }
+      ],
+      [
+        {
+          "pending": 17,
+          "oldestDays": 3
+        },
+        {
+          "pending": 22,
+          "oldestDays": 7
+        }
+      ],
+      [
+        {
+          "pending": 23,
+          "oldestDays": 3.9
+        },
+        {
+          "pending": 19,
+          "oldestDays": 7.2
+        }
+      ]
+    ]
+  },
+  {
+    "engine": "bb",
+    "scenario": "global",
+    "profile": "Advanced",
+    "questions": 900,
+    "syntheticHits": 845,
+    "sight": 196,
+    "ear": 79,
+    "pool": [
+      1433,
+      459
+    ],
+    "miss": 55,
+    "rapid": 0,
+    "recentMiss": 0,
+    "within": 1,
+    "adjacent": 0,
+    "lowVariety": 0,
+    "duplicate": 0,
+    "outside": 0,
+    "topFivePct": 4.67,
+    "repeat": 625,
+    "early": 0,
+    "late": 0,
+    "repeatSet": 16,
+    "positions": {
+      "3": [
+        21,
+        17,
+        21
+      ],
+      "4": [
+        213,
+        217,
+        219,
+        192
+      ]
+    },
+    "chancePct": 25.55,
+    "groupGuessPct": 26.02,
+    "levels": {
+      "Beginner": 126,
+      "Intermediate": 710,
+      "Advanced": 64
+    },
+    "final30Levels": {
+      "Intermediate": 225,
+      "Beginner": 17,
+      "Advanced": 58
+    },
+    "advancedOrExpertPct": 7.11,
+    "backlog": [
+      [
+        {
+          "pending": 9,
+          "oldestDays": 1.7
+        },
+        {
+          "pending": 5,
+          "oldestDays": 4
+        }
+      ],
+      [
+        {
+          "pending": 6,
+          "oldestDays": 2
+        },
+        {
+          "pending": 9,
+          "oldestDays": 5
+        }
+      ],
+      [
+        {
+          "pending": 13,
+          "oldestDays": 1.4
+        },
+        {
+          "pending": 11,
+          "oldestDays": 3.7
+        }
+      ]
+    ]
+  },
+  {
+    "engine": "bb",
+    "scenario": "global",
+    "profile": "Persistent",
+    "questions": 900,
+    "syntheticHits": 682,
+    "sight": 150,
+    "ear": 73,
+    "pool": [
+      1433,
+      459
+    ],
+    "miss": 218,
+    "rapid": 0,
+    "recentMiss": 0,
+    "within": 0,
+    "adjacent": 0,
+    "lowVariety": 0,
+    "duplicate": 0,
+    "outside": 0,
+    "topFivePct": 11.67,
+    "repeat": 677,
+    "early": 0,
+    "late": 18,
+    "repeatSet": 90,
+    "positions": {
+      "3": [
+        69,
+        54,
+        62
+      ],
+      "4": [
+        161,
+        182,
+        174,
+        198
+      ]
+    },
+    "chancePct": 26.71,
+    "groupGuessPct": 27.66,
+    "levels": {
+      "Beginner": 451,
+      "Intermediate": 407,
+      "Advanced": 40,
+      "Expert": 2
+    },
+    "final30Levels": {
+      "Intermediate": 142,
+      "Beginner": 126,
+      "Advanced": 30,
+      "Expert": 2
+    },
+    "advancedOrExpertPct": 4.67,
+    "backlog": [
+      [
+        {
+          "pending": 16,
+          "oldestDays": 3.4
+        },
+        {
+          "pending": 11,
+          "oldestDays": 4
+        }
+      ],
+      [
+        {
+          "pending": 14,
+          "oldestDays": 2.3
+        },
+        {
+          "pending": 14,
+          "oldestDays": 5.2
+        }
+      ],
+      [
+        {
+          "pending": 20,
+          "oldestDays": 2.9
+        },
+        {
+          "pending": 14,
+          "oldestDays": 5.9
+        }
+      ]
+    ]
+  },
+  {
+    "engine": "bb",
+    "scenario": "ny",
+    "profile": "Beginner",
+    "questions": 900,
+    "syntheticHits": 478,
+    "sight": 109,
+    "ear": 51,
+    "pool": [
+      320,
+      155
+    ],
+    "miss": 422,
+    "rapid": 0,
+    "recentMiss": 0,
+    "within": 18,
+    "adjacent": 0,
+    "lowVariety": 0,
+    "duplicate": 0,
+    "outside": 0,
+    "topFivePct": 10.33,
+    "repeat": 740,
+    "early": 0,
+    "late": 161,
+    "repeatSet": 104,
+    "positions": {
+      "3": [
+        49,
+        47,
+        50
+      ],
+      "4": [
+        211,
+        174,
+        193,
+        176
+      ]
+    },
+    "chancePct": 26.35,
+    "groupGuessPct": 29.03,
+    "levels": {
+      "Beginner": 642,
+      "Intermediate": 252,
+      "Advanced": 6
+    },
+    "final30Levels": {
+      "Beginner": 185,
+      "Intermediate": 110,
+      "Advanced": 5
+    },
+    "advancedOrExpertPct": 0.67,
+    "backlog": [
+      [
+        {
+          "pending": 23,
+          "oldestDays": 3.8
+        },
+        {
+          "pending": 20,
+          "oldestDays": 7.7
+        }
+      ],
+      [
+        {
+          "pending": 25,
+          "oldestDays": 4.2
+        },
+        {
+          "pending": 25,
+          "oldestDays": 9.4
+        }
+      ],
+      [
+        {
+          "pending": 40,
+          "oldestDays": 5
+        },
+        {
+          "pending": 31,
+          "oldestDays": 11.7
+        }
+      ]
+    ]
+  },
+  {
+    "engine": "bb",
+    "scenario": "ny",
+    "profile": "Intermediate",
+    "questions": 900,
+    "syntheticHits": 651,
+    "sight": 138,
+    "ear": 58,
+    "pool": [
+      320,
+      155
+    ],
+    "miss": 249,
+    "rapid": 0,
+    "recentMiss": 0,
+    "within": 8,
+    "adjacent": 0,
+    "lowVariety": 0,
+    "duplicate": 0,
+    "outside": 0,
+    "topFivePct": 9,
+    "repeat": 704,
+    "early": 0,
+    "late": 119,
+    "repeatSet": 28,
+    "positions": {
+      "3": [
+        63,
+        52,
+        47
+      ],
+      "4": [
+        180,
+        179,
+        159,
+        220
+      ]
+    },
+    "chancePct": 26.5,
+    "groupGuessPct": 28.41,
+    "levels": {
+      "Beginner": 486,
+      "Intermediate": 375,
+      "Advanced": 36,
+      "Expert": 3
+    },
+    "final30Levels": {
+      "Beginner": 143,
+      "Intermediate": 132,
+      "Advanced": 24,
+      "Expert": 1
+    },
+    "advancedOrExpertPct": 4.33,
+    "backlog": [
+      [
+        {
+          "pending": 14,
+          "oldestDays": 2.7
+        },
+        {
+          "pending": 16,
+          "oldestDays": 6.2
+        }
+      ],
+      [
+        {
+          "pending": 21,
+          "oldestDays": 2.9
+        },
+        {
+          "pending": 20,
+          "oldestDays": 8
+        }
+      ],
+      [
+        {
+          "pending": 13,
+          "oldestDays": 2.4
+        },
+        {
+          "pending": 22,
+          "oldestDays": 6.8
+        }
+      ]
+    ]
+  },
+  {
+    "engine": "bb",
+    "scenario": "ny",
+    "profile": "Advanced",
+    "questions": 900,
+    "syntheticHits": 848,
+    "sight": 198,
+    "ear": 81,
+    "pool": [
+      320,
+      155
+    ],
+    "miss": 52,
+    "rapid": 0,
+    "recentMiss": 0,
+    "within": 6,
+    "adjacent": 0,
+    "lowVariety": 0,
+    "duplicate": 0,
+    "outside": 0,
+    "topFivePct": 6.44,
+    "repeat": 621,
+    "early": 0,
+    "late": 1,
+    "repeatSet": 27,
+    "positions": {
+      "3": [
+        23,
+        18,
+        14
+      ],
+      "4": [
+        208,
+        240,
+        191,
+        206
+      ]
+    },
+    "chancePct": 25.51,
+    "groupGuessPct": 25.81,
+    "levels": {
+      "Beginner": 121,
+      "Intermediate": 716,
+      "Advanced": 62,
+      "Expert": 1
+    },
+    "final30Levels": {
+      "Intermediate": 229,
+      "Beginner": 14,
+      "Advanced": 57
+    },
+    "advancedOrExpertPct": 7,
+    "backlog": [
+      [
+        {
+          "pending": 9,
+          "oldestDays": 1.9
+        },
+        {
+          "pending": 6,
+          "oldestDays": 1.6
+        }
+      ],
+      [
+        {
+          "pending": 5,
+          "oldestDays": 1.2
+        },
+        {
+          "pending": 8,
+          "oldestDays": 2.7
+        }
+      ],
+      [
+        {
+          "pending": 13,
+          "oldestDays": 1.3
+        },
+        {
+          "pending": 13,
+          "oldestDays": 4.7
+        }
+      ]
+    ]
+  },
+  {
+    "engine": "bb",
+    "scenario": "ny",
+    "profile": "Persistent",
+    "questions": 900,
+    "syntheticHits": 677,
+    "sight": 149,
+    "ear": 69,
+    "pool": [
+      320,
+      155
+    ],
+    "miss": 223,
+    "rapid": 0,
+    "recentMiss": 0,
+    "within": 8,
+    "adjacent": 0,
+    "lowVariety": 0,
+    "duplicate": 0,
+    "outside": 0,
+    "topFivePct": 11.22,
+    "repeat": 682,
+    "early": 0,
+    "late": 28,
+    "repeatSet": 64,
+    "positions": {
+      "3": [
+        64,
+        67,
+        52
+      ],
+      "4": [
+        161,
+        177,
+        181,
+        198
+      ]
+    },
+    "chancePct": 26.69,
+    "groupGuessPct": 27.26,
+    "levels": {
+      "Beginner": 444,
+      "Intermediate": 415,
+      "Advanced": 38,
+      "Expert": 3
+    },
+    "final30Levels": {
+      "Beginner": 120,
+      "Intermediate": 145,
+      "Advanced": 32,
+      "Expert": 3
+    },
+    "advancedOrExpertPct": 4.56,
+    "backlog": [
+      [
+        {
+          "pending": 15,
+          "oldestDays": 2.9
+        },
+        {
+          "pending": 15,
+          "oldestDays": 3.9
+        }
+      ],
+      [
+        {
+          "pending": 15,
+          "oldestDays": 2
+        },
+        {
+          "pending": 16,
+          "oldestDays": 5.8
+        }
+      ],
+      [
+        {
+          "pending": 20,
+          "oldestDays": 3
+        },
+        {
+          "pending": 13,
+          "oldestDays": 6.7
+        }
+      ]
+    ]
+  },
+  {
+    "engine": "bb",
+    "scenario": "scrub",
+    "profile": "Beginner",
+    "questions": 900,
+    "syntheticHits": 523,
+    "sight": 33,
+    "ear": 21,
+    "pool": [
+      33,
+      21
+    ],
+    "miss": 377,
+    "rapid": 0,
+    "recentMiss": 0,
+    "within": 42,
+    "adjacent": 0,
+    "lowVariety": 0,
+    "duplicate": 0,
+    "outside": 0,
+    "topFivePct": 23.67,
+    "repeat": 846,
+    "early": 98,
+    "late": 0,
+    "repeatSet": 98,
+    "positions": {
+      "3": [
+        16,
+        17,
+        17
+      ],
+      "4": [
+        179,
+        249,
+        212,
+        210
+      ]
+    },
+    "chancePct": 25.46,
+    "groupGuessPct": 28.06,
+    "levels": {
+      "Beginner": 549,
+      "Intermediate": 288,
+      "Advanced": 56,
+      "Expert": 7
+    },
+    "final30Levels": {
+      "Beginner": 151,
+      "Intermediate": 114,
+      "Advanced": 30,
+      "Expert": 5
+    },
+    "advancedOrExpertPct": 7,
+    "backlog": [
+      [
+        {
+          "pending": 3,
+          "oldestDays": 2
+        },
+        {
+          "pending": 8,
+          "oldestDays": 3
+        }
+      ],
+      [
+        {
+          "pending": 2,
+          "oldestDays": 3
+        },
+        {
+          "pending": 5,
+          "oldestDays": 3
+        }
+      ],
+      [
+        {
+          "pending": 7,
+          "oldestDays": 3
+        },
+        {
+          "pending": 7,
+          "oldestDays": 1
+        }
+      ]
+    ]
+  },
+  {
+    "engine": "bb",
+    "scenario": "scrub",
+    "profile": "Intermediate",
+    "questions": 900,
+    "syntheticHits": 742,
+    "sight": 33,
+    "ear": 21,
+    "pool": [
+      33,
+      21
+    ],
+    "miss": 158,
+    "rapid": 0,
+    "recentMiss": 0,
+    "within": 52,
+    "adjacent": 0,
+    "lowVariety": 0,
+    "duplicate": 0,
+    "outside": 0,
+    "topFivePct": 20.67,
+    "repeat": 846,
+    "early": 394,
+    "late": 0,
+    "repeatSet": 102,
+    "positions": {
+      "3": [
+        14,
+        18,
+        15
+      ],
+      "4": [
+        228,
+        220,
+        222,
+        183
+      ]
+    },
+    "chancePct": 25.44,
+    "groupGuessPct": 26.25,
+    "levels": {
+      "Beginner": 239,
+      "Intermediate": 403,
+      "Advanced": 214,
+      "Expert": 44
+    },
+    "final30Levels": {
+      "Intermediate": 131,
+      "Advanced": 90,
+      "Beginner": 43,
+      "Expert": 36
+    },
+    "advancedOrExpertPct": 28.67,
+    "backlog": [
+      [
+        {
+          "pending": 0,
+          "oldestDays": 0
+        },
+        {
+          "pending": 2,
+          "oldestDays": 2
+        }
+      ],
+      [
+        {
+          "pending": 0,
+          "oldestDays": 0
+        },
+        {
+          "pending": 1,
+          "oldestDays": 0
+        }
+      ],
+      [
+        {
+          "pending": 0,
+          "oldestDays": 0
+        },
+        {
+          "pending": 0,
+          "oldestDays": 0
+        }
+      ]
+    ]
+  },
+  {
+    "engine": "bb",
+    "scenario": "scrub",
+    "profile": "Advanced",
+    "questions": 900,
+    "syntheticHits": 864,
+    "sight": 33,
+    "ear": 21,
+    "pool": [
+      33,
+      21
+    ],
+    "miss": 36,
+    "rapid": 0,
+    "recentMiss": 0,
+    "within": 46,
+    "adjacent": 0,
+    "lowVariety": 0,
+    "duplicate": 0,
+    "outside": 0,
+    "topFivePct": 19.22,
+    "repeat": 846,
+    "early": 631,
+    "late": 0,
+    "repeatSet": 150,
+    "positions": {
+      "3": [
+        15,
+        12,
+        8
+      ],
+      "4": [
+        235,
+        201,
+        209,
+        220
+      ]
+    },
+    "chancePct": 25.32,
+    "groupGuessPct": 25.56,
+    "levels": {
+      "Beginner": 81,
+      "Intermediate": 285,
+      "Advanced": 404,
+      "Expert": 130
+    },
+    "final30Levels": {
+      "Advanced": 136,
+      "Expert": 118,
+      "Intermediate": 40,
+      "Beginner": 6
+    },
+    "advancedOrExpertPct": 59.33,
+    "backlog": [
+      [
+        {
+          "pending": 0,
+          "oldestDays": 0
+        },
+        {
+          "pending": 0,
+          "oldestDays": 0
+        }
+      ],
+      [
+        {
+          "pending": 0,
+          "oldestDays": 0
+        },
+        {
+          "pending": 0,
+          "oldestDays": 0
+        }
+      ],
+      [
+        {
+          "pending": 0,
+          "oldestDays": 0
+        },
+        {
+          "pending": 0,
+          "oldestDays": 0
+        }
+      ]
+    ]
+  },
+  {
+    "engine": "bb",
+    "scenario": "scrub",
+    "profile": "Persistent",
+    "questions": 900,
+    "syntheticHits": 734,
+    "sight": 33,
+    "ear": 21,
+    "pool": [
+      33,
+      21
+    ],
+    "miss": 166,
+    "rapid": 3,
+    "recentMiss": 0,
+    "within": 51,
+    "adjacent": 0,
+    "lowVariety": 0,
+    "duplicate": 0,
+    "outside": 0,
+    "topFivePct": 20.22,
+    "repeat": 846,
+    "early": 485,
+    "late": 0,
+    "repeatSet": 130,
+    "positions": {
+      "3": [
+        13,
+        17,
+        19
+      ],
+      "4": [
+        218,
+        200,
+        214,
+        219
+      ]
+    },
+    "chancePct": 25.45,
+    "groupGuessPct": 26.12,
+    "levels": {
+      "Beginner": 231,
+      "Intermediate": 236,
+      "Advanced": 290,
+      "Expert": 143
+    },
+    "final30Levels": {
+      "Beginner": 44,
+      "Expert": 109,
+      "Intermediate": 31,
+      "Advanced": 116
+    },
+    "advancedOrExpertPct": 48.11,
+    "backlog": [
+      [
+        {
+          "pending": 2,
+          "oldestDays": 2
+        },
+        {
+          "pending": 2,
+          "oldestDays": 4
+        }
+      ],
+      [
+        {
+          "pending": 2,
+          "oldestDays": 2
+        },
+        {
+          "pending": 1,
+          "oldestDays": 4
+        }
+      ],
+      [
+        {
+          "pending": 3,
+          "oldestDays": 0
+        },
+        {
+          "pending": 1,
+          "oldestDays": 3
+        }
+      ]
+    ]
+  },
+  {
+    "engine": "web",
+    "scenario": "global",
+    "profile": "Beginner",
+    "questions": 900,
+    "syntheticHits": 480,
+    "sight": 108,
+    "ear": 52,
+    "pool": [
+      1433,
+      459
+    ],
+    "miss": 420,
+    "rapid": 0,
+    "recentMiss": 0,
+    "within": 1,
+    "adjacent": 0,
+    "lowVariety": 0,
+    "duplicate": 0,
+    "outside": 0,
+    "topFivePct": 8.33,
+    "repeat": 740,
+    "early": 0,
+    "late": 162,
+    "repeatSet": 139,
+    "positions": {
+      "3": [
+        0,
+        0,
+        0
+      ],
+      "4": [
+        231,
+        243,
+        208,
+        218
+      ]
+    },
+    "chancePct": 25,
+    "groupGuessPct": 27.47,
+    "levels": {
+      "Beginner": 626,
+      "Intermediate": 262,
+      "Advanced": 12
+    },
+    "final30Levels": {
+      "Beginner": 192,
+      "Intermediate": 98,
+      "Advanced": 10
+    },
+    "advancedOrExpertPct": 1.33,
+    "backlog": [
+      [
+        {
+          "pending": 22,
+          "oldestDays": 3
+        },
+        {
+          "pending": 20,
+          "oldestDays": 7.5
+        }
+      ],
+      [
+        {
+          "pending": 28,
+          "oldestDays": 4
+        },
+        {
+          "pending": 26,
+          "oldestDays": 9
+        }
+      ],
+      [
+        {
+          "pending": 44,
+          "oldestDays": 5.6
+        },
+        {
+          "pending": 35,
+          "oldestDays": 11
+        }
+      ]
+    ]
+  },
+  {
+    "engine": "web",
+    "scenario": "global",
+    "profile": "Intermediate",
+    "questions": 900,
+    "syntheticHits": 652,
+    "sight": 135,
+    "ear": 57,
+    "pool": [
+      1433,
+      459
+    ],
+    "miss": 248,
+    "rapid": 0,
+    "recentMiss": 0,
+    "within": 0,
+    "adjacent": 0,
+    "lowVariety": 0,
+    "duplicate": 0,
+    "outside": 0,
+    "topFivePct": 6.44,
+    "repeat": 708,
+    "early": 0,
+    "late": 58,
+    "repeatSet": 59,
+    "positions": {
+      "3": [
+        0,
+        0,
+        0
+      ],
+      "4": [
+        224,
+        219,
+        221,
+        236
+      ]
+    },
+    "chancePct": 25,
+    "groupGuessPct": 27.36,
+    "levels": {
+      "Beginner": 462,
+      "Intermediate": 396,
+      "Advanced": 38,
+      "Expert": 4
+    },
+    "final30Levels": {
+      "Beginner": 131,
+      "Intermediate": 141,
+      "Advanced": 26,
+      "Expert": 2
+    },
+    "advancedOrExpertPct": 4.67,
+    "backlog": [
+      [
+        {
+          "pending": 12,
+          "oldestDays": 3.2
+        },
+        {
+          "pending": 13,
+          "oldestDays": 4.1
+        }
+      ],
+      [
+        {
+          "pending": 16,
+          "oldestDays": 2.3
+        },
+        {
+          "pending": 23,
+          "oldestDays": 6.5
+        }
+      ],
+      [
+        {
+          "pending": 16,
+          "oldestDays": 3.7
+        },
+        {
+          "pending": 16,
+          "oldestDays": 5.6
+        }
+      ]
+    ]
+  },
+  {
+    "engine": "web",
+    "scenario": "global",
+    "profile": "Advanced",
+    "questions": 900,
+    "syntheticHits": 845,
+    "sight": 196,
+    "ear": 81,
+    "pool": [
+      1433,
+      459
+    ],
+    "miss": 55,
+    "rapid": 0,
+    "recentMiss": 0,
+    "within": 1,
+    "adjacent": 0,
+    "lowVariety": 0,
+    "duplicate": 0,
+    "outside": 0,
+    "topFivePct": 4.44,
+    "repeat": 623,
+    "early": 0,
+    "late": 1,
+    "repeatSet": 25,
+    "positions": {
+      "3": [
+        0,
+        0,
+        0
+      ],
+      "4": [
+        225,
+        228,
+        217,
+        230
+      ]
+    },
+    "chancePct": 25,
+    "groupGuessPct": 25.5,
+    "levels": {
+      "Beginner": 122,
+      "Intermediate": 714,
+      "Advanced": 63,
+      "Expert": 1
+    },
+    "final30Levels": {
+      "Intermediate": 228,
+      "Advanced": 59,
+      "Beginner": 13
+    },
+    "advancedOrExpertPct": 7.11,
+    "backlog": [
+      [
+        {
+          "pending": 9,
+          "oldestDays": 1.7
+        },
+        {
+          "pending": 3,
+          "oldestDays": 2.2
+        }
+      ],
+      [
+        {
+          "pending": 3,
+          "oldestDays": 0.7
+        },
+        {
+          "pending": 9,
+          "oldestDays": 2.7
+        }
+      ],
+      [
+        {
+          "pending": 14,
+          "oldestDays": 2.1
+        },
+        {
+          "pending": 7,
+          "oldestDays": 3.7
+        }
+      ]
+    ]
+  },
+  {
+    "engine": "web",
+    "scenario": "global",
+    "profile": "Persistent",
+    "questions": 900,
+    "syntheticHits": 682,
+    "sight": 152,
+    "ear": 69,
+    "pool": [
+      1433,
+      459
+    ],
+    "miss": 218,
+    "rapid": 0,
+    "recentMiss": 0,
+    "within": 0,
+    "adjacent": 0,
+    "lowVariety": 0,
+    "duplicate": 0,
+    "outside": 0,
+    "topFivePct": 10.33,
+    "repeat": 679,
+    "early": 0,
+    "late": 12,
+    "repeatSet": 94,
+    "positions": {
+      "3": [
+        0,
+        0,
+        0
+      ],
+      "4": [
+        209,
+        217,
+        257,
+        217
+      ]
+    },
+    "chancePct": 25,
+    "groupGuessPct": 25.78,
+    "levels": {
+      "Beginner": 450,
+      "Intermediate": 410,
+      "Advanced": 37,
+      "Expert": 3
+    },
+    "final30Levels": {
+      "Intermediate": 142,
+      "Beginner": 126,
+      "Advanced": 30,
+      "Expert": 2
+    },
+    "advancedOrExpertPct": 4.44,
+    "backlog": [
+      [
+        {
+          "pending": 18,
+          "oldestDays": 3
+        },
+        {
+          "pending": 11,
+          "oldestDays": 2.8
+        }
+      ],
+      [
+        {
+          "pending": 14,
+          "oldestDays": 3.3
+        },
+        {
+          "pending": 15,
+          "oldestDays": 5.8
+        }
+      ],
+      [
+        {
+          "pending": 17,
+          "oldestDays": 3.3
+        },
+        {
+          "pending": 17,
+          "oldestDays": 5.6
+        }
+      ]
+    ]
+  },
+  {
+    "engine": "web",
+    "scenario": "ny",
+    "profile": "Beginner",
+    "questions": 900,
+    "syntheticHits": 472,
+    "sight": 109,
+    "ear": 52,
+    "pool": [
+      320,
+      155
+    ],
+    "miss": 428,
+    "rapid": 1,
+    "recentMiss": 0,
+    "within": 12,
+    "adjacent": 0,
+    "lowVariety": 0,
+    "duplicate": 0,
+    "outside": 0,
+    "topFivePct": 11.11,
+    "repeat": 739,
+    "early": 0,
+    "late": 167,
+    "repeatSet": 147,
+    "positions": {
+      "3": [
+        0,
+        0,
+        0
+      ],
+      "4": [
+        249,
+        229,
+        210,
+        212
+      ]
+    },
+    "chancePct": 25,
+    "groupGuessPct": 26.92,
+    "levels": {
+      "Beginner": 633,
+      "Intermediate": 258,
+      "Advanced": 9
+    },
+    "final30Levels": {
+      "Intermediate": 103,
+      "Beginner": 190,
+      "Advanced": 7
+    },
+    "advancedOrExpertPct": 1,
+    "backlog": [
+      [
+        {
+          "pending": 21,
+          "oldestDays": 4
+        },
+        {
+          "pending": 22,
+          "oldestDays": 7.8
+        }
+      ],
+      [
+        {
+          "pending": 30,
+          "oldestDays": 4.2
+        },
+        {
+          "pending": 28,
+          "oldestDays": 9.7
+        }
+      ],
+      [
+        {
+          "pending": 44,
+          "oldestDays": 5.4
+        },
+        {
+          "pending": 33,
+          "oldestDays": 11
+        }
+      ]
+    ]
+  },
+  {
+    "engine": "web",
+    "scenario": "ny",
+    "profile": "Intermediate",
+    "questions": 900,
+    "syntheticHits": 659,
+    "sight": 138,
+    "ear": 59,
+    "pool": [
+      320,
+      155
+    ],
+    "miss": 241,
+    "rapid": 0,
+    "recentMiss": 0,
+    "within": 8,
+    "adjacent": 0,
+    "lowVariety": 0,
+    "duplicate": 0,
+    "outside": 0,
+    "topFivePct": 7.89,
+    "repeat": 703,
+    "early": 0,
+    "late": 91,
+    "repeatSet": 77,
+    "positions": {
+      "3": [
+        0,
+        0,
+        0
+      ],
+      "4": [
+        224,
+        214,
+        243,
+        219
+      ]
+    },
+    "chancePct": 25,
+    "groupGuessPct": 26.39,
+    "levels": {
+      "Beginner": 467,
+      "Intermediate": 394,
+      "Advanced": 35,
+      "Expert": 4
+    },
+    "final30Levels": {
+      "Intermediate": 139,
+      "Beginner": 133,
+      "Advanced": 27,
+      "Expert": 1
+    },
+    "advancedOrExpertPct": 4.33,
+    "backlog": [
+      [
+        {
+          "pending": 14,
+          "oldestDays": 2.8
+        },
+        {
+          "pending": 14,
+          "oldestDays": 6.2
+        }
+      ],
+      [
+        {
+          "pending": 17,
+          "oldestDays": 3
+        },
+        {
+          "pending": 17,
+          "oldestDays": 8
+        }
+      ],
+      [
+        {
+          "pending": 20,
+          "oldestDays": 2.9
+        },
+        {
+          "pending": 25,
+          "oldestDays": 7.5
+        }
+      ]
+    ]
+  },
+  {
+    "engine": "web",
+    "scenario": "ny",
+    "profile": "Advanced",
+    "questions": 900,
+    "syntheticHits": 846,
+    "sight": 196,
+    "ear": 80,
+    "pool": [
+      320,
+      155
+    ],
+    "miss": 54,
+    "rapid": 0,
+    "recentMiss": 0,
+    "within": 6,
+    "adjacent": 0,
+    "lowVariety": 0,
+    "duplicate": 0,
+    "outside": 0,
+    "topFivePct": 5.44,
+    "repeat": 624,
+    "early": 0,
+    "late": 0,
+    "repeatSet": 32,
+    "positions": {
+      "3": [
+        0,
+        0,
+        0
+      ],
+      "4": [
+        241,
+        243,
+        203,
+        213
+      ]
+    },
+    "chancePct": 25,
+    "groupGuessPct": 25.64,
+    "levels": {
+      "Beginner": 125,
+      "Intermediate": 708,
+      "Advanced": 65,
+      "Expert": 2
+    },
+    "final30Levels": {
+      "Intermediate": 226,
+      "Beginner": 14,
+      "Advanced": 59,
+      "Expert": 1
+    },
+    "advancedOrExpertPct": 7.44,
+    "backlog": [
+      [
+        {
+          "pending": 8,
+          "oldestDays": 1.7
+        },
+        {
+          "pending": 7,
+          "oldestDays": 1.7
+        }
+      ],
+      [
+        {
+          "pending": 4,
+          "oldestDays": 0.9
+        },
+        {
+          "pending": 9,
+          "oldestDays": 5
+        }
+      ],
+      [
+        {
+          "pending": 9,
+          "oldestDays": 0.9
+        },
+        {
+          "pending": 8,
+          "oldestDays": 3.7
+        }
+      ]
+    ]
+  },
+  {
+    "engine": "web",
+    "scenario": "ny",
+    "profile": "Persistent",
+    "questions": 900,
+    "syntheticHits": 670,
+    "sight": 148,
+    "ear": 69,
+    "pool": [
+      320,
+      155
+    ],
+    "miss": 230,
+    "rapid": 0,
+    "recentMiss": 0,
+    "within": 12,
+    "adjacent": 0,
+    "lowVariety": 0,
+    "duplicate": 0,
+    "outside": 0,
+    "topFivePct": 11.11,
+    "repeat": 683,
+    "early": 0,
+    "late": 25,
+    "repeatSet": 107,
+    "positions": {
+      "3": [
+        0,
+        0,
+        0
+      ],
+      "4": [
+        222,
+        258,
+        221,
+        199
+      ]
+    },
+    "chancePct": 25,
+    "groupGuessPct": 25.94,
+    "levels": {
+      "Beginner": 453,
+      "Intermediate": 413,
+      "Advanced": 32,
+      "Expert": 2
+    },
+    "final30Levels": {
+      "Advanced": 25,
+      "Beginner": 128,
+      "Intermediate": 145,
+      "Expert": 2
+    },
+    "advancedOrExpertPct": 3.78,
+    "backlog": [
+      [
+        {
+          "pending": 19,
+          "oldestDays": 3
+        },
+        {
+          "pending": 10,
+          "oldestDays": 3.7
+        }
+      ],
+      [
+        {
+          "pending": 13,
+          "oldestDays": 3.1
+        },
+        {
+          "pending": 17,
+          "oldestDays": 7
+        }
+      ],
+      [
+        {
+          "pending": 22,
+          "oldestDays": 3
+        },
+        {
+          "pending": 17,
+          "oldestDays": 7.8
+        }
+      ]
+    ]
+  },
+  {
+    "engine": "web",
+    "scenario": "scrub",
+    "profile": "Beginner",
+    "questions": 900,
+    "syntheticHits": 525,
+    "sight": 33,
+    "ear": 21,
+    "pool": [
+      33,
+      21
+    ],
+    "miss": 375,
+    "rapid": 1,
+    "recentMiss": 0,
+    "within": 40,
+    "adjacent": 0,
+    "lowVariety": 0,
+    "duplicate": 0,
+    "outside": 0,
+    "topFivePct": 20.44,
+    "repeat": 846,
+    "early": 82,
+    "late": 0,
+    "repeatSet": 213,
+    "positions": {
+      "3": [
+        0,
+        0,
+        0
+      ],
+      "4": [
+        248,
+        210,
+        230,
+        212
+      ]
+    },
+    "chancePct": 25,
+    "groupGuessPct": 26.75,
+    "levels": {
+      "Beginner": 532,
+      "Intermediate": 303,
+      "Advanced": 64,
+      "Expert": 1
+    },
+    "final30Levels": {
+      "Beginner": 142,
+      "Intermediate": 120,
+      "Advanced": 37,
+      "Expert": 1
+    },
+    "advancedOrExpertPct": 7.22,
+    "backlog": [
+      [
+        {
+          "pending": 4,
+          "oldestDays": 2
+        },
+        {
+          "pending": 9,
+          "oldestDays": 4.3
+        }
+      ],
+      [
+        {
+          "pending": 3,
+          "oldestDays": 3
+        },
+        {
+          "pending": 6,
+          "oldestDays": 3
+        }
+      ],
+      [
+        {
+          "pending": 4,
+          "oldestDays": 3
+        },
+        {
+          "pending": 10,
+          "oldestDays": 3
+        }
+      ]
+    ]
+  },
+  {
+    "engine": "web",
+    "scenario": "scrub",
+    "profile": "Intermediate",
+    "questions": 900,
+    "syntheticHits": 739,
+    "sight": 33,
+    "ear": 21,
+    "pool": [
+      33,
+      21
+    ],
+    "miss": 161,
+    "rapid": 0,
+    "recentMiss": 0,
+    "within": 50,
+    "adjacent": 0,
+    "lowVariety": 0,
+    "duplicate": 0,
+    "outside": 0,
+    "topFivePct": 22.33,
+    "repeat": 846,
+    "early": 389,
+    "late": 0,
+    "repeatSet": 195,
+    "positions": {
+      "3": [
+        0,
+        0,
+        0
+      ],
+      "4": [
+        222,
+        235,
+        220,
+        223
+      ]
+    },
+    "chancePct": 25,
+    "groupGuessPct": 25.86,
+    "levels": {
+      "Beginner": 241,
+      "Intermediate": 382,
+      "Advanced": 202,
+      "Expert": 75
+    },
+    "final30Levels": {
+      "Intermediate": 122,
+      "Advanced": 93,
+      "Beginner": 40,
+      "Expert": 45
+    },
+    "advancedOrExpertPct": 30.78,
+    "backlog": [
+      [
+        {
+          "pending": 0,
+          "oldestDays": 0
+        },
+        {
+          "pending": 4,
+          "oldestDays": 2
+        }
+      ],
+      [
+        {
+          "pending": 0,
+          "oldestDays": 0
+        },
+        {
+          "pending": 1,
+          "oldestDays": 5
+        }
+      ],
+      [
+        {
+          "pending": 0,
+          "oldestDays": 0
+        },
+        {
+          "pending": 0,
+          "oldestDays": 0
+        }
+      ]
+    ]
+  },
+  {
+    "engine": "web",
+    "scenario": "scrub",
+    "profile": "Advanced",
+    "questions": 900,
+    "syntheticHits": 866,
+    "sight": 33,
+    "ear": 21,
+    "pool": [
+      33,
+      21
+    ],
+    "miss": 34,
+    "rapid": 0,
+    "recentMiss": 0,
+    "within": 49,
+    "adjacent": 0,
+    "lowVariety": 0,
+    "duplicate": 0,
+    "outside": 0,
+    "topFivePct": 19.44,
+    "repeat": 846,
+    "early": 631,
+    "late": 0,
+    "repeatSet": 134,
+    "positions": {
+      "3": [
+        0,
+        0,
+        0
+      ],
+      "4": [
+        213,
+        255,
+        225,
+        207
+      ]
+    },
+    "chancePct": 25,
+    "groupGuessPct": 25.17,
+    "levels": {
+      "Beginner": 79,
+      "Intermediate": 284,
+      "Advanced": 397,
+      "Expert": 140
+    },
+    "final30Levels": {
+      "Advanced": 131,
+      "Expert": 124,
+      "Intermediate": 39,
+      "Beginner": 6
+    },
+    "advancedOrExpertPct": 59.67,
+    "backlog": [
+      [
+        {
+          "pending": 0,
+          "oldestDays": 0
+        },
+        {
+          "pending": 0,
+          "oldestDays": 0
+        }
+      ],
+      [
+        {
+          "pending": 0,
+          "oldestDays": 0
+        },
+        {
+          "pending": 0,
+          "oldestDays": 0
+        }
+      ],
+      [
+        {
+          "pending": 0,
+          "oldestDays": 0
+        },
+        {
+          "pending": 0,
+          "oldestDays": 0
+        }
+      ]
+    ]
+  },
+  {
+    "engine": "web",
+    "scenario": "scrub",
+    "profile": "Persistent",
+    "questions": 900,
+    "syntheticHits": 738,
+    "sight": 33,
+    "ear": 21,
+    "pool": [
+      33,
+      21
+    ],
+    "miss": 162,
+    "rapid": 2,
+    "recentMiss": 0,
+    "within": 41,
+    "adjacent": 0,
+    "lowVariety": 0,
+    "duplicate": 0,
+    "outside": 0,
+    "topFivePct": 21.22,
+    "repeat": 846,
+    "early": 487,
+    "late": 0,
+    "repeatSet": 180,
+    "positions": {
+      "3": [
+        0,
+        0,
+        0
+      ],
+      "4": [
+        229,
+        227,
+        224,
+        220
+      ]
+    },
+    "chancePct": 25,
+    "groupGuessPct": 25.25,
+    "levels": {
+      "Beginner": 225,
+      "Intermediate": 267,
+      "Advanced": 291,
+      "Expert": 117
+    },
+    "final30Levels": {
+      "Beginner": 45,
+      "Advanced": 123,
+      "Intermediate": 46,
+      "Expert": 86
+    },
+    "advancedOrExpertPct": 45.33,
+    "backlog": [
+      [
+        {
+          "pending": 2,
+          "oldestDays": 1
+        },
+        {
+          "pending": 2,
+          "oldestDays": 3
+        }
+      ],
+      [
+        {
+          "pending": 0,
+          "oldestDays": 0
+        },
+        {
+          "pending": 1,
+          "oldestDays": 1
+        }
+      ],
+      [
+        {
+          "pending": 2,
+          "oldestDays": 2
+        },
+        {
+          "pending": 0,
+          "oldestDays": 0
+        }
+      ]
+    ]
+  }
+]

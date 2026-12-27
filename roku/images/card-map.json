@@ -88,5 +88,8 @@
   "clayface": "pkg:/images/library/clayface.png",
   "nathanforyou": "pkg:/images/library/nathanforyou.png",
   "foolnight": "pkg:/images/library/foolnight.png",
-  "battleroyale": "pkg:/images/library/battleroyale.png"
+  "battleroyale": "pkg:/images/library/battleroyale.png",
+  "serialexperimentslain": "pkg:/images/library/serialexperimentslain.png",
+  "tetsuotheironman": "pkg:/images/library/tetsuotheironman.png",
+  "incantation": "pkg:/images/library/incantation.png"
 }

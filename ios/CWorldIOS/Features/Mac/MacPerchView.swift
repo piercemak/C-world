@@ -46,6 +46,7 @@ private struct HabitatEntry: Codable {
     static func automatic(_ region: String, _ continent: String) -> String {
         if ["GT","PA","BZ","CR","HN","NI","SV"].contains(region) { return "central-america" }
         if ["US-AK","US-AZ","US-CA","US-CO","US-HI","US-ID","US-MT","US-NM","US-NV","US-OR","US-UT","US-WA","US-WY"].contains(region) { return "north-america-west" }
+        if region == "KE" { return "east-africa" }
         if region == "NZ" { return "new-zealand" }
         if ["IN","LK","NP","BT","PK","BD"].contains(region) { return "south-asia" }
         return ["North America":"north-america-east", "South America":"south-america", "Europe":"europe", "Oceania":"australia", "Asia":"east-asia", "Africa":"southern-africa"][continent] ?? ""
@@ -1644,6 +1645,8 @@ struct MacPerchView: View {
     @State private var coachZoom = 1.0
     @State private var studyMode: PerchCatalog.Mode = .practice
     @State private var zoom = false
+    @State private var showContrast = false
+    @State private var hintStep = 0
     @State private var confidence = 3
     private var unsure: Bool { confidence == 2 }
     private var confidencePicker: some View {
@@ -1840,7 +1843,7 @@ struct MacPerchView: View {
         guard !Task.isCancelled, page == .home else { return }
         await PerchMedia.shared.register(library.media)
         guard !Task.isCancelled, page == .home else { return }
-        atlas = library.atlas
+        atlas = library.atlas.playableAtlas()
         catalog = library.catalog
         posts = library.posts.sorted { $0.date > $1.date }
         loadFailed = false
@@ -2092,10 +2095,10 @@ struct MacPerchView: View {
                 }
                 Picker("Season", selection: localSetting(\.period)) {
                     Text("Current season").tag(0)
-                    Text(continentName == "South America" ? "Mar–May" : "Spring · Mar–May").tag(3)
-                    Text(continentName == "South America" ? "Jun–Aug" : "Summer · Jun–Aug").tag(6)
-                    Text(continentName == "South America" ? "Sep–Nov" : "Fall · Sep–Nov").tag(9)
-                    Text(continentName == "South America" ? "Dec–Feb" : "Winter · Dec–Feb").tag(12)
+                    Text(["South America", "Africa", "Oceania"].contains(continentName) ? "Mar–May" : "Spring · Mar–May").tag(3)
+                    Text(["South America", "Africa", "Oceania"].contains(continentName) ? "Jun–Aug" : "Summer · Jun–Aug").tag(6)
+                    Text(["South America", "Africa", "Oceania"].contains(continentName) ? "Sep–Nov" : "Fall · Sep–Nov").tag(9)
+                    Text(["South America", "Africa", "Oceania"].contains(continentName) ? "Dec–Feb" : "Winter · Dec–Feb").tag(12)
                 }
                 Picker("Habitat", selection: localSetting(\.habitat)) {
                     Text("All habitats").tag("")
@@ -2125,7 +2128,7 @@ struct MacPerchView: View {
             }
             Divider()
             if let region = region {
-                let labels = continentName == "South America" ? [3: "Mar–May", 6: "Jun–Aug", 9: "Sep–Nov", 12: "Dec–Feb"] : [3: "Spring", 6: "Summer", 9: "Fall", 12: "Winter"]
+                let labels = ["South America", "Africa", "Oceania"].contains(continentName) ? [3: "Mar–May", 6: "Jun–Aug", 9: "Sep–Nov", 12: "Dec–Feb"] : [3: "Spring", 6: "Summer", 9: "Fall", 12: "Winter"]
                 let period = labels[filter.month(at: Date())] ?? ""
                 Text(period + " sightings").font(.headline).foregroundColor(PerchPalette.cream)
                 Text("Historical iNaturalist observations vary with observer activity. Habitat categories are approximate.").font(.footnote)
@@ -2206,6 +2209,35 @@ struct MacPerchView: View {
 
     private var activeRecord: PerchProgress { listening ? earProgress : progress }
 
+    private struct EarCheck: View {
+        let first, other: PerchAtlas.Focus
+        let respond: (Bool) -> Void
+        @State private var choice: String?
+        var body: some View {
+            VStack(alignment: .leading, spacing: 8) {
+                if let drill = first.drill(other) {
+                    if let choice {
+                        Text((choice == "reveal" ? "Answer" : choice == drill.answer ? "Correct" : "Listen again") + " · " + drill.answer).bold()
+                        Text(first.compare(other))
+                        Button("Try again") { self.choice = nil }
+                    } else {
+                        Text(drill.prompt).bold()
+                        Text("Loop both highlights. Follow the brightest band for pitch and the pauses for rhythm.").font(.caption)
+                        HStack {
+                            ForEach(["A", "B"], id: \.self) { letter in
+                                Button(letter) {
+                                    choice = letter
+                                    respond(letter == drill.answer)
+                                }
+                            }
+                            Button("Show comparison") { choice = "reveal" }
+                        }
+                    }
+                } else { Text(first.compare(other)) }
+            }.foregroundColor(PerchPalette.cream)
+        }
+    }
+
     private func songStudio(_ pool: [PerchCatalog.Bird], atlas: PerchAtlas, vertical: Bool) -> some View {
         let a = pool.first { $0.id == studioA } ?? pool[0]
         let rival = pool.first { $0.id == studioB && $0.id != a.id } ??
@@ -2232,7 +2264,8 @@ struct MacPerchView: View {
             }
             if let first = takes ? atlas.tracks(a.id)[0].focus : focus(a),
                let other = takes ? atlas.tracks(b.id)[1].focus : focus(b) {
-                Text(first.compare(other)).foregroundColor(PerchPalette.cream)
+                EarCheck(first: first, other: other, respond: respond)
+                    .id([a.id, b.id, clipID(a.id), clipID(b.id), String(takes)])
             }
             BirdBrainStack(vertical: vertical, spacing: 16) {
                 studioTrack(a, excluding: b, birds: sorted, second: false)
@@ -3013,6 +3046,8 @@ struct MacPerchView: View {
             showingPick = false
             answer = nil
             photo = 0
+            showContrast = false
+            hintStep = 0
             confidence = 3
             zoom = false
             highlights = true
@@ -3058,6 +3093,7 @@ struct MacPerchView: View {
         withAnimation(reducedMotion ? nil : .easeInOut(duration: 0.28)) {
             zoom = false
             showingPick = !reducedMotion
+            showContrast = !hit && (activeRecord.confusions?[question.bird.id]?[option.id] ?? 0) > 1
             answer = option.id
         }
         if showingPick {
@@ -3242,6 +3278,18 @@ struct MacPerchView: View {
                     confidencePicker
                 }
             } else {
+                if !listening {
+                    if hintStep > 0 {
+                        Text(FieldGuide.sightHints(card.bird, options: card.options,
+                             mistakes: activeRecord.confusions?[card.bird.id] ?? [:])[hintStep - 1])
+                            .foregroundColor(PerchPalette.cream).fixedSize(horizontal: false, vertical: true)
+                    }
+                    Button(["Hint", "Show field clue", "Hide hint"][hintStep]) {
+                        selectionTick()
+                        if hintStep == 0 { confidence = 2 }
+                        hintStep = (hintStep + 1) % 3
+                    }.disabled(answer != nil)
+                }
                 confidencePicker
                 Text(compact ? (listening ? "Listen, then tap your answer." : "Tap the photo to zoom.") : listening ? "Listen first · Number keys to answer" : zoom ? "Drag the photo to explore it. Space to fit." : "Number keys to answer · Space to zoom")
                     .font(.footnote).foregroundColor(PerchPalette.ivory.opacity(0.7))
@@ -3290,12 +3338,20 @@ struct MacPerchView: View {
         }
         let prompt = alternative.flatMap { FieldGuide.focusPrompt(bird, other: $0, comparison: comparison, misses: misses) }
         let lesson = alternative.map { FieldGuide.lesson(bird, choice: $0) }
+        let sharedFeature = pairedMarks || listening ? nil : alternative.flatMap {
+            FieldGuide.matchingFeature(image, other: $0, selected: feature, misses: misses)
+        }
         let reference = alternative.flatMap { other in
-            comparison?.alternative ?? other.photos.first {
+            let aligned = sharedFeature.flatMap { name in
+                other.photos.first { photo in
+                    photo.detailOnly != true && photo.guideMarks?.contains { $0.feature == name } == true
+                }
+            }
+            return comparison?.alternative ?? aligned ?? other.photos.first {
                 $0.detailOnly != true && $0.variantLabel?.lowercased() == image.variantLabel?.lowercased()
             } ?? other.photos.first { $0.detailOnly != true } ?? other.photos.first
         }
-        let activeFeature = originalOnly ? nil : (comparison?.actualMark.feature ?? feature ?? image.primaryMark?.feature ?? reference?.primaryMark?.feature)
+        let activeFeature = originalOnly ? nil : (comparison?.actualMark.feature ?? sharedFeature ?? feature ?? image.primaryMark?.feature ?? reference?.primaryMark?.feature)
         let actualMark = comparison?.actualMark ?? image.guideMarks?.first { $0.feature == activeFeature }
         let otherMark = comparison?.alternativeMark ?? reference?.guideMarks?.first { $0.feature == activeFeature }
         let features = !pairedMarks
@@ -3354,7 +3410,7 @@ struct MacPerchView: View {
                     Label(prompt, systemImage: "eye.fill")
                         .font(.headline).foregroundColor(PerchPalette.cream)
                         .fixedSize(horizontal: false, vertical: true)
-                    if comparison != nil && highlights {
+                    if (comparison != nil || sharedFeature != nil) && highlights {
                         Button(coachZoom > 1 ? "Full view" : "Look closer") {
                             selectionTick()
                             withAnimation(reducedMotion ? nil : .easeOut(duration: 0.22)) {
@@ -3401,7 +3457,7 @@ struct MacPerchView: View {
                 }
             }
             if !listening, let lesson {
-                DisclosureGroup("How to tell them apart") {
+                DisclosureGroup("How to tell them apart", isExpanded: $showContrast) {
                     VStack(alignment: .leading, spacing: 10) {
                         Text(lesson.context)
                         if !lesson.next.contains(bird.fieldCue) {
@@ -3942,6 +3998,12 @@ private struct GlobeSurface: UIViewRepresentable {
             let frame: PerchGlobeFrame
             if id == "South America" {
                 frame = .init(longitude: -60 * .pi / 180, latitude: -19 * .pi / 180, distance: 2.85)
+            } else if id == "Africa" {
+                frame = .init(longitude: 21 * .pi / 180, latitude: -3 * .pi / 180, distance: 2.95)
+            } else if id == "Asia" {
+                frame = .init(longitude: 96 * .pi / 180, latitude: 34 * .pi / 180, distance: 3.18)
+            } else if id == "Oceania" {
+                frame = .init(longitude: 151 * .pi / 180, latitude: -26 * .pi / 180, distance: 2.8)
             } else if id == "Americas" {
                 frame = .init(longitude: -78 * .pi / 180, latitude: 12 * .pi / 180, distance: 3.25)
             } else if id == "Europe" {
