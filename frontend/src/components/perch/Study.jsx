@@ -3,20 +3,21 @@ import { PhotoFlag, PhotoQueue } from './PhotoReview.jsx';
 import { automaticHabitat, loadHabitats, signedAsset } from './habitats.js';
 import Visitor from './Visitor.jsx';
 import { ArrowLeft, AudioLines, BookOpen, ChartColumn, Check, ChevronLeft, ChevronRight, Clock3,
-  Columns2, Earth, Flame, Globe, Leaf, Play, SlidersHorizontal, Sparkles, Volume2, VolumeX, X } from 'lucide-react';
+  CalendarDays, Eye, Target, Star, Columns2, Earth, Flame, Leaf, Play, SlidersHorizontal, Sparkles, Volume2, VolumeX, X } from 'lucide-react';
 import font from '@fontsource/poppins/files/poppins-latin-600-normal.woff2?url';
 import posts from './posts.json';
 import { challenge, stages, prompts, cropStyle } from './challenge.js';
-import { feedback } from './feedback.js';
+import { feedback, comparisonPhotos, focusPrompt } from './feedback.js';
 import pairs from './pairs.json';
 import regions from './regions.json';
-import { activity, clock, draw, recall, seasonalAdditions, isDue, studyList, updateRecord } from './learning.js';
+import { comparison as songComparison, recommendations, missions, rewards, clock, draw, personalPairs, weaknesses, recall, seasonalAdditions, isDue, studyList, updateRecord } from './learning.js';
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import catalog from './catalog.json';
 import styles from './perch.css?raw';
 const EarthView = lazy(() => import('./EarthView.jsx'));
 import Journal from './Journal.jsx';
+import {contrast} from './listening.js';
 import RecordingPlayer from './RecordingPlayer.jsx';
 
 const { birds, groups } = catalog;
@@ -40,6 +41,17 @@ function mediaUrl(file) {
   return url;
 }
 
+function useCorrectAnswer(settings) {
+  const tone = useRef(null);
+  useEffect(() => () => tone.current?.pause(), [settings.chime]);
+  return () => {
+    if (settings.chime !== 'on') return;
+    const chime = tone.current ??= new Audio('/perch/perch-note.wav?v=2413c8ce');
+    chime.currentTime = 0;
+    chime.play().catch(() => {});
+  };
+}
+
 function tick(settings) {
   if (settings.haptics === 'on') navigator.vibrate?.(8);
 }
@@ -55,11 +67,11 @@ function MasteryMeter({level, advanced}) {
 function useMarks(settings) {
   const [feature, choose] = useState(null);
   const [shown, show] = useState(true);
-  function forPhotos(photo, other) {
+  function forPhotos(photo, other, guide) {
     const marks = [...(photo.guideMarks || []), ...(other?.guideMarks || [])];
-    if (!marks.length) return {};
-    const names = [...new Set(marks.map(m => m.feature))];
-    const active = names.includes(feature) ? feature : names[0];
+    if (!marks.length && !guide?.names.length) return {};
+    const names = guide?.names.length ? guide.names : [...new Set(marks.map(m => m.feature))];
+    const active = guide?.names.length ? guide.feature : (names.includes(feature) ? feature : names[0]);
     const controls = <div className="mark-controls row" role="group" aria-label="Field marks">
       <button onClick={()=>{tick(settings);show(!shown);}}>{shown ? 'Hide marks' : 'Show marks'}</button>
       {names.map(name => <button key={name} aria-pressed={shown && name === active}
@@ -68,7 +80,7 @@ function useMarks(settings) {
     const find = image => shown && image?.guideMarks?.find(m => m.feature === active);
     return {controls, actualMark:find(photo), otherMark:find(other)};
   }
-  return {forPhotos, reset: () => {choose(null);show(true);}};
+  return {forPhotos, feature, shown, choose, reset: () => {choose(null);show(true);}};
 }
 
 function BirdImage({ file, preview = false, background = false, onReady, mark, challenge, onGuess, crop }) {
@@ -202,7 +214,7 @@ export default function Study({ profileId, close }) {
   }, []);
   const prefix = 'perch:' + (profileId ?? 'guest') + ':';
   const [savedSettings, saveSettings, settingsError] = useSaved(prefix + 'settings', defaults);
-  const settings = useMemo(()=>({ goal: 10, chime: 'on', haptics: 'on', ...savedSettings }),[savedSettings]);
+  const settings = useMemo(()=>({ goal: 10, retention: 90, chime: 'on', haptics: 'on', ...savedSettings }),[savedSettings]);
   const [earRecords, saveEar, earError] = useSaved(prefix + 'progress.audio', {});
   const [records, saveRecords, progressError] = useSaved(prefix + 'progress', {});
 
@@ -244,7 +256,7 @@ export default function Study({ profileId, close }) {
     return () => controller.abort();
   }, [scene]);
   const needsAtlas = (choice === 'auto' && !!settings.region && !!Object.keys(habitats).length) || page === 'Explore' || page === 'Guide' || !!species ||
-    (page === 'Practice' && (['Lesson','Ear','EarDue','SeasonSight','SeasonEar'].includes(mode) || settings.region || settings.habitat));
+    page === 'Practice';
   useEffect(() => {
     if (!needsAtlas || atlas) return;
     const controller = new AbortController();
@@ -256,10 +268,14 @@ export default function Study({ profileId, close }) {
       }).catch(() => { if (!controller.signal.aborted) setAtlas(false); });
     return () => controller.abort();
   }, [needsAtlas, attempt, atlas]);
-  function record(id, hit, unsure, wrong, audio, file) {
+  function record(id, hit, unsure, wrong, audio, file, effortless) {
     const history = audio ? earRecords : records;
     const write = audio ? saveEar : saveRecords;
-    write({ ...history, [id]: updateRecord(history[id], hit, unsure, wrong, new Date(), clock(history)+1, file) });
+    const now = new Date();
+    const next = { ...history, [id]: updateRecord(history[id], hit, unsure, wrong, now, clock(history)+1, file, settings.retention, effortless) };
+    write(next);
+    return rewards(missions(birds,records,earRecords,settings.goal,now),
+      missions(birds,audio ? records : next,audio ? next : earRecords,settings.goal,now));
   }
   function start(nextMode = 'Practice') {
     setOrigin(page);
@@ -318,6 +334,64 @@ export default function Study({ profileId, close }) {
   </>;
 }
 
+function StreakRibbon({report}) {
+  const {week,weekday,days,streak} = report;
+  const active = week[weekday];
+  return <section className="streak-ribbon" aria-label="Study streak">
+    <div className="streak-count">
+      <Flame size={36} aria-hidden="true"/>
+      <div><strong>{streak} day streak</strong>
+        <small>{active?'Today secured':streak?'One answer to extend':'Start with one answer'}</small></div>
+    </div>
+    <ol className="streak-week">{['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map((day,i)=>
+      <li key={day} aria-current={i===weekday?'date':undefined} style={{'--step':i}}
+        aria-label={day+(i===weekday?', today':'')+(week[i]?', studied':', no practice')}
+        className={week[i] && week[i-1]?'linked':''}>
+        {day}<span>{week[i] && <b><Check size={15} strokeWidth={3.5}/></b>}</span>
+      </li>)}</ol>
+    <div className="streak-goal">{days>=4?'Weekly goal met · '+days+' days':'This week · '+days+'/4 days'}
+      <div aria-hidden="true"><span style={{width:Math.min(100,days*25)+'%'}}/></div>
+    </div>
+  </section>;
+}
+
+function Fold({title,detail,children}) {
+  const [open,setOpen] = useState(false);
+  return <div className="study-fold">
+    <button className="fold-trigger" aria-expanded={open} onClick={()=>setOpen(!open)}>
+      {title}<small>{detail}</small><ChevronRight aria-hidden="true"/>
+    </button>
+    {open && <div className="fold-body">{children}</div>}
+  </div>;
+}
+
+function FieldGoals({records,earRecords,settings,start,badges=false}) {
+  const [now,setNow] = useState(()=>new Date());
+  useEffect(()=>{
+    const timer = setInterval(()=>setNow(new Date()),30000);
+    return ()=>clearInterval(timer);
+  },[]);
+  const report = useMemo(()=>missions(birds,records,earRecords,settings.goal,now),[records,earRecords,settings.goal,now]);
+  const items = badges ? report.badges : report.quests;
+  const icons = {goal:Target,identify:Eye,ear:AudioLines,groups:Leaf,sight:Eye,sound:AudioLines,both:Sparkles,days:CalendarDays};
+  return <section className="field-goals">
+    <StreakRibbon report={report}/>
+    <Fold title={badges?'Field badges':'Daily quests'}
+      detail={items.filter(q=>q.tier>0).length+'/'+items.length+(badges?' earned':' done')}>
+    <div className="field-grid">{items.map(q=>{
+      const Icon = q.complete ? Check : icons[q.id];
+      const Tag = badges || q.complete ? 'div' : 'button';
+      return <Tag key={q.id} className={'field-goal'+(q.tier?' earned':'')}
+        onClick={Tag==='button'?()=>start(q.id==='ear'?'QuestEar':q.id==='groups'?'QuestGroups':'Practice'):undefined}>
+        <span><Icon size={17}/>{q.title}<b>{q.complete?(q.id==='goal'?'✓ '+q.count+' answers':'Done'):q.count+'/'+q.target}</b></span>
+        {badges && <small>{q.tier?'Level '+q.tier:'Locked'} · {q.count} {q.unit}</small>}
+        <progress aria-label={q.title+' progress'} max={q.target} value={Math.min(q.count,q.target)}/>
+      </Tag>;
+    })}</div>
+    </Fold>
+  </section>;
+}
+
 function Home({ go, settings, save, records, earRecords, start, inspect }) {
   const studied = birds.filter(b => records[b.id]);
   const unlocked = studied.filter(b => records[b.id].correct);
@@ -329,9 +403,8 @@ function Home({ go, settings, save, records, earRecords, start, inspect }) {
   },[]);
   const due = studied.filter(b => isDue(records[b.id],visualCount,now));
   const soundDue = birds.filter(b => isDue(earRecords[b.id],audioCount,now));
+  const drills = useMemo(()=>personalPairs(birds,records),[records]);
   const weak = studied.filter(b => records[b.id].correct < 4*records[b.id].incorrect);
-  const { today, streak } = activity(records,new Date(),earRecords);
-  const goal = settings.goal || 10;
   const tiles = [
     ['Guide', Leaf, 'Field Guide', unlocked.length + ' of ' + birds.length + ' in color'],
     ['Progress', ChartColumn, 'Progress', studied.length + ' of ' + birds.length + ' studied'],
@@ -351,7 +424,7 @@ function Home({ go, settings, save, records, earRecords, start, inspect }) {
       </section>
       <section className="lesson glass">
         <h3><Sparkles/> Your daily lesson</h3>
-        <p>Review tricky pairs and meet new birds. Every third question uses birdsong when available.</p>
+        <p>New birds, familiar faces and birdsong when available.</p>
         <div className="row">
           <div className="toggle-group" role="group" aria-label="Questions">
             {[10,15,20].map(n => <button key={n} aria-pressed={(settings.length || 10) === n} onClick={() => save({...settings,length:n})}>{n}</button>)}
@@ -361,28 +434,26 @@ function Home({ go, settings, save, records, earRecords, start, inspect }) {
       </section>
     </div>
     <section className="tools glass">
-      <div className="daily">
-        <div className="today">
-          <div>{today >= goal ? 'Daily goal met · ' + today + ' answers' : 'Today · ' + today + ' of ' + goal + ' answers'}
-            <progress aria-label="Daily goal" value={Math.min(today,goal)} max={goal}/></div>
-          <span><Flame/> {streak} day streak</span>
-          <button disabled={!due.length} onClick={() => start('Due')}><Clock3/>{due.length} due</button>
-        </div>
+      <FieldGoals {...{records,earRecords,settings,start}}/>
+      {(due.length>0 || soundDue.length>0) && <div className="row">
+        {due.length>0 && <button onClick={()=>start('Due')}><Clock3/>Review {due.length} by sight</button>}
+        {soundDue.length>0 && <button onClick={()=>start('EarDue')}><AudioLines/>Review {soundDue.length} by ear</button>}
+      </div>}
+      <Fold title="More practice">
         <div className="row">
-          <button onClick={() => go('Explore')}><Globe/>Regional &amp; Birdsong</button>
-          <button onClick={() => start('Challenge')}><Sparkles/>ID challenge · 9 birds</button>
-          <button onClick={() => start('Lookalikes')}><Columns2/>Lookalikes</button>
-          {!!soundDue.length && <button onClick={() => start('EarDue')}><AudioLines/>{soundDue.length} due by ear</button>}
-          {studied.some(b => records[b.id].incorrect) && <button onClick={() => start('Mistakes')}>My mistakes</button>}
+          <button onClick={()=>start('Challenge')}><Sparkles/>ID challenge · 9 birds</button>
+          <button onClick={()=>start('Lookalikes')}><Columns2/>Lookalikes</button>
+          {drills.length>0 && <button onClick={()=>start('Personal')}>My lookalikes · {drills.length}</button>}
+          {studied.some(b=>records[b.id].incorrect) && <button onClick={()=>start('Mistakes')}>My mistakes</button>}
         </div>
-      </div>
+      {[['Worth another look',weak],['Recent discoveries',unlocked.sort((a,b) => (records[b.id].discovery||0)-(records[a.id].discovery||0))]].map(([name,list]) =>
+        list.length > 0 && <section key={name}><h3>{name}</h3><div className="row">
+          {list.slice(0,6).map(b => <button key={b.id} onClick={() => inspect(b)}>{b.name}</button>)}</div></section>)}
+      </Fold>
       <div className="tiles">{tiles.map(tile => {
         const [key,Icon,label,note] = tile;
         return (
         <button key={key} onClick={() => go(key)}><Icon/><span>{label}<small>{note}</small></span><ChevronRight/></button>); })}</div>
-      {[['Worth another look',weak],['Recent discoveries',unlocked.sort((a,b) => (records[b.id].discovery||0)-(records[a.id].discovery||0))]].map(([name,list]) =>
-        list.length > 0 && <section key={name}><h3>{name}</h3><div className="row">
-          {list.slice(0,6).map(b => <button key={b.id} onClick={() => inspect(b)}>{b.name}</button>)}</div></section>)}
       <small>Photography courtesy of <a href="https://dl.allaboutbirds.org/nabirds" target="_blank" rel="noreferrer">NABirds</a> and iNaturalist contributors</small>
     </section>
   </div>;
@@ -393,13 +464,17 @@ function Header({ title, children }) {
 }
 
 function Practice({ mode, settings, atlas, ...props }) {
+  if (mode==='QuestEar' || mode==='QuestGroups') {
+    settings = {...settings,selectedGroups:[],region:'',habitat:''};
+    mode = mode==='QuestEar' ? 'Ear' : 'Sight';
+  }
   if (mode==='Challenge') return <ChallengeRound {...props} settings={settings}/>;
   const seasonal = mode === 'SeasonSight' || mode === 'SeasonEar';
   const regional = seasonal || ['Sight','Ear','Practice','Lesson'].includes(mode);
   const needsAtlas = mode === 'Lesson' || mode === 'Ear' || mode === 'EarDue' || (regional && (settings.region || settings.habitat));
   const available = regional ? studyList(birds, atlas, settings, mode === 'Ear' || mode === 'SeasonEar') : mode === 'EarDue' ? birds.filter(b => atlas?.recordings[b.id]) : birds;
   const pool = seasonal ? seasonalAdditions(available,atlas,settings) : available;
-  const options = (regional && settings.region) || ['Sight','Ear','Lookalikes','Mistakes','Due','EarDue'].includes(mode) ? {...settings,selectedGroups:[]} : settings;
+  const options = (regional && settings.region) || ['Sight','Ear','Lookalikes','Personal','Mistakes','Due','EarDue'].includes(mode) ? {...settings,selectedGroups:[]} : settings;
   return <div className="practice">
     {needsAtlas && !atlas ? (atlas === null && <p>Loading regional birds…</p>) :
       pool.length < 2 || !pool.some(b => !options.selectedGroups.length || options.selectedGroups.includes(b.groupId))
@@ -420,7 +495,7 @@ function Region({settings, save}) {
   </select>;
 }
 
-function Recording({ bird, atlas, blind, initialTrack }) {
+function Recording({ bird, atlas, blind, initialTrack, level=0, onTrack, fixed=false }) {
   const list = [atlas?.recordings?.[bird.id], ...(atlas?.alternates?.[bird.id] || [])];
   const [index,setIndex] = useState(() => Math.max(0,list.findIndex(t => (t?.file || bird.id) === initialTrack)));
   const track = list[index] || list[0];
@@ -437,11 +512,13 @@ function Recording({ bird, atlas, blind, initialTrack }) {
   },[track,file,attempt]);
   if(!track) return null;
   return <div className="recording">
-    {!blind && list.length>1 && <select aria-label="Recording" value={index} onChange={e=>{setUrl(null);setIndex(+e.target.value);}}>
+    {!blind && !fixed && list.length>1 && <select aria-label="Recording" value={index} onChange={e=>{setUrl(null);setIndex(+e.target.value);onTrack?.(+e.target.value);}}>
       {list.map((t,i)=><option key={i} value={i}>{t.kind || 'Recording'} · {i+1} of {list.length}</option>)}
     </select>}
+    {!blind && (track.region || track.kind && track.kind!=='Recording') &&
+      <small>{[track.kind,track.region].filter(Boolean).join(' · ')}</small>}
     {url === false ? <button onClick={() => { signed.delete(file);retry(n => n+1); }}>Retry recording</button>
-      : url ? <RecordingPlayer key={url} url={url} onError={() => setUrl(false)}/> : 'Loading birdsong…'}
+      : url ? <RecordingPlayer level={level} focus={track.focus} key={url} url={url} onError={() => setUrl(false)}/> : 'Loading birdsong…'}
     {!blind && <small><a href={track.source} target="_blank" rel="noreferrer">{track.artist}</a> · <a href={track.terms} target="_blank" rel="noreferrer">{track.license}</a></small>}
   </div>;
 }
@@ -450,11 +527,11 @@ function reviewLabel(record,count) {
   if (isDue(record,count)) return 'Ready for review';
   if (!record?.reviewAt) return '';
   const date = new Date(record.reviewAt).toLocaleString(undefined,{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
-  const remaining = record.memory?.after - count;
-  return remaining > 0 ? 'Review after ' + remaining + ' more answers or by ' + date : 'Review by ' + date;
+  return 'Next review · ' + date;
 }
 
 function Species({bird,atlas,close,initialFile,settings,save,records,earRecords}) {
+  const playCorrect = useCorrectAnswer(settings);
   const favorites = settings.favorites || [];
   const favorite = favorites.includes(bird.id);
   const taxon = atlas?.taxonomy?.[bird.id];
@@ -500,7 +577,7 @@ function Species({bird,atlas,close,initialFile,settings,save,records,earRecords}
       {taxon && <i>{taxon.related ? 'Related taxa · ' : ''}{taxon.name} · {taxon.family}</i>}
     </div>
     <div className="bird-image-container" {...gestures}>
-      <BirdImage key={photo.file} file={photo.file} mark={finding ? null : mark} challenge={finding ? mark : null} onGuess={hit=>{tick(settings);setAttempt(hit);}}/>
+      <BirdImage key={photo.file} file={photo.file} mark={finding ? null : mark} challenge={finding ? mark : null} onGuess={hit=>{tick(settings);if(hit) playCorrect();setAttempt(hit);}}/>
       {import.meta.env.DEV && <PhotoFlag file={photo.file}/>}
       <span className="photographer-credit"><a href={photo.source} target="_blank" rel="noreferrer">{photo.photographer}</a></span>
       <PhotoControls count={bird.photos.length} index={index} move={move}/>
@@ -523,11 +600,53 @@ function Species({bird,atlas,close,initialFile,settings,save,records,earRecords}
   </dialog>;
 }
 
+function ListeningReview({bird,alternative,atlas,track}) {
+  const pair=alternative ? [bird,alternative] : [bird];
+  const [clips,choose]=useState(()=>pair.map((b,i)=>i?0:Math.max(0,[atlas.recordings[b.id],...(atlas.alternates[b.id]||[])].findIndex(t=>(t.file||b.id)===track))));
+  const cues=pair.map((b,i)=>[atlas.recordings[b.id],...(atlas.alternates[b.id]||[])][clips[i]]?.focus);
+  return <section className="listening-review">
+    {alternative && <p aria-live="polite">{contrast(...cues)}</p>}
+    <div className={alternative?'song-pair':''}>{pair.map((b,i)=><section key={b.id}>
+      <strong>{alternative && (i?'B · ':'A · ')}{b.name}</strong>
+      <Recording bird={b} atlas={atlas} initialTrack={i?undefined:track}
+        onTrack={idx=>choose(old=>old.map((n,j)=>j===i?idx:n))}/>
+    </section>)}</div>
+  </section>;
+}
+
+function BirdsongStudio({pool,atlas,settings,earRecords}) {
+  const suggest = bird => songComparison(bird,pool,atlas,earRecords) ?? pool.find(b=>b.id!==bird.id);
+  const [ids,setIds] = useState(()=>[pool[0].id,suggest(pool[0]).id]);
+  const [tracks,setTracks] = useState([0,0]);
+  const [takes,setTakes] = useState(false);
+  const sorted = [...pool].sort((a,b)=>a.name.localeCompare(b.name));
+  const pair = (takes ? [ids[0],ids[0]] : ids).map(id=>pool.find(b=>b.id===id));
+  const cues = pair.map((b,i)=>[atlas.recordings[b.id],...(atlas.alternates[b.id]||[])][tracks[i]]?.focus);
+  return <section className="glass song-studio">
+    <h2>Birdsong Studio</h2>
+    {!!atlas.alternates?.[ids[0]]?.length && <button aria-pressed={takes} onClick={()=>{
+      tick(settings);setTakes(!takes);setTracks(takes?[0,0]:[0,1]);
+    }}>{takes?'Compare two species':'Compare two recordings of A'}</button>}
+    <p aria-live="polite">{contrast(...cues)}</p>
+    <div className="song-pair">{pair.map((bird,i)=><section key={i}>
+      {takes ? <strong>{i?'B':'A'} · {bird.name}</strong> : <label>{i?'B':'A'} <select aria-label={'Bird '+(i?'B':'A')} value={bird.id} onChange={e=>{
+        tick(settings);
+        const next=pool.find(b=>b.id===e.target.value);
+        setTracks(i ? [tracks[0],0] : [0,0]);
+        setIds(i ? [ids[0],next.id] : [next.id,suggest(next).id]);
+      }}>{sorted.map(b=><option key={b.id} value={b.id} disabled={b.id===ids[1-i]}>{b.name}{atlas.alternates?.[b.id]?.length ? " · 2 clips" : ""}</option>)}</select></label>}
+      <Recording key={ids[0]+bird.id+String(takes)} fixed={takes} initialTrack={takes && i ? atlas.alternates[bird.id][0].file : undefined} bird={bird} atlas={atlas} onTrack={idx=>setTracks(old=>old.map((n,j)=>j===i?idx:n))}/>
+    </section>)}</div>
+    <small>Changing A suggests a comparison based on past mix-ups and recording similarity. Background sounds can affect the match.</small>
+  </section>;
+}
+
 function Directory({explore,settings,save,records:sightRecords,earRecords,atlas,start,inspect}) {
   const [search,setSearch]=useState('');
   const [filters,setFilters] = useState({});
   const [location,setLocation] = useState('');
   const [ear,setEar]=useState(false);
+  const [studio,setStudio]=useState(false);
   const [page,setPage]=useState(0);
   const change = next => { setPage(0);save(next); };
   const choose = useCallback(region => {
@@ -540,16 +659,17 @@ function Directory({explore,settings,save,records:sightRecords,earRecords,atlas,
   const recordings=explore ? studyList(birds,atlas,settings,true) : [];
   const records = explore && ear ? earRecords : sightRecords;
   const pool = explore && ear ? recordings : photoList;
-  const additions = seasonalAdditions(pool,atlas,settings);
+  const additions = explore ? seasonalAdditions(pool,atlas,settings) : [];
+  const picks = explore && settings.region ? recommendations(pool,additions,records) : [];
   const mastered = pool.filter(b => rank(records[b.id]) === 3).length;
   const studied = pool.filter(b => records[b.id]).length;
-  const {continent,country,family,habitat,collection} = filters;
+  const {continent,country,family,habitat,collection,group} = filters;
   const areas = atlas && atlas.regions.filter(r=>country ? r.country===country : atlas.continents[continent]?.includes(r.country));
   const allowed = (country || continent) && areas ? new Set(areas.flatMap(r=>Object.values(r.periods).flat())) : null;
   const results=explore ? (ear ? recordings : photoList) : birds.filter(b => {
     const taxon = atlas?.taxonomy?.[b.id];
     const record = records[b.id];
-    return (!allowed || allowed.has(b.id)) && (!family || taxon?.family===family) &&
+    return (!group || b.group===group) && (!allowed || allowed.has(b.id)) && (!family || taxon?.family===family) &&
       (!habitat || atlas?.habitats[b.id]?.includes(habitat)) &&
       (!collection || (collection==='Favorites' ? settings.favorites?.includes(b.id) :
         collection==='Recent discoveries' ? record?.discovery : ranks[rank(record)]===collection)) &&
@@ -568,7 +688,7 @@ function Directory({explore,settings,save,records:sightRecords,earRecords,atlas,
   const count=Math.ceil(results.length/12);
   const offset=Math.max(0,Math.min(page,count-1))*12;
   return <div className="directory">
-    {explore ? <div className="atlas">
+    {explore ? <><div className="atlas">
       <Suspense fallback={<p>Loading globe…</p>}><EarthView records={records} settings={settings} atlas={atlas} selected={settings.region} continent={areaNameForSelection} choose={choose}/></Suspense>
       <section className="filters glass">
         <h2>Regional &amp; Birdsong</h2>
@@ -595,24 +715,31 @@ function Directory({explore,settings,save,records:sightRecords,earRecords,atlas,
         <div className="row"><button className="primary" disabled={photoList.length<2} onClick={()=>start('Sight')}>By sight · {photoList.length}</button>
           <button disabled={recordings.length<2} onClick={()=>start('Ear')}><AudioLines/>By ear · {recordings.length}</button>
         </div>
+        <button aria-expanded={studio} disabled={recordings.length<2} onClick={event=>{
+          tick(settings);setStudio(!studio);
+          const doc=event.currentTarget.ownerDocument;
+          if(!studio)requestAnimationFrame(()=>doc?.querySelector('.song-studio')?.scrollIntoView({block:'nearest'}));
+        }}><AudioLines/>{studio?'Close studio':'Birdsong Studio'}</button>
         <button onClick={()=>{setLocation('');change({...settings,region:'',period:0,habitat:''});}}>Reset filters</button>
         <div className="regional-progress">
           <strong>{pool.length ? Math.round(100*mastered/pool.length) : 0}% mastered</strong>
           <progress value={mastered} max={pool.length || 1} aria-label="Regional mastery"/>
           <small>{mastered} mastered · {studied-mastered} developing · {pool.length-studied} unseen</small>
-          <small>Practice starts with common birds and adapts as you learn.</small>
+          {!!picks.length && <small>New for you · {picks.map(b=>b.name).join(' · ')}</small>}
           {!!additions.length && <>
             <strong>{additions.length} new to the list since the previous season</strong>
-            <small>{additions.slice(0,3).map(b => b.name).join(' · ')}</small>
             {additions.length > 1 && <button onClick={()=>start(ear ? 'SeasonEar' : 'SeasonSight')}>
               Practice additions by {ear ? 'ear' : 'sight'}</button>}
           </>}
         </div>
       </section>
-    </div> : <div className="section-head"><h2>Field Guide</h2>
-      <input type="search" placeholder="Search species or group" aria-label="Search species or group" value={search} onChange={e=>{setSearch(e.target.value);setPage(0);}}/></div>}
+    </div>
+    {studio && recordings.length>=2 && <BirdsongStudio key={recordings.map(b=>b.id).join(',')} pool={recordings} settings={settings} atlas={atlas} earRecords={earRecords}/>}
+    </> : <div className="section-head guide-heading"><h2>Field Guide</h2>
+      <input type="search" placeholder="Search birds, scientific names or groups" aria-label="Search birds, scientific names or groups" value={search} onChange={e=>{setSearch(e.target.value);setPage(0);}}/></div>}
     {!explore && atlas && <div className="row guide-filters">
       {filter('collection','All birds',['Favorites','Recent discoveries',...ranks])}
+      {filter('group','All groups',groups.map(g=>g.name).sort())}
       {filter('continent','All continents',Object.keys(atlas.continents).filter(k=>atlas.continents[k].length))}
       <select aria-label="All countries" value={country || ''} onChange={e=>{setPage(0);setFilters({...filters,country:e.target.value});}}>
         <option value="">All countries</option>{countries.filter(r=>!continent || atlas.continents[continent].includes(r.id)).map(r=><option key={r.id} value={r.id}>{r.name}</option>)}
@@ -660,10 +787,11 @@ function Outline({points}) {
   </svg>;
 }
 
-function CoachCheck({card, alternative, reference, settings}) {
+function CoachCheck({card, alternative, reference, evidence, settings}) {
+  const playCorrect = useCorrectAnswer(settings);
   // Local only. Keep the same photo through zoom and gallery changes.
   const [trial] = useState(() => {
-    const used = new Set([...card.photos.map(p => p.file), reference.file]);
+    const used = new Set([...card.photos.map(p => p.file), reference.file, evidence.file]);
     const choices = Math.random() < .5 ? [card.bird, alternative] : [alternative, card.bird];
     const candidates = choices.flatMap(bird => bird.photos
       .filter(p => !p.detail_only && !used.has(p.file)).map(photo => ({bird,photo,choices})));
@@ -679,7 +807,7 @@ function CoachCheck({card, alternative, reference, settings}) {
       <span className="photographer-credit">{photo.photographer}</span>
     </div>
     <div className="row">{choices.map(b => <button key={b.id} disabled={!!pick}
-      onClick={()=>{setPick(b.id);tick(settings);}}>
+      onClick={()=>{setPick(b.id);tick(settings);if(b.id===bird.id) playCorrect();}}>
       {pick && (b.id===bird.id ? '✓ ' : b.id===pick ? '✕ ' : '')}{b.name}
     </button>)}</div>
     <div role="status">{pick && <><strong>{pick===bird.id ? 'Correct' : 'Look again'} · {bird.name}</strong>
@@ -688,8 +816,7 @@ function CoachCheck({card, alternative, reference, settings}) {
 }
 
 function PracticeRound({ round, again, settings, save, go, records:sightRecords, earRecords, record, pool, mode, atlas }) {
-  const tone = useRef(null);
-  useEffect(() => () => tone.current?.pause(), []);
+  const playCorrect = useCorrectAnswer(settings);
   const [[card, upcoming], setQueue] = useState(() => {
     if (round) return round.slice(0,2);
     const first = draw(pool, settings, sightRecords, mode, atlas, 1, undefined, earRecords);
@@ -698,13 +825,15 @@ function PracticeRound({ round, again, settings, save, go, records:sightRecords,
   const {index, move, gestures, reset} = usePhotos(card.photos.length);
   const [answer, setAnswer] = useState(null);
   const [picked,setPicked] = useState(null);
+  const [awards,setAwards] = useState([]);
   const [discovered,setDiscovered] = useState(false);
   const [previousLevel,setPreviousLevel] = useState(0);
   const marks = useMarks(settings);
   const pending = useRef(null);
   useEffect(()=>()=>clearTimeout(pending.current),[]);
   const [score, setScore] = useState({ total: 0, correct: 0, streak: 0 });
-  const [unsure,setUnsure] = useState(false);
+  const [confidence,setConfidence] = useState('Good');
+  const unsure = confidence==='Unsure';
   const [zoom,setZoom] = useState(false);
   const [started, setStarted] = useState(false);
   const [finished,setFinished] = useState(false);
@@ -746,31 +875,35 @@ function PracticeRound({ round, again, settings, save, go, records:sightRecords,
     <p>{score.correct} of {score.total} correct · {percent(score.correct,score.total)}</p>
     <button className="primary" onClick={()=>go('Home')}>BirdBrain Home</button>
     <button onClick={()=>go('Progress')}>Progress</button></section>;
-  const photo = photos[index];
-  // Keep keyed images mounted across Next, including the already decoded first frame.
+  const original = photos[index];
+  const records = card.audio ? earRecords : sightRecords;
+  const counts = round ? undefined : records[bird.id];
+  const correct = answer === bird.id;
+  const rival = correct && !card.audio && options.filter(o=>o.id!==bird.id && counts?.mixups?.[o.id])
+    .sort((a,b)=>counts.mixups[b.id]-counts.mixups[a.id])[0];
+  const alternative = answer && (correct ? rival || options.find(o=>(card.pair || mode==='Personal') && o.id!==bird.id)
+    : options.find(o=>o.id===answer));
+  const comparison = alternative && pairs.find(p=>
+    (p.first===bird.id && p.second===alternative.id) || (p.second===bird.id && p.first===alternative.id));
+  const misses = counts?.mixups?.[alternative?.id] || 0;
+  const guide = alternative && comparisonPhotos(bird,original,alternative,card.audio || round ? null : comparison,marks.feature,misses);
+  const photo = guide?.actual || original;
+  const reference = guide?.reference;
+  const prompt = alternative && !card.audio && focusPrompt(bird,alternative,comparison,guide.feature,misses);
+  // Keep the answered view mounted when a second angle shows the chosen mark.
   const gallery = !started ? [photo.file] : [...new Set([photo.file, upcoming.photos[0].file,
     ...photos.map(p => p.file), ...upcoming.photos.map(p => p.file)])];
-  const correct = answer === bird.id;
-  const alternative = answer && options.find(o => correct ? card.pair && o.id !== bird.id : o.id === answer);
   const pairStyle = mark => alternative ? {
     transform:'scale('+coachZoom+')',
     transformOrigin:((mark?.x ?? .5)*100)+'% '+((mark?.y ?? .5)*100)+'%'
   } : undefined;
-  const comparison = card.pair || (alternative && pairs.find(p=>
-    (p.first===bird.id && p.second===alternative.id) || (p.second===bird.id && p.first===alternative.id)));
-  const reference = alternative?.photos.find(p => p.variant_label === photo.variant_label) || alternative?.photos[0];
-  const records = card.audio ? earRecords : sightRecords;
-  const counts = round ? undefined : records[bird.id];
+  const earLevel = (counts?.memory?.level || 0) >= 4 ? 2 : (counts?.memory?.level || 0) >= 2 ? 1 : 0;
   const advice = answer && feedback(bird,answer,options,counts,card.audio,comparison);
-  const {controls, actualMark, otherMark} = answer ? marks.forPhotos(photo, reference) : {};
+  const {controls, actualMark, otherMark} = answer ? marks.forPhotos(photo, reference, guide) : {};
   function select(id) {
     if (answer || pending.current) return;
     const hit = id === bird.id;
-    if (hit && settings.chime === 'on') {
-      const chime = tone.current ??= new Audio('/perch/perch-note.wav');
-      chime.currentTime = 0;
-      chime.play().catch(() => {});
-    }
+    if (hit) playCorrect();
     if (settings.haptics === 'on') navigator.vibrate?.(hit ? 18 : 9);
     setZoom(false); setCoachZoom(1);
     stage.current.closest('main').scrollTo(0,0);
@@ -785,7 +918,7 @@ function PracticeRound({ round, again, settings, save, go, records:sightRecords,
     },matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : hit ? 460 : 680);
     if (round) setResults(rows=>[...rows,{bird,stage:card.stage,hit,choice:options.find(o=>o.id===id).name,
       clue:card.stage===2 ? photo.outlineHint : photo.guideMarks[0].note}]);
-    else record(bird.id, hit, unsure, id, card.audio, card.audio ? card.track : photo.file);
+    else setAwards(record(bird.id, hit, unsure, id, card.audio, card.audio ? card.track : photo.file, confidence==='Easy'));
     setScore({ total: score.total + 1, correct: score.correct + Number(hit), streak: hit ? score.streak + 1 : 0 });
   }
   function next(e) {
@@ -793,7 +926,7 @@ function PracticeRound({ round, again, settings, save, go, records:sightRecords,
     doc.querySelector('main').scrollTo(0,0);
     if((round || mode === 'Lesson') && score.total >= length) { setFinished(true); return; }
     setZoom(false); setCoachZoom(1);
-    setUnsure(false);
+    setConfidence('Good');
     let nextCard = upcoming;
     if (reviewing) {
       const count = clock(records);
@@ -803,7 +936,7 @@ function PracticeRound({ round, again, settings, save, go, records:sightRecords,
       }
     }
     if (round) setQueue([nextCard,round[score.total+1] || nextCard]);
-    else setQueue([nextCard, draw(pool, settings, sightRecords, mode, atlas, score.total + 2, nextCard.bird.id, earRecords, !!nextCard.audio)]);
+    else setQueue([nextCard, draw(pool, settings, sightRecords, mode, atlas, score.total + 2, nextCard.bird.id, earRecords, !!nextCard.audio, nextCard.trail)]);
     pending.current = null;
     setAnswer(null);
     reset();
@@ -812,7 +945,7 @@ function PracticeRound({ round, again, settings, save, go, records:sightRecords,
   }
   const session = round ? stages[card.stage]+' · '+(round.indexOf(card)+1)+' of '+length : mode === 'Lesson' ? (card.audio ? 'Listen' : 'Identify') + ' · ' +
     Math.min(length,score.total+Number(!answer)) + ' of ' + length :
-    ({Sight:'Regional study',Ear:'Birdsong',EarDue:'Birdsong review',SeasonSight:'Seasonal additions',SeasonEar:'Seasonal birdsong',Due:'Review',Mistakes:'My mistakes'}[mode] || mode);
+    ({Sight:'Regional study',Ear:'Birdsong',EarDue:'Birdsong review',SeasonSight:'Seasonal additions',SeasonEar:'Seasonal birdsong',Due:'Review',Personal:'My lookalikes',Mistakes:'My mistakes'}[mode] || mode);
   return <div ref={stage}>
     <div className="session row">
       <strong>{session}</strong>
@@ -829,6 +962,14 @@ function PracticeRound({ round, again, settings, save, go, records:sightRecords,
         <MasteryMeter level={rank(counts)} advanced={previousLevel > 0 && rank(counts) > previousLevel}/>}
       <button className="next-button" onClick={next}>{(round || mode==='Lesson') && score.total===length ? 'See results →' : 'Next Bird →'}</button>
     </div>}
+    {prompt && <div className="focus-question" aria-live="polite">
+      <Eye size={19}/><strong>{prompt}</strong>
+      {guide.feature && marks.shown && <button aria-pressed={coachZoom>1}
+        onClick={()=>{tick(settings);setCoachZoom(coachZoom>1 ? 1 : 1.8);}}>{coachZoom>1 ? 'Full view' : 'Look closer'}</button>}
+    </div>}
+    {!!guide?.names.length && !guide.feature && <small className="mark-controls">Choose a feature to see it on a marked photo. Plumage may differ.</small>}
+    {photo.file!==original.file && <div className="row mark-controls"><small>Another view of {bird.name} shows this mark. Plumage may differ.</small>
+      <button onClick={()=>{marks.reset();setCoachZoom(1);marks.choose(original.guideMarks?.[0]?.feature);}}>Original photo</button></div>}
     {controls}
     {alternative && <div className="mark-controls row">
       <label>Zoom both photos <input type="range" min="1" max="2.75" step=".05" value={coachZoom}
@@ -840,8 +981,8 @@ function PracticeRound({ round, again, settings, save, go, records:sightRecords,
         <div className="challenge-crop"><BirdImage key={photo.file} file={photo.file} crop={card} onReady={()=>setStarted(true)}/></div>}
       {upcoming!==card && <BirdImage key={upcoming.photos[0].file} file={upcoming.photos[0].file} background/>}
     </div> : card.audio && !answer ? <section className="listening glass" key={bird.id}>
-      <Recording bird={bird} atlas={atlas} initialTrack={card.track} blind/>
-      <p>Listen for rhythm, pitch and repeated notes.</p>
+      <Recording bird={bird} atlas={atlas} initialTrack={card.track} level={earLevel} blind/>
+      <p>{['Guided · Follow the pitch and gaps.', 'Rhythm · Follow the pulses by ear.', 'Ear only · Listen for the shape of each phrase.'][earLevel]}</p>
     </section> :
       <div {...gestures} className={'bird-image-container' + (zoom ? ' zoom' : '')}
         onClick={e=>{if(!alternative && e.target.tagName==='IMG') setZoom(!zoom);}}>
@@ -850,15 +991,15 @@ function PracticeRound({ round, again, settings, save, go, records:sightRecords,
         {gallery.map(file =>
           <BirdImage key={file} file={file} background={file !== photo.file} mark={actualMark} onReady={() => setStarted(true)} />)}</div>
         <span className="photographer-credit">{photo.source ? <a href={photo.source} target="_blank" rel="noreferrer">{photo.photographer} · WebP</a> : photo.photographer}</span>
-        <PhotoControls count={photos.length} index={index} move={move}/>
-        {(answer || photo.variant_label) && <span className="variant-label">{answer ? bird.name : photo.variant_label}</span>}
+        {photo.file===original.file && <PhotoControls count={photos.length} index={index} move={move}/>}
+        {(answer || photo.variant_label) && <span className="variant-label">{answer ? [bird.name,photo.variant_label].filter(Boolean).join(' · ') : photo.variant_label}</span>}
       </div>}
       {alternative && <div className="bird-image-container">
         <div className="coach-layer" style={pairStyle(otherMark)}>
           <BirdImage key={reference.file} file={reference.file} mark={otherMark}/>
         </div>
         {import.meta.env.DEV && <PhotoFlag file={reference.file}/>}
-        <span className="variant-label">{alternative.name}</span>
+        <span className="variant-label">{[alternative.name,reference.variant_label].filter(Boolean).join(' · ')}</span>
         <span className="photographer-credit"><a href={reference.source} target="_blank" rel="noreferrer">{reference.photographer}</a></span>
       </div>}
       <div className="study-side glass" key={bird.id}>
@@ -869,29 +1010,35 @@ function PracticeRound({ round, again, settings, save, go, records:sightRecords,
           const correctOption = picked && o.id === bird.id;
           const state = correctOption ? (selected ? 'hit' : 'reveal') : selected ? 'miss' : '';
           const Mark = correctOption ? Check : selected ? X : ChevronRight;
-          return <button disabled={!!picked} className={'option ' + state} key={o.id} onClick={()=>select(o.id)}>
+          return <button disabled={!!picked} aria-label={o.name} aria-keyshortcuts={String(i+1)} className={'option ' + state} key={o.id} onClick={()=>select(o.id)}>
             <span>{i+1}</span>{o.name}<Mark size={22} strokeWidth={state ? 3 : 2} aria-hidden="true"/>
           </button>;
         })}</div>
         {round ? <><strong>{prompts[card.stage]}</strong><small>Challenge only · No impact on reviews</small></> : <>
-        <label className="unsure">Unsure · review sooner<input type="checkbox" role="switch" checked={unsure} onChange={e=>setUnsure(e.target.checked)}/></label>
-        <small>{card.audio ? 'Play the recording first. Use the number keys to answer.' : masked ? prompts[card.stage] : 'Use number keys to answer and Space to zoom.'}</small></>}
+        <div className="toggle-group confidence" role="group" aria-label="Confidence before answering">
+          {['Unsure','Good','Easy'].map(value=><button key={value} disabled={!!picked} aria-pressed={confidence===value}
+            className={'toggle-btn'+(confidence===value?' toggle-active':'')} onClick={()=>setConfidence(value)}>{value}</button>)}
+        </div>
+        <small>{masked ? prompts[card.stage] : <><span className="keys-hint">{card.audio ? 'Listen first · Number keys to answer' : 'Number keys to answer · Space to zoom'}</span><span className="touch-hint">{card.audio ? 'Listen, then tap your answer.' : 'Tap the photo to zoom.'}</span></>}</small></>}
       </>}
       {answer && <div className="result-section">
+        {awards.length>0 && <div className="field-reward" role="status">{awards.map(text=><span key={text}>{text.toLowerCase().includes('streak')?<Flame size={19}/>:<Star size={16}/>}{text}</span>)}</div>}
         {card.stage===2 && <div className="clue"><strong>Read the outline</strong>{photo.outlineHint}</div>}
         <div className="clue"><strong>{bird.name} · {bird.group}</strong>{bird.field_cue}
           {actualMark && <p className="mark-note">{actualMark.feature} · {actualMark.note}</p>}</div>
         {alternative && <div className="clue contrast"><strong>{correct ? 'Compare with' : 'You chose'} {alternative.name}</strong>
           {alternative.field_cue}
           {otherMark && <p className="mark-note">{otherMark.feature} · {otherMark.note}</p>}</div>}
-        {advice.context && <div className="clue">
-          {advice.personal && <p className="mark-note">{advice.personal}</p>}
-          <strong>{advice.context}</strong>{advice.next}</div>}
+        {advice.personal && <small className="mark-note">{advice.personal}</small>}
+        {advice.context && (alternative && !card.audio ?
+          <details className="contrast-guide" key={bird.id+alternative.id}>
+            <summary>How to tell them apart</summary>
+            <p>{advice.context}</p>{advice.next && <strong>{advice.next}</strong>}
+          </details> : <div className="clue"><strong>{advice.context}</strong>{advice.next}</div>)}
         {!round && !correct && alternative && !card.audio &&
-          <CoachCheck card={card} alternative={alternative} reference={reference} settings={settings}/>}
+          <CoachCheck evidence={photo} card={card} alternative={alternative} reference={reference} settings={settings}/>}
         {!round && <small>{reviewLabel(counts,clock(records))}</small>}
-        {card.audio && <><strong>{bird.name}</strong><Recording bird={bird} atlas={atlas} initialTrack={card.track}/>
-          {alternative && <><strong>Compare with {alternative.name}</strong><Recording bird={alternative} atlas={atlas}/></>}</>}
+        {card.audio && <ListeningReview bird={bird} alternative={alternative} atlas={atlas} track={card.track}/>}
 
         <details className="more-info">
           <summary>More about {bird.name}</summary>
@@ -940,7 +1087,8 @@ function Settings({ go, settings, save, inspect, habitats, scene }) {
       </section>
       {import.meta.env.DEV && <PhotoQueue inspect={inspect}/>}
       {choice('goal','Daily goal','Answers per day across photos and recordings.',[5,10,15,20,30])}
-      {choice('chime', 'Correct answer chime', 'A soft two-note sound after a correct answer.', ['on', 'off'])}
+      {choice('retention','Target recall (%)','Applies to new reviews by sight and ear. Higher targets mean more frequent reviews.',[85,90,95])}
+      {choice('chime', 'Correct answer chime', 'Play the bird chirp after a correct answer.', ['on', 'off'])}
       {typeof navigator.vibrate === 'function' && choice('haptics', 'Touch feedback', 'A short vibration when you answer.', ['on', 'off'])}
       {choice('difficulty', 'Difficulty', 'Easy shows random species as options. Normal prioritizes birds from the same group.', ['easy', 'normal'])}
       {choice('imageCount', 'Images per Question', 'Number of reference photos shown in the gallery.', [1, 2, 3, 4, 5])}
@@ -958,19 +1106,31 @@ function Settings({ go, settings, save, inspect, habitats, scene }) {
   </div>;
 }
 
-function Progress({ records:sightRecords, earRecords, go, clear }) {
+function Progress({ records:sightRecords, earRecords, settings, go, clear }) {
   const [ear,setEar] = useState(false);
   const records = ear ? earRecords : sightRecords;
   const count = clock(records);
+  const [query,setQuery] = useState('');
+  const [limit,setLimit] = useState(30);
   const [sort, setSort] = useState({ key: 'name', direction: 1 });
+  const now = Date.now();
+  const weak = weaknesses(birds,records).slice(0,3);
+  const forecast = [0,0,0,0];
   const rows = birds.filter(b => records[b.id]).map(bird => {
+    const r = records[bird.id];
+    const days = (r.reviewAt-now)/86400000;
+    if(isDue(r,count,now)) forecast[0]++;
+    else if(days<=7) forecast[days<=1?1:days<=3?2:3]++;
+    const strength = recall(r,now);
     const { correct, incorrect } = records[bird.id];
     const total = correct + incorrect;
-    return { review: reviewLabel(records[bird.id],count), name: bird.name, correct, incorrect, total, accuracy: correct / total };
+    return { strength, review: reviewLabel(records[bird.id],count), name: bird.name, correct, incorrect, total, accuracy: correct / total };
   });
   rows.sort((a,b) => sort.direction * (sort.key === 'name' ? a.name.localeCompare(b.name) : a[sort.key] - b[sort.key]));
   const total = rows.reduce((sum, row) => sum + row.total, 0);
   const correct = rows.reduce((sum, row) => sum + row.correct, 0);
+  const needle = query.trim().toLocaleLowerCase();
+  const matches = needle ? rows.filter(row=>row.name.toLocaleLowerCase().includes(needle)) : rows;
   function column(key, label) {
     const active = key === sort.key;
     return <th aria-sort={active ? (sort.direction === 1 ? 'ascending' : 'descending') : 'none'} className={key === 'name' ? 'sortable' : 'sortable col-num'}>
@@ -982,19 +1142,35 @@ function Progress({ records:sightRecords, earRecords, go, clear }) {
   return <div className="progress-page">
     <Header title="Progress" go={go}><button className="clear-btn" disabled={!clock(sightRecords) && !clock(earRecords)}
       onClick={() => { if (window.confirm('Clear all BirdBrain progress for this profile on this device?')) clear(); }}>Clear</button></Header>
+    <FieldGoals records={sightRecords} earRecords={earRecords} settings={settings} badges/>
     <div className="toggle-group">{['By sight','By ear'].map((label,i) =>
-      <button key={label} aria-pressed={ear===!!i} onClick={()=>setEar(!!i)}>{label}</button>)}</div>
+      <button key={label} aria-pressed={ear===!!i} onClick={()=>{setEar(!!i);setLimit(30);setQuery("")}}>{label}</button>)}</div>
     {!ear && <small>Earlier sessions without a recorded practice type are included here.</small>}
+    {weak.length > 0 && <section className="clue"><strong>{ear ? 'Listening focus' : 'Identification focus'}</strong>
+      {weak.map(row => <div key={row.group}>{row.group} · {row.correct}/{row.total} · {percent(row.correct,row.total)}</div>)}
+    </section>}
     <div className="summary-cards">
       {[[rows.length,ear ? 'Species Heard' : 'Species Seen'], [total,'Total Answers'], [percent(correct,total),'Accuracy']].map(([value,label]) =>
         <div className="summary-card" key={label}><span className="summary-value">{value}</span><span className="summary-label">{label}</span></div>)}
     </div>
+    {!!rows.length && <section className="glass review-forecast">
+      <strong>Review forecast</strong>
+      <div>{['Due now','Next 24h','Days 2–3','Days 4–7'].map((label,i)=><span key={label}><b>{forecast[i]}</b>{label}</span>)}</div>
+    </section>}
     {!rows.length ? <div className="progress-empty"><p>No birds studied yet.</p><button className="progress-cta" onClick={() => go(ear ? 'Explore' : 'Practice')}>Start Practicing</button></div> :
+      <section className="study-history">
+      <input type="search" placeholder="Find a studied bird" aria-label="Find a studied bird" value={query}
+        onChange={e=>{setQuery(e.target.value);setLimit(30)}}/>
+      <small role="status">{matches.length ? Math.min(limit,matches.length)+' of '+matches.length : 'No matching birds'}</small>
       <div style={{overflowX:'auto'}}><table className="progress-table">
-        <thead><tr>{column('name','Species')}{column('total','Seen')}<th className="col-num">✓</th><th className="col-num">✗</th>{column('accuracy','Accuracy')}</tr></thead>
-        <tbody>{rows.map(row => <tr key={row.name}><td>{row.name}{row.review && <div><small>{row.review}</small></div>}</td><td className="col-num">{row.total}</td>
+        <thead><tr>{column('name','Species')}{column('total','Seen')}<th className="col-num" aria-label="Correct">✓</th><th className="col-num" aria-label="Incorrect">✗</th>{column('accuracy','Accuracy')}</tr></thead>
+        <tbody>{matches.slice(0,limit).map(row => <tr key={row.name}><td>{row.name}{row.strength!=null && <div className="recall-meter">
+            <progress max="1" value={row.strength} aria-label="Estimated recall"/> {Math.round(row.strength*100)}% recall
+          </div>}{row.review && <div><small>{row.review}</small></div>}</td><td className="col-num">{row.total}</td>
           <td className="col-num col-correct">{row.correct}</td><td className="col-num col-incorrect">{row.incorrect}</td>
           <td className="col-num"><span className={row.accuracy >= .8 ? 'accuracy-good' : row.accuracy >= .5 ? 'accuracy-ok' : 'accuracy-bad'}>{percent(row.correct,row.total)}</span></td></tr>)}</tbody>
-      </table></div>}
+      </table></div>
+      {matches.length>limit && <button onClick={()=>setLimit(n=>n+30)}>Show more · {limit} of {matches.length}</button>}
+      </section>}
   </div>;
 }

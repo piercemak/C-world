@@ -257,22 +257,59 @@ test('adaptive intervals match Apple across early, overdue, failed and recovered
   const {updateRecord, recall, isDue, activity} = await import('../src/components/perch/learning.js');
   const start = 1800000000000;
   let record, count = 0;
-  for (const [elapsed, seconds] of [[0,86400],[5,86400],[86400,259200],[604800,703767],
-    [604801,600],[605401,1800],[607201,75130]]) {
+  for (const [elapsed, seconds] of [[0,281681],[5,281681],[86400,281681],[604800,1565422],
+    [604801,293983],[605401,316922],[607201,316922]]) {
     const time = start+elapsed*1000;
     record = JSON.parse(JSON.stringify(updateRecord(record,elapsed!==604801,false,'other',new Date(time),++count)));
-    assert.equal(record.memory.seconds,seconds);
-    assert.ok(Math.abs(recall(record,record.reviewAt)-0.9)<1e-8);
+    assert.equal(Math.round(record.memory.seconds),seconds);
+    assert.ok(Math.abs(recall(record,record.reviewAt)-0.9)<1e-5);
     if (elapsed===5) assert.equal(record.memory.anchor,start);
-    if (elapsed===604801) {
-      assert.equal(isDue(record,count+2,time),false);
-      assert.equal(isDue(record,count+3,time),true);
-    }
+    assert.equal(isDue(record,count+500,time),false);
   }
   const now = new Date(start);
   const ear = updateRecord(undefined,true,true,null,now,1);
-  assert.equal(ear.memory.seconds,1800);
+  assert.equal(ear.memory.grade,2);
   assert.equal(activity({record},now,{ear}).today,3);
+});
+
+test('misses back off, old three-question triggers expire and retention controls spacing', async () => {
+  const {schedule,isDue,recall}=await import('../src/components/perch/learning.js');
+  let r,now=1800000000000;
+  for (const hours of [6,24,48,48]) {
+    r=schedule(r,false,false,now,1);
+    assert.equal(r.reviewAt-now,hours*3600000);
+    assert.equal(isDue(r,10000,now+1000),false);
+    assert.ok(isDue(r,0,r.reviewAt));
+    now=r.reviewAt;
+  }
+  assert.equal(schedule(r,true,false,now,5).memory.misses,0);
+  assert.equal(isDue({reviewAt:now+1,memory:{after:3}},999,now),false);
+  const times=[85,90,95].map(target=>{
+    const x=schedule(null,true,false,now,1,target);
+    assert.ok(Math.abs(recall(x,x.reviewAt)-target/100)<.00001);
+    return x.reviewAt;
+  });
+  assert.ok(times[0]>times[1] && times[1]>times[2]);
+  assert.equal(schedule(null,true,false,now,1,90,true).memory.grade,4);
+});
+
+test('miss-heavy practice keeps introducing species even with a review backlog',async()=>{
+  const {draw,updateRecord}=await import('../src/components/perch/learning.js');
+  for (const region of ['', 'South America']) {
+    const pool=birds.slice(0,100);
+    const records=Object.fromEntries(pool.slice(0,50).map(b=>[b.id,{reviewAt:0,incorrect:4,mixups:{other:4}}]));
+    const seen=new Set();
+    let discoveries=0,previous;
+    for(let i=1;i<=60;i++){
+      const {bird}=draw(pool,{region,selectedGroups:[],imageCount:1},records,'Practice',null,49+i,previous);
+      assert.ok(!seen.has(bird.id));
+      seen.add(bird.id);
+      if(!records[bird.id]) discoveries++;
+      records[bird.id]=updateRecord(records[bird.id],false,false,'other',new Date(),50+i);
+      previous=bird.id;
+    }
+    assert.ok(discoveries>=30);
+  }
 });
 
 test('listening reviews use only hearing history and rotate available recordings', async () => {
@@ -400,4 +437,180 @@ test('adaptive prompts respect the last photo, easy setting and audio mode', asy
   assert.equal(card(5,'other',false,true).audio,true);
   assert.equal(card(5,'other',false,true).stage,undefined);
   assert.equal(difficulty({correct:1,incorrect:4,memory:{level:5}}),'Beginner');
+});
+
+test('listening highlights and comparisons describe clips, including alternates', async () => {
+  const {describeFocus,contrast} = await import('../src/components/perch/listening.js');
+  const atlas=JSON.parse(readFileSync(new URL('../public/perch/atlas.json',import.meta.url)));
+  const clips=[...Object.values(atlas.recordings), ...Object.values(atlas.alternates).flat()];
+  assert.ok(clips.filter(t=>t.focus).length>=579);
+  for(const {focus:f} of clips) {
+    if (!f) continue;
+    assert.ok(f.start>=0 && f.end-f.start>=.15 && f.end-f.start<=2);
+    assert.ok(f.low>0 && f.high>=f.low && f.high<=8000 && f.activity>=0 && f.activity<=100);
+    assert.match(describeFocus(f),/kHz/);
+  }
+  const a={low:1000,high:1500,activity:50};
+  assert.match(contrast(a,{...a,low:3000,high:4000}),/higher band in B/);
+  assert.match(contrast(a,{...a,activity:80}),/sounds in A/);
+  assert.ok(contrast(a,null));
+});
+
+test('personal drills combine both directions, reject aliases and stay separate from regular draws', async () => {
+  const {draw,personalPairs,weaknesses,alternatives}=await import('../src/components/perch/learning.js');
+  const [a,b,c,d,e]=birds.slice(0,5);
+  const records={
+    [a.id]:{correct:1,incorrect:4,mixups:{[b.id]:1,missing:3}},
+    [b.id]:{mixups:{[a.id]:1}}, [c.id]:{mixups:{[d.id]:3}},
+    'common-redpoll':{mixups:{'hoary-redpoll':7}}
+  };
+  assert.deepEqual(personalPairs(birds,records).map(p=>p.misses),[3,2]);
+  const card=draw(birds,{selectedGroups:[],imageCount:1},records,'Personal',null,1,c.id);
+  assert.deepEqual(new Set(card.options),new Set([a,b]));
+  assert.ok(card.options.includes(card.bird));
+  assert.equal(weaknesses([a],records)[0].total,5);
+  assert.equal(weaknesses([a],{}).length,0);
+  assert.equal(alternatives([a,b,c,d,e],a,records[a.id],null,true,false)[0],b);
+  const similar={...a,id:'similar',groupId:'other'};
+  const plain={...similar,id:'plain',field_cue:'',identification_tips:''};
+  const atlas={habitats:{[a.id]:['woods'],similar:['woods']},continentalLists:{region:{3:[a.id,'similar']}}};
+  assert.equal(alternatives([a,plain,similar],a,null,atlas,false,false)[0],similar);
+});
+
+test('field badges and quests combine both skills and credit each day and species once', async () => {
+  const {missions,rewards,updateRecord}=await import('../src/components/perch/learning.js');
+  const day=new Date(2026,11,24,12);
+  const id=birds[0].id;
+  const sight={[id]:{correct:3,days:{'2026-12-21':1,'2026-12-22':1,'2026-12-23':1}}};
+  const ear={};
+  const report=(date=day)=>missions(birds,sight,ear,10,date);
+  const old=report();
+  assert.equal(old.days,3);
+  assert.equal(old.quests[1].count,0);
+  ear[id]=updateRecord(undefined,true,false,null,day);
+  const first=report();
+  assert.ok(rewards(old,first).includes('Weekly goal reached'));
+  assert.equal(first.streak,4);
+  assert.ok(rewards(old,first).includes('4-day streak'));
+  assert.equal(report(new Date(2026,11,25,12)).streak,4);
+  assert.equal(report(new Date(2026,11,26,12)).streak,0);
+  assert.equal(first.badges[2].tier,1);
+  sight[id]=updateRecord(sight[id],true,false,null,day);
+  ear[id]=updateRecord(ear[id],false,false,'wrong',day);
+  assert.equal(report().quests[1].count,1);
+  assert.ok(report().quests[2].complete);
+  assert.equal(report().badges[3].count,4);
+  assert.deepEqual(rewards(report(),report()),[]);
+  const monday=report(new Date(2026,11,28,12));
+  assert.equal(monday.days,0);
+  assert.equal(monday.badges[0].tier,1);
+  const friday=new Date(2026,11,25,12);
+  const distinct=[...new Map(birds.map(b=>[b.groupId,b])).values()].slice(0,3);
+  for(const b of distinct) sight[b.id]=updateRecord(undefined,true,false,null,friday);
+  assert.deepEqual(report(friday).quests.map(q=>q.count),[3,3,3]);
+});
+
+test('studio prefers heard mix-ups and falls back to similar excerpts inside the chosen pool',async()=>{
+  const {comparison,recordingSimilarity}=await import('../src/components/perch/learning.js');
+  const [a,b,c]=birds;
+  const focus={low:500,high:1400,activity:40};
+  const atlas={recordings:{[a.id]:{focus},[b.id]:{focus:{...focus,high:6000}},[c.id]:{focus}}};
+  assert.equal(recordingSimilarity(focus,focus),20);
+  assert.equal(recordingSimilarity(focus,null),null);
+  assert.equal(comparison(a,[a,b,c],atlas,{}),c);
+  const history={[b.id]:{mixups:{[a.id]:1}}};
+  assert.equal(comparison(a,[a,b,c],atlas,history),b);
+  assert.equal(comparison(a,[a,c],atlas,history),c);
+});
+
+test('seasonal recommendations only select unseen birds from the filtered deck',async()=>{
+  const {draw,recommendations,seasonalAdditions}=await import('../src/components/perch/learning.js');
+  const [a,b,c,d]=birds;
+  const pool=[a,b,c];
+  const atlas={regions:[{id:'area',periods:{12:[a.id,b.id]}}]};
+  const settings={region:'area',period:3,selectedGroups:[],imageCount:1};
+  const records={[d.id]:{correct:3,incorrect:0}};
+  const arrivals=seasonalAdditions(pool,atlas,settings);
+  assert.deepEqual(recommendations(pool,arrivals,records),[c,a,b]);
+  assert.equal(draw(pool,settings,records,'Sight',atlas,1).bird,c);
+  records[c.id]={correct:0,incorrect:1,reviewAt:Date.now()+86400000};
+  assert.deepEqual(recommendations(pool,arrivals,records),[a,b]);
+  assert.notEqual(draw(pool,settings,records,'Sight',atlas,2).bird,c);
+});
+
+test('lessons prioritize older work, allow discovery and rest repeated misses without hiding explicit reviews',async()=>{
+  const {draw}=await import('../src/components/perch/learning.js');
+  const pool=birds.slice(0,7), first=pool[0].id, now=Date.now();
+  const records=Object.fromEntries(pool.slice(0,5).map((b,i)=>[b.id,{incorrect:1,reviewAt:now-(i?1:4)*86400000}]));
+  const card=(mode='Lesson')=>draw(pool,{selectedGroups:[],imageCount:1},records,mode,null,1).bird.id;
+  assert.equal(card(),first);
+  records[first].memory={misses:2,last:5,anchor:now-2*86400000};
+  assert.equal(card('Due'),first);
+  records[first].incorrect=2;
+  assert.notEqual(card(),first);
+  records[first].incorrect=3;
+  assert.equal(records[card()],undefined);
+  records[first].incorrect=32;
+  assert.equal(card(),first);
+});
+
+test('lesson queue excludes recent birds across modes and transfers confidence only for unfamiliar birds',async()=>{
+  const {draw,difficulty}=await import('../src/components/perch/learning.js');
+  const pool=birds.slice(0,4), [a,b,c,d]=pool;
+  const atlas={recordings:Object.fromEntries(pool.map(b=>[b.id,{}]))};
+  const experienced={[a.id]:{correct:27,incorrect:3}};
+  const card=draw(pool,{selectedGroups:[],imageCount:1},experienced,'Lesson',atlas,3,c.id,{},false,[a.id,b.id]);
+  assert.equal(card.audio,true);
+  assert.equal(card.bird.id,d.id);
+  assert.equal(difficulty(undefined,false,experienced),'Intermediate');
+  assert.equal(difficulty(undefined,true,experienced),'Beginner');
+  assert.equal(difficulty({memory:{level:0}},false,experienced),'Beginner');
+  assert.equal(difficulty(undefined,false,{}),'Beginner');
+});
+
+test('coaching rotates matched clues and never borrows coordinates from another angle',async()=>{
+  const {comparisonPhotos,focusPrompt}=await import('../src/components/perch/feedback.js');
+  const {default:pairs}=await import('../src/components/perch/pairs.json',{with:{type:'json'}});
+  const left={name:'A',field_cue:'long bill and bright feet'}, right={name:'B',field_cue:'dark crown and short tail'};
+  assert.equal(focusPrompt(left,right,null,null,1),'Check the bill on A and the crown on B.');
+  assert.equal(focusPrompt(left,right,null,null,2),'Start with the tail on B. Then check the feet on A.');
+  for (const pair of pairs) for(const id of [pair.first,pair.second]){
+    const bird=birds.find(b=>b.id===id), other=birds.find(b=>b.id===(id===pair.first?pair.second:pair.first));
+    for(const original of bird.photos){
+      const a=comparisonPhotos(bird,original,other,pair,null,1);
+      const b=comparisonPhotos(bird,original,other,pair,null,2);
+      if (!original.guideMarks?.length) {
+        assert.equal(a.actual,original);
+        assert.equal(b.actual,original);
+        assert.equal(b.feature,undefined);
+        for(const name of a.names) {
+          const angle=comparisonPhotos(bird,original,other,pair,name);
+          assert.ok(angle.actual.guideMarks.some(m=>m.feature===name));
+          assert.ok(angle.reference.guideMarks.some(m=>m.feature===name));
+        }
+        continue;
+      }
+      assert.notEqual(a.feature,b.feature);
+      for(const match of [a,b]){
+        assert.ok(focusPrompt(bird,other,pair,match.feature,2));
+        for(const photo of [match.actual,match.reference])assert.ok(photo.guideMarks.some(m=>m.feature===match.feature));
+      }
+      assert.equal(comparisonPhotos(bird,original,other,pair,a.feature,2).actual,original);
+    }
+  }
+});
+
+test('full views rotate before repeating even after profile reload',async()=>{
+  const {draw,updateRecord}=await import('../src/components/perch/learning.js');
+  for(const bird of birds){
+    const other=birds.find(b=>taxon(b.id)!==taxon(bird.id));
+    const records={}, seen=new Set();
+    for(const photo of bird.photos.filter(p=>!p.detail_only)){
+      const card=draw([bird,other],{selectedGroups:[],imageCount:1},records,'Practice',null,1,other.id);
+      const first=card.photos[0];
+      assert.ok(!first.detail_only && !seen.has(first.file),bird.id);
+      seen.add(first.file);
+      records[bird.id]=JSON.parse(JSON.stringify(updateRecord(records[bird.id],true,false,null,new Date(),seen.size,first.file)));
+    }
+  }
 });

@@ -27,6 +27,21 @@ import Foundation
             }
         }
         let atlas = try JSONDecoder().decode(PerchAtlas.self, from: Data(contentsOf: url))
+        let clips = deck.birds.filter { atlas.recordings[$0.id]?.focus != nil }
+        let focus = atlas.recordings[clips[0].id]!.focus!
+        precondition(focus.similarity(focus) == 20)
+        var past = PerchProgress()
+        past.confusions = [clips[1].id: [clips[0].id: 1]]
+        precondition(atlas.comparison(for: clips[0], in: clips, progress: past)?.id == clips[1].id)
+        let area = atlas.regions.first { Set($0.periods["3"]!).subtracting($0.periods["12"]!).count > 0 }!
+        let springFilter = PerchAtlas.Filter(region: area.id, period: 3)
+        let scoped = atlas.selection(deck, filter: springFilter, byEar: false)
+        let arrivals = atlas.seasonalAdditions(scoped, filter: springFilter)!.birds
+        let picked = atlas.regionalTarget(scoped.birds, filter: springFilter, history: past, count: 3, now: Date())!
+        precondition(arrivals.contains { $0.id == picked.id })
+        past.scores[picked.id] = .init(correct: 0, total: 1)
+        let picks = atlas.recommendations(scoped, filter: springFilter, history: past)
+        precondition(picks.count <= 3 && !picks.contains { $0.id == picked.id })
         let map = url.deletingLastPathComponent().appendingPathComponent("globe.json")
         let lands = try JSONDecoder().decode([PerchGlobeFrame.Land].self, from: Data(contentsOf: map))
         for region in atlas.regions {
@@ -67,6 +82,13 @@ import Foundation
         precondition(Set(atlas.regions.map(\.id)).count == atlas.regions.count)
         precondition(atlas.regions.filter { $0.country == "US" }.count >= 51)
         precondition(atlas.recordings.count >= 2)
+        let highlights = atlas.recordings.keys.flatMap { atlas.tracks($0) }.compactMap { $0.focus }
+        precondition(highlights.count >= 579)
+        for cue in highlights {
+            precondition(cue.start >= 0 && (0.15...2).contains(cue.end - cue.start))
+            precondition(cue.low > 0 && cue.low <= cue.high && (0...100).contains(cue.activity))
+            precondition(!cue.hint.isEmpty && !cue.compare(cue).isEmpty)
+        }
         let audioHashes = hashes.filter { $0.key.hasPrefix("clips/") }.values
         precondition(Set(audioHashes).count == audioHashes.count)
         for (id, recording) in atlas.recordings {
@@ -81,8 +103,32 @@ import Foundation
             preview.record(bird.id, choice: bird.id, file: bird.photos[0].file, unsure: false)
         }
         let queued = deck.question(preview, previous: first.id, anticipatingAnswer: true)!
-        precondition(queued.review && queued.bird.id == due.id && preview.count == 3)
+        precondition(!queued.review && queued.bird.id != due.id && preview.count == 3)
         precondition(preview.scores[first.id] == nil)
+        do {
+            let now = Date()
+            var learner = PerchProgress()
+            let small = Array(deck.birds.prefix(7))
+            for (i,b) in small.prefix(5).enumerated() {
+                learner.record(b.id, choice: "wrong", file: "a", unsure: false,
+                               now: now.addingTimeInterval(i == 0 ? -4*86400 : -86400))
+            }
+            func scheduled(_ n: Int) -> [String] {
+                PerchCatalog.rotation(small, learner, now: now, count: n, lesson: true).map(\.id)
+            }
+            precondition(scheduled(5) == [small[0].id])
+            precondition(Set(scheduled(7)) == Set(small.suffix(2).map(\.id)))
+            learner.record(small[0].id, choice: "wrong", file: "b", unsure: false,
+                           now: now.addingTimeInterval(-3*86400))
+            precondition(!scheduled(6).contains(small[0].id))
+            precondition(learner.isDue(small[0].id, now: now))
+            precondition(scheduled(36) == [small[0].id])
+            var skilled = PerchProgress()
+            skilled.scores[first.id] = .init(correct: 27, total: 30)
+            precondition(skilled.difficulty(due.id) == .intermediate && skilled.mastery(due.id) == .unseen)
+            skilled.easy = true
+            precondition(skilled.difficulty(due.id) == .beginner)
+        }
         let single = PerchCatalog(birds: [first], groups: deck.groups)
         precondition(single.question(preview, previous: first.id, anticipatingAnswer: true) == nil)
         let filter = PerchAtlas.Filter()
@@ -97,14 +143,13 @@ import Foundation
                 precondition(heard == (i % 3 == 2))
                 let q = lesson.next(visual: visual, hearing: ear)!
                 let id = q.bird.id
+                precondition(!lesson.results.suffix(3).contains { $0.bird.id == id })
                 if i == 0 {
                     first = id
                     confused = q.options.first { $0.id != id }!.id
                     precondition(q.options.count == 3)
                 }
-                if i == 6 {
-                    precondition(id == first && q.review && q.options.contains { $0.id == confused })
-                }
+                if i > 0 && !heard { precondition(id != first && !q.review) }
                 let choice = i == 0 ? confused : id
                 if heard {
                     precondition(q.options.allSatisfy { atlas.recordings[$0.id] != nil })
@@ -207,20 +252,50 @@ import Foundation
         var p = try JSONDecoder().decode(PerchProgress.self, from: Data(old.utf8))
         let song = "song-sparrow", house = "house-sparrow"
         let photo = deck.birds.first { $0.id == song }!.photos[0].file
+        do {
+            let calendar = Calendar(identifier: .gregorian)
+            let thursday = calendar.date(from: DateComponents(year: 2026, month: 12, day: 24, hour: 12))!
+            var sight = PerchProgress(), ear = PerchProgress()
+            func report(_ date: Date) -> BirdMissions {
+                BirdMissions(deck.birds, sight: sight, ear: ear, now: date)
+            }
+            for delta in -3 ... -1 {
+                sight.record(song, choice: song, file: photo, unsure: false, now: calendar.date(byAdding: .day, value: delta, to: thursday)!)
+            }
+            let old = report(thursday)
+            precondition(old.days == 3 && old.quests[1].count == 0)
+            ear.record(song, choice: song, file: photo, unsure: false, now: thursday)
+            let first = report(thursday)
+            precondition(first.streak == 4 && first.rewards(since: old).contains("4-day streak"))
+            precondition(report(calendar.date(byAdding: .day, value: 1, to: thursday)!).streak == 4)
+            precondition(report(calendar.date(byAdding: .day, value: 2, to: thursday)!).streak == 0)
+            precondition(first.days == 4 && first.badges[2].tier == 1 && first.rewards(since: old).contains("Weekly goal reached"))
+            sight.record(song, choice: song, file: photo, unsure: false, now: thursday)
+            ear.record(song, choice: "wrong", file: photo, unsure: false, now: thursday)
+            ear = try JSONDecoder().decode(PerchProgress.self, from: JSONEncoder().encode(ear))
+            let repeated = report(thursday)
+            precondition(repeated.quests[1].count == 1 && repeated.quests[2].complete && repeated.badges[3].count == 4)
+            precondition(repeated.rewards(since: repeated).isEmpty)
+            let monday = report(calendar.date(byAdding: .day, value: 4, to: thursday)!)
+            precondition(monday.days == 0 && monday.quests[1].count == 0 && monday.badges[0].tier == 1)
+            sight.clearHistory()
+            ear.clearHistory()
+            precondition(report(thursday).badges.allSatisfy { $0.count == 0 } && report(thursday).quests[1].count == 0)
+        }
         let now = Date(timeIntervalSince1970: 1800000000)
         precondition(p.unlocked(song) && p.daily == nil && p.goal == 10)
         // Same intervals and answer sequence as frontend/scripts/perch.test.mjs.
         var adaptive = PerchProgress()
-        for (elapsed, seconds) in [(0,86400),(5,86400),(86400,259200),(604800,703767),
-                                   (604801,600),(605401,1800),(607201,75130)] {
+        for (elapsed, seconds) in [(0,281681),(5,281681),(86400,281681),(604800,1565422),
+                                   (604801,293983),(605401,316922),(607201,316922)] {
             adaptive.record(song, choice: elapsed == 604801 ? house : song, file: photo,
                             unsure: false, now: now.addingTimeInterval(Double(elapsed)))
             let check = adaptive.reviews![song]!
-            precondition(check.seconds == Double(seconds))
+            precondition(check.seconds?.rounded() == Double(seconds))
             if elapsed == 5 { precondition(check.anchor == now) }
             if elapsed == 604801 {
                 precondition(!adaptive.isDue(song, now: check.anchor!, count: adaptive.count + 2))
-                precondition(adaptive.isDue(song, now: check.anchor!, count: adaptive.count + 3))
+                precondition(!adaptive.isDue(song, now: check.anchor!, count: adaptive.count + 300))
             }
             adaptive = try JSONDecoder().decode(PerchProgress.self, from: JSONEncoder().encode(adaptive))
         }
@@ -228,9 +303,14 @@ import Foundation
         history.goal = 15
         func day(_ offset: Int) -> Date { Calendar.current.date(byAdding: .day, value: offset, to: now)! }
         precondition(history.mastery(song) == .unseen)
-        for (i, rank) in [PerchProgress.Mastery.learning, .familiar, .proficient, .mastered].enumerated() {
-            history.record(song, choice: song, file: photo, unsure: false, now: day([0,1,4,11][i]))
-            precondition(history.mastery(song) == rank)
+        var grades = PerchProgress()
+        for rank in [PerchProgress.Mastery.learning, .familiar, .proficient, .mastered] {
+            let reviewTime = grades.reviews?[song]?.due ?? now
+            grades.record(song, choice: song, file: photo, unsure: false, now: reviewTime)
+            precondition(grades.mastery(song) == rank)
+        }
+        for offset in [0,1,4,11] {
+            history.record(song, choice: song, file: photo, unsure: false, now: day(offset))
         }
         precondition(history.discoveries?[song] == now && history.dayStreak(day(2)) == 2)
         precondition(history.dayStreak(day(3)) == 0 && history.week(ending: day(7)).total == 2)
@@ -241,28 +321,56 @@ import Foundation
         precondition(history.goal == 15 && history.daily == nil && history.discoveries == nil && !history.unlocked(song))
         p.record(song, choice: house, file: photo, unsure: false, now: now)
         precondition(p.count == 3 && p.confusions?[song]?[house] == 1)
-        precondition(!p.isDue(song, now: now) && p.isDue(song, now: now.addingTimeInterval(600)))
-        for i in 1...3 {
+        let deadline = now.addingTimeInterval(6*3600)
+        precondition(!p.isDue(song, now: now) && p.isDue(song, now: deadline))
+        for _ in 1...3 {
             let q = deck.question(p, previous: nil, now: now)!
             precondition(q.bird.id != song)
             p.record(q.bird.id, choice: q.bird.id, file: q.photos[0].file, unsure: false, now: now)
-            precondition(p.isDue(song, now: now) == (i == 3))
+            precondition(!p.isDue(song, now: now))
         }
-        let review = deck.question(p, previous: nil, now: now)!
+        let review = deck.question(p, previous: nil, now: deadline, reviewOnly: true)!
         precondition(review.bird.id == song && review.photos[0].file != photo && review.options.contains { $0.id == house })
-        p.record(song, choice: song, file: photo, unsure: false, now: now)
-        precondition(p.reviews?[song]?.after == p.count + 6)
+        p.record(song, choice: song, file: photo, unsure: false, now: deadline)
+        precondition(p.reviews?[song]?.after == nil)
         let data = try JSONEncoder().encode(p)
         p = try JSONDecoder().decode(PerchProgress.self, from: data)
         precondition(p.scores[song]?.total == 4 && p.scores[song]?.correct == 2 && p.confusions?[song]?[house] == 1)
-        var time = now.addingTimeInterval(1800)
-        for days in [1,3,7,14,30,48] {
+        var time = p.reviews![song]!.due
+        for _ in 1...6 {
             p.record(song, choice: song, file: photo, unsure: false, now: time)
-            let due = time.addingTimeInterval(Double(days * 86400))
-            precondition(p.reviews?[song]?.due == due)
+            let due = p.reviews![song]!.due
+            precondition(due > time)
             p.record(song, choice: song, file: photo, unsure: false, now: time)
             precondition(p.reviews?[song]?.due == due)
             time = due
+        }
+        var misses = PerchProgress()
+        var next = now
+        for hours in [6,24,48,48] {
+            misses.record(song, choice: house, file: photo, unsure: false, now: next)
+            precondition(misses.reviews![song]!.due.timeIntervalSince(next) == Double(hours*3600))
+            next = misses.reviews![song]!.due
+        }
+        for target in [85,90,95] {
+            let first = PerchProgress.schedule(nil, grade: 4, now: now, count: 1, file: photo, retention: target)
+            precondition(abs(first.recall(at: first.due)! - Double(target)/100) < 0.00001)
+        }
+        for regional in [true,false] {
+            let deck = PerchCatalog(birds: Array(deck.birds.prefix(100)), groups: deck.groups)
+            var rotation = PerchProgress()
+            for b in deck.birds.prefix(50) {
+                rotation.record(b.id, choice: "wrong", file: photo, unsure: false, now: day(-3))
+            }
+            var seen = Set<String>()
+            var fresh = 0
+            for _ in 0..<60 {
+                let id = deck.question(rotation, previous: nil, now: now, regional: regional)!.bird.id
+                precondition(seen.insert(id).inserted)
+                if rotation.scores[id] == nil { fresh += 1 }
+                rotation.record(id, choice: "wrong", file: photo, unsure: false, now: now)
+            }
+            precondition(fresh >= 30)
         }
         p.record(song, choice: song, file: photo, unsure: true, now: time)
         precondition(p.reviews?[song]?.level == 1)
@@ -282,6 +390,30 @@ import Foundation
         }
         precondition(comparisons == deck.birds.count * (deck.birds.count - 1) - 6)
         print("Verified all \(comparisons) eligible ordered comparisons")
+        do {
+            var personal = PerchProgress()
+            let a = deck.birds[0], b = deck.birds[1], c = deck.birds[2], d = deck.birds[3]
+            personal.confusions = [a.id: [b.id: 1, "missing": 4], b.id: [a.id: 1], c.id: [d.id: 3],
+                                   "common-redpoll": ["hoary-redpoll": 7]]
+            precondition(deck.personalPairs(personal).map(\.misses) == [3, 2])
+            let drill = deck.question(personal, previous: c.id, mode: .personal)!
+            precondition(Set(drill.options.map(\.id)) == Set([a.id,b.id]))
+            let atlas = try JSONDecoder().decode(PerchAtlas.self, from: Data(contentsOf: URL(fileURLWithPath: CommandLine.arguments[2])))
+            let adaptive = deck.question(personal, previous: nil, target: a, atlas: atlas)!
+            precondition(adaptive.options.contains { $0.id == b.id })
+            personal.scores[a.id] = .init(correct: 1, total: 5)
+            precondition(PerchCatalog.weaknesses([a], personal).first?.name == a.group)
+        }
+        for bird in deck.birds {
+            var history = PerchProgress()
+            var used = Set<String>()
+            for _ in bird.photos.filter({ $0.detailOnly != true }) {
+                let choices = PerchCatalog.photoPool(bird.photos, review: history.reviews?[bird.id], avoid: nil, vary: true)
+                let file = choices.first!.file
+                precondition(used.insert(file).inserted)
+                history.record(bird.id, choice: bird.id, file: file, unsure: false)
+            }
+        }
         let featured = deck.candidates(p, mode: .lookalikes)
         precondition(featured.count == 2 * FieldGuide.pairs.count)
         for b in featured {
@@ -292,8 +424,12 @@ import Foundation
                 for f in features {
                     let focused = FieldGuide.compare(b, photo: image, with: other, feature: f)!
                     precondition(focused.actualMark.feature == f && focused.alternativeMark.feature == f)
+                    precondition(FieldGuide.focusPrompt(b, other: other, comparison: focused, misses: 2) != nil)
                 }
                 let c = FieldGuide.compare(b, photo: image, with: other)!
+                let repeatMiss = FieldGuide.compare(b, photo: image, with: other, misses: 2)!
+                precondition(repeatMiss.actualMark.feature != c.actualMark.feature)
+                precondition(repeatMiss.actual.guideMarks?.contains { $0.feature == repeatMiss.actualMark.feature } == true)
                 precondition(c.actualMark.feature == c.alternativeMark.feature)
                 precondition(c.actual.file == image.file || image.primaryMark == nil)
                 precondition(other.photos.contains { $0.file == c.alternative.file })

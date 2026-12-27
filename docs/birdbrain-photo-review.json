@@ -2672,5 +2672,17 @@
   "reason": "Bird not visible",
   "sha256": "b2853d2d5dd9360445d374434474cb2ac29e84636478f2372766da13ee808c24",
   "replacedBy": "d2185ca968d2535d158a2e6bf451ac7a.webp"
+ },
+ {
+  "file": "eb8bd94eaf83e8126811923840cc72b2.webp",
+  "photographer": "(c) Barry Stewart, some rights reserved (CC BY)",
+  "source": "https://www.inaturalist.org/photos/755545608",
+  "license": "cc-by",
+  "variant_label": null,
+  "index": 4,
+  "species": "bridled-tern",
+  "reason": "Other",
+  "sha256": "eb8bd94eaf83e8126811923840cc72b2871e3726ff8e57a19b5c3389baa959da",
+  "replacedBy": "be15a6b7a86d735521948618f0c957f0.webp"
  }
 ]

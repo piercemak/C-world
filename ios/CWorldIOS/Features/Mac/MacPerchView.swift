@@ -545,18 +545,41 @@ private final class PerchAudio: NSObject, ObservableObject, AVAudioPlayerDelegat
     @Published private(set) var phrase: ClosedRange<Double>?
     private var repeatTask: Task<Void, Never>?
 
-    func togglePhrase() {
+    @Published var speed: Float = 1 {
+        didSet { player?.rate = speed }
+    }
+    @Published private(set) var point: Double?
+
+    func yieldPlayback() {
+        if loading != nil { stop() }
+        else if playing { player?.pause(); playing = false }
+    }
+
+    func markStart() {
+        clearPhrase()
+        point = position
+    }
+
+    func repeatRange(_ a: Double, _ b: Double) {
         guard let current, duration > 0 else { return }
-        if phrase != nil { clearPhrase(); return }
-        let end = min(duration, max(2, position))
-        let start = max(0, end - 2)
+        let start = max(0, min(a,b))
+        let end = min(duration, max(a,b))
+        guard end - start >= 0.15 else { return }
+        point = nil
         phrase = start...end
         seek(to: start / duration)
         if !playing { toggle(current) }
         else { monitorPhrase() }
     }
 
-    private func clearPhrase() {
+    func togglePhrase() {
+        if phrase != nil { clearPhrase(); return }
+        let end = min(duration, max(2, position))
+        repeatRange(end - 2, end)
+    }
+
+    func clearPhrase() {
+        point = nil
         repeatTask?.cancel()
         repeatTask = nil
         phrase = nil
@@ -570,7 +593,7 @@ private final class PerchAudio: NSObject, ObservableObject, AVAudioPlayerDelegat
                 guard let owner = self, owner.playing, let range = owner.phrase else { return }
                 let remaining = range.upperBound - owner.position
                 if remaining <= 0 { owner.seek(to: range.lowerBound / owner.duration) }
-                try? await Task.sleep(nanoseconds: UInt64(max(0.02, min(0.2, remaining)) * 1e9))
+                try? await Task.sleep(nanoseconds: UInt64(max(0.02, min(0.12, remaining / Double(owner.speed))) * 1e9))
             }
         }
     }
@@ -646,6 +669,8 @@ private final class PerchAudio: NSObject, ObservableObject, AVAudioPlayerDelegat
                 guard !Task.isCancelled, let self = self else { return }
                 self.loading = nil
                 self.player = bytes.flatMap { try? AVAudioPlayer(data: $0) }
+                self.player?.enableRate = true
+                self.player?.rate = self.speed
                 self.player?.delegate = self
                 self.player?.isMeteringEnabled = true
                 self.start(id, restart: restart)
@@ -696,10 +721,53 @@ private final class PerchAudio: NSObject, ObservableObject, AVAudioPlayerDelegat
 
 
 // The playhead follows transport time, never a timer increment or a trailing animation.
+private struct SongControls: View {
+    @ObservedObject var player: PerchAudio
+    let focus: PerchAtlas.Focus?
+    let beforePlay: () -> Void
+    let tick: () -> Void
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            HStack {
+                Picker("Speed", selection: $player.speed) {
+                    ForEach([Float(0.5), 0.75, 1, 1.25, 1.5, 2], id: \.self) { rate in
+                        Text(String(format: "%g×", Double(rate))).tag(rate)
+                    }
+                }.pickerStyle(.menu).labelsHidden().accessibilityLabel("Playback speed")
+                Button {
+                    tick()
+                    beforePlay()
+                    player.togglePhrase()
+                } label: {
+                    Label(player.phrase == nil ? "Loop 2s" : "Stop loop", systemImage: "repeat")
+                }
+            }
+            HStack {
+                Button("Set A") { tick(); player.markStart() }
+                Button("Set B") {
+                    if let a = player.point { tick(); beforePlay(); player.repeatRange(a,player.position) }
+                }.disabled(player.point == nil)
+                if player.point != nil { Button("Clear") { player.clearPhrase() } }
+            }
+            if let range = player.phrase {
+                Text(String(format: "Loop · %.2f–%.2f s", range.lowerBound, range.upperBound)).monospacedDigit()
+            } else if let a = player.point {
+                Text(String(format: "A · %.2f s · Move at least 0.15 s, then set B", a))
+            } else { Text("Set A and B to repeat a phrase.") }
+            if let focus {
+                Button("Loop highlight") { tick(); beforePlay(); player.repeatRange(focus.start,focus.end) }
+                Text(focus.hint).foregroundColor(PerchPalette.cream)
+            }
+        }.font(.footnote).buttonStyle(PerchButtonStyle(compact: true))
+    }
+}
+
 private struct RecordingMeter: View {
     @ObservedObject var audio: PerchAudio
     let clip: String
     let large: Bool
+    var level = 0
     @Environment(\.accessibilityReduceMotion) private var reduce
 
     private func clock(_ seconds: Double) -> String {
@@ -715,7 +783,7 @@ private struct RecordingMeter: View {
             let fraction = duration > 0 ? seconds / duration : 0
             let levels = running && !reduce ? audio.levels(at: seconds) : []
             VStack(spacing: 2) {
-                if active, let spectrum = audio.spectrum {
+                if active, level == 0, let spectrum = audio.spectrum {
                     VStack(spacing: 3) {
                         HStack {
                             Text("Spectrogram")
@@ -741,6 +809,7 @@ private struct RecordingMeter: View {
                         Text("Higher notes appear higher. Drag to seek.").font(.caption2)
                     }.accessibilityHidden(true)
                 }
+                if level < 2 {
                 HStack(spacing: large ? 4 : 3) {
                     ForEach(0..<9, id: \.self) { i in
                         let height = levels.isEmpty ? CGFloat([2,5,3,7,9,6,3,5,2][i]) / 10 : levels[i]
@@ -751,6 +820,7 @@ private struct RecordingMeter: View {
                 .frame(height: large ? 56 : 32)
                 .opacity(running ? 1 : 0.65)
                 .accessibilityHidden(true)
+                }
                 HStack(spacing: 9) {
                     Text(clock(seconds))
                     GeometryReader { geo in
@@ -1217,6 +1287,94 @@ private struct DiscoveryBadge: View {
     }
 }
 
+private struct StreakRibbon: View {
+    let report: BirdMissions
+    let compact: Bool
+    @Environment(\.accessibilityReduceMotion) private var reduced
+    @State private var visible = false
+    private var active: Bool { report.week[report.weekday] }
+    private var lit: Bool { visible || reduced }
+    private let ember = Color(red: 1, green: 0.59, blue: 0.29)
+    private let honey = Color(red: 1, green: 0.83, blue: 0.48)
+
+    private var count: some View {
+        HStack(spacing: 12) {
+            Image(systemName: "flame.fill").font(.system(size: 30, weight: .bold))
+                .foregroundStyle(LinearGradient(colors: [honey, ember], startPoint: .top, endPoint: .bottom))
+                .shadow(color: ember.opacity(active ? 0.5 : 0), radius: 8)
+                .scaleEffect(lit ? 1 : 0.48).rotationEffect(.degrees(lit ? 0 : -18))
+                .accessibilityHidden(true)
+            VStack(alignment: .leading, spacing: 2) {
+                Text("\(report.streak) day streak").font(.system(size: 21, weight: .heavy, design: .rounded))
+                    .foregroundColor(honey).monospacedDigit()
+                    .offset(y: lit ? 0 : 5)
+                Text(active ? "Today secured" : report.streak == 0 ? "Start with one answer" : "One answer to extend")
+                    .font(.caption).foregroundColor(PerchPalette.ivory.opacity(0.8))
+            }
+        }.animation(reduced ? nil : .spring(response: 0.5, dampingFraction: 0.6), value: visible)
+    }
+
+    private func day(_ i: Int) -> some View {
+        let done = report.week[i]
+        let today = i == report.weekday
+        let connected = i > 0 && done && report.week[i-1]
+        let label = ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"][i]
+        return VStack(spacing: 7) {
+            Text(label).font(.caption.bold()).foregroundColor(today ? honey : PerchPalette.ivory.opacity(0.75))
+            ZStack {
+                if i > 0 {
+                    GeometryReader { cell in
+                        let span = max(0, cell.size.width - 24)
+                        Rectangle().fill(Color.white.opacity(0.11))
+                            .overlay(alignment: .leading) {
+                                Rectangle().fill(ember).scaleEffect(x: connected && lit ? 1 : 0, anchor: .leading)
+                            }.frame(width: span, height: 4).offset(x: -span/2, y: 13)
+                    }
+                }
+                Circle().fill(Color(red: 0.21, green: 0.18, blue: 0.15))
+                    .overlay {
+                        if done {
+                            Circle().fill(LinearGradient(colors: [honey,ember], startPoint: .top, endPoint: .bottom))
+                                .overlay(Image(systemName: "checkmark").font(.system(size: 13, weight: .heavy)).foregroundColor(.black))
+                                .scaleEffect(lit ? 1 : 0.01)
+                        } else if today { Circle().fill(honey).padding(9) }
+                    }
+                    .frame(width: 26, height: 26)
+                    .overlay(Circle().stroke(today ? honey : .clear, lineWidth: 1.5).padding(-3))
+                    .shadow(color: today && done ? ember.opacity(0.45) : .clear, radius: 6)
+            }.frame(maxWidth: .infinity).frame(height: 30)
+        }
+        .animation(reduced ? nil : .spring(response: 0.42, dampingFraction: 0.7).delay(0.12 + Double(i)*0.065), value: visible)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(label + (today ? ", today" : "") + (done ? ", studied" : ", no practice"))
+    }
+
+    var body: some View {
+        BirdBrainStack(vertical: compact, spacing: 16) {
+            count
+            HStack(spacing: 0) {
+                ForEach(0..<7, id: \.self) { i in day(i) }
+            }.frame(maxWidth: compact ? .infinity : 490)
+            VStack(alignment: .leading, spacing: 5) {
+                Text(report.days >= 4 ? "Weekly goal met · \(report.days) days" : "This week · \(report.days)/4 days")
+                    .font(.caption.bold()).foregroundColor(PerchPalette.cream)
+                GeometryReader { proxy in
+                    Capsule().fill(Color.white.opacity(0.12))
+                        .overlay(alignment: .leading) {
+                            Capsule().fill(LinearGradient(colors: [ember,honey], startPoint: .leading, endPoint: .trailing))
+                                .frame(width: lit ? proxy.size.width * min(1, CGFloat(report.days)/4) : 0)
+                        }
+                }.frame(height: 7)
+                .animation(reduced ? nil : .easeOut(duration: 0.65).delay(0.25), value: visible)
+            }.frame(maxWidth: compact ? .infinity : 175)
+        }
+        .frame(maxWidth: .infinity).padding(16)
+        .background(LinearGradient(colors: [ember.opacity(0.16), Color.white.opacity(0.035)], startPoint: .leading, endPoint: .trailing), in: RoundedRectangle(cornerRadius: 18))
+        .overlay(RoundedRectangle(cornerRadius: 18).stroke(ember.opacity(0.22)))
+        .onAppear { visible = true }
+    }
+}
+
 private struct DiscoveryReveal: ViewModifier {
     let enabled: Bool
     @State private var revealed = false
@@ -1418,10 +1576,21 @@ struct MacPerchView: View {
     @State private var atlas: PerchAtlas?
     @State private var selectedDeck: PerchCatalog?
     @State private var listening = false
-    @State private var hearingReview = false
+    @State private var reviewOnly = false
     @State private var earProgress: PerchProgress
     @State private var earStats = false
+    @State private var expandPractice = false
+    @State private var expandQuests = false
+    @State private var expandBadges = false
+    @State private var statsSearch = ""
+    @State private var statsLimit = 30
     @State private var previewSounds = false
+    @State private var studio = false
+    @State private var compareTakes = false
+    @State private var studioA = ""
+    @State private var studioB = ""
+    @State private var showSoundHints = false
+    @StateObject private var secondAudio = PerchAudio()
     @State private var previewPage = 0
     @State private var fromRegion = false
     @StateObject private var audio = PerchAudio()
@@ -1452,6 +1621,10 @@ struct MacPerchView: View {
     }
 
     private func openPage(_ destination: Page) {
+        if destination == .progress {
+            statsSearch = ""
+            statsLimit = 30
+        }
         returning = destination == .home
         page = destination
     }
@@ -1471,11 +1644,20 @@ struct MacPerchView: View {
     @State private var coachZoom = 1.0
     @State private var studyMode: PerchCatalog.Mode = .practice
     @State private var zoom = false
-    @State private var unsure = false
+    @State private var confidence = 3
+    private var unsure: Bool { confidence == 2 }
+    private var confidencePicker: some View {
+        Picker("Confidence before answering", selection: $confidence) {
+            Text("Unsure").tag(2)
+            Text("Good").tag(3)
+            Text("Easy").tag(4)
+        }.pickerStyle(.segmented).disabled(answer != nil)
+    }
     @State private var guideFeature: String?
     @State private var guideHighlights = true
     @State private var findingMark = false
     @State private var markHit: Bool?
+    @State private var rewards: [String] = []
     @State private var promoted = false
     @State private var highlights = true
     @State private var feature: String?
@@ -1672,8 +1854,8 @@ struct MacPerchView: View {
             if fromRegion { page = .explore }
         } else if post != nil { post = nil }
         else {
-            page = selectedDeck == nil || hearingReview ? .home : .explore
-            hearingReview = false
+            page = selectedDeck == nil || reviewOnly ? .home : .explore
+            reviewOnly = false
             selectedDeck = nil
             listening = false
         }
@@ -1732,7 +1914,7 @@ struct MacPerchView: View {
     private var returnLabel: String {
         if guideBird != nil { return fromRegion ? "Regional study" : "Field Guide" }
         if post != nil { return "All Posts" }
-        return selectedDeck == nil || hearingReview ? "BirdBrain Home" : "Regional study"
+        return selectedDeck == nil || reviewOnly ? "BirdBrain Home" : "Regional study"
     }
 
     private func save() {
@@ -1761,7 +1943,10 @@ struct MacPerchView: View {
             VStack(alignment: .leading, spacing: 20) {
                 let globe = PerchGlobe(atlas: atlas, progress: previewSounds ? earProgress : progress, filter: filter, region: localSetting(\.region), mapHeight: compact ? min(350, size.width - 64) : min(680, max(310, size.height * 0.54)))
                 let controls = regionalControls(atlas, filter: filter, region: region, nearby: nearby, sounds: sounds)
-                if size.width >= 1200 {
+                if studio, sounds.birds.count >= 2 {
+                    songStudio(sounds.birds, atlas: atlas, vertical: size.width < 850)
+                        .onDisappear { secondAudio.stop(); audio.stop() }
+                } else if size.width >= 1200 {
                     HStack(alignment: .top, spacing: 20) {
                         globe
                         controls.frame(width: min(445, size.width * 0.33))
@@ -1859,13 +2044,17 @@ struct MacPerchView: View {
         let unseen = deck.birds.filter { history.mastery($0.id) == .unseen }.count
         let total = deck.birds.count
         let additions = atlas.seasonalAdditions(deck, filter: filter)
+        let picks = atlas.recommendations(deck, filter: filter, history: history)
         return VStack(alignment: .leading, spacing: 7) {
             Text("\(Int((100 * Double(mastered) / Double(max(1,total))).rounded()))% mastered " + (previewSounds ? "by ear" : "by sight")).bold()
             ProgressView(value: Double(mastered), total: Double(max(1,total))).tint(PerchPalette.gold)
             Text("\(mastered) mastered · \(total-mastered-unseen) developing · \(unseen) unseen").font(.footnote)
+            if !picks.isEmpty {
+                Text("New for you · " + picks.map(\.name).joined(separator: " · "))
+                    .font(.footnote).foregroundColor(PerchPalette.cream).fixedSize(horizontal: false, vertical: true)
+            }
             if let additions, !additions.birds.isEmpty {
                 Text("\(additions.birds.count) new to the list since the previous season").bold()
-                Text(additions.birds.prefix(3).map(\.name).joined(separator: " · ")).font(.footnote)
                 if additions.birds.count > 1 {
                     Button(previewSounds ? "Practice additions by ear" : "Practice additions by sight") {
                         startSelection(additions, byEar: previewSounds)
@@ -1922,6 +2111,9 @@ struct MacPerchView: View {
                     Label("By ear · \(sounds.birds.count)", systemImage: "waveform")
                 }.disabled(sounds.birds.count < 2)
             }
+            Button { selectionTick(); audio.stop(); studio = true } label: {
+                Label("Birdsong Studio", systemImage: "waveform")
+            }.disabled(sounds.birds.count < 2)
             HStack {
                 Button("Reset filters") { previewPage = 0; progress.localFilter = nil; save() }
             }
@@ -2005,7 +2197,7 @@ struct MacPerchView: View {
     }
 
     private func startSelection(_ deck: PerchCatalog, byEar: Bool, reviewing: Bool = false) {
-        hearingReview = reviewing
+        reviewOnly = reviewing
         audio.stop()
         listening = byEar
         selectedDeck = deck
@@ -2014,33 +2206,106 @@ struct MacPerchView: View {
 
     private var activeRecord: PerchProgress { listening ? earProgress : progress }
 
-    private func soundButton(_ bird: PerchCatalog.Bird, blind: Bool = false) -> some View {
+    private func songStudio(_ pool: [PerchCatalog.Bird], atlas: PerchAtlas, vertical: Bool) -> some View {
+        let a = pool.first { $0.id == studioA } ?? pool[0]
+        let rival = pool.first { $0.id == studioB && $0.id != a.id } ??
+            atlas.comparison(for: a, in: pool, progress: earProgress) ?? (pool[0].id == a.id ? pool[1] : pool[0])
+        let takes = compareTakes && atlas.tracks(a.id).count > 1
+        let b = takes ? a : rival
+        let sorted = pool.sorted { $0.name < $1.name }
+        func focus(_ bird: PerchCatalog.Bird) -> PerchAtlas.Focus? {
+            atlas.tracks(bird.id).first { ($0.file ?? bird.id) == clipID(bird.id) }?.focus
+        }
+        return VStack(alignment: .leading, spacing: 16) {
+            HStack {
+                Text("Birdsong Studio").perchHeading(26)
+                Spacer()
+                Button("Close studio") { selectionTick(); studio = false }
+            }
+            if atlas.tracks(a.id).count > 1 {
+                Button(takes ? "Compare two species" : "Compare two recordings of A") {
+                    selectionTick()
+                    audio.stop()
+                    secondAudio.stop()
+                    compareTakes.toggle()
+                }
+            }
+            if let first = takes ? atlas.tracks(a.id)[0].focus : focus(a),
+               let other = takes ? atlas.tracks(b.id)[1].focus : focus(b) {
+                Text(first.compare(other)).foregroundColor(PerchPalette.cream)
+            }
+            BirdBrainStack(vertical: vertical, spacing: 16) {
+                studioTrack(a, excluding: b, birds: sorted, second: false)
+                studioTrack(b, excluding: a, birds: sorted, second: true)
+            }
+            Text("Changing A suggests a comparison based on past mix-ups and recording similarity. Background sounds can affect the match.").font(.caption)
+        }.padding(16).perchGlass()
+    }
+
+    private func studioTrack(_ bird: PerchCatalog.Bird, excluding other: PerchCatalog.Bird,
+                             birds: [PerchCatalog.Bird], second: Bool) -> some View {
+        let player = second ? secondAudio : audio
+        return VStack(alignment: .leading, spacing: 12) {
+            HStack {
+                Text(second ? "B" : "A").bold()
+                if bird.id == other.id { Text(bird.name).bold() }
+                else {
+                Picker("Species", selection: Binding(get: { bird.id }, set: { id in
+                    player.stop()
+                    selectionTick()
+                    studioA = second ? other.id : id
+                    studioB = second ? id : ""
+                    if !second { secondAudio.stop() }
+                })) {
+                    ForEach(birds) { option in
+                        if option.id != other.id { Text(option.name + ((atlas?.tracks(option.id).count ?? 0) > 1 ? " · 2 clips" : "")).tag(option.id) }
+                    }
+                }.pickerStyle(.menu).labelsHidden()
+            }
+            }
+            soundButton(bird, studioSide: second, fixed: bird.id == other.id)
+            if let error = player.error { Text(error).font(.caption) }
+        }.padding(12).frame(maxWidth: .infinity, alignment: .leading).perchGlass()
+    }
+
+    private func soundButton(_ bird: PerchCatalog.Bird, blind: Bool = false, studioSide: Bool? = nil, fixed: Bool = false) -> some View {
+        let audio = studioSide == true ? secondAudio : self.audio
+        let beforePlay: () -> Void = {
+            if let second = studioSide { (second ? self.audio : secondAudio).yieldPlayback() }
+        }
+        let mastery = earProgress.reviews?[bird.id]?.level ?? 0
+        let aid = blind ? (mastery >= 4 ? 2 : mastery >= 2 ? 1 : 0) : 0
+        let level = showSoundHints ? 0 : aid
         let choices = atlas?.tracks(bird.id) ?? []
-        let index = min(tracks[bird.id] ?? 0, max(0, choices.count - 1))
-        let clip = clipID(bird.id)
+        let index = min(fixed ? (studioSide == true ? 1 : 0) : (tracks[bird.id] ?? 0), max(0, choices.count - 1))
+        let clip = choices.indices.contains(index) ? (choices[index].file ?? bird.id) : bird.id
         let active = audio.current == clip
         let running = active && audio.playing
         return VStack(alignment: .leading, spacing: 10) {
-            RecordingMeter(audio: audio, clip: clip, large: blind)
+            RecordingMeter(audio: audio, clip: clip, large: blind, level: level)
+            if aid > 0 {
+                Button(showSoundHints ? "Hide visual hints" : "Show visual hints") {
+                    selectionTick()
+                    showSoundHints.toggle()
+                }
+            }
             HStack {
-                Button { audio.toggle(clip) } label: {
+                Button { beforePlay(); audio.toggle(clip) } label: {
                     Label(audio.loading == clip ? "Loading…" : running ? "Pause" : active && audio.finished ? "Replay" : active && audio.position > 0 ? "Resume" : "Play recording",
                           systemImage: running ? "pause.fill" : "play.fill")
                 }.buttonStyle(PerchButtonStyle(prominent: blind))
-                Button { audio.toggle(clip, restart: true) } label: {
+                Button { beforePlay(); audio.toggle(clip, restart: true) } label: {
                     Image(systemName: "arrow.counterclockwise")
                 }.accessibilityLabel("Replay from start")
             }.disabled(audio.loading == clip)
             if active {
-                Button {
-                    audio.togglePhrase()
-                } label: {
-                    Label(audio.phrase == nil ? "Loop last 2 seconds" : "Stop looping", systemImage: "repeat")
-                }.buttonStyle(PerchButtonStyle(compact: true))
+                SongControls(player: audio, focus: level == 0 && choices.indices.contains(index) ? choices[index].focus : nil,
+                             beforePlay: beforePlay, tick: selectionTick)
             }
             if !blind, !choices.isEmpty {
                 let recording = choices[index]
-                if choices.count > 1 {
+                if let place = recording.region { Text((recording.kind ?? "Recording") + " · " + place).font(.caption.bold()) }
+                if choices.count > 1 && !fixed {
                     Picker("Listen again", selection: Binding(get: { index }, set: {
                         audio.stop()
                         tracks[bird.id] = $0
@@ -2062,9 +2327,10 @@ struct MacPerchView: View {
     }
 
     private func listeningCard(_ question: PerchCatalog.Question) -> some View {
-        VStack(spacing: 16) {
-            Text("Listen for rhythm, pitch and repeated phrases.").font(.headline)
-            soundButton(question.bird, blind: true).frame(maxWidth: 260)
+        let level = earProgress.reviews?[question.bird.id]?.level ?? 0
+        return VStack(spacing: 16) {
+            Text(level >= 4 ? "Ear only · Listen for the shape of each phrase." : level >= 2 ? "Rhythm · Follow the pulses by ear." : "Guided · Follow the pitch and gaps.").font(.headline)
+            soundButton(question.bird, blind: true).frame(maxWidth: 440)
             if let error = audio.error {
                 Text(error)
                 Button("Skip recording") { lesson?.skipped.insert(question.bird.id)
@@ -2106,17 +2372,17 @@ struct MacPerchView: View {
                 Image(systemName: "sparkles").foregroundColor(PerchPalette.gold)
                 Text("Your daily lesson").font(.headline)
             }
-            Text("Review tricky pairs and meet new birds. Every third question uses birdsong when available.")
+            Text("New birds, familiar faces and birdsong when available.")
                 .font(.subheadline).foregroundColor(PerchPalette.ivory.opacity(0.84))
                 .fixedSize(horizontal: false, vertical: true)
-            HStack {
+            BirdBrainStack(vertical: compact, spacing: 8) {
                 Picker("Questions", selection: Binding(get: { progress.lessonLength ?? 10 }, set: {
                     progress.lessonLength = $0
                     save()
                 })) {
                     ForEach([10, 15, 20], id: \.self) { n in Text(String(n)).tag(n) }
                 }.pickerStyle(.segmented).frame(maxWidth: 220)
-                Spacer()
+                if !compact { Spacer() }
                 Button("Start lesson →") { beginLesson(deck) }
                     .buttonStyle(PerchButtonStyle(prominent: true, compact: true))
             }
@@ -2218,30 +2484,18 @@ struct MacPerchView: View {
     }
 
     private func homeTools(_ deck: PerchCatalog, size: CGSize) -> some View {
-        let wide = size.width >= 1160
-        let daily = TimelineView(.periodic(from: Date(), by: 60)) { context in
-            today(deck, now: context.date)
-        }
-        let shortcuts = BirdBrainStack(vertical: compact, spacing: 8) {
-                if let atlas, !earProgress.scores.isEmpty {
-                    let sounds = deck.birds.filter { atlas.recordings[$0.id] != nil }
-                    let count = earProgress.count
-                    let now = Date()
-                    let due = sounds.filter { earProgress.isDue($0.id, now: now, count: count) }.count
-                    if due > 0 && sounds.count > 1 {
-                        Button {
-                            startSelection(PerchCatalog(birds: sounds, groups: deck.groups), byEar: true, reviewing: true)
-                        } label: {
-                            Label("\(due) due by ear", systemImage: "waveform")
-                        }
-                    }
-                }
-                Button { openPage(.explore) } label: {
-                    Label("Regional & Birdsong", systemImage: "globe")
+        let shortcuts = LazyVGrid(columns: [GridItem(.adaptive(minimum: 166), spacing: 8)], spacing: 8) {
+                Button { beginChallenge(deck) } label: {
+                    Label("ID challenge · 9 birds", systemImage: "viewfinder")
                 }
                 Button { start(deck, mode: .lookalikes) } label: {
                     Label("Lookalikes", systemImage: "rectangle.split.2x1")
                 }.help("Practice \(FieldGuide.pairs.count) guided pairs across all groups")
+                let personal = deck.personalPairs(progress)
+                if !personal.isEmpty {
+                    Button("My lookalikes · \(personal.count)") { start(deck, mode: .personal) }
+                        .help("Compare birds you’ve mixed up at least twice")
+                }
                 if progress.confusions?.isEmpty == false {
                     Button("My mistakes") { start(deck, mode: .mistakes) }
                 }
@@ -2250,21 +2504,34 @@ struct MacPerchView: View {
         .modifier(MacRecentEntrance(delay: 0.42))
 
         return VStack(alignment: .leading, spacing: 12) {
-            if wide {
-                HStack(spacing: 22) { daily; shortcuts }
-            } else {
-                daily
-                shortcuts
+            TimelineView(.periodic(from: Date(), by: 60)) { time in
+                missions(deck, now: time.date, showBadges: false)
             }
-            Button { beginChallenge(deck) } label: {
-                HStack {
-                    Image(systemName: "viewfinder")
-                    Text("ID challenge").bold()
-                    Spacer()
-                    Text("9 birds · 3 stages").font(.caption)
-                    Image(systemName: "chevron.right")
-                }.frame(maxWidth: .infinity)
-            }.buttonStyle(PerchButtonStyle(compact: true))
+            TimelineView(.periodic(from: Date(), by: 60)) { time in
+                let choices = deck.candidates(progress, mode: .practice)
+                let count = progress.count
+                let due = choices.filter { progress.isDue($0.id, now: time.date, count: count) }.count
+                let sounds = earProgress.scores.isEmpty ? [] : deck.birds.filter { atlas?.recordings[$0.id] != nil }
+                let audioCount = earProgress.count
+                let byEar = sounds.filter { earProgress.isDue($0.id, now: time.date, count: audioCount) }.count
+                BirdBrainStack(vertical: compact, spacing: 8) {
+                    if due > 0 && choices.count > 1 {
+                        Button("Review \(due) by sight") {
+                            startSelection(PerchCatalog(birds: choices, groups: deck.groups), byEar: false, reviewing: true)
+                        }
+                    }
+                    if byEar > 0 && sounds.count > 1 {
+                        Button("Review \(byEar) by ear") {
+                            startSelection(PerchCatalog(birds: sounds, groups: deck.groups), byEar: true, reviewing: true)
+                        }
+                    }
+                }.buttonStyle(PerchButtonStyle(compact: true))
+            }
+            foldButton("More practice", detail: "", expanded: $expandPractice)
+            if expandPractice {
+                shortcuts
+                milestones(deck)
+            }
             Divider()
             LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 10), count: size.width >= 930 ? 4 : 2), spacing: 10) {
                 tile(.guide, icon: "leaf.fill", subtitle: "\(deck.birds.filter { progress.unlocked($0.id) }.count) of \(deck.birds.count) in color", delay: 0.43)
@@ -2272,7 +2539,6 @@ struct MacPerchView: View {
                 tile(.settings, icon: "slider.horizontal.3", subtitle: progress.groups.isEmpty ? "All groups" : "\(progress.groups.count) selected", delay: 0.51)
                 tile(.journal, icon: "book.fill", subtitle: "\(posts.count) field notes", delay: 0.57)
             }
-            milestones(deck)
             Text("Photography courtesy of NABirds and iNaturalist contributors")
                 .font(.custom(CWorldFonts.poppins(), size: 12)).foregroundStyle(PerchPalette.ivory.opacity(0.62))
                 .modifier(MacRecentEntrance(delay: 0.62))
@@ -2365,11 +2631,33 @@ struct MacPerchView: View {
         .help(bird.name + " · " + bird.group)
     }
 
+    // Catalyst's native popup picker uses the longest option as its intrinsic width.
+    // Only the selected label participates in layout. Menu items keep their full titles.
+    private func guideMenu(_ label: String, _ choices: [(String, String)], _ value: Binding<String>) -> some View {
+        let title = choices.first { $0.0 == value.wrappedValue }?.1 ?? label
+        return Menu {
+            Picker(label, selection: value) {
+                Text(label).tag("")
+                ForEach(choices, id: \.0) { item in Text(item.1).tag(item.0) }
+            }.pickerStyle(.inline)
+        } label: {
+            HStack(spacing: 6) {
+                Text(title).lineLimit(1).truncationMode(.tail)
+                Spacer(minLength: 0)
+                Image(systemName: "chevron.down").font(.caption.bold())
+            }
+            .padding(.horizontal, 12).frame(minWidth: 0, maxWidth: .infinity, minHeight: 44)
+            .foregroundColor(value.wrappedValue.isEmpty ? PerchPalette.ivory : PerchPalette.cream)
+            .background(PerchPalette.ivory.opacity(0.075), in: RoundedRectangle(cornerRadius: 12))
+            .contentShape(Rectangle())
+        }
+        .menuIndicator(.hidden).buttonStyle(.plain)
+        .frame(minWidth: 0, maxWidth: .infinity).clipped()
+        .accessibilityLabel(label).accessibilityValue(title).help(title)
+    }
+
     private func guideOptions(_ label: String, _ choices: [String], _ value: Binding<String>) -> some View {
-        Picker(label, selection: value) {
-            Text(label).tag("")
-            ForEach(choices, id: \.self) { Text($0).tag($0) }
-        }.labelsHidden().pickerStyle(.menu)
+        guideMenu(label, choices.map { ($0, $0) }, value)
     }
 
     private func guideMatches(_ deck: PerchCatalog) -> [PerchCatalog.Bird] {
@@ -2404,32 +2692,26 @@ struct MacPerchView: View {
     private func guide(_ deck: PerchCatalog) -> some View {
         let matches = guideMatches(deck)
         return VStack(alignment: .leading, spacing: 16) {
-            VStack {
+            VStack(spacing: 12) {
                 HStack {
                     Image(systemName: "magnifyingglass")
                     TextField("Search birds, scientific names or groups", text: $guideQuery).textFieldStyle(.plain)
+                        .accessibilityLabel("Search birds, scientific names or groups")
                     Button("Clear") {
                         guideQuery = ""; guideGroup = ""; guideRank = ""; guideContinent = ""
                         guideCountry = ""; guideHabitat = ""; guideFamily = ""
                     }
                 }
-                LazyVGrid(columns: [GridItem(.adaptive(minimum: 165))]) {
+                LazyVGrid(columns: [GridItem(.adaptive(minimum: compact ? 126 : 184), spacing: 10)], spacing: 10) {
                     guideOptions("All birds", ["Favorites", "Recent discoveries", "Undiscovered", "Discovered", "Familiar", "Mastered"], $guideRank)
-                    Picker("Group", selection: $guideGroup) {
-                        Text("All groups").tag("")
-                        ForEach(deck.groups) { family in Text(family.name).tag(family.id) }
-                    }.labelsHidden().pickerStyle(.menu)
+                    guideMenu("All groups", deck.groups.map { ($0.id, $0.name) }, $guideGroup)
                     if let atlas = atlas {
                         guideOptions("All continents", (atlas.continents ?? [:]).filter { !$0.value.isEmpty }.keys.sorted(), $guideContinent)
                             .onChange(of: guideContinent) { _ in guideCountry = "" }
-                        Picker("Country", selection: $guideCountry) {
-                            Text("All countries").tag("")
-                            ForEach(atlas.countries) { item in
-                                if guideContinent.isEmpty || atlas.continents?[guideContinent]?.contains(item.id) == true {
-                                    Text(item.name).tag(item.id)
-                                }
-                            }
-                        }.labelsHidden().pickerStyle(.menu)
+                        let countries = atlas.countries.filter {
+                            guideContinent.isEmpty || atlas.continents?[guideContinent]?.contains($0.id) == true
+                        }
+                        guideMenu("All countries", countries.map { ($0.id, $0.name) }, $guideCountry)
                         guideOptions("All families", Set(atlas.taxonomy?.values.map(\.family) ?? []).sorted(), $guideFamily)
                         guideOptions("All habitats", Set(atlas.habitats.values.flatMap { $0 }).sorted(), $guideHabitat)
                     }
@@ -2460,7 +2742,7 @@ struct MacPerchView: View {
                     ZStack {
                         StudyPhoto(photo: image, mark: guideHighlights && !findingMark ? clue : nil,
                                    challenge: findingMark ? clue : nil, onGuess: { hit in
-                            selectionTick()
+                            if hit { respond(true) } else { selectionTick() }
                             markHit = hit
                             findingMark = false
                             guideHighlights = true
@@ -2541,6 +2823,78 @@ struct MacPerchView: View {
         }
     }
 
+    private func goalLabel(_ goal: BirdMissions.Goal, badge: Bool) -> some View {
+        VStack(alignment: .leading, spacing: 6) {
+            HStack {
+                Label(goal.title, systemImage: goal.complete ? "checkmark.circle.fill" : goal.symbol)
+                    .fixedSize(horizontal: false, vertical: true)
+                Spacer(minLength: 4)
+                Text(goal.complete ? (goal.id == "goal" ? "✓ \(goal.count) answers" : "Done") : "\(goal.count)/\(goal.target)").monospacedDigit()
+            }.font(.subheadline.bold())
+            if badge {
+                let units = ["sight":"species by sight", "sound":"species by ear", "both":"species both ways", "days":"active days"]
+                Text("\(goal.tier > 0 ? "Level \(goal.tier)" : "Locked") · \(goal.count) \(units[goal.id] ?? "")")
+                    .font(.caption).foregroundColor(PerchPalette.ivory.opacity(0.8))
+            }
+            ProgressView(value: goal.fraction).tint(PerchPalette.cream).accessibilityLabel(goal.title)
+        }
+        .foregroundColor(goal.tier > 0 ? PerchPalette.cream : PerchPalette.ivory)
+        .padding(12).background(PerchPalette.ivory.opacity(0.055), in: RoundedRectangle(cornerRadius: 14))
+    }
+
+    private func foldButton(_ title: String, detail: String, expanded: Binding<Bool>) -> some View {
+        Button {
+            selectionTick()
+            withAnimation(reducedMotion ? nil : .easeOut(duration: 0.18)) { expanded.wrappedValue.toggle() }
+        } label: {
+            HStack(spacing: 10) {
+                Text(title).font(.headline)
+                Spacer()
+                if !detail.isEmpty { Text(detail).font(.subheadline).foregroundColor(PerchPalette.cream) }
+                Image(systemName: "chevron.right").font(.caption.bold())
+                    .rotationEffect(.degrees(expanded.wrappedValue ? 90 : 0)).accessibilityHidden(true)
+            }
+            .frame(minHeight: 44).padding(.horizontal, 14)
+            .background(PerchPalette.ivory.opacity(0.055), in: RoundedRectangle(cornerRadius: 12))
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(MacInteractiveButtonStyle(hoverScale: reducedMotion ? 1 : 1.005, pressedScale: reducedMotion ? 1 : 0.99, lift: 0))
+        .accessibilityValue(expanded.wrappedValue ? "Expanded" : "Collapsed")
+    }
+
+    private func missions(_ deck: PerchCatalog, now: Date, showBadges: Bool) -> some View {
+        let report = BirdMissions(deck.birds, sight: progress, ear: earProgress, now: now)
+        return VStack(alignment: .leading, spacing: 10) {
+            StreakRibbon(report: report, compact: compact)
+                .id(report.weekday)
+            let items = showBadges ? report.badges : report.quests
+            let earned = items.filter { $0.tier > 0 }.count
+            foldButton(showBadges ? "Field badges" : "Daily quests",
+                       detail: "\(earned)/\(items.count) " + (showBadges ? "earned" : "done"),
+                       expanded: showBadges ? $expandBadges : $expandQuests)
+            if showBadges ? expandBadges : expandQuests {
+                LazyVGrid(columns: [GridItem(.adaptive(minimum: 220), spacing: 10)], spacing: 10) {
+                    ForEach(items) { goal in
+                        if showBadges || goal.complete {
+                            goalLabel(goal, badge: showBadges)
+                        } else {
+                            Button {
+                                if goal.id == "ear" {
+                                    let sounds = deck.birds.filter { atlas?.recordings[$0.id] != nil }
+                                    if sounds.count > 1 { startSelection(PerchCatalog(birds: sounds, groups: deck.groups), byEar: true) }
+                                    else { openPage(.explore) }
+                                } else if goal.id == "groups" {
+                                    startSelection(deck, byEar: false)
+                                } else { beginPractice(deck) }
+                            } label: { goalLabel(goal, badge: false) }
+                            .buttonStyle(MacInteractiveButtonStyle(hoverScale: 1.01, pressedScale: 0.98, lift: 2))
+                        }
+                    }
+                }
+            }
+        }
+    }
+
     private func milestones(_ deck: PerchCatalog) -> some View {
         let dates = progress.discoveries ?? [:]
         let recent = deck.birds.filter { dates[$0.id] != nil }.sorted { dates[$0.id]! > dates[$1.id]! }
@@ -2555,35 +2909,6 @@ struct MacPerchView: View {
             highlightsRow("Worth another look", birds: Array(weak.prefix(6)))
             highlightsRow("Recent discoveries", birds: Array(recent.prefix(6)))
         }
-    }
-
-    private func today(_ deck: PerchCatalog, now: Date) -> some View {
-        let answered = progress.activity(now).total + earProgress.activity(now).total
-        let count = progress.count
-        let due = deck.candidates(progress, mode: .practice).filter { progress.isDue($0.id, now: now, count: count) }.count
-        return HStack(spacing: 22) {
-            VStack(alignment: .leading, spacing: 8) {
-                Text(answered >= progress.goal ? "Daily goal met · \(answered) answers" : "Today · \(answered) of \(progress.goal) answers")
-                Capsule().fill(PerchPalette.ivory.opacity(0.14))
-                    .frame(height: 4)
-                    .overlay(alignment: .leading) {
-                        GeometryReader { bar in
-                            let fraction = min(1, CGFloat(answered) / CGFloat(max(progress.goal, 1)))
-                            Capsule().fill(PerchPalette.gold).frame(width: bar.size.width * fraction)
-                        }
-                    }
-                    .accessibilityLabel("Daily goal")
-                    .accessibilityValue("\(answered) of \(progress.goal)")
-            }
-            HStack(spacing: 6) {
-                Image(systemName: "flame.fill").foregroundColor(PerchPalette.clay)
-                Text("\(progress.dayStreak(now, including: earProgress)) day streak")
-            }
-            Button { start(deck) } label: {
-                Label("\(due) due", systemImage: "clock")
-            }.buttonStyle(PerchButtonStyle(compact: true))
-                .disabled(due == 0).opacity(due == 0 ? 0.55 : 1).help("Practice prioritizes reviews in your selected groups")
-        }.font(.subheadline.weight(.semibold))
     }
 
     private func activityDay(_ date: Date, today: Date) -> some View {
@@ -2639,7 +2964,7 @@ struct MacPerchView: View {
 
     private func start(_ deck: PerchCatalog, mode: PerchCatalog.Mode = .practice, selection: Bool = false, daily: PerchLesson? = nil) {
         lesson = daily
-        if !selection { listening = false; hearingReview = false; selectedDeck = nil }
+        if !selection { listening = false; reviewOnly = false; selectedDeck = nil }
         card = nil
         upcoming = nil
         session = .init()
@@ -2661,20 +2986,20 @@ struct MacPerchView: View {
         let current = card
         let avoid = retry ? current?.photos[photo].file : nil
         var record = activeRecord
-        if selectedDeck != nil { record.groups.removeAll() }
-        if hearingReview && !retry {
+        if selectedDeck != nil { record.groups.removeAll(); record.localFilter = locationFilter }
+        if reviewOnly && !retry {
             let count = record.count
             let now = Date()
             if !deck.birds.contains(where: { record.isDue($0.id, now: now, count: count) }) {
-                hearingReview = false
+                reviewOnly = false
                 selectedDeck = nil
                 listening = false
                 openPage(.home)
                 return
             }
         }
-        let newCard = prepared ?? lesson?.next(visual: progress, hearing: earProgress) ?? deck.question(record, previous: current?.bird.id, mode: studyMode,
-                                    retry: retry ? current : nil, avoid: avoid, regional: !hearingReview && selectedDeck != nil && !locationFilter.region.isEmpty, hearing: listening)
+        let newCard = prepared ?? lesson?.next(visual: progress, hearing: earProgress, atlas: atlas) ?? deck.question(record, previous: current?.bird.id, mode: studyMode,
+                                    retry: retry ? current : nil, avoid: avoid, regional: !reviewOnly && selectedDeck != nil && !locationFilter.region.isEmpty, hearing: listening, reviewOnly: reviewOnly, atlas: atlas)
         if listening, let id = newCard?.bird.id {
             let choices = atlas?.tracks(id) ?? []
             let last = earProgress.reviews?[id]?.file
@@ -2682,24 +3007,28 @@ struct MacPerchView: View {
             tracks[id] = fresh.randomElement() ?? 0
         }
         withAnimation(reducedMotion ? nil : .easeInOut(duration: 0.24)) {
+            showSoundHints = false
             coachZoom = 1
             card = newCard
             showingPick = false
             answer = nil
             photo = 0
-            unsure = false
+            confidence = 3
             zoom = false
             highlights = true
             feature = nil
         }
-        if lesson == nil, !listening, let current = newCard {
-            upcoming = deck.question(record, previous: current.bird.id, mode: studyMode, anticipatingAnswer: true, regional: !hearingReview && selectedDeck != nil && !locationFilter.region.isEmpty)
+        if lesson == nil, !listening, !reviewOnly, let current = newCard {
+            upcoming = deck.question(record, previous: current.bird.id, mode: studyMode, anticipatingAnswer: true, regional: !reviewOnly && selectedDeck != nil && !locationFilter.region.isEmpty, atlas: atlas)
         }
     }
 
     private func choose(_ option: PerchCatalog.Bird, on question: PerchCatalog.Question) {
         guard question.id == card?.id, answer == nil else { return }
         let hit = option.id == question.bird.id
+        let now = Date()
+        let birds = catalog?.birds ?? []
+        let before = BirdMissions(birds, sight: progress, ear: earProgress, now: now)
         let prior = activeRecord.mastery(question.bird.id)
         session.add(hit)
         streak = hit ? streak + 1 : 0
@@ -2707,10 +3036,11 @@ struct MacPerchView: View {
         respond(hit)
         justUnlocked = question.challenge == nil && !listening && hit && !progress.unlocked(question.bird.id)
         if listening {
-            earProgress.record(question.bird.id, choice: option.id, file: clipID(question.bird.id), unsure: unsure)
+            earProgress.record(question.bird.id, choice: option.id, file: clipID(question.bird.id), unsure: unsure, now: now, effortless: confidence == 4, target: progress.retention ?? 90)
         } else if question.challenge == nil {
-            progress.record(question.bird.id, choice: option.id, file: question.photos[photo].file, unsure: unsure)
+            progress.record(question.bird.id, choice: option.id, file: question.photos[photo].file, unsure: unsure, now: now, effortless: confidence == 4)
         }
+        rewards = question.challenge == nil ? BirdMissions(birds, sight: progress, ear: earProgress, now: now).rewards(since: before) : []
         let after = activeRecord.mastery(question.bird.id)
         let ranks = PerchProgress.Mastery.allCases
         let improved = prior != .unseen && ranks.firstIndex(of: after)! > ranks.firstIndex(of: prior)!
@@ -2718,11 +3048,11 @@ struct MacPerchView: View {
         lesson?.results.append(.init(bird: question.bird, heard: listening, choice: option.id, improved: improved, unsure: unsure))
         // Wait for real results before selecting an adaptive question.
         if let lesson = lesson, !lesson.nextIsAudio {
-            upcoming = lesson.next(visual: progress, hearing: earProgress)
-        } else if lesson == nil, !listening, upcoming == nil, let deck = selectedDeck ?? catalog {
+            upcoming = lesson.next(visual: progress, hearing: earProgress, atlas: atlas)
+        } else if lesson == nil, !listening, !reviewOnly, upcoming == nil, let deck = selectedDeck ?? catalog {
             var record = progress
-            if selectedDeck != nil { record.groups.removeAll() }
-            upcoming = deck.question(record, previous: question.bird.id, mode: studyMode)
+            if selectedDeck != nil { record.groups.removeAll(); record.localFilter = locationFilter }
+            upcoming = deck.question(record, previous: question.bird.id, mode: studyMode, atlas: atlas)
         }
         save()
         withAnimation(reducedMotion ? nil : .easeInOut(duration: 0.28)) {
@@ -2745,12 +3075,13 @@ struct MacPerchView: View {
         if let lesson = lesson {
             return (listening ? "Listen" : "Identify") + " · \(min(session.total + (answer == nil ? 1 : 0), lesson.length)) of \(lesson.length)"
         }
-        if hearingReview { return "Birdsong review" }
+        if reviewOnly { return listening ? "Birdsong review" : "Review" }
         if listening { return "Birdsong" }
         if selectedDeck != nil { return "Regional study" }
         switch studyMode {
         case .practice: return "Practice"
         case .lookalikes: return "Lookalikes"
+        case .personal: return "My lookalikes"
         case .mistakes: return "My mistakes"
         }
     }
@@ -2900,6 +3231,7 @@ struct MacPerchView: View {
                         if touchEnabled { cues.notification.prepare(); cues.soft.prepare() }
                     }))
                 .disabled(answer != nil)
+                .accessibilityLabel(option.name)
                 .keyboardShortcut(KeyEquivalent(Character(String(index + 1))), modifiers: [])
             }
             if let stage = card.prompt {
@@ -2907,11 +3239,11 @@ struct MacPerchView: View {
                 if card.challenge != nil {
                     Text("Challenge only · No impact on reviews").font(.footnote)
                 } else {
-                    Toggle("Unsure · review sooner", isOn: $unsure).toggleStyle(.switch).tint(PerchPalette.gold)
+                    confidencePicker
                 }
             } else {
-                Toggle("Unsure · review sooner", isOn: $unsure).toggleStyle(.switch).tint(PerchPalette.gold)
-                Text(compact ? (listening ? "Listen, then tap your answer." : "Tap the photo to zoom.") : listening ? "Play the recording first. Use the number keys to answer." : zoom ? "Drag the photo to explore it. Space to fit." : "Use number keys to answer and Space to zoom.")
+                confidencePicker
+                Text(compact ? (listening ? "Listen, then tap your answer." : "Tap the photo to zoom.") : listening ? "Listen first · Number keys to answer" : zoom ? "Drag the photo to explore it. Space to fit." : "Number keys to answer · Space to zoom")
                     .font(.footnote).foregroundColor(PerchPalette.ivory.opacity(0.7))
             }
         }.padding(compact ? 12 : 18).perchGlass()
@@ -2947,17 +3279,26 @@ struct MacPerchView: View {
         let mistakes = card.challenge != nil ? [:] : activeRecord.confusions?[bird.id] ?? [:]
         let rival = card.options.filter { $0.id != bird.id && (mistakes[$0.id] ?? 0) > 0 }
             .max { (mistakes[$0.id] ?? 0) < (mistakes[$1.id] ?? 0) }
-        let paired = card.options.first { $0.id == FieldGuide.pair(for: bird.id)?.other(bird.id) }
+        let paired = studyMode == .personal ? card.options.first { $0.id != bird.id } : card.options.first { $0.id == FieldGuide.pair(for: bird.id)?.other(bird.id) }
         let alternative = hit ? (rival ?? paired) : selected
-        let comparison = card.prompt != nil ? nil : alternative.flatMap { FieldGuide.compare(bird, photo: image, with: $0, feature: feature) }
+        let misses = alternative.flatMap { mistakes[$0.id] } ?? 0
+        let pairedMarks = !listening && card.challenge == nil && alternative != nil &&
+            FieldGuide.pair(for: bird.id)?.other(bird.id) == alternative?.id
+        let originalOnly = pairedMarks && image.primaryMark == nil && feature == nil
+        let comparison = !pairedMarks || originalOnly ? nil : alternative.flatMap {
+            FieldGuide.compare(bird, photo: image, with: $0, feature: feature, misses: misses)
+        }
+        let prompt = alternative.flatMap { FieldGuide.focusPrompt(bird, other: $0, comparison: comparison, misses: misses) }
         let lesson = alternative.map { FieldGuide.lesson(bird, choice: $0) }
         let reference = alternative.flatMap { other in
-            comparison?.alternative ?? other.photos.first { $0.variantLabel == image.variantLabel } ?? other.photos.first
+            comparison?.alternative ?? other.photos.first {
+                $0.detailOnly != true && $0.variantLabel?.lowercased() == image.variantLabel?.lowercased()
+            } ?? other.photos.first { $0.detailOnly != true } ?? other.photos.first
         }
-        let activeFeature = comparison?.actualMark.feature ?? feature ?? image.primaryMark?.feature ?? reference?.primaryMark?.feature
+        let activeFeature = originalOnly ? nil : (comparison?.actualMark.feature ?? feature ?? image.primaryMark?.feature ?? reference?.primaryMark?.feature)
         let actualMark = comparison?.actualMark ?? image.guideMarks?.first { $0.feature == activeFeature }
         let otherMark = comparison?.alternativeMark ?? reference?.guideMarks?.first { $0.feature == activeFeature }
-        let features = comparison == nil
+        let features = !pairedMarks
             ? Array(Set((image.guideMarks ?? []).map(\.feature) + (reference?.guideMarks ?? []).map(\.feature))).sorted()
             : FieldGuide.features(for: bird).filter { name in
                 alternative.map { FieldGuide.features(for: $0).contains(name) } ?? false
@@ -2970,7 +3311,7 @@ struct MacPerchView: View {
                       systemImage: hit ? "checkmark.circle.fill" : "arrow.triangle.2.circlepath")
                     .font(.custom(CWorldFonts.poppins(.semibold), size: 20)).foregroundColor(hit ? PerchPalette.correct : PerchPalette.retry)
                 Spacer()
-                if !listening && self.lesson == nil { Button("Try another photo") { next(deck, retry: true) } }
+                if !listening && !reviewOnly && self.lesson == nil { Button("Try another photo") { next(deck, retry: true) } }
                 Button(self.lesson?.complete == true ? "See results →" : "Next Bird →") { next(deck) }
                     .buttonStyle(PerchButtonStyle(prominent: true)).keyboardShortcut(.defaultAction)
             }
@@ -2980,6 +3321,11 @@ struct MacPerchView: View {
                      "You’ve chosen \(other.name) for \(bird.name) \(count) times \(skill).")
                     .font(.subheadline.weight(.medium)).foregroundColor(PerchPalette.cream)
                     .fixedSize(horizontal: false, vertical: true)
+            }
+            ForEach(rewards, id: \.self) { message in
+                Label(message, systemImage: message.lowercased().contains("streak") ? "flame.fill" : "star.fill").font(.subheadline.bold())
+                    .foregroundColor(PerchPalette.cream).fixedSize(horizontal: false, vertical: true)
+                    .modifier(DiscoveryReveal(enabled: !reducedMotion))
             }
             if justUnlocked {
                 DiscoveryBadge()
@@ -2993,27 +3339,50 @@ struct MacPerchView: View {
             }
             if listening {
                 if let error = audio.error { Text(error) }
+                if let other = alternative,
+                   let first = atlas?.tracks(bird.id).first(where: { ($0.file ?? bird.id) == clipID(bird.id) })?.focus,
+                   let second = atlas?.tracks(other.id).first(where: { ($0.file ?? other.id) == clipID(other.id) })?.focus {
+                    Text("A · " + bird.name + "     B · " + other.name).bold()
+                    Text(first.compare(second)).foregroundColor(PerchPalette.cream)
+                } else {
                 Text(hit ? "Listen again to remember the rhythm. Photos below are for reference." : "Compare the two recordings. Loop a phrase and listen for changes in pitch, spacing and note length.")
                     .foregroundColor(PerchPalette.cream)
+                }
+            }
+            if !listening, let prompt {
+                BirdBrainStack(vertical: compact, spacing: 10) {
+                    Label(prompt, systemImage: "eye.fill")
+                        .font(.headline).foregroundColor(PerchPalette.cream)
+                        .fixedSize(horizontal: false, vertical: true)
+                    if comparison != nil && highlights {
+                        Button(coachZoom > 1 ? "Full view" : "Look closer") {
+                            selectionTick()
+                            withAnimation(reducedMotion ? nil : .easeOut(duration: 0.22)) {
+                                coachZoom = coachZoom > 1 ? 1 : 1.8
+                            }
+                        }.buttonStyle(PerchButtonStyle(compact: true))
+                    }
+                }
+                .padding(14).frame(maxWidth: .infinity, alignment: .leading)
+                .background(PerchPalette.cream.opacity(0.09), in: RoundedRectangle(cornerRadius: 14))
+            }
+            if originalOnly {
+                Text("Choose a feature to see it on a marked photo. Plumage may differ.")
+                    .font(.footnote).foregroundColor(PerchPalette.cream)
             }
             if !features.isEmpty {
                 markControls(features, selected: activeFeature,
                              choice: $feature, visible: $highlights)
             }
-            if !listening, let comparison = comparison {
-                Label(comparison.pair.shared, systemImage: "eye.fill")
-                    .fixedSize(horizontal: false, vertical: true)
-                    .padding(14).frame(maxWidth: .infinity, alignment: .leading)
-                    .background(PerchPalette.cream.opacity(0.09), in: RoundedRectangle(cornerRadius: 14))
-                if comparison.actual.file != image.file {
-                    Text("The angle in your photo hides the key detail. Here’s a clearer view of the same species.")
+            if let comparison, comparison.actual.file != image.file {
+                BirdBrainStack(vertical: compact, spacing: 8) {
+                    Text("Another view of \(bird.name) shows this mark. Plumage may differ.")
                         .font(.footnote).foregroundColor(PerchPalette.cream)
+                    Button("Original photo") {
+                        feature = image.primaryMark?.feature
+                        coachZoom = 1
+                    }.buttonStyle(PerchButtonStyle(compact: true))
                 }
-            } else if !listening, let lesson = lesson {
-                Text(lesson.context).fixedSize(horizontal: false, vertical: true)
-            }
-            if !listening, comparison == nil, let lesson = lesson, !lesson.next.contains(bird.fieldCue) {
-                Text(lesson.next).font(.headline).fixedSize(horizontal: false, vertical: true)
             }
             if !listening, alternative != nil {
                 HStack {
@@ -3031,14 +3400,22 @@ struct MacPerchView: View {
                              title: hit ? "Similar species" : "Your choice", height: height)
                 }
             }
+            if !listening, let lesson {
+                DisclosureGroup("How to tell them apart") {
+                    VStack(alignment: .leading, spacing: 10) {
+                        Text(lesson.context)
+                        if !lesson.next.contains(bird.fieldCue) {
+                            Label(lesson.next, systemImage: "lightbulb.fill")
+                                .font(.headline).foregroundColor(PerchPalette.cream)
+                        }
+                    }.fixedSize(horizontal: false, vertical: true)
+                    .frame(maxWidth: .infinity, alignment: .leading).padding(.vertical, 10)
+                }.id(card.id)
+            }
             if !hit, !listening, card.challenge == nil, let alternative, let reference {
                 CoachCheck(bird: bird, other: alternative,
                            excluded: Set(card.photos.map(\.file) + [reference.file, comparison?.actual.file ?? image.file]),
                            respond: respond).id(card.id)
-            }
-            if !listening, comparison != nil, let lesson = lesson {
-                Label(lesson.next, systemImage: "lightbulb.fill")
-                    .font(.headline).foregroundColor(PerchPalette.cream).fixedSize(horizontal: false, vertical: true)
             }
             if card.challenge == nil {
                 MasteryMeter(level: activeRecord.mastery(bird.id), advanced: promoted)
@@ -3046,11 +3423,7 @@ struct MacPerchView: View {
                     HStack {
                         Text("Your record · \(score.correct) of \(score.total)")
                         Spacer()
-                        if let after = review.after {
-                            Text("Review in \(max(0, after - activeRecord.count)) questions or sooner")
-                        } else {
-                            Text("Next review · " + review.due.formatted(date: .abbreviated, time: .omitted))
-                        }
+                        Text("Next review · " + review.due.formatted(date: .abbreviated, time: .shortened))
                     }.font(.footnote).foregroundColor(PerchPalette.ivory.opacity(0.75))
                 }
             }
@@ -3121,6 +3494,10 @@ struct MacPerchView: View {
                     Text("Daily routine").perchHeading(23)
                     Toggle("Answer and lesson sounds", isOn: $soundEnabled).tint(PerchPalette.gold)
                     Toggle("Haptic feedback on supported devices", isOn: $touchEnabled).tint(PerchPalette.gold)
+                    Picker("Target recall", selection: Binding(get: { progress.retention ?? 90 }, set: { progress.retention = $0; save() })) {
+                        ForEach([85,90,95], id: \.self) { Text(String($0) + "%").tag($0) }
+                    }.pickerStyle(.menu)
+                    Text("Higher targets mean more frequent reviews. Applies to future answers by sight and ear.").font(.caption)
                     Stepper("Daily goal · \(progress.goal) answers", value: preference(\.goal), in: 1...100)
                 }.padding(18).frame(maxWidth: .infinity, alignment: .leading).perchGlass()
                 VStack(alignment: .leading, spacing: 12) {
@@ -3191,6 +3568,27 @@ struct MacPerchView: View {
         }
     }
 
+    private func reviewForecast(_ history: PerchProgress, birds: [PerchCatalog.Bird], now: Date) -> some View {
+        let labels = ["Due now", "Next 24h", "Days 2–3", "Days 4–7"]
+        var counts = [0,0,0,0]
+        for bird in birds {
+            guard let date = history.reviews?[bird.id]?.due else { continue }
+            let days = date.timeIntervalSince(now) / 86400
+            if days <= 7 { counts[days <= 0 ? 0 : days <= 1 ? 1 : days <= 3 ? 2 : 3] += 1 }
+        }
+        return VStack(alignment: .leading, spacing: 10) {
+            Text("Review forecast").font(.headline)
+            LazyVGrid(columns: Array(repeating: GridItem(.flexible()), count: compact ? 2 : 4)) {
+                ForEach(labels.indices, id: \.self) { n in
+                    VStack {
+                        Text(String(counts[n])).font(.title2.bold()).foregroundColor(PerchPalette.cream)
+                        Text(labels[n]).font(.caption)
+                    }
+                }
+            }
+        }.padding(14).perchGlass()
+    }
+
     private func statistics(_ deck: PerchCatalog) -> some View {
         let progress = earStats ? earProgress : self.progress
         let numberWidth: CGFloat = compact ? 60 : 110
@@ -3208,10 +3606,14 @@ struct MacPerchView: View {
             $0.total += $1.total
         }
         return VStack(spacing: 16) {
+            TimelineView(.periodic(from: Date(), by: 60)) { time in
+                missions(deck, now: time.date, showBadges: true)
+            }
             Picker("Skill", selection: $earStats) {
                 Text("By sight").tag(false)
                 Text("By ear").tag(true)
             }.pickerStyle(.segmented).frame(maxWidth: 330)
+                .onChange(of: earStats) { _ in statsSearch = ""; statsLimit = 30 }
             if rows.isEmpty {
                 Text("No birds studied yet.").perchHeading(26).padding(.top, 50)
                 Button("Start Practicing") {
@@ -3219,10 +3621,36 @@ struct MacPerchView: View {
                 }
             } else {
                 Text("\(rows.count) species seen · \(totals.total) answers · \(totals.percentage) accuracy").font(.headline)
+                reviewForecast(progress, birds: rows, now: Date())
+                let weak = PerchCatalog.weaknesses(rows, progress)
+                if !weak.isEmpty {
+                    VStack(alignment: .leading, spacing: 8) {
+                        Text(earStats ? "Listening focus" : "Identification focus").bold()
+                        ForEach(weak.prefix(3), id: \.name) { row in
+                            HStack {
+                                Text(row.name)
+                                Spacer()
+                                Text("\(row.score.correct)/\(row.score.total) · \(row.score.percentage)").monospacedDigit()
+                            }
+                        }
+                    }.padding().perchCard()
+                }
                 if !earStats {
                     analytics(now: Date())
                     mixups(deck)
                 }
+                let filtered = statsSearch.isEmpty ? rows : rows.filter { $0.name.localizedCaseInsensitiveContains(statsSearch) }
+                HStack {
+                    Image(systemName: "magnifyingglass").accessibilityHidden(true)
+                    TextField("Find a studied bird", text: $statsSearch)
+                        .accessibilityLabel("Find a studied bird")
+                        .onChange(of: statsSearch) { _ in statsLimit = 30 }
+                    if !statsSearch.isEmpty {
+                        Button { statsSearch = "" } label: { Image(systemName: "xmark.circle.fill").frame(width: 44, height: 44) }
+                            .accessibilityLabel("Clear search")
+                    }
+                }.padding(.horizontal).frame(minHeight: 46).perchCard()
+                if filtered.isEmpty { Text("No matching birds") }
                 HStack(spacing: 6) {
                     ForEach(Order.allCases, id: \.self) { column in
                         Button {
@@ -3249,12 +3677,18 @@ struct MacPerchView: View {
                 }
                 .padding(.horizontal, compact ? 10 : 16)
                 LazyVStack(alignment: .leading, spacing: 10) {
-                    ForEach(rows) { bird in
+                    ForEach(filtered.prefix(statsLimit)) { bird in
                         if let score = progress.scores[bird.id] {
                             HStack(spacing: 6) {
                                 VStack(alignment: .leading) {
                                     Text(bird.name).fixedSize(horizontal: false, vertical: true)
                                     Text(progress.mastery(bird.id).rawValue).font(.caption).foregroundColor(PerchPalette.cream)
+                                    if let value = progress.reviews?[bird.id]?.recall(at: Date()) {
+                                        HStack {
+                                            ProgressView(value: value).tint(PerchPalette.gold).frame(maxWidth: 76)
+                                            Text(value.formatted(.percent.precision(.fractionLength(0))) + " recall").font(.caption2)
+                                        }
+                                    }
                                 }.frame(maxWidth: .infinity, alignment: .leading)
                                 Text(String(score.total)).frame(width: numberWidth)
                                 Text(score.percentage).frame(width: numberWidth)
@@ -3264,6 +3698,10 @@ struct MacPerchView: View {
                         }
                     }
                 }.monospacedDigit().padding(compact ? 10 : 16).perchCard()
+                if filtered.count > statsLimit {
+                    Button("Show more · \(statsLimit) of \(filtered.count)") { statsLimit += 30 }
+                        .buttonStyle(PerchButtonStyle(compact: true))
+                }
                 Button(earStats ? "Clear listening progress" : "Clear visual progress", role: .destructive) { clearing = true }
                     .alert("Clear \(earStats ? "listening" : "visual") progress for this profile on this device?", isPresented: $clearing) {
                         Button("Cancel", role: .cancel) {}

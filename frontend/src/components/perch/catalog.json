@@ -11,27 +11,79 @@
     {
      "file": "687f21f4d6ec47d794f736e78cd1b584.webp",
      "photographer": "Muriel Neddermeyer",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Bill",
+       "note": "Look for dark mask at the bill base and rusty undertail.",
+       "x": 0.5674,
+       "y": 0.52941,
+       "diameter": 0.17
+      }
+     ]
     },
     {
      "file": "73c1de8e69604f0abda6bb651c434a69.webp",
      "photographer": "Glen Tepke",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Bill",
+       "note": "Look for dark mask at the bill base and rusty undertail.",
+       "x": 0.346,
+       "y": 0.37443,
+       "diameter": 0.17
+      }
+     ]
     },
     {
      "file": "7d1f1bda229c4c0a8392cef89c545b81.webp",
      "photographer": "Sam Hough",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Bill",
+       "note": "Look for dark mask at the bill base and rusty undertail.",
+       "x": 0.22193,
+       "y": 0.26527,
+       "diameter": 0.17
+      }
+     ]
     },
     {
      "file": "1182954c56ee463cbaab1dc65cd00a8b.webp",
      "photographer": "Cameron Rognan",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Bill",
+       "note": "Look for dark mask at the bill base and rusty undertail.",
+       "x": 0.2812503884158847,
+       "y": 0.2206459952602708,
+       "diameter": 0.17
+      },
+      {
+       "feature": "Face",
+       "note": "Look for dark mask at the bill base and rusty undertail.",
+       "x": 0.39683,
+       "y": 0.23614,
+       "diameter": 0.18
+      }
+     ]
     },
     {
      "file": "32fb502ed8484e65b901f0fb41bddf5e.webp",
      "photographer": "Jon Corcoran",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Face",
+       "note": "Look for dark mask at the bill base and rusty undertail.",
+       "x": 0.64897,
+       "y": 0.46923,
+       "diameter": 0.18
+      }
+     ]
     }
    ],
    "field_cue": "dark mask at the bill base and rusty undertail"
@@ -50,14 +102,32 @@
      "photographer": "no rights reserved",
      "source": "https://www.inaturalist.org/photos/520177950",
      "license": "cc0",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Eye",
+       "note": "Look for a green back and distinct pale eye ring.",
+       "x": 0.41759,
+       "y": 0.20972,
+       "diameter": 0.105
+      }
+     ]
     },
     {
      "file": "4fbf53c74aed3f4956ed213ed43f00d4.webp",
      "photographer": "(c) Daniel S. Katz, some rights reserved (CC BY)",
      "source": "https://www.inaturalist.org/photos/200875344",
      "license": "cc-by",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Eye",
+       "note": "Look for a green back and distinct pale eye ring.",
+       "x": 0.501,
+       "y": 0.34377,
+       "diameter": 0.105
+      }
+     ]
     },
     {
      "file": "7a9ed6419ebd4ee191c00fec6ca89fa8.webp",
@@ -78,7 +148,16 @@
      "photographer": "(c) Shawn Taylor, some rights reserved (CC BY)",
      "source": "https://www.inaturalist.org/photos/53441573",
      "license": "cc-by",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Eye",
+       "note": "Look for a green back and distinct pale eye ring.",
+       "x": 0.52346,
+       "y": 0.43173,
+       "diameter": 0.105
+      }
+     ]
     }
    ]
   },
@@ -93,7 +172,16 @@
     {
      "file": "22065db1bd454c318e697958627eaed1.webp",
      "photographer": "Glen Tepke",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Eye",
+       "note": "Look for pale adult eye and bold black and white face.",
+       "x": 0.31326,
+       "y": 0.34404,
+       "diameter": 0.105
+      }
+     ]
     },
     {
      "file": "efb3d3aa4d97489690326c1f40149176.webp",
@@ -103,7 +191,16 @@
     {
      "file": "1c611e115c1e43b8a38d7024a7f0f667.webp",
      "photographer": "Jason A. Crotty",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Eye",
+       "note": "Look for pale adult eye and bold black and white face.",
+       "x": 0.4022246635539687,
+       "y": 0.15955983493810177,
+       "diameter": 0.105
+      }
+     ]
     },
     {
      "file": "a29d5f00b23349fca8ad87dc7c9d9b90.webp",
@@ -132,21 +229,48 @@
      "photographer": "(c) Christoph Moning, some rights reserved (CC BY), uploaded by Christoph Moning",
      "source": "https://www.inaturalist.org/photos/184052747",
      "license": "cc-by",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Eye",
+       "note": "Look for dark cap above a white face with a thick eye stripe and yellow belly.",
+       "x": 0.48074608904933813,
+       "y": 0.3144130856300028,
+       "diameter": 0.105
+      }
+     ]
     },
     {
      "file": "ee403e834b9d273617d4876f04ceed92.webp",
      "photographer": "(c) Christoph Moning, some rights reserved (CC BY), uploaded by Christoph Moning",
      "source": "https://www.inaturalist.org/photos/184053087",
      "license": "cc-by",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Eye",
+       "note": "Look for dark cap above a white face with a thick eye stripe and yellow belly.",
+       "x": 0.52792,
+       "y": 0.3225,
+       "diameter": 0.105
+      }
+     ]
     },
     {
      "file": "7486795632bb88fbcb726e79ad705e59.webp",
      "photographer": "(c) Christoph Moning, some rights reserved (CC BY), uploaded by Christoph Moning",
      "source": "https://www.inaturalist.org/photos/184052545",
      "license": "cc-by",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Eye",
+       "note": "Look for dark cap above a white face with a thick eye stripe and yellow belly.",
+       "x": 0.42631,
+       "y": 0.30282,
+       "diameter": 0.105
+      }
+     ]
     }
    ]
   },
@@ -171,14 +295,32 @@
      "photographer": "no rights reserved",
      "source": "https://www.inaturalist.org/photos/113356592",
      "license": "cc0",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Bill",
+       "note": "Look for bald black neck and curved black bill above a white body.",
+       "x": 0.29753,
+       "y": 0.53193,
+       "diameter": 0.17
+      }
+     ]
     },
     {
      "file": "cd1c5fa49744e9a1057976d91697e3e9.webp",
      "photographer": "(c) Gianluca Congi🪶🦆🌲, some rights reserved (CC BY-SA)",
      "source": "https://www.inaturalist.org/photos/756448254",
      "license": "cc-by-sa",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Bill",
+       "note": "Look for bald black neck and curved black bill above a white body.",
+       "x": 0.53519,
+       "y": 0.35465,
+       "diameter": 0.17
+      }
+     ]
     }
    ]
   },
@@ -196,7 +338,16 @@
      "photographer": "(c) Mourad Harzallah, some rights reserved (CC BY)",
      "source": "https://www.inaturalist.org/photos/260731624",
      "license": "cc-by",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Bill",
+       "note": "Look for a silvery conical bill and plain pale belly.",
+       "x": 0.57375,
+       "y": 0.3657,
+       "diameter": 0.17
+      }
+     ]
     },
     {
      "file": "17e9aad32e84ceedb3d0f56229cb0b52.webp",
@@ -210,7 +361,16 @@
      "photographer": "no rights reserved",
      "source": "https://www.inaturalist.org/photos/566309971",
      "license": "cc0",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Bill",
+       "note": "Look for a silvery conical bill and plain pale belly.",
+       "x": 0.48413,
+       "y": 0.33381,
+       "diameter": 0.17
+      }
+     ]
     },
     {
      "file": "861ec5822d1cd02784236ce706f08434.webp",
@@ -263,7 +423,16 @@
      "photographer": "(c) David Rankin, some rights reserved (CC BY)",
      "source": "https://www.inaturalist.org/photos/173319021",
      "license": "cc-by",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Bill",
+       "note": "Look for a long curved upper bill above a short lower mandible.",
+       "x": 0.3968,
+       "y": 0.26454,
+       "diameter": 0.17
+      }
+     ]
     },
     {
      "file": "73d8e24f727b1860524ea9c49833c17a.webp",
@@ -295,7 +464,16 @@
      "photographer": "no rights reserved",
      "source": "https://www.inaturalist.org/photos/514405677",
      "license": "cc0",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Bill",
+       "note": "Look for a pale lower bill and olive back in wet thickets.",
+       "x": 0.40224,
+       "y": 0.25278,
+       "diameter": 0.17
+      }
+     ]
     },
     {
      "file": "75aba7d1f4b927014310deefeb2fa1f3.webp",
@@ -348,7 +526,23 @@
      "source": "https://www.inaturalist.org/photos/154315020",
      "photographer": "(c) Валерия Ковалева, some rights reserved (CC BY)",
      "license": "cc-by",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for a white forehead and dark wing bar.",
+       "x": 0.46761,
+       "y": 0.36025,
+       "diameter": 0.21
+      },
+      {
+       "feature": "Wing",
+       "note": "Look for a white forehead and dark wing bar.",
+       "x": 0.56316,
+       "y": 0.51504,
+       "diameter": 0.22
+      }
+     ]
     },
     {
      "file": "ff183b136fbeb50cdbf3d7510be1c03a.webp",
@@ -450,7 +644,16 @@
      "photographer": "(c) Paco Gómez, some rights reserved (CC BY-SA)",
      "source": "https://www.inaturalist.org/photos/1806727",
      "license": "cc-by-sa",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Wing",
+       "note": "Look for gray breast and rusty streaks along the flanks with spotted wing bars.",
+       "x": 0.67886,
+       "y": 0.52283,
+       "diameter": 0.22
+      }
+     ]
     },
     {
      "file": "0f69e1d493ebc038b0af8f356991082a.webp",
@@ -557,7 +760,16 @@
     {
      "file": "18341954bbc043bab0da103636ec371b.webp",
      "photographer": "Alex Lamoreaux",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Bill",
+       "note": "Look for thin upturned bill and patterned wings.",
+       "x": 0.45224,
+       "y": 0.3677,
+       "diameter": 0.17
+      }
+     ]
     },
     {
      "file": "4feb824421f046ea9e6efe43c61eb251.webp",
@@ -654,7 +866,16 @@
     {
      "file": "d6d7e4f2da814407a50cc664eaec95e1.webp",
      "photographer": "Bill Benish",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Face",
+       "note": "Look for dark body and contrasting pale face.",
+       "x": 0.84166,
+       "y": 0.2107,
+       "diameter": 0.18
+      }
+     ]
     },
     {
      "file": "7b3b2c9ddb8c49c4908ddbb2db28e020.webp",
@@ -695,7 +916,16 @@
     {
      "file": "e69def906bfe4b9784ac131e695fa395.webp",
      "photographer": "Chris Cochems",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Bill",
+       "note": "Look for white bill and lobed toes.",
+       "x": 0.61285,
+       "y": 0.45995,
+       "diameter": 0.17
+      }
+     ]
     }
    ],
    "field_cue": "white bill and lobed toes"
@@ -832,7 +1062,16 @@
      "photographer": "(c) Owen Strickland, some rights reserved (CC BY)",
      "source": "https://www.inaturalist.org/photos/231830137",
      "license": "cc-by",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Face",
+       "note": "Look for a strong pale eyebrow and long wing projection.",
+       "x": 0.58203,
+       "y": 0.21018,
+       "diameter": 0.18
+      }
+     ]
     },
     {
      "file": "e48e1f83ddc835cc7ea7051d526b113d.webp",
@@ -930,7 +1169,16 @@
      "photographer": "(c) psweet, some rights reserved (CC BY-SA)",
      "source": "https://www.inaturalist.org/photos/12651287",
      "license": "cc-by-sa",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Eye",
+       "note": "Look for a bold white eyebrow over a dark adult eye stripe.",
+       "x": 0.55695,
+       "y": 0.18674,
+       "diameter": 0.105
+      }
+     ]
     },
     {
      "file": "4113b581894988fdfa58d8aecbdb9430.webp",
@@ -973,7 +1221,16 @@
     {
      "file": "47f2f95c13404db39ea941256caaa724.webp",
      "photographer": "Ruth Sullivan",
-     "variant_label": "Adult male"
+     "variant_label": "Adult male",
+     "guideMarks": [
+      {
+       "feature": "Face",
+       "note": "Look for paired dark face stripes and rusty back.",
+       "x": 0.52782,
+       "y": 0.2595,
+       "diameter": 0.18
+      }
+     ]
     },
     {
      "file": "5f1063fbecb349b689de4d2f35a3453e.webp",
@@ -1014,7 +1271,16 @@
     {
      "file": "ae96d352f9ca463bb023b892b9fd42d0.webp",
      "photographer": "Ryan Schain",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Bill",
+       "note": "Look for long red-orange bill above a white belly.",
+       "x": 0.56682,
+       "y": 0.30048,
+       "diameter": 0.17
+      }
+     ]
     },
     {
      "file": "d762e9f773ca476f96bd1921abf2fb98.webp",
@@ -1045,7 +1311,16 @@
     {
      "file": "e30a1f53653f4384ba4813cd85fa274a.webp",
      "photographer": "David Stephens",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Face",
+       "note": "Look for pale eyebrow and bobbing tail with white outer feathers.",
+       "x": 0.44557,
+       "y": 0.27678,
+       "diameter": 0.18
+      }
+     ]
     },
     {
      "file": "9ce413a0b663406c90c6d8daa6f0df4c.webp",
@@ -1172,7 +1447,16 @@
      "photographer": "(c) Laura Gaudette, some rights reserved (CC BY)",
      "source": "https://www.inaturalist.org/photos/307159451",
      "license": "cc-by",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for barred white back patches and a yellow male crown.",
+       "x": 0.35612,
+       "y": 0.39753,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "eed379a1529b25c46be667954233e765.webp",
@@ -1215,7 +1499,16 @@
     {
      "file": "39fc606551a34fa1af76398ce42a67f4.webp",
      "photographer": "Frode Jacobsen",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Bill",
+       "note": "Look for dark chest spot and two-tone bill.",
+       "x": 0.54355,
+       "y": 0.52842,
+       "diameter": 0.17
+      }
+     ]
     },
     {
      "file": "fe92757c177746ca8fc93cf779cb428b.webp",
@@ -1307,7 +1600,16 @@
     {
      "file": "251e36de35d749d888828dfde4a661ec.webp",
      "photographer": "Sam Hough",
-     "variant_label": "Female/Eclipse male"
+     "variant_label": "Female/Eclipse male",
+     "guideMarks": [
+      {
+       "feature": "Bill",
+       "note": "Look for short blue-gray bill with a dark tip.",
+       "x": 0.20753,
+       "y": 0.40493,
+       "diameter": 0.17
+      }
+     ]
     }
    ],
    "field_cue": "short blue-gray bill with a dark tip"
@@ -1323,7 +1625,23 @@
     {
      "file": "cea350244afe408a991a56b254d6802d.webp",
      "photographer": "Tom Murray",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Bill",
+       "note": "Look for high-set eyes and long straight bill.",
+       "x": 0.25989,
+       "y": 0.44646,
+       "diameter": 0.17
+      },
+      {
+       "feature": "Eye",
+       "note": "Look for high-set eyes and long straight bill.",
+       "x": 0.33107,
+       "y": 0.27396,
+       "diameter": 0.105
+      }
+     ]
     },
     {
      "file": "e787102a9dbd4b51b14113ae75057b30.webp",
@@ -1369,7 +1687,23 @@
      "photographer": "(c) Jacob She, some rights reserved (CC BY)",
      "source": "https://www.inaturalist.org/photos/604462180",
      "license": "cc-by",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Bill",
+       "note": "Look for a pale stubby bill below a dark cap.",
+       "x": 0.82134,
+       "y": 0.40475,
+       "diameter": 0.17
+      },
+      {
+       "feature": "Head",
+       "note": "Look for a pale stubby bill below a dark cap.",
+       "x": 0.67242,
+       "y": 0.37885,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "457fe4f3b12bc30ccaaf6ebd45833968.webp",
@@ -1410,7 +1744,16 @@
     {
      "file": "5ee31477a4434e82a0b11cb1a8895cdc.webp",
      "photographer": "Ian Davies",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Bill",
+       "note": "Look for pointed dagger bill and long fan tail.",
+       "x": 0.72409,
+       "y": 0.32168,
+       "diameter": 0.17
+      }
+     ]
     },
     {
      "file": "72b8a83786184fe58ca20b070bfca1fa.webp",
@@ -1441,7 +1784,16 @@
     {
      "file": "c9970ea435d742f7a6f1138dd4227d33.webp",
      "photographer": "David Hofmann",
-     "variant_label": "Female, immature"
+     "variant_label": "Female, immature",
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for male’s red crown or female’s small red throat patch.",
+       "x": 0.59671,
+       "y": 0.32663,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "a795b3b1bdab4ab18bd625aa08fb5fd0.webp",
@@ -1547,7 +1899,16 @@
      "source": "https://www.inaturalist.org/photos/244859709",
      "photographer": "no rights reserved",
      "license": "cc0",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Face",
+       "note": "Look for a strong eyebrow and dark band above a rusty belly.",
+       "x": 0.44715,
+       "y": 0.2278,
+       "diameter": 0.18
+      }
+     ]
     },
     {
      "file": "910389b77e682d0512031404bbb570a9.webp",
@@ -1572,7 +1933,16 @@
      "source": "https://www.inaturalist.org/photos/336471540",
      "photographer": "(c) Andrew Simon, some rights reserved (CC BY)",
      "license": "cc-by",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for a striped crown and yellow underparts.",
+       "x": 0.39156,
+       "y": 0.39762,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "00329bbb0aed0462187a3ae2b41d51c7.webp",
@@ -1664,7 +2034,16 @@
      "photographer": "(c) Forest Botial-Jarvis, some rights reserved (CC BY)",
      "source": "https://www.inaturalist.org/photos/173970984",
      "license": "cc-by",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Face",
+       "note": "Look for a long eyebrow and faint wing bar.",
+       "x": 0.5315,
+       "y": 0.35057,
+       "diameter": 0.18
+      }
+     ]
     },
     {
      "file": "1bb0ed6005d50c3756d3b949ef156f42.webp",
@@ -1870,7 +2249,16 @@
      "photographer": "(c) datadan, some rights reserved (CC BY)",
      "source": "https://www.inaturalist.org/photos/530585129",
      "license": "cc-by",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for a black hood above bright yellow underparts.",
+       "x": 0.34278,
+       "y": 0.23997,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "faad15d46c1a012026dd002e4e2b2ef9.webp",
@@ -1916,7 +2304,16 @@
      "photographer": "no rights reserved",
      "source": "https://www.inaturalist.org/photos/376711840",
      "license": "cc0",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Bill",
+       "note": "Look for dark cap and stout bill above muted buff-grey underparts.",
+       "x": 0.59538,
+       "y": 0.3558,
+       "diameter": 0.17
+      }
+     ]
     },
     {
      "file": "03510e278ef37b85550908097954dc42.webp",
@@ -1948,7 +2345,23 @@
      "photographer": "(c) harry beaman, some rights reserved (CC BY)",
      "source": "https://www.inaturalist.org/photos/208777859",
      "license": "cc-by",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for dark bluish head and pale wing bars on male chaffinches from the Azores.",
+       "x": 0.53144,
+       "y": 0.10076,
+       "diameter": 0.1511
+      },
+      {
+       "feature": "Wing",
+       "note": "Look for dark bluish head and pale wing bars on male chaffinches from the Azores.",
+       "x": 0.64081,
+       "y": 0.4015,
+       "diameter": 0.22
+      }
+     ]
     },
     {
      "file": "f7f8bb845d0867e19dd1c1d6d4b7ef17.webp",
@@ -1980,7 +2393,23 @@
      "photographer": "(c) novvictan, some rights reserved (CC BY)",
      "source": "https://www.inaturalist.org/photos/131605655",
      "license": "cc-by",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Breast",
+       "note": "Look for a rusty crown and plain buff breast.",
+       "x": 0.65155,
+       "y": 0.45229,
+       "diameter": 0.23
+      },
+      {
+       "feature": "Head",
+       "note": "Look for a rusty crown and plain buff breast.",
+       "x": 0.64124,
+       "y": 0.29151,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "fc5dc0bfc32cb816f917e69e2efc20e6.webp",
@@ -2079,7 +2508,16 @@
      "photographer": "(c) Kim, Hyun-tae, some rights reserved (CC BY), uploaded by Kim, Hyun-tae",
      "source": "https://www.inaturalist.org/photos/2794245",
      "license": "cc-by",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for intricate green and cream head pattern in males.",
+       "x": 0.39709,
+       "y": 0.41449,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "39d8dd42c245b8152651f371afac1984.webp",
@@ -2104,7 +2542,16 @@
      "photographer": "(c) Griha Hasanov, some rights reserved (CC BY)",
      "source": "https://www.inaturalist.org/photos/131694264",
      "license": "cc-by",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Bill",
+       "note": "Look for small bill and barred flanks under a mottled brown back.",
+       "x": 0.34246,
+       "y": 0.34581,
+       "diameter": 0.17
+      }
+     ]
     },
     {
      "file": "43f3f3e8da084e151c922b3c46e0dadb.webp",
@@ -2136,7 +2583,16 @@
      "source": "https://www.inaturalist.org/photos/231038965",
      "photographer": "(c) Owen Strickland, some rights reserved (CC BY)",
      "license": "cc-by",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Breast",
+       "note": "Look for long wingtips extending beyond the tail and a buff breast.",
+       "x": 0.58067,
+       "y": 0.41627,
+       "diameter": 0.23
+      }
+     ]
     },
     {
      "file": "d4865a92c9bfdcc815d3782be47f4c90.webp",
@@ -2182,7 +2638,16 @@
      "photographer": "(c) Mike Ostrowski, some rights reserved (CC BY-SA)",
      "source": "https://www.inaturalist.org/photos/253001458",
      "license": "cc-by-sa",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for a buff crown stripe and necklace of dark streaks.",
+       "x": 0.59031,
+       "y": 0.2522,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "3947403bc1b33aca56c1324ef0ae9ad2.webp",
@@ -2235,7 +2700,16 @@
     {
      "file": "13ca2a73e3344e669dffb0517d87be32.webp",
      "photographer": "Ryan Merrill",
-     "variant_label": "Immature, juvenile"
+     "variant_label": "Immature, juvenile",
+     "guideMarks": [
+      {
+       "feature": "Bill",
+       "note": "Look for massive hooked bill and adult white tail.",
+       "x": 0.39011,
+       "y": 0.24715,
+       "diameter": 0.17
+      }
+     ]
     },
     {
      "file": "b271377cf186477f8f6af64c9a39c739.webp",
@@ -2293,7 +2767,16 @@
     {
      "file": "e95e54dec771445b8455c1c56f2125e1.webp",
      "photographer": "Jeremiah Trimble",
-     "variant_label": "Female/Immature male"
+     "variant_label": "Female/Immature male",
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for orange outer tail and male’s black hood.",
+       "x": 0.47506,
+       "y": 0.22659,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "9e4d124560d04ee083c2e353c7ba3046.webp",
@@ -2339,7 +2822,16 @@
     {
      "file": "5d4396d960b148e1923cfe8082d1302e.webp",
      "photographer": "Joe Turner",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Bill",
+       "note": "Look for pale tail band and yellow bill with dark tip.",
+       "x": 0.70809,
+       "y": 0.36903,
+       "diameter": 0.17
+      }
+     ]
     },
     {
      "file": "35e1e265c1e44d5b9297a3f4dab03a70.webp",
@@ -2365,7 +2857,16 @@
     {
      "file": "8570136741c34c14a7a0cbb048e97eb4.webp",
      "photographer": "Daniel Casey",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Breast",
+       "note": "Look for crisp brown breast band.",
+       "x": 0.53703,
+       "y": 0.47904,
+       "diameter": 0.23
+      }
+     ]
     },
     {
      "file": "f73d4092a87b4449b111b111b18e54a6.webp",
@@ -2445,7 +2946,16 @@
      "photographer": "(c) Jan Ebr &amp; Ivana Ebrová, some rights reserved (CC BY)",
      "source": "https://www.inaturalist.org/photos/118014209",
      "license": "cc-by",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for two black bars across the white head of a pale gray goose.",
+       "x": 0.61461,
+       "y": 0.12827,
+       "diameter": 0.1711
+      }
+     ]
     },
     {
      "file": "1aabfc7462341049f19f39c41bc60943.webp",
@@ -2491,7 +3001,16 @@
      "photographer": "(c) egorbirder, some rights reserved (CC BY)",
      "source": "https://www.inaturalist.org/photos/118675495",
      "license": "cc-by",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Face",
+       "note": "Look for a white face framed by a black neck.",
+       "x": 0.6075,
+       "y": 0.34997,
+       "diameter": 0.18
+      }
+     ]
     },
     {
      "file": "8d9ff70b705f2e2c3b23b52a280c6f92.webp",
@@ -2660,7 +3179,16 @@
     {
      "file": "ab1371f900314fb6b109a532a082237e.webp",
      "photographer": "Loch Kilpatrick",
-     "variant_label": "Breeding male"
+     "variant_label": "Breeding male",
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for steep forehead and the drake’s crescent cheek patch.",
+       "x": 0.65038,
+       "y": 0.2966,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "fca4e985fbbb42b99594a25343904b31.webp",
@@ -2701,7 +3229,16 @@
      "photographer": "no rights reserved",
      "source": "https://www.inaturalist.org/photos/336697337",
      "license": "cc0",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Bill",
+       "note": "Look for a barred tail and gently upturned bill.",
+       "x": 0.6553,
+       "y": 0.49471,
+       "diameter": 0.17
+      }
+     ]
     },
     {
      "file": "d6b5f738466e10ec90cac98c49c1cada.webp",
@@ -2803,7 +3340,16 @@
     {
      "file": "47cc9aa77f424eb1a3cc723eae686b01.webp",
      "photographer": "Sam Stuart",
-     "variant_label": "Breeding male"
+     "variant_label": "Breeding male",
+     "guideMarks": [
+      {
+       "feature": "Wing",
+       "note": "Look for creamy undertail and paired wing bars.",
+       "x": 0.53156,
+       "y": 0.53663,
+       "diameter": 0.22
+      }
+     ]
     }
    ],
    "field_cue": "creamy undertail and paired wing bars"
@@ -2854,7 +3400,16 @@
      "photographer": "(c) patrickc, some rights reserved (CC BY)",
      "source": "https://www.inaturalist.org/photos/174593890",
      "license": "cc-by",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Face",
+       "note": "Look for a dark face stripe and clean gray hood.",
+       "x": 0.60239,
+       "y": 0.59797,
+       "diameter": 0.18
+      }
+     ]
     },
     {
      "file": "ee455460b12b8af63cb061b337b4872a.webp",
@@ -2933,7 +3488,16 @@
     {
      "file": "688d21e71ecf45a28c2d69e9e66c6e96.webp",
      "photographer": "Ryan Schain",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for shaggy crest and broad blue chest band.",
+       "x": 0.51935,
+       "y": 0.27455,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "e586ffa0c72a4a43b96110989b0cac75.webp",
@@ -2972,7 +3536,16 @@
      "photographer": "(c) David Rankin, some rights reserved (CC BY)",
      "source": "https://www.inaturalist.org/photos/448496847",
      "license": "cc-by",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Bill",
+       "note": "Look for a short slightly curved bill and triangular spots.",
+       "x": 0.49558,
+       "y": 0.23564,
+       "diameter": 0.17
+      }
+     ]
     },
     {
      "file": "c751556e94183220dc62aaad24b90f26.webp",
@@ -3071,7 +3644,16 @@
     {
      "file": "42f5d033cd664dd8b950380c32ebf4cf.webp",
      "photographer": "Ruth Sullivan",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Face",
+       "note": "Look for white eyebrow and white corners on a long tail.",
+       "x": 0.58475,
+       "y": 0.451,
+       "diameter": 0.18
+      }
+     ]
     },
     {
      "file": "149554fa319e493eab2220d0c45247d4.webp",
@@ -3121,7 +3703,16 @@
      "photographer": "no rights reserved",
      "source": "https://www.inaturalist.org/photos/198081110",
      "license": "cc0",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Eye",
+       "note": "Look for a faint eye ring and warm brown tail best confirmed by voice.",
+       "x": 0.47326,
+       "y": 0.22229,
+       "diameter": 0.105
+      }
+     ]
     },
     {
      "file": "45af72c4ad33c76734b792d0af82a379.webp",
@@ -3148,7 +3739,16 @@
     {
      "file": "ef9cbca04be8435dad49977259e80409.webp",
      "photographer": "Margo Goetschkes",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for stripes running over the crown and back.",
+       "x": 0.25258,
+       "y": 0.80579,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "784e64133a96492688dc6469faebffe0.webp",
@@ -3182,7 +3782,16 @@
      "photographer": "(c) Teá Montagna, some rights reserved (CC BY)",
      "source": "https://www.inaturalist.org/photos/473200750",
      "license": "cc-by",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Face",
+       "note": "Look for a solid black back and white face stripe.",
+       "x": 0.49554,
+       "y": 0.34726,
+       "diameter": 0.18
+      }
+     ]
     },
     {
      "file": "01d66e6b60e25afb45ddb53f03c43451.webp",
@@ -3339,7 +3948,16 @@
     {
      "file": "4d1fb850156544fca06316eddb15a47b.webp",
      "photographer": "Laura Erickson",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Bill",
+       "note": "Look for dark bill and small white tail tips.",
+       "x": 0.67418,
+       "y": 0.22107,
+       "diameter": 0.17
+      }
+     ]
     },
     {
      "file": "00433a4d54dd4a5195a8073c2336142d.webp",
@@ -3365,7 +3983,16 @@
     {
      "file": "a8ba04373aba42e3b3ad77bf41da3313.webp",
      "photographer": "Glen Tepke",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Bill",
+       "note": "Look for black bill and long iridescent tail.",
+       "x": 0.78476,
+       "y": 0.37643,
+       "diameter": 0.17
+      }
+     ]
     },
     {
      "file": "0449daee92974c1998d675d1e1ab8828.webp",
@@ -3438,7 +4065,16 @@
     {
      "file": "8b8c2678e12d4f329302e0600ee5523b.webp",
      "photographer": "Phil Jeffrey",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Face",
+       "note": "Look for bright eyebrow and throat around a triangular cheek.",
+       "x": 0.47726,
+       "y": 0.30335,
+       "diameter": 0.18
+      }
+     ]
     },
     {
      "file": "9e835ed79dfd44e29afcef95370bdd11.webp",
@@ -3515,7 +4151,16 @@
      "photographer": "(c) Alexis López Hernández, some rights reserved (CC BY)",
      "source": "https://www.inaturalist.org/photos/276481164",
      "license": "cc-by",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Bill",
+       "note": "Look for a long bill and extensive white outer tail feathers.",
+       "x": 0.42839,
+       "y": 0.22105,
+       "diameter": 0.17
+      }
+     ]
     },
     {
      "file": "f6303e3752fb753d97eb850b65c82305.webp",
@@ -3568,7 +4213,16 @@
      "photographer": "(c) Sydney Dragon, some rights reserved (CC BY)",
      "source": "https://www.inaturalist.org/photos/119883525",
      "license": "cc-by",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for bold white spectacles on a contrasting head.",
+       "x": 0.45526,
+       "y": 0.34488,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "fa1f1a4ffa512823c501154a629300cd.webp",
@@ -3607,7 +4261,16 @@
     {
      "file": "178e4fd9b2ad4eed984eadf138860fde.webp",
      "photographer": "Tripp Davenport",
-     "variant_label": "Female, immature"
+     "variant_label": "Female, immature",
+     "guideMarks": [
+      {
+       "feature": "Bill",
+       "note": "Look for long bill and male’s violet throat border.",
+       "x": 0.47941,
+       "y": 0.40933,
+       "diameter": 0.17
+      }
+     ]
     },
     {
      "file": "8ea8eb5f081349a88cc885e97fcadfe8.webp",
@@ -3636,7 +4299,16 @@
      "photographer": "(c) James M. Maley, some rights reserved (CC BY)",
      "source": "https://www.inaturalist.org/photos/70220749",
      "license": "cc-by",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Bill",
+       "note": "Look for a pink bill below a gray head and black male chin.",
+       "x": 0.5934,
+       "y": 0.27297,
+       "diameter": 0.17
+      }
+     ]
     },
     {
      "file": "1967df849077a7daa4eed3962a0fc95d.webp",
@@ -3694,7 +4366,16 @@
     {
      "file": "38eae8c251434e02afcf4802e980bf2f.webp",
      "photographer": "Ken Schneider",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for pointed black crest.",
+       "x": 0.41317,
+       "y": 0.23579,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "d0d3859a78454b2c9da453751152c2d4.webp",
@@ -3725,7 +4406,16 @@
     {
      "file": "52e557e089944dbd921713fc95da4bee.webp",
      "photographer": "Frode Jacobsen",
-     "variant_label": "Immature"
+     "variant_label": "Immature",
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for stocky neck and black adult crown.",
+       "x": 0.51515,
+       "y": 0.16189,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "9ee9ac745d414f78ab28d9e237961da7.webp",
@@ -3754,7 +4444,23 @@
      "photographer": "(c) Kim, Hyun-tae, some rights reserved (CC BY)",
      "source": "https://www.inaturalist.org/photos/2738814",
      "license": "cc-by",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Breast",
+       "note": "Look for streaked breast and a grey head with dark face in males.",
+       "x": 0.34639,
+       "y": 0.49059,
+       "diameter": 0.23
+      },
+      {
+       "feature": "Face",
+       "note": "Look for streaked breast and a grey head with dark face in males.",
+       "x": 0.36048,
+       "y": 0.26567,
+       "diameter": 0.18
+      }
+     ]
     },
     {
      "file": "e3d7465a0a3da89f0a1475a17328c61b.webp",
@@ -3807,7 +4513,16 @@
      "source": "https://www.inaturalist.org/photos/85274713",
      "photographer": "no rights reserved",
      "license": "cc0",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Bill",
+       "note": "Look for dark brown plumage and pale bill base.",
+       "x": 0.76227,
+       "y": 0.58151,
+       "diameter": 0.17
+      }
+     ]
     },
     {
      "file": "e9f73c844aff7a7ab610ac47bb513ea1.webp",
@@ -3900,7 +4615,16 @@
      "photographer": "(c) Ani Sarkisyan, some rights reserved (CC BY), uploaded by Ani Sarkisyan",
      "source": "https://www.inaturalist.org/photos/3777512",
      "license": "cc-by",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for black hood and bright yellow underparts in males.",
+       "x": 0.50078,
+       "y": 0.2135,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "3c8d041b50737e6f318b589c08b7f355.webp",
@@ -3944,7 +4668,23 @@
     {
      "file": "810859e22a3a49abb02d32375515381c.webp",
      "photographer": "Muriel Neddermeyer",
-     "variant_label": "Female/immature male"
+     "variant_label": "Female/immature male",
+     "guideMarks": [
+      {
+       "feature": "Bill",
+       "note": "Look for heavy two-tone bill and warm chest.",
+       "x": 0.58633,
+       "y": 0.2402,
+       "diameter": 0.17
+      },
+      {
+       "feature": "Breast",
+       "note": "Look for heavy two-tone bill and warm chest.",
+       "x": 0.5147,
+       "y": 0.48866,
+       "diameter": 0.23
+      }
+     ]
     },
     {
      "file": "26b1a2308382497aa5011d7685637482.webp",
@@ -4014,7 +4754,16 @@
      "photographer": "(c) Tommy Andriollo, some rights reserved (CC BY)",
      "source": "https://www.inaturalist.org/photos/448033543",
      "license": "cc-by",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for golden yellow male with a black hood and streaked olive back.",
+       "x": 0.6106,
+       "y": 0.20052,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "97a5ade19b465b50842151759d29e848.webp",
@@ -4126,7 +4875,16 @@
     {
      "file": "f5f9dca980f04943925589306a1e9240.webp",
      "photographer": "Gerry Dewaghe",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Bill",
+       "note": "Look for extremely long pink legs and needle bill.",
+       "x": 0.70767,
+       "y": 0.37118,
+       "diameter": 0.17
+      }
+     ]
     },
     {
      "file": "4420e8909213411fb9b6db58edc6bc31.webp",
@@ -4150,7 +4908,16 @@
      "photographer": "(c) ian_mcallan, some rights reserved (CC BY)",
      "source": "https://www.inaturalist.org/photos/510685724",
      "license": "cc-by",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for a thin straight bill and pale crown on a dark body.",
+       "x": 0.5426,
+       "y": 0.22805,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "2957ecf7df426496367d6370a41df34b.webp",
@@ -4198,7 +4965,16 @@
     {
      "file": "2e1cceaead244717a5c3d55da7e61c4c.webp",
      "photographer": "\"Mike\" Michael L. Baird, flickr.bairdphotos.com",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Bill",
+       "note": "Look for orange bill on an entirely dark body.",
+       "x": 0.27027,
+       "y": 0.30865,
+       "diameter": 0.17
+      }
+     ]
     },
     {
      "file": "30b4cc48996a49449e274bd03bdafe23.webp",
@@ -4234,7 +5010,16 @@
     {
      "file": "554cee3ae13040a3829d458dd63dd6ea.webp",
      "photographer": "Stephen Ramirez www.birdsiview.org",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Breast",
+       "note": "Look for black chest above a white belly.",
+       "x": 0.26213,
+       "y": 0.3362,
+       "diameter": 0.23
+      }
+     ]
     },
     {
      "file": "8a4243a4947b4b20b78d84fe15b04bea.webp",
@@ -4318,7 +5103,16 @@
      "photographer": "no rights reserved",
      "source": "https://www.inaturalist.org/photos/171481550",
      "license": "cc0",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Eye",
+       "note": "Look for a tiny dark body with white flecks and red adult eyes.",
+       "x": 0.55417,
+       "y": 0.34729,
+       "diameter": 0.105
+      }
+     ]
     },
     {
      "file": "7d787434510eff84b65ffe7379f81a83.webp",
@@ -4379,7 +5173,16 @@
     {
      "file": "d2483c288c43482b9f00eb35b42c47ee.webp",
      "photographer": "Glen Tepke",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for silver crown above a sooty body.",
+       "x": 0.61297,
+       "y": 0.69974,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "34dda08ec2e3469382c8ea36ff7ab389.webp",
@@ -4453,7 +5256,16 @@
     {
      "file": "e1499779a31e4fb2b52492e6adab9f50.webp",
      "photographer": "Dan Irizarry",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Bill",
+       "note": "Look for lower bill longer than the upper.",
+       "x": 0.86371,
+       "y": 0.44943,
+       "diameter": 0.17
+      }
+     ]
     },
     {
      "file": "990250c55c1e413992a233de4c371eeb.webp",
@@ -4492,7 +5304,16 @@
      "photographer": "(c) Zinogre, some rights reserved (CC BY-SA)",
      "source": "https://www.inaturalist.org/photos/464130573",
      "license": "cc-by-sa",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Bill",
+       "note": "Look for white belly beneath a glossy black neck with a long red bill in adults.",
+       "x": 0.73608,
+       "y": 0.34405,
+       "diameter": 0.17
+      }
+     ]
     },
     {
      "file": "09ff0dfff11f0bf164177c2067691ce3.webp",
@@ -4652,7 +5473,16 @@
      "photographer": "(c) Ian Dugdale, some rights reserved (CC BY)",
      "source": "https://www.inaturalist.org/photos/546724112",
      "license": "cc-by",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Bill",
+       "note": "Look for very long straight two-tone bill and black tail contrasting with white wing bars in flight.",
+       "x": 0.34708,
+       "y": 0.30264,
+       "diameter": 0.17
+      }
+     ]
     },
     {
      "file": "0312cdff629c82d76cec569736c84a23.webp",
@@ -4688,7 +5518,16 @@
      "source": "https://www.inaturalist.org/photos/83455374",
      "photographer": "no rights reserved",
      "license": "cc0",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Bill",
+       "note": "Look for small dark bill and dusky breeding body.",
+       "x": 0.59244,
+       "y": 0.22413,
+       "diameter": 0.17
+      }
+     ]
     },
     {
      "file": "08a02ca474f44d048fbc37f47bb3a884.webp",
@@ -4739,7 +5578,16 @@
     {
      "file": "f764d73e7eb6413193e7a4a4a7e9de70.webp",
      "photographer": "Velma Knowles",
-     "variant_label": "Adult Male"
+     "variant_label": "Adult Male",
+     "guideMarks": [
+      {
+       "feature": "Wing",
+       "note": "Look for small white square near the wing base.",
+       "x": 0.6452,
+       "y": 0.46542,
+       "diameter": 0.22
+      }
+     ]
     }
    ],
    "field_cue": "small white square near the wing base"
@@ -4755,7 +5603,23 @@
     {
      "file": "ae8cec6eb7ce4b38b37e004d1375327c.webp",
      "photographer": "Dan Irizarry",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Bill",
+       "note": "Look for yellow spot between eye and bill.",
+       "x": 0.3718,
+       "y": 0.39137,
+       "diameter": 0.17
+      },
+      {
+       "feature": "Eye",
+       "note": "Look for yellow spot between eye and bill.",
+       "x": 0.48551,
+       "y": 0.34383,
+       "diameter": 0.105
+      }
+     ]
     },
     {
      "file": "1b1fa239717a4e62b399e72f5127508b.webp",
@@ -4791,7 +5655,16 @@
     {
      "file": "88c906097fcd4623aed48add4f54efb5.webp",
      "photographer": "Ryan Schain",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Face",
+       "note": "Look for yellow face surrounding a dusky cheek.",
+       "x": 0.49599,
+       "y": 0.40253,
+       "diameter": 0.18
+      }
+     ]
     },
     {
      "file": "512a797a315b439e9a9d855929351fd0.webp",
@@ -4830,7 +5703,16 @@
      "photographer": "(c) Francisco Farriols Sarabia, some rights reserved (CC BY)",
      "source": "https://www.inaturalist.org/photos/6801913",
      "license": "cc-by",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for a very long blue tail and tall dark crest.",
+       "x": 0.35942,
+       "y": 0.27578,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "7e288957df2058fd49e91106ad7a21c6.webp",
@@ -4876,7 +5758,16 @@
      "photographer": "(c) MarvalPhotography19, some rights reserved (CC BY)",
      "source": "https://www.inaturalist.org/photos/252826099",
      "license": "cc-by",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Face",
+       "note": "Look for a bold white eyebrow above a black adult bib.",
+       "x": 0.45796,
+       "y": 0.2059,
+       "diameter": 0.18
+      }
+     ]
     },
     {
      "file": "547f181361a507088f3f9ec7404aa8e5.webp",
@@ -4956,7 +5847,16 @@
     {
      "file": "143337413896439eabe45fe0f9a16597.webp",
      "photographer": "Brian L. Sullivan",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Breast",
+       "note": "Look for dark upper chest and white belly.",
+       "x": 0.47239,
+       "y": 0.4571,
+       "diameter": 0.23
+      }
+     ]
     },
     {
      "file": "daf91a237b864b838ca8273d676ad5ab.webp",
@@ -5111,7 +6011,16 @@
      "photographer": "(c) Jay Brasher, some rights reserved (CC BY)",
      "source": "https://www.inaturalist.org/photos/243655660",
      "license": "cc-by",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Face",
+       "note": "Look for a thin black whisker below the cheek.",
+       "x": 0.49146,
+       "y": 0.37112,
+       "diameter": 0.18
+      }
+     ]
     },
     {
      "file": "3e3a245cb8b16a2f0e737270fcf5033b.webp",
@@ -5164,7 +6073,16 @@
      "photographer": "(c) 雲一百香果, some rights reserved (CC BY)",
      "source": "https://www.inaturalist.org/photos/222702301",
      "license": "cc-by",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Eye",
+       "note": "Look for pale gray raptor with black shoulder patches and a dark eye stripe.",
+       "x": 0.54111,
+       "y": 0.32814,
+       "diameter": 0.105
+      }
+     ]
     }
    ]
   },
@@ -5182,7 +6100,23 @@
      "photographer": "(c) egorbirder, some rights reserved (CC BY)",
      "source": "https://www.inaturalist.org/photos/381451924",
      "license": "cc-by",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Bill",
+       "note": "Look for short red-based bill and long pointed wings with dark underwings.",
+       "x": 0.59175,
+       "y": 0.22522,
+       "diameter": 0.17
+      },
+      {
+       "feature": "Wing",
+       "note": "Look for short red-based bill and long pointed wings with dark underwings.",
+       "x": 0.34506,
+       "y": 0.53835,
+       "diameter": 0.22
+      }
+     ]
     },
     {
      "file": "74a1493f4d38ae05d1666473a2ec6f7f.webp",
@@ -5214,7 +6148,16 @@
      "photographer": "(c) Paolo Zucca, some rights reserved (CC BY), uploaded by Paolo Zucca",
      "source": "https://www.inaturalist.org/photos/20455456",
      "license": "cc-by",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Bill",
+       "note": "Look for exceptionally long pink legs and needle-thin black bill.",
+       "x": 0.26585,
+       "y": 0.32035,
+       "diameter": 0.17
+      }
+     ]
     },
     {
      "file": "4e26afa3fe3da81f0ad913454497a1c3.webp",
@@ -5253,7 +6196,16 @@
      "photographer": "(c) hedera.baltica, some rights reserved (CC BY-SA)",
      "source": "https://www.inaturalist.org/photos/150466351",
      "license": "cc-by-sa",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for large coal-black woodpecker with red on the crown and a pale bill.",
+       "x": 0.53189,
+       "y": 0.16539,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "b5411afbd2a0da6914fd816c622ae475.webp",
@@ -5377,7 +6329,16 @@
      "source": "https://www.inaturalist.org/photos/611379970",
      "photographer": "no rights reserved",
      "license": "cc0",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for a blue forehead with a pale eye ring.",
+       "x": 0.53717,
+       "y": 0.36246,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "a0667479c7b14d2f4f7b1e267e517f96.webp",
@@ -5423,7 +6384,16 @@
      "photographer": "(c) William Stephens, some rights reserved (CC BY)",
      "source": "https://www.inaturalist.org/photos/64237933",
      "license": "cc-by",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for bright blue adult feet and a brown-streaked head.",
+       "x": 0.34571,
+       "y": 0.29551,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "b5c0118e5e23c3421d1cd805a6dda529.webp",
@@ -5500,7 +6470,16 @@
     {
      "file": "fd000c899c87453b9f69f5ad36929643.webp",
      "photographer": "Will Rountree",
-     "variant_label": "Adult Male"
+     "variant_label": "Adult Male",
+     "guideMarks": [
+      {
+       "feature": "Bill",
+       "note": "Look for silver bill and rusty wing bars.",
+       "x": 0.42511,
+       "y": 0.39162,
+       "diameter": 0.17
+      }
+     ]
     },
     {
      "file": "910de925b4fd414dbfe1e1c6d066d732.webp",
@@ -5531,7 +6510,16 @@
     {
      "file": "2f5fccad5beb47dabe3d666475689f6c.webp",
      "photographer": "Ken Schneider",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for slate hood sharply meeting the white throat.",
+       "x": 0.29429,
+       "y": 0.2431,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "cda13ed69ac4419cbb5b1f23a21b28ea.webp",
@@ -5585,7 +6573,44 @@
       }
      ],
      "outlineHint": "Trace the low crest above the bill and the long, straight tail extending beyond the folded wings.",
-     "silhouette": [107,56,134,50,140,41,151,36,193,40,185,47,183,59,206,79,252,121,358,190,347,198,231,149,189,155,158,146,139,128,133,108,138,73,130,62]
+     "silhouette": [
+      107,
+      56,
+      134,
+      50,
+      140,
+      41,
+      151,
+      36,
+      193,
+      40,
+      185,
+      47,
+      183,
+      59,
+      206,
+      79,
+      252,
+      121,
+      358,
+      190,
+      347,
+      198,
+      231,
+      149,
+      189,
+      155,
+      158,
+      146,
+      139,
+      128,
+      133,
+      108,
+      138,
+      73,
+      130,
+      62
+     ]
     },
     {
      "file": "3bbf6039621948a48a26027900aee2a7.webp",
@@ -5631,7 +6656,16 @@
      "photographer": "(c) Ani Sarkisyan, some rights reserved (CC BY), uploaded by Ani Sarkisyan",
      "source": "https://www.inaturalist.org/photos/7093842",
      "license": "cc-by",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Bill",
+       "note": "Look for long bill and slate blue male plumage on a rocky perch.",
+       "x": 0.60898,
+       "y": 0.38997,
+       "diameter": 0.17
+      }
+     ]
     },
     {
      "file": "636c740476599e07350f12892e04c8c9.webp",
@@ -5677,7 +6711,16 @@
      "photographer": "(c) Вячеслав Шуплецов, some rights reserved (CC BY)",
      "source": "https://www.inaturalist.org/photos/641310741",
      "license": "cc-by",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Face",
+       "note": "Look for a pale eyebrow and rusty patches at the tail base.",
+       "x": 0.52729,
+       "y": 0.43112,
+       "diameter": 0.18
+      }
+     ]
     },
     {
      "file": "41f5ab7ef45bb5e22e683166d7e40d6e.webp",
@@ -5702,7 +6745,16 @@
      "photographer": "(c) William Harmon, some rights reserved (CC BY)",
      "source": "https://www.inaturalist.org/photos/303367571",
      "license": "cc-by",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Face",
+       "note": "Look for a double white facial stripe and broad white tail corners.",
+       "x": 0.52613,
+       "y": 0.35123,
+       "diameter": 0.18
+      }
+     ]
     },
     {
      "file": "4f0ae4f331538c461660c4e54bfbbbf5.webp",
@@ -5760,7 +6812,16 @@
     {
      "file": "a080c312229f4dceade957fb540e43fe.webp",
      "photographer": "Earl Reinink",
-     "variant_label": "Female/juvenile"
+     "variant_label": "Female/juvenile",
+     "guideMarks": [
+      {
+       "feature": "Face",
+       "note": "Look for blue forewing and the drake’s white face crescent.",
+       "x": 0.67605,
+       "y": 0.22479,
+       "diameter": 0.18
+      }
+     ]
     },
     {
      "file": "4bf2eacbfdd64c5986ff6eb38080def5.webp",
@@ -5791,7 +6852,16 @@
     {
      "file": "e386d60fb0544404a0211ddae6f0b18f.webp",
      "photographer": "Cory Gregory",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Wing",
+       "note": "Look for fine dark eye line and two light wing bars.",
+       "x": 0.53132,
+       "y": 0.46905,
+       "diameter": 0.22
+      }
+     ]
     },
     {
      "file": "23aa0f7f60b44e419cda4771b067385b.webp",
@@ -5827,7 +6897,23 @@
      "photographer": "(c) Afsar Nayakkan, some rights reserved (CC BY), uploaded by Afsar Nayakkan",
      "source": "https://www.inaturalist.org/photos/109248553",
      "license": "cc-by",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Bill",
+       "note": "Look for short stout bill and streaked buff upper breast.",
+       "x": 0.29706,
+       "y": 0.23288,
+       "diameter": 0.17
+      },
+      {
+       "feature": "Breast",
+       "note": "Look for short stout bill and streaked buff upper breast.",
+       "x": 0.35836,
+       "y": 0.40583,
+       "diameter": 0.23
+      }
+     ]
     },
     {
      "file": "55de75e092b798e671dfcf895e8919e7.webp",
@@ -5881,7 +6967,16 @@
     {
      "file": "92e541c8ceee434fa1ba7cce39982396.webp",
      "photographer": "Amanda Grant",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for rounded crown and long folded tail.",
+       "x": 0.22851,
+       "y": 0.1651,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "32893b5e345f4cb9baa74089928c940d.webp",
@@ -5917,7 +7012,16 @@
     {
      "file": "e8e4df5634ab465a94891fbac112fc2d.webp",
      "photographer": "Myer Bornstein",
-     "variant_label": "Breeding male"
+     "variant_label": "Breeding male",
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for male’s cream nape or buff striped head in fall.",
+       "x": 0.4584,
+       "y": 0.20855,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "4646c701801d4860aae6809400d88f7b.webp",
@@ -5971,7 +7075,44 @@
       }
      ],
      "outlineHint": "Notice the swept-back crest, short bill and compact body. The outline alone can also fit a Cedar Waxwing.",
-     "silhouette": [225,61,211,74,208,88,188,116,174,148,148,176,92,188,49,220,40,217,79,175,58,181,114,123,146,99,175,67,151,69,173,59,192,60,205,63]
+     "silhouette": [
+      225,
+      61,
+      211,
+      74,
+      208,
+      88,
+      188,
+      116,
+      174,
+      148,
+      148,
+      176,
+      92,
+      188,
+      49,
+      220,
+      40,
+      217,
+      79,
+      175,
+      58,
+      181,
+      114,
+      123,
+      146,
+      99,
+      175,
+      67,
+      151,
+      69,
+      173,
+      59,
+      192,
+      60,
+      205,
+      63
+     ]
     },
     {
      "file": "64a07bd2de234149891347b3ff37c065.webp",
@@ -6039,7 +7180,23 @@
     {
      "file": "1ca52c07bf384017875ae80775dcac93.webp",
      "photographer": "Ian Davies",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Bill",
+       "note": "Look for fine black bill and white leading wing edge.",
+       "x": 0.60357,
+       "y": 0.61792,
+       "diameter": 0.17
+      },
+      {
+       "feature": "Wing",
+       "note": "Look for fine black bill and white leading wing edge.",
+       "x": 0.36024,
+       "y": 0.60063,
+       "diameter": 0.22
+      }
+     ]
     },
     {
      "file": "b71c49b52ea040f6af956ab8c91f6937.webp",
@@ -6142,7 +7299,23 @@
      "photographer": "(c) Antonina, some rights reserved (CC BY)",
      "source": "https://www.inaturalist.org/photos/514084977",
      "license": "cc-by",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Bill",
+       "note": "Look for short bill and a narrow pale eyebrow.",
+       "x": 0.3799,
+       "y": 0.3394,
+       "diameter": 0.17
+      },
+      {
+       "feature": "Face",
+       "note": "Look for short bill and a narrow pale eyebrow.",
+       "x": 0.47618,
+       "y": 0.30882,
+       "diameter": 0.18
+      }
+     ]
     },
     {
      "file": "bf10a1b4b836b01ec9a7432ca85b65d2.webp",
@@ -6171,7 +7344,16 @@
     {
      "file": "c35fa3da3d204a1f9442fbaf6fc9ef6f.webp",
      "photographer": "Christopher L. Wood, Chris Wood",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for brown cap and warm sides.",
+       "x": 0.34388,
+       "y": 0.33726,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "db43e18384e34b2f9a1627907f34ada6.webp",
@@ -6217,7 +7399,16 @@
      "photographer": "(c) Lars Falkdalen Lindahl, some rights reserved (CC BY-SA)",
      "source": "https://www.inaturalist.org/photos/218524657",
      "license": "cc-by-sa",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Face",
+       "note": "Look for a square pale face with a dark border.",
+       "x": 0.48657,
+       "y": 0.34842,
+       "diameter": 0.18
+      }
+     ]
     },
     {
      "file": "d7748943a1bb4343ef6fb883014a6788.webp",
@@ -6256,7 +7447,16 @@
      "photographer": "(c) Leticia Jiménez Hernández, some rights reserved (CC BY-SA)",
      "source": "https://www.inaturalist.org/photos/22519041",
      "license": "cc-by-sa",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Face",
+       "note": "Look for a long rounded tail and plain buff face.",
+       "x": 0.53059,
+       "y": 0.46434,
+       "diameter": 0.18
+      }
+     ]
     },
     {
      "file": "942b25d0d42ec3c5cd961697a9ea72c6.webp",
@@ -6396,7 +7596,16 @@
     {
      "file": "aeb00a17194744c89f9969f04479c736.webp",
      "photographer": "Greg Lawrence",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Neck",
+       "note": "Look for dark chest and broken white neck collar.",
+       "x": 0.72011,
+       "y": 0.48161,
+       "diameter": 0.19
+      }
+     ]
     },
     {
      "file": "401396c2de4441109911d27a47e05b55.webp",
@@ -6417,7 +7626,16 @@
     {
      "file": "6e3d266e7bc045d799ee9c04543bab49.webp",
      "photographer": "Brian L. Sullivan",
-     "variant_label": "Female/Juvenile"
+     "variant_label": "Female/Juvenile",
+     "guideMarks": [
+      {
+       "feature": "Bill",
+       "note": "Look for straight bill and male’s pale eye.",
+       "x": 0.53282,
+       "y": 0.26709,
+       "diameter": 0.17
+      }
+     ]
     },
     {
      "file": "de5520f781b546ff953c106f557dfb6e.webp",
@@ -6458,7 +7676,16 @@
     {
      "file": "e5ae1ac497eb46ba94a8a7a08b4bec6f.webp",
      "photographer": "Ryan Merrill",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for fine crown streaks and muted cheek.",
+       "x": 0.43928,
+       "y": 0.23593,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "e1e03e7c764d4628925df1c520f6dbae.webp",
@@ -6516,9 +7743,9 @@
      "variant_label": null
     },
     {
-     "file": "eb8bd94eaf83e8126811923840cc72b2.webp",
-     "photographer": "(c) Barry Stewart, some rights reserved (CC BY)",
-     "source": "https://www.inaturalist.org/photos/755545608",
+     "file": "be15a6b7a86d735521948618f0c957f0.webp",
+     "source": "https://www.inaturalist.org/photos/676660249",
+     "photographer": "(c) ian bullock, some rights reserved (CC BY)",
      "license": "cc-by",
      "variant_label": null
     }
@@ -6581,7 +7808,16 @@
      "photographer": "no rights reserved",
      "source": "https://www.inaturalist.org/photos/120752322",
      "license": "cc0",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for a cinnamon rump and striped crown.",
+       "x": 0.57259,
+       "y": 0.24667,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "b0e514087d23855cf159bd31b864e123.webp",
@@ -6841,7 +8077,16 @@
     {
      "file": "bac36795553f42e0ac1463ef1d355a1f.webp",
      "photographer": "Dominic Sherony",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for brown crown and pink wing edges.",
+       "x": 0.35769,
+       "y": 0.39571,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "780689996a664922a72ab83e80e65a88.webp",
@@ -6995,7 +8240,16 @@
     {
      "file": "032a8cd95872419ab4c8d35092fbd273.webp",
      "photographer": "Jerry Oldenettel",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for brown cap and pale nape spot in southeastern pines.",
+       "x": 0.61015,
+       "y": 0.52588,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "8ceea35da75248d5973d1529748c35bd.webp",
@@ -7094,7 +8348,16 @@
      "source": "https://www.inaturalist.org/photos/487820312",
      "photographer": "(c) Josiah Londerée, some rights reserved (CC BY)",
      "license": "cc-by",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for a pale cap grading into a chocolate body.",
+       "x": 0.41146,
+       "y": 0.47042,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "7db54177dbbfae907127fd2ee63bce7c.webp",
@@ -7368,7 +8631,16 @@
      "source": "https://www.inaturalist.org/photos/426166404",
      "photographer": "(c) Diego González Dopico, some rights reserved (CC BY)",
      "license": "cc-by",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for warm buff underparts and a round dove-like head.",
+       "x": 0.51339,
+       "y": 0.30905,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "13643c1cc8645ed244800c9ad2abf7f6.webp",
@@ -7756,7 +9028,16 @@
      "photographer": "(c) Mourad Harzallah, some rights reserved (CC BY), uploaded by Mourad Harzallah",
      "source": "https://www.inaturalist.org/photos/187131211",
      "license": "cc-by",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Neck",
+       "note": "Look for stout pale bill and dark patches on the sides of the lower neck.",
+       "x": 0.54605,
+       "y": 0.35828,
+       "diameter": 0.19
+      }
+     ]
     },
     {
      "file": "e78c86ecdc4cec15de64509693182130.webp",
@@ -8197,7 +9478,16 @@
     {
      "file": "a3b2d7644b8b42d0a769c322ae5b1236.webp",
      "photographer": "Tripp Davenport",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for rusty crown and central chest spot.",
+       "x": 0.40095,
+       "y": 0.32221,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "2aabfa81b4f64056be674fac5d5dcb86.webp",
@@ -8653,7 +9943,16 @@
     {
      "file": "8b475f7923384b2f909740b582af1140.webp",
      "photographer": "Lois Manowitz",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for dark gray head with a contrasting white chin.",
+       "x": 0.38583,
+       "y": 0.23006,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "b74c5e1969b44c7a8caca3a2021cba3e.webp",
@@ -8737,7 +10036,16 @@
     {
      "file": "f93de0c95f024aecbdb8586b3a34d1cc.webp",
      "photographer": "Terry Gray",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for soft gray hood and muted olive back.",
+       "x": 0.7283,
+       "y": 0.22245,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "4a39d04f833947a289f790738b7cdc84.webp",
@@ -8860,7 +10168,16 @@
     {
      "file": "4bc48b720381408eabc99edab46e9497.webp",
      "photographer": "Michelle Lamberson",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for pale cinnamon throat and dark forehead.",
+       "x": 0.34933,
+       "y": 0.34534,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "6dfaf5be963f45b5877f27cf00c9162b.webp",
@@ -9026,7 +10343,16 @@
     {
      "file": "74ec71429c6c495ba5009b56a2689394.webp",
      "photographer": "Terry Gray",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for chestnut back and dark cap.",
+       "x": 0.58496,
+       "y": 0.39151,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "89d0243c980447a58fe444866366486b.webp",
@@ -9282,7 +10608,16 @@
     {
      "file": "bdd379d5344644c78ad0edafa2daf2e6.webp",
      "photographer": "Lois Manowitz",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Neck",
+       "note": "Look for long nasal bristles and sometimes exposed white neck feather bases.",
+       "x": 0.46392,
+       "y": 0.22214,
+       "diameter": 0.19
+      }
+     ]
     },
     {
      "file": "d9649181dcac46b9b4a4638fb33a8265.webp",
@@ -9445,7 +10780,16 @@
      "photographer": "(c) Jared Shorma, some rights reserved (CC BY)",
      "source": "https://www.inaturalist.org/photos/296287800",
      "license": "cc-by",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for a large broad head and mottled chestnut plumage.",
+       "x": 0.45038,
+       "y": 0.15087,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "8cb796f6f3725d9e6da50e94eacda113.webp",
@@ -9869,7 +11213,16 @@
     {
      "file": "4d18b7859f5f4050b41ccae6881a1e69.webp",
      "photographer": "Ryan Merrill",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for dark throat and pale forehead in typical adults.",
+       "x": 0.52856,
+       "y": 0.15446,
+       "diameter": 0.2058
+      }
+     ]
     },
     {
      "file": "3a531d7f781840ada1fd87b58ee074b6.webp",
@@ -9898,7 +11251,16 @@
      "photographer": "(c) Ксения Волянская, some rights reserved (CC BY)",
      "source": "https://www.inaturalist.org/photos/600015216",
      "license": "cc-by",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for black head with white cheeks and a white patch on the nape.",
+       "x": 0.50505,
+       "y": 0.43085,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "faab4862f73edd9504cc639b22f731e6.webp",
@@ -9937,7 +11299,16 @@
      "photographer": "(c) Matt Muir, some rights reserved (CC BY)",
      "source": "https://www.inaturalist.org/photos/71549324",
      "license": "cc-by",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for a pointed crest and orange cheek patches.",
+       "x": 0.43103,
+       "y": 0.34758,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "862ab9bfb28740a59745423ea3b32c1b.webp",
@@ -9997,7 +11368,16 @@
      "photographer": "(c) Bob Miller, some rights reserved (CC BY)",
      "source": "https://www.inaturalist.org/photos/2853676",
      "license": "cc-by",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for blue feet and a streaked brown head in adults.",
+       "x": 0.64151,
+       "y": 0.14134,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "703448c2fc1ea0cf71475dbe36eb09a3.webp",
@@ -10178,7 +11558,16 @@
      "photographer": "(c) Lip Kee, some rights reserved (CC BY-SA)",
      "source": "https://www.inaturalist.org/photos/1447665",
      "license": "cc-by-sa",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for dark head with a short crest and a long dark tail.",
+       "x": 0.26304,
+       "y": 0.31518,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "81f62facca14acc63f8235e9b016d748.webp",
@@ -10678,7 +12067,16 @@
      "photographer": "no rights reserved",
      "source": "https://www.inaturalist.org/photos/250071843",
      "license": "cc0",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for rounded head and slender greenish yellow bill on pale gray adults.",
+       "x": 0.32109,
+       "y": 0.24221,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "722b8754aa3672b22cbaf7764b68846f.webp",
@@ -10724,7 +12122,16 @@
      "photographer": "no rights reserved",
      "source": "https://www.inaturalist.org/photos/143676412",
      "license": "cc0",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for long curved bill, fan-shaped crest and zebra-striped wings.",
+       "x": 0.29135,
+       "y": 0.38901,
+       "diameter": 0.21
+      }
+     ]
     }
    ]
   },
@@ -10786,7 +12193,16 @@
     {
      "file": "d9daf8e017934ebcb48d8a48e2a8cfec.webp",
      "photographer": "Matt Tillett",
-     "variant_label": "Nonbreeding/juvenile"
+     "variant_label": "Nonbreeding/juvenile",
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for heavy level bill and blocky head.",
+       "x": 0.40445,
+       "y": 0.37819,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "1a8c71b2219c4423981cbc840aa75791.webp",
@@ -11084,7 +12500,16 @@
      "photographer": "(c) MarvalPhotography19, some rights reserved (CC BY)",
      "source": "https://www.inaturalist.org/photos/243027332",
      "license": "cc-by",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for a tiny bill and broad head with fine gray mottling.",
+       "x": 0.58462,
+       "y": 0.30619,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "ed84a7ef264dcb881f2ee4401d9dfba3.webp",
@@ -11164,7 +12589,16 @@
     {
      "file": "1c3de17af61a4b86be6f6e09296900b8.webp",
      "photographer": "Jeremiah Trimble",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for red forehead and often streaky sides.",
+       "x": 0.20949,
+       "y": 0.31491,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "a621da23a0744001851dbc558f5d4b31.webp",
@@ -11639,7 +13073,64 @@
       }
      ],
      "outlineHint": "Compare the small head and short bill with the deep chest and broad, rounded tail.",
-     "silhouette": [24,237,54,190,90,142,123,93,162,77,181,43,197,31,215,31,228,39,233,54,242,67,225,63,216,71,218,90,232,132,228,148,208,180,184,197,185,222,179,223,176,199,157,204,163,217,157,216,147,201,104,203,69,236,54,240]
+     "silhouette": [
+      24,
+      237,
+      54,
+      190,
+      90,
+      142,
+      123,
+      93,
+      162,
+      77,
+      181,
+      43,
+      197,
+      31,
+      215,
+      31,
+      228,
+      39,
+      233,
+      54,
+      242,
+      67,
+      225,
+      63,
+      216,
+      71,
+      218,
+      90,
+      232,
+      132,
+      228,
+      148,
+      208,
+      180,
+      184,
+      197,
+      185,
+      222,
+      179,
+      223,
+      176,
+      199,
+      157,
+      204,
+      163,
+      217,
+      157,
+      216,
+      147,
+      201,
+      104,
+      203,
+      69,
+      236,
+      54,
+      240
+     ]
     },
     {
      "file": "12c2df427682ff936c68fe1eb3706a45.webp",
@@ -11739,7 +13230,16 @@
      "photographer": "(c) Zac Peterson, some rights reserved (CC BY)",
      "source": "https://www.inaturalist.org/photos/583423594",
      "license": "cc-by",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for a complete white eye ring on a hooded head.",
+       "x": 0.3558,
+       "y": 0.32659,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "28bb8b3387fcdef965624e8e31affc1d.webp",
@@ -11793,7 +13293,54 @@
       }
      ],
      "outlineHint": "Notice the hooked bill and the long tail extending below the folded wings. A lone outline can be hard to separate from a Sharp-shinned Hawk.",
-     "silhouette": [107,184,131,142,162,125,165,89,178,69,187,52,199,47,212,49,220,59,218,67,214,62,211,70,225,100,209,148,202,156,200,167,189,204,190,220,169,222,174,174,164,139,138,146,111,184]
+     "silhouette": [
+      107,
+      184,
+      131,
+      142,
+      162,
+      125,
+      165,
+      89,
+      178,
+      69,
+      187,
+      52,
+      199,
+      47,
+      212,
+      49,
+      220,
+      59,
+      218,
+      67,
+      214,
+      62,
+      211,
+      70,
+      225,
+      100,
+      209,
+      148,
+      202,
+      156,
+      200,
+      167,
+      189,
+      204,
+      190,
+      220,
+      169,
+      222,
+      174,
+      174,
+      164,
+      139,
+      138,
+      146,
+      111,
+      184
+     ]
     },
     {
      "file": "5eedcac51a5b45eaada98ef5b9308ae3.webp",
@@ -12014,7 +13561,16 @@
      "source": "https://www.inaturalist.org/photos/509270604",
      "photographer": "(c) Emanuele Santarelli, some rights reserved (CC BY-SA)",
      "license": "cc-by-sa",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Neck",
+       "note": "Look for yellow-green face and rump contrasting with gray neck and streaked brown back.",
+       "x": 0.50977,
+       "y": 0.32548,
+       "diameter": 0.19
+      }
+     ]
     },
     {
      "file": "6d934bc90e4a78fa0c207d0b9160f4ff.webp",
@@ -12327,7 +13883,16 @@
      "photographer": "(c) Koshy Koshy, some rights reserved (CC BY)",
      "source": "https://www.inaturalist.org/photos/61326230",
      "license": "cc-by",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for sharply pointed crest and long slightly curved bill.",
+       "x": 0.44839,
+       "y": 0.30658,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "7c91dce22944b0c779780a52e19b9b09.webp",
@@ -12352,7 +13917,16 @@
      "photographer": "(c) RAP, some rights reserved (CC BY), uploaded by RAP",
      "source": "https://www.inaturalist.org/photos/32520140",
      "license": "cc-by",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for short crest above a pale bill with dark plumage and white wing flashes.",
+       "x": 0.29659,
+       "y": 0.31095,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "7a4339b8b0f363bc073867ea44d11669.webp",
@@ -12384,7 +13958,16 @@
      "photographer": "(c) Paolo Zucca, some rights reserved (CC BY)",
      "source": "https://www.inaturalist.org/photos/27650205",
      "license": "cc-by",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for pointed black and white speckled crest with curved black cheek markings.",
+       "x": 0.29756,
+       "y": 0.34136,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "585e254707b45b6a6ae9ece9a9fc6708.webp",
@@ -12416,7 +13999,16 @@
      "photographer": "(c) John Rosford, some rights reserved (CC BY)",
      "source": "https://www.inaturalist.org/photos/159112581",
      "license": "cc-by",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for a heavy black bill and contrasting dark hood.",
+       "x": 0.46308,
+       "y": 0.14862,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "d15ea7ff212a649ff86b7f04ea72ab87.webp",
@@ -13021,7 +14613,16 @@
      "photographer": "(c) avocat, some rights reserved (CC BY)",
      "source": "https://www.inaturalist.org/photos/479355727",
      "license": "cc-by",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for a brown cap and mostly dark tail.",
+       "x": 0.51773,
+       "y": 0.21682,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "4243333b4ff77464c3bd8e5a923738d6.webp",
@@ -13191,7 +14792,16 @@
     {
      "file": "e3f3d25a7d834aa8882b4c1fe0db9a05.webp",
      "photographer": "Conrad Tan",
-     "variant_label": "Breeding"
+     "variant_label": "Breeding",
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for slightly upturned fine bill and high rear crown.",
+       "x": 0.42893,
+       "y": 0.18714,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "af84294c82ec43669deee050b390e91a.webp",
@@ -13288,7 +14898,16 @@
      "photographer": "(c) Christoph Moning, some rights reserved (CC BY), uploaded by Christoph Moning",
      "source": "https://www.inaturalist.org/photos/91597033",
      "license": "cc-by",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Neck",
+       "note": "Look for large dark eagle with a pale nape and white shoulder patches on adults.",
+       "x": 0.59042,
+       "y": 0.26111,
+       "diameter": 0.19
+      }
+     ]
     },
     {
      "file": "f942a16f22eaaa3734a6f39d4da0ae97.webp",
@@ -13391,7 +15010,16 @@
     {
      "file": "495e3ec63287489ca6d4c013be0fe308.webp",
      "photographer": "Alberto Lopez",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for dark head and plain wings with tail wagging.",
+       "x": 0.66849,
+       "y": 0.35285,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "b4b1680760f446e7a73f0faec942744f.webp",
@@ -13910,7 +15538,16 @@
      "photographer": "no rights reserved",
      "source": "https://www.inaturalist.org/photos/599969765",
      "license": "cc0",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for a rusty crown and heavily streaked neck.",
+       "x": 0.55204,
+       "y": 0.37601,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "a06dcdbae5fdbd5f69f2a4d76c46de21.webp",
@@ -14006,7 +15643,62 @@
       }
      ],
      "outlineHint": "Follow the straight bill, rounded breast and long tail held almost level.",
-     "silhouette": [17,165,111,146,164,116,192,93,211,71,222,67,240,73,246,79,266,82,242,88,232,98,212,145,193,159,168,174,179,206,196,210,180,210,171,208,160,183,151,202,143,203,159,173,129,174,153,163,99,175,114,160,24,168]
+     "silhouette": [
+      17,
+      165,
+      111,
+      146,
+      164,
+      116,
+      192,
+      93,
+      211,
+      71,
+      222,
+      67,
+      240,
+      73,
+      246,
+      79,
+      266,
+      82,
+      242,
+      88,
+      232,
+      98,
+      212,
+      145,
+      193,
+      159,
+      168,
+      174,
+      179,
+      206,
+      196,
+      210,
+      180,
+      210,
+      171,
+      208,
+      160,
+      183,
+      151,
+      202,
+      143,
+      203,
+      159,
+      173,
+      129,
+      174,
+      153,
+      163,
+      99,
+      175,
+      114,
+      160,
+      24,
+      168
+     ]
     },
     {
      "file": "6675bef3dfd558aae8a207961b089e97.webp",
@@ -14150,7 +15842,16 @@
      "photographer": "(c) Михаил Голомысов, some rights reserved (CC BY)",
      "source": "https://www.inaturalist.org/photos/237673876",
      "license": "cc-by",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for black cap and short thick black bill above pink or buff underparts.",
+       "x": 0.48146,
+       "y": 0.17155,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "8155f830186cc27062aaf78b0a92e312.webp",
@@ -14393,7 +16094,72 @@
       }
      ],
      "outlineHint": "Follow the long bill from the forehead to its downturned tip, then look at the slender legs.",
-     "silhouette": [114,148,119,140,131,131,147,124,161,118,165,112,174,109,181,111,188,134,195,136,222,137,264,151,310,161,300,166,247,179,265,190,268,209,264,207,261,193,241,181,228,182,230,207,227,207,224,187,215,178,195,170,183,158,174,145,170,125,162,123,143,129,127,136]
+     "silhouette": [
+      114,
+      148,
+      119,
+      140,
+      131,
+      131,
+      147,
+      124,
+      161,
+      118,
+      165,
+      112,
+      174,
+      109,
+      181,
+      111,
+      188,
+      134,
+      195,
+      136,
+      222,
+      137,
+      264,
+      151,
+      310,
+      161,
+      300,
+      166,
+      247,
+      179,
+      265,
+      190,
+      268,
+      209,
+      264,
+      207,
+      261,
+      193,
+      241,
+      181,
+      228,
+      182,
+      230,
+      207,
+      227,
+      207,
+      224,
+      187,
+      215,
+      178,
+      195,
+      170,
+      183,
+      158,
+      174,
+      145,
+      170,
+      125,
+      162,
+      123,
+      143,
+      129,
+      127,
+      136
+     ]
     },
     {
      "file": "d0e94fbc04f041edd2991c321c4d2d8a.webp",
@@ -14457,7 +16223,16 @@
      "photographer": "(c) Вячеслав Юсупов, some rights reserved (CC BY)",
      "source": "https://www.inaturalist.org/photos/28080777",
      "license": "cc-by",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for striking pale eyebrows converging behind the head with a narrow pale breast band.",
+       "x": 0.52731,
+       "y": 0.25605,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "95c1c7dec24d1eb7e5dbe02cc635de58.webp",
@@ -15008,7 +16783,16 @@
      "photographer": "(c) Rafael Rosa, some rights reserved (CC BY-SA)",
      "source": "https://www.inaturalist.org/photos/675763231",
      "license": "cc-by-sa",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for long straight orange bill and black hood contrasting with white underparts.",
+       "x": 0.44731,
+       "y": 0.26233,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "cd96af9da4f471b13d663570e658eb92.webp",
@@ -15047,7 +16831,16 @@
      "photographer": "(c) Codrin Bucur, some rights reserved (CC BY)",
      "source": "https://www.inaturalist.org/photos/236299360",
      "license": "cc-by",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for dark mask across a pale gray head with a warm chestnut back.",
+       "x": 0.52327,
+       "y": 0.44496,
+       "diameter": 0.21
+      }
+     ]
     }
    ]
   },
@@ -15175,7 +16968,16 @@
      "photographer": "(c) Arthur Grosset, some rights reserved (CC BY)",
      "source": "https://www.inaturalist.org/photos/673836072",
      "license": "cc-by",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for a short crest and streaked breast.",
+       "x": 0.5748,
+       "y": 0.37476,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "ae474a437df1b746ecb3c4793a8f1120.webp",
@@ -15388,7 +17190,16 @@
      "photographer": "(c) Andrew Lai, some rights reserved (CC BY)",
      "source": "https://www.inaturalist.org/photos/446568896",
      "license": "cc-by",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for a black cheek spot below a chestnut cap.",
+       "x": 0.55347,
+       "y": 0.39516,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "c6fa65e6277749444c60e1ef5024ba3c.webp",
@@ -15809,7 +17620,16 @@
      "photographer": "(c) Alidz31, some rights reserved (CC BY)",
      "source": "https://www.inaturalist.org/photos/265281051",
      "license": "cc-by",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for small projecting head and long tail with widely spaced bars.",
+       "x": 0.60227,
+       "y": 0.50105,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "8683733e5624efe28873e5b31529d4e7.webp",
@@ -16149,7 +17969,16 @@
      "photographer": "(c) Barry Stewart, some rights reserved (CC BY)",
      "source": "https://www.inaturalist.org/photos/708019536",
      "license": "cc-by",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Neck",
+       "note": "Look for scaled rusty wings and a small striped patch on the side of the neck.",
+       "x": 0.40869,
+       "y": 0.30051,
+       "diameter": 0.19
+      }
+     ]
     },
     {
      "file": "98b2be30514ef896f9d5ffe14731baaf.webp",
@@ -16302,7 +18131,16 @@
      "photographer": "(c) Corey Farwell, some rights reserved (CC BY)",
      "source": "https://www.inaturalist.org/photos/256364645",
      "license": "cc-by",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Neck",
+       "note": "Look for a long barred tail and dark false eyes on the nape.",
+       "x": 0.52048,
+       "y": 0.28763,
+       "diameter": 0.19
+      }
+     ]
     },
     {
      "file": "c02eeff07c02d1c7bb8565069db21e1f.webp",
@@ -16341,7 +18179,16 @@
      "photographer": "(c) Donald Davesne, some rights reserved (CC BY)",
      "source": "https://www.inaturalist.org/photos/662238754",
      "license": "cc-by",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for gray head and rump framing a brown back with a speckled breast.",
+       "x": 0.53566,
+       "y": 0.44507,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "f44e1eba13701257c25b727f2cea949f.webp",
@@ -16580,7 +18427,16 @@
     {
      "file": "753efb5f3de64a6b8c83972d364f5d79.webp",
      "photographer": "Laura Erickson",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for pale forehead and gray back in Florida scrub.",
+       "x": 0.40256,
+       "y": 0.36626,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "c5aabdb37fe64968b9d177895da42702.webp",
@@ -16979,7 +18835,16 @@
      "photographer": "(c) Евгений Маринкин, some rights reserved (CC BY)",
      "source": "https://www.inaturalist.org/photos/415849718",
      "license": "cc-by",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for rounded head and even brown-gray plumage without a clear cap or eyebrow.",
+       "x": 0.47581,
+       "y": 0.39217,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "0d36c7721efde1c6a948c7df3a1f2cb1.webp",
@@ -17121,7 +18986,16 @@
      "source": "https://www.inaturalist.org/photos/364544954",
      "photographer": "(c) MarvalPhotography19, some rights reserved (CC BY)",
      "license": "cc-by",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for golden flight feathers and a cinnamon crown.",
+       "x": 0.56206,
+       "y": 0.2721,
+       "diameter": 0.21
+      }
+     ]
     }
    ]
   },
@@ -17380,7 +19254,16 @@
     {
      "file": "88a9a2985c2245cdb1213257b31ebabb.webp",
      "photographer": "Ryan Schain",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for striped head with a golden crown.",
+       "x": 0.51068,
+       "y": 0.29053,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "a80045329cf44d8eb605d2b77798e750.webp",
@@ -17416,7 +19299,16 @@
     {
      "file": "4c03c474b51340baa48fe250db568385.webp",
      "photographer": "Daniel Behm",
-     "variant_label": "Adult"
+     "variant_label": "Adult",
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for yellow center to the crown.",
+       "x": 0.61572,
+       "y": 0.27306,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "903ba8264a804493bac6b44657ed33c4.webp",
@@ -17538,7 +19430,16 @@
     {
      "file": "21f21fa5893a4020b343afcfe011bbeb.webp",
      "photographer": "Cory Gregory",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Neck",
+       "note": "Look for golden nape and barred wings.",
+       "x": 0.47162,
+       "y": 0.49417,
+       "diameter": 0.19
+      }
+     ]
     },
     {
      "file": "e058381aa66646a7a220d313b2050167.webp",
@@ -17740,7 +19641,16 @@
      "photographer": "(c) José Francisco Colorado-Dapa, some rights reserved (CC BY-SA)",
      "source": "https://www.inaturalist.org/photos/60207218",
      "license": "cc-by-sa",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for a flat head and plain buff breast.",
+       "x": 0.51768,
+       "y": 0.32797,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "6171eb1dbca23f16d900c48db8835374.webp",
@@ -17776,7 +19686,16 @@
     {
      "file": "4587fd5dbf0143b196d466dcce07dcd2.webp",
      "photographer": "Ken Schneider",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for black cap and rusty undertail.",
+       "x": 0.48951,
+       "y": 0.24675,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "a7670637a073498e92f0bfc67c403029.webp",
@@ -17863,7 +19782,16 @@
     {
      "file": "edbcade9f0154ecd81e8e572c9a2d57d.webp",
      "photographer": "Bill Schmoker",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for silver crown on a brown body.",
+       "x": 0.55592,
+       "y": 0.29749,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "fb83e4c359b94effaea05e237c44b1c8.webp",
@@ -18032,7 +19960,16 @@
     {
      "file": "072c05ff28ac443b94bf6d7ff648bf7b.webp",
      "photographer": "Evan Jackson",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for pale forehead and dark rear cap in adults.",
+       "x": 0.51247,
+       "y": 0.28518,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "2c07794582964cf9922f570f32af50e6.webp",
@@ -18071,7 +20008,16 @@
      "photographer": "(c) Zihao Wang, some rights reserved (CC BY)",
      "source": "https://www.inaturalist.org/photos/171044798",
      "license": "cc-by",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for a heavy dark bill and black mask on a pale head.",
+       "x": 0.47123,
+       "y": 0.41193,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "2c28ec1c099260e7db650351b8f7b97e.webp",
@@ -18298,7 +20244,16 @@
     {
      "file": "7c1ee90d26af41829dcd4cfc289e50f0.webp",
      "photographer": "Stephen Davies",
-     "variant_label": "Adult"
+     "variant_label": "Adult",
+     "guideMarks": [
+      {
+       "feature": "Neck",
+       "note": "Look for bulky neck and white chin in adults.",
+       "x": 0.55847,
+       "y": 0.33382,
+       "diameter": 0.19
+      }
+     ]
     }
    ],
    "field_cue": "bulky neck and white chin in adults"
@@ -18393,7 +20348,98 @@
       }
      ],
      "outlineHint": "The neck folds back in flight. Look for a straight, pointed bill ahead of the wings and long legs trailing behind.",
-     "silhouette": [119,144,159,142,170,145,180,139,175,119,161,98,162,78,173,53,174,63,181,50,180,62,188,52,185,65,198,56,193,67,206,62,202,72,214,69,209,82,250,47,243,59,267,51,247,69,269,66,246,77,265,79,244,87,268,98,245,96,264,108,243,105,259,121,242,114,255,133,243,129,249,149,244,150,254,164,304,178,316,190,245,171,190,171,165,177,150,168,151,152]
+     "silhouette": [
+      119,
+      144,
+      159,
+      142,
+      170,
+      145,
+      180,
+      139,
+      175,
+      119,
+      161,
+      98,
+      162,
+      78,
+      173,
+      53,
+      174,
+      63,
+      181,
+      50,
+      180,
+      62,
+      188,
+      52,
+      185,
+      65,
+      198,
+      56,
+      193,
+      67,
+      206,
+      62,
+      202,
+      72,
+      214,
+      69,
+      209,
+      82,
+      250,
+      47,
+      243,
+      59,
+      267,
+      51,
+      247,
+      69,
+      269,
+      66,
+      246,
+      77,
+      265,
+      79,
+      244,
+      87,
+      268,
+      98,
+      245,
+      96,
+      264,
+      108,
+      243,
+      105,
+      259,
+      121,
+      242,
+      114,
+      255,
+      133,
+      243,
+      129,
+      249,
+      149,
+      244,
+      150,
+      254,
+      164,
+      304,
+      178,
+      316,
+      190,
+      245,
+      171,
+      190,
+      171,
+      165,
+      177,
+      150,
+      168,
+      151,
+      152
+     ]
     },
     {
      "file": "22c659a9d87f42ec820f3ab7fd16c0d6.webp",
@@ -18500,7 +20546,16 @@
      "photographer": "(c) Kevin Brix, some rights reserved (CC BY-SA)",
      "source": "https://www.inaturalist.org/photos/477143496",
      "license": "cc-by-sa",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for a pointed crest and orange lower bill.",
+       "x": 0.47522,
+       "y": 0.2696,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "eef8e9b2d2c5906e8060cb439b9488c6.webp",
@@ -18589,7 +20644,16 @@
     {
      "file": "608e93867c524b35bca34954ba563a74.webp",
      "photographer": "Tripp Davenport",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for long ground-running legs and shaggy crest.",
+       "x": 0.61656,
+       "y": 0.21269,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "70b3eeeb2b1249d19b53574c6ab8d6ca.webp",
@@ -18871,7 +20935,16 @@
     {
      "file": "173e377b311b40ecb303eb3ddb8623e3.webp",
      "photographer": "Steven Joyner",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for bill clearly longer than the head and often tilted up.",
+       "x": 0.31344,
+       "y": 0.33912,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "48adf8334e2543e0991aeb478f32f330.webp",
@@ -19077,7 +21150,16 @@
      "photographer": "(c) Alexandre S. Michelotto, some rights reserved (CC BY-SA)",
      "source": "https://www.inaturalist.org/photos/27795198",
      "license": "cc-by-sa",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for a striped head and bright yellow belly.",
+       "x": 0.49517,
+       "y": 0.34656,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "97ea4aa1e4c5e2389a404416b8c59c6e.webp",
@@ -19162,7 +21244,16 @@
      "photographer": "no rights reserved",
      "source": "https://www.inaturalist.org/photos/102188283",
      "license": "cc0",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for a dark cap and pale collar with a dusky belly patch.",
+       "x": 0.53541,
+       "y": 0.42395,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "0d7bc625a359730be94e84e746f837df.webp",
@@ -19258,7 +21349,16 @@
      "photographer": "(c) Frank Vassen, some rights reserved (CC BY)",
      "source": "https://www.inaturalist.org/photos/182820083",
      "license": "cc-by",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for pale crest, long tail and white-spotted dark wings.",
+       "x": 0.57548,
+       "y": 0.15955,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "34c8e9dc7b56363d455f2a9878a9710b.webp",
@@ -19538,7 +21638,16 @@
      "photographer": "(c) Esteban Poveda, some rights reserved (CC BY)",
      "source": "https://www.inaturalist.org/photos/111061806",
      "license": "cc-by",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for a green back and blue crown.",
+       "x": 0.38596,
+       "y": 0.35852,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "9a89838375e31cb1b2708c1e67a4a063.webp",
@@ -19612,7 +21721,16 @@
      "photographer": "(c) Nigel Voaden, some rights reserved (CC BY)",
      "source": "https://www.inaturalist.org/photos/2201986",
      "license": "cc-by",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Neck",
+       "note": "Look for a glossy green back and white collar.",
+       "x": 0.59813,
+       "y": 0.34649,
+       "diameter": 0.19
+      }
+     ]
     }
    ]
   },
@@ -19833,7 +21951,16 @@
      "photographer": "no rights reserved",
      "source": "https://www.inaturalist.org/photos/182186180",
      "license": "cc0",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for gray head with a fine dark moustache and green back.",
+       "x": 0.50349,
+       "y": 0.28494,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "b2c5735d260408a5ef11b3b21404ca64.webp",
@@ -20794,7 +22921,16 @@
      "photographer": "(c) egorbirder, some rights reserved (CC BY)",
      "source": "https://www.inaturalist.org/photos/187021691",
      "license": "cc-by",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for huge triangular bill and tawny head set against a gray collar.",
+       "x": 0.5322,
+       "y": 0.2391,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "979980b1a07c0f6558c7f96601acb8af.webp",
@@ -20826,7 +22962,16 @@
      "photographer": "(c) Andrew Bazdyrev, some rights reserved (CC BY)",
      "source": "https://www.inaturalist.org/photos/120649271",
      "license": "cc-by",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for delicately patterned gray-brown grouse with a short crest and dark tail band.",
+       "x": 0.39689,
+       "y": 0.17193,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "5dec864f0ce1ae341c1e060b00017767.webp",
@@ -21097,7 +23242,16 @@
     {
      "file": "7d9d4c5d066a494eb660e2fdbc2f55cb.webp",
      "photographer": "Marlin Harms",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for yellow head and mostly unstreaked white sides.",
+       "x": 0.5003,
+       "y": 0.32927,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "6705930859a548cbba697ab1a88bfee3.webp",
@@ -21215,7 +23369,16 @@
      "source": "https://www.inaturalist.org/photos/231180693",
      "photographer": "(c) Nathan Vaughn, some rights reserved (CC BY)",
      "license": "cc-by",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for ash-gray torso contrasting with black head, wings and tail.",
+       "x": 0.5341,
+       "y": 0.25175,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "de1e8a7058a92bc9bdafd30f041e9536.webp",
@@ -21899,7 +24062,16 @@
      "photographer": "(c) Christoph Moning, some rights reserved (CC BY)",
      "source": "https://www.inaturalist.org/photos/484105587",
      "license": "cc-by",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for black cap above a soft gray body with striking blue wings and tail.",
+       "x": 0.48526,
+       "y": 0.35812,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "1bb21c0cfbeb72d78c5d06756b92c456.webp",
@@ -21977,7 +24149,16 @@
      "photographer": "(c) Ron Knight, some rights reserved (CC BY)",
      "source": "https://www.inaturalist.org/photos/1966661",
      "license": "cc-by",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for pale yellow underparts and a long broad-based bill below a gently sloping forehead.",
+       "x": 0.41753,
+       "y": 0.27441,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "f00dc42117841d5ee2cfac98bc30c7a5.webp",
@@ -22269,7 +24450,16 @@
      "photographer": "(c) rainbowkitten, some rights reserved (CC BY)",
      "source": "https://www.inaturalist.org/photos/450696123",
      "license": "cc-by",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for a heavy bill and deep blue head on Santa Cruz Island.",
+       "x": 0.29961,
+       "y": 0.22884,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "db30ecbb0641b5464b41db555ad94b58.webp",
@@ -22514,7 +24704,16 @@
     {
      "file": "c05b383ddd964d698f4c15331470f4c3.webp",
      "photographer": "Mouser Williams",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for plain gray crest in interior juniper woods.",
+       "x": 0.54497,
+       "y": 0.34062,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "499ae7b90765460294995279eb201c15.webp",
@@ -22812,7 +25011,16 @@
      "photographer": "(c) Сергей Неклюдов, some rights reserved (CC BY)",
      "source": "https://www.inaturalist.org/photos/175706684",
      "license": "cc-by",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for an orange shield on the drake or rounded head on the hen.",
+       "x": 0.65975,
+       "y": 0.32674,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "07eb89a2476f89a8cefa8c7ef15bb704.webp",
@@ -23150,7 +25358,16 @@
      "photographer": "(c) Rui Ribeiro, some rights reserved (CC BY)",
      "source": "https://www.inaturalist.org/photos/583187851",
      "license": "cc-by",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Neck",
+       "note": "Look for pink breast and a spotted copper collar.",
+       "x": 0.33658,
+       "y": 0.28188,
+       "diameter": 0.19
+      }
+     ]
     },
     {
      "file": "1b4cedea6692b9d8e2f364e54cfc16aa.webp",
@@ -23616,7 +25833,16 @@
      "photographer": "(c) Laura Liedtke, some rights reserved (CC BY)",
      "source": "https://www.inaturalist.org/photos/394826249",
      "license": "cc-by",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for a tiny tern with a white forehead.",
+       "x": 0.57934,
+       "y": 0.32627,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "a69549807a8f144333aac6f9a436f90b.webp",
@@ -23779,7 +26005,16 @@
      "photographer": "(c) Tejas M, some rights reserved (CC BY)",
      "source": "https://www.inaturalist.org/photos/601468205",
      "license": "cc-by",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for orange bill and a shaggy black crest.",
+       "x": 0.36574,
+       "y": 0.231,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "bdda6535db29e3512a7afb892887a0f6.webp",
@@ -23854,7 +26089,16 @@
      "photographer": "(c) Derek Keats, some rights reserved (CC BY)",
      "source": "https://www.inaturalist.org/photos/106379083",
      "license": "cc-by",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for broad black mask across the forehead and a short hooked bill.",
+       "x": 0.62543,
+       "y": 0.23788,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "f783ce1817970603dead7d2f1a1de370.webp",
@@ -24119,7 +26363,16 @@
      "photographer": "(c) Pål A. Olsvik, some rights reserved (CC BY)",
      "source": "https://www.inaturalist.org/photos/282752755",
      "license": "cc-by",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for yellow eye-ring and white forehead extending up the crown.",
+       "x": 0.6059,
+       "y": 0.27987,
+       "diameter": 0.21
+      }
+     ]
     }
    ]
   },
@@ -24137,7 +26390,16 @@
      "source": "https://www.inaturalist.org/photos/672896268",
      "photographer": "(c) Alen Alex Pathisseril, some rights reserved (CC BY)",
      "license": "cc-by",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for clean white throat against a dark cheek patch and gray cap.",
+       "x": 0.66462,
+       "y": 0.69377,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "0479ec8fad420cc751119d376638b158.webp",
@@ -24166,7 +26428,16 @@
     {
      "file": "7d00b8f8a1cc414d84953a1accabaa22.webp",
      "photographer": "Dan Irizarry",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for straight bill about head length.",
+       "x": 0.70772,
+       "y": 0.25799,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "3f2ef1fb91534526bdd95346777de07a.webp",
@@ -24219,7 +26490,16 @@
      "photographer": "(c) Millie Basden, some rights reserved (CC BY)",
      "source": "https://www.inaturalist.org/photos/244714165",
      "license": "cc-by",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Neck",
+       "note": "Look for a pink belly and silvery collar.",
+       "x": 0.47569,
+       "y": 0.37323,
+       "diameter": 0.19
+      }
+     ]
     },
     {
      "file": "c5ff0709c49326412a503ad27005e3e0.webp",
@@ -24251,7 +26531,16 @@
      "photographer": "(c) Nigel Voaden, some rights reserved (CC BY)",
      "source": "https://www.inaturalist.org/photos/2148345",
      "license": "cc-by",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for a maroon forehead with a lilac crown.",
+       "x": 0.49939,
+       "y": 0.23752,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "924a50e11c96b14cedac08ebde3de374.webp",
@@ -24763,7 +27052,16 @@
      "photographer": "(c) Andrey Gulivanov, some rights reserved (CC BY)",
      "source": "https://www.inaturalist.org/photos/359001681",
      "license": "cc-by",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for small tern with white forehead above a black eye stripe and yellow bill.",
+       "x": 0.30525,
+       "y": 0.2448,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "c688468fc1df854478bfbbeca9a645a2.webp",
@@ -24828,7 +27126,16 @@
     {
      "file": "a6fac96bc07d4f669dceafb7377e3eb7.webp",
      "photographer": "Jerry Ting",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for very long arched bill and plain crown.",
+       "x": 0.49603,
+       "y": 0.3824,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "06a4220d27b64b6094dd043dbc035fcd.webp",
@@ -25308,7 +27615,16 @@
     {
      "file": "8ac60da9c54748ae963fa84fc20a130c.webp",
      "photographer": "Ryan Merrill",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for two white eye arcs on a gray hood.",
+       "x": 0.3704,
+       "y": 0.45419,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "fc15307652e74dc1aaa8ba9d1dcdb23c.webp",
@@ -25347,7 +27663,16 @@
      "photographer": "(c) Nigel Voaden, some rights reserved (CC BY)",
      "source": "https://www.inaturalist.org/photos/172969548",
      "license": "cc-by",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for short bright eyebrow and gold crown with a black eye stripe on Madeira.",
+       "x": 0.41581,
+       "y": 0.39573,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "616ef5998b15bbfcd7973d502c0c01be.webp",
@@ -25379,7 +27704,16 @@
      "photographer": "(c) Donald Davesne, some rights reserved (CC BY)",
      "source": "https://www.inaturalist.org/photos/258457927",
      "license": "cc-by",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for slate blue head and bold white wing bars with greenish back on Madeira.",
+       "x": 0.52278,
+       "y": 0.28162,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "7d481be9a680851790b24a5661141f2a.webp",
@@ -25891,7 +28225,16 @@
      "photographer": "no rights reserved",
      "source": "https://www.inaturalist.org/photos/602726344",
      "license": "cc0",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for black cap and small dark chin patch with plain gray-brown wings.",
+       "x": 0.30019,
+       "y": 0.45324,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "bd6403ae17675f0f77442e45aec16aa2.webp",
@@ -26212,7 +28555,16 @@
     {
      "file": "3e2a04243a874edb96298c1c2d4dd24c.webp",
      "photographer": "Dominic Sherony",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for small slender bill and rounded head.",
+       "x": 0.57732,
+       "y": 0.30561,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "02334f39ecb94b2dacbc42601768b663.webp",
@@ -26432,7 +28784,16 @@
      "photographer": "(c) Сергей Пахмутов, some rights reserved (CC BY)",
      "source": "https://www.inaturalist.org/photos/280916724",
      "license": "cc-by",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for red crown above pale cheeks with fine streaks along the flanks.",
+       "x": 0.14805,
+       "y": 0.38919,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "69875bf1d718dba149c26a7d05def395.webp",
@@ -26834,7 +29195,16 @@
     {
      "file": "66e4e9da8b47434ba70fbdf8e2bdbbf1.webp",
      "photographer": "Darin Ziegler",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for white brow through a black cap.",
+       "x": 0.29571,
+       "y": 0.24698,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "0e9bb6867b6344f386c2f08a1b926939.webp",
@@ -26926,7 +29296,16 @@
      "photographer": "(c) Ryan Donnelly, some rights reserved (CC BY)",
      "source": "https://www.inaturalist.org/photos/12082348",
      "license": "cc-by",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for two long upright head plumes.",
+       "x": 0.79237,
+       "y": 0.41362,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "1283189ff60d564e3216de6cbcef4904.webp",
@@ -27226,7 +29605,16 @@
      "photographer": "(c) Dan Vickers, some rights reserved (CC BY)",
      "source": "https://www.inaturalist.org/photos/551470686",
      "license": "cc-by",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for a black hood and green body.",
+       "x": 0.52292,
+       "y": 0.20932,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "e907b02696c806a103eaa0df3592d164.webp",
@@ -27470,7 +29858,16 @@
      "photographer": "(c) CH Hemphill, some rights reserved (CC BY)",
      "source": "https://www.inaturalist.org/photos/12848844",
      "license": "cc-by",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for a very small bill and short bushy crest.",
+       "x": 0.4095,
+       "y": 0.38203,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "81642dff40bc8f35f2e7b931dc7aa030.webp",
@@ -27845,7 +30242,16 @@
      "source": "https://www.inaturalist.org/photos/258257818",
      "photographer": "(c) William Stephens, some rights reserved (CC BY)",
      "license": "cc-by",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for a tall slender crest and broad rounded wings.",
+       "x": 0.38471,
+       "y": 0.26436,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "4d9aecf0f61ec14bc87fdc9381b0d895.webp",
@@ -28505,7 +30911,16 @@
     {
      "file": "ff01d6e216624d928445936d42181b21.webp",
      "photographer": "Marlin Harms",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for brown-gray crest in Pacific oak woods.",
+       "x": 0.39415,
+       "y": 0.54138,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "6c292e68c99a44f6855c154c6a8288ba.webp",
@@ -28617,7 +31032,16 @@
      "photographer": "(c) Forest Botial-Jarvis, some rights reserved (CC BY)",
      "source": "https://www.inaturalist.org/photos/355235053",
      "license": "cc-by",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for an olive back and brown crown stripes.",
+       "x": 0.55419,
+       "y": 0.30171,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "cea828a440919a6ebe1b48c0a6b4f0df.webp",
@@ -28663,7 +31087,16 @@
      "photographer": "no rights reserved",
      "source": "https://www.inaturalist.org/photos/317781337",
      "license": "cc0",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for a dark mask on an orange or yellow head.",
+       "x": 0.53083,
+       "y": 0.3605,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "fb0f8ce052b422ae7d3f200a31b66629.webp",
@@ -28984,7 +31417,16 @@
     {
      "file": "da3a1023a8f0424d9677b9d95de4e4f6.webp",
      "photographer": "Ian Davies",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for black-bordered orange crown stripe and spotted breast.",
+       "x": 0.46059,
+       "y": 0.40847,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "02b10604b6cd45be9f4ed0624f67922c.webp",
@@ -29066,7 +31508,16 @@
     {
      "file": "647b18f49ad44c78a2c04c063a1d2900.webp",
      "photographer": "Glen Tepke",
-     "variant_label": "Nonbreeding/juvenile"
+     "variant_label": "Nonbreeding/juvenile",
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for slender straight bill and rounded head.",
+       "x": 0.48545,
+       "y": 0.46965,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "b42138b5405741aea2d64e039a7a8294.webp",
@@ -29259,7 +31710,16 @@
      "photographer": "(c) Kyle Van Houtan, some rights reserved (CC BY)",
      "source": "https://www.inaturalist.org/photos/34651",
      "license": "cc-by",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for a stout bill and yellow head above a gray back.",
+       "x": 0.77532,
+       "y": 0.37911,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "acf65f5304df26a7c302649067d4efe8.webp",
@@ -29337,7 +31797,16 @@
      "photographer": "(c) Christoph Moning, some rights reserved (CC BY)",
      "source": "https://www.inaturalist.org/photos/91060531",
      "license": "cc-by",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for bright striped crown and two pale wing bars.",
+       "x": 0.51667,
+       "y": 0.31953,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "87b4d49f86bfd532de769461c63008ca.webp",
@@ -29561,7 +32030,16 @@
      "photographer": "no rights reserved",
      "source": "https://www.inaturalist.org/photos/241591651",
      "license": "cc0",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for unusually deep curved bill and heavy head.",
+       "x": 0.47354,
+       "y": 0.27163,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "e0dee6488fa8a7243e14ff84374084b4.webp",
@@ -29682,7 +32160,16 @@
     {
      "file": "a495cc7e47d74040a068995d4a677825.webp",
      "photographer": "Gerry Dewaghe",
-     "variant_label": "Immature"
+     "variant_label": "Immature",
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for bold dark hood and broad mustache on typical adults.",
+       "x": 0.39776,
+       "y": 0.37883,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "2d1bf21adab5445e864845d616113bd0.webp",
@@ -29822,7 +32309,16 @@
     {
      "file": "733e0e8212df47a4a26017cda6be85b5.webp",
      "photographer": "Dan Irizarry",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for stubby thick bill and compact head.",
+       "x": 0.56921,
+       "y": 0.35191,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "d0358d3e16694f2683906b048fc906cc.webp",
@@ -29931,7 +32427,16 @@
     {
      "file": "dfe1b6e309a743c6a2c4bf4b74147ec8.webp",
      "photographer": "Stuart Oikawa",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for tall red crest and white neck stripes.",
+       "x": 0.58328,
+       "y": 0.19845,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "a8b9f978cc604d5faa67fbd58d692704.webp",
@@ -30342,7 +32847,16 @@
      "photographer": "(c) Arlo Sitimans, some rights reserved (CC BY)",
      "source": "https://www.inaturalist.org/photos/571027952",
      "license": "cc-by",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for a long white-tipped tail and small head.",
+       "x": 0.34372,
+       "y": 0.30308,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "ae49d08d6c0c16fb832216564a7deb9a.webp",
@@ -30569,7 +33083,16 @@
     {
      "file": "23496ace89b1439cb5c4ccb9ed37115f.webp",
      "photographer": "Frode Jacobsen",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for golden head and plain blue-gray wings.",
+       "x": 0.48239,
+       "y": 0.28119,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "d2c272845002448f907eb4097826ec98.webp",
@@ -30692,7 +33215,16 @@
     {
      "file": "5aa9c5162b0744e4ba5ee4ed3578da6c.webp",
      "photographer": "Myer Bornstein",
-     "variant_label": "Adult"
+     "variant_label": "Adult",
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for blue forehead shield and yellow legs on adults.",
+       "x": 0.48496,
+       "y": 0.28769,
+       "diameter": 0.21
+      }
+     ]
     }
    ],
    "field_cue": "blue forehead shield and yellow legs on adults"
@@ -30859,7 +33391,16 @@
     {
      "file": "a82ec4baf2824b958943f6288745a009.webp",
      "photographer": "Bob Gunderson",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for gray-brown cap and dark eye line in western pines.",
+       "x": 0.45852,
+       "y": 0.36463,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "1eb87abd85324a06a5957f09be98a711.webp",
@@ -31070,7 +33611,16 @@
     {
      "file": "5899d895f4aa4591a07d4b64a746e8b8.webp",
      "photographer": "Don Chesnut",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Neck",
+       "note": "Look for barred back and red nape.",
+       "x": 0.54054,
+       "y": 0.40671,
+       "diameter": 0.19
+      }
+     ]
     }
    ],
    "field_cue": "barred back and red nape"
@@ -31289,7 +33839,16 @@
     {
      "file": "a1ae382fe1544a08834a78e05d6b6e80.webp",
      "photographer": "Russell Greaves",
-     "variant_label": "Female/immature male"
+     "variant_label": "Female/immature male",
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for shaggy crest and thin reddish bill.",
+       "x": 0.49139,
+       "y": 0.2828,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "a46494eed6cc410aa0e17eeae6b468dd.webp",
@@ -31321,7 +33880,44 @@
       }
      ],
      "outlineHint": "Follow the short tail down the back to the pointed bill. The bird is facing headfirst down the trunk.",
-     "silhouette": [48,46,98,56,213,99,253,114,279,137,292,158,296,186,312,211,280,187,265,182,238,189,210,199,175,198,130,175,111,142,111,123,90,111,74,80]
+     "silhouette": [
+      48,
+      46,
+      98,
+      56,
+      213,
+      99,
+      253,
+      114,
+      279,
+      137,
+      292,
+      158,
+      296,
+      186,
+      312,
+      211,
+      280,
+      187,
+      265,
+      182,
+      238,
+      189,
+      210,
+      199,
+      175,
+      198,
+      130,
+      175,
+      111,
+      142,
+      111,
+      123,
+      90,
+      111,
+      74,
+      80
+     ]
     },
     {
      "file": "371ea326e2984d27862c943a7a7e5a65.webp",
@@ -32341,7 +34937,16 @@
     {
      "file": "64bf9a12b5df4adca73159356d350371.webp",
      "photographer": "Muriel Neddermeyer",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Neck",
+       "note": "Look for red nape and patterned face.",
+       "x": 0.34183,
+       "y": 0.3049,
+       "diameter": 0.19
+      }
+     ]
     }
    ],
    "field_cue": "red nape and patterned face"
@@ -32807,7 +35412,16 @@
      "photographer": "(c) Jacek Pietruszewski, some rights reserved (CC BY)",
      "source": "https://www.inaturalist.org/photos/55825749",
      "license": "cc-by",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for a black crest and red patch beneath the tail.",
+       "x": 0.54619,
+       "y": 0.35401,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "c2d2ba53943162f80ed596dd4077cebd.webp",
@@ -32860,7 +35474,16 @@
      "photographer": "no rights reserved",
      "source": "https://www.inaturalist.org/photos/187106747",
      "license": "cc0",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for a tall crest and red cheek tuft.",
+       "x": 0.48271,
+       "y": 0.17757,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "f9ba9bca11e5e29c76aa7e71fbfcdf6d.webp",
@@ -33200,7 +35823,16 @@
     {
      "file": "cc1f285da5e84bc783872e3014a8421d.webp",
      "photographer": "Bill Thompson",
-     "variant_label": "Female/Eclipse male"
+     "variant_label": "Female/Eclipse male",
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for peaked crown and a white band near the bill tip.",
+       "x": 0.44804,
+       "y": 0.33355,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "c3db3d597c3645aa96e76c6d24df5e97.webp",
@@ -33394,7 +36026,16 @@
      "photographer": "(c) Mourad Harzallah, some rights reserved (CC BY), uploaded by Mourad Harzallah",
      "source": "https://www.inaturalist.org/photos/189382063",
      "license": "cc-by",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for gray head lined with black stripes above a warm rusty belly.",
+       "x": 0.3171,
+       "y": 0.22595,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "1161378b0e7c42bcdf27a4ff8e68ba2a.webp",
@@ -33678,7 +36319,16 @@
      "photographer": "(c) Victor Heng, some rights reserved (CC BY)",
      "source": "https://www.inaturalist.org/photos/196366939",
      "license": "cc-by",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for peaked black head and pale bare bill base on adults.",
+       "x": 0.33899,
+       "y": 0.29528,
+       "diameter": 0.21
+      }
+     ]
     }
    ]
   },
@@ -33867,7 +36517,16 @@
      "photographer": "(c) Oscar Alejandro Morales Juárez, some rights reserved (CC BY-SA)",
      "source": "https://www.inaturalist.org/photos/76911805",
      "license": "cc-by-sa",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for a big head and stout dark bill.",
+       "x": 0.46775,
+       "y": 0.41134,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "b112b0d1e0c56fd56adae1eff13de93d.webp",
@@ -34043,7 +36702,16 @@
      "photographer": "(c) egorbirder, some rights reserved (CC BY)",
      "source": "https://www.inaturalist.org/photos/128210144",
      "license": "cc-by",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for pink body contrasting with a dark crested head.",
+       "x": 0.48874,
+       "y": 0.18401,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "86bfa222f6a5e7b49b5a2f961e9d9525.webp",
@@ -34439,7 +37107,16 @@
      "photographer": "(c) rober025, some rights reserved (CC BY)",
      "source": "https://www.inaturalist.org/photos/123757966",
      "license": "cc-by",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for a small head and bulky body with long legs.",
+       "x": 0.34981,
+       "y": 0.33477,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "23236a45fc0f43eaf8340dc45149b43b.webp",
@@ -34514,7 +37191,16 @@
      "photographer": "(c) William Harmon, some rights reserved (CC BY)",
      "source": "https://www.inaturalist.org/photos/389992379",
      "license": "cc-by",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for a rich rusty back below a gray head.",
+       "x": 0.54102,
+       "y": 0.37219,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "9df3f8e51730ed619039087475301da1.webp",
@@ -34574,7 +37260,16 @@
      "photographer": "no rights reserved",
      "source": "https://www.inaturalist.org/photos/408788460",
      "license": "cc0",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for a rusty cap and broad white eyebrow.",
+       "x": 0.42865,
+       "y": 0.35022,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "ae344a4b868267f8c50eba803164088e.webp",
@@ -34955,7 +37650,16 @@
      "photographer": "(c) Tristan A. McKnight, some rights reserved (CC BY)",
      "source": "https://www.inaturalist.org/photos/336067582",
      "license": "cc-by",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for a gray hood and dark central breast spot.",
+       "x": 0.37902,
+       "y": 0.40318,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "c7987ecae315162e0ba474b160ef275e.webp",
@@ -35040,7 +37744,16 @@
      "photographer": "(c) Сергей Неклюдов, some rights reserved (CC BY)",
      "source": "https://www.inaturalist.org/photos/405098273",
      "license": "cc-by",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for broad shoulders and a faint moustache below a pale head.",
+       "x": 0.42403,
+       "y": 0.22701,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "536089d68cfcaba647dc941eb923da70.webp",
@@ -35161,7 +37874,16 @@
     {
      "file": "e0fb150341f14580a8ed912d95c3b65b.webp",
      "photographer": "Dick Beery",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Neck",
+       "note": "Look for long trailing legs and straight outstretched neck.",
+       "x": 0.58792,
+       "y": 0.38981,
+       "diameter": 0.19
+      }
+     ]
     },
     {
      "file": "2fe1b3449b6c431a87ff3e9c12a209fe.webp",
@@ -35632,7 +38354,16 @@
      "photographer": "(c) Ксения Волянская, some rights reserved (CC BY)",
      "source": "https://www.inaturalist.org/photos/667642055",
      "license": "cc-by",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for strong cream eyebrow and dark streaks on crown and back.",
+       "x": 0.49321,
+       "y": 0.12933,
+       "diameter": 0.194
+      }
+     ]
     },
     {
      "file": "fd953c365535f04ed5b8ebe358fa4fef.webp",
@@ -35678,7 +38409,16 @@
      "photographer": "no rights reserved",
      "source": "https://www.inaturalist.org/photos/190032969",
      "license": "cc0",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for a finely streaked crown and short tail.",
+       "x": 0.46771,
+       "y": 0.31814,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "a25d60337424f4486257a81c869d30df.webp",
@@ -35909,7 +38649,16 @@
      "photographer": "no rights reserved",
      "source": "https://www.inaturalist.org/photos/606537389",
      "license": "cc0",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for a reddish crown and distinct pale eyebrow.",
+       "x": 0.52418,
+       "y": 0.27648,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "f3057b85e44786c46bed24e19fe784e1.webp",
@@ -36129,7 +38878,16 @@
      "photographer": "no rights reserved",
      "source": "https://www.inaturalist.org/photos/154060365",
      "license": "cc0",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for a short bill and rounded head on a dark shearwater.",
+       "x": 0.57891,
+       "y": 0.40475,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "cbbbe396957d9b9b6cecdedee324daa1.webp",
@@ -36175,7 +38933,16 @@
      "photographer": "(c) Vijay Vanaparthy, some rights reserved (CC BY)",
      "source": "https://www.inaturalist.org/photos/40950147",
      "license": "cc-by",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for large rounded head and pale underwings with fine dark barring.",
+       "x": 0.58587,
+       "y": 0.2593,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "1169ebe203d2880152b8d64e70fce9d4.webp",
@@ -36239,7 +39006,16 @@
      "photographer": "(c) Diederik, some rights reserved (CC BY)",
      "source": "https://www.inaturalist.org/photos/621519486",
      "license": "cc-by",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for rusty wings and tail with a dark brown cap on a grayish jay.",
+       "x": 0.61033,
+       "y": 0.24347,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "ae19c7bcf840fc8ddd7f0b1b0d196668.webp",
@@ -36349,7 +39125,16 @@
      "photographer": "(c) Christoph Moning, some rights reserved (CC BY)",
      "source": "https://www.inaturalist.org/photos/92821771",
      "license": "cc-by",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for brown cap and rusty sides below white cheeks.",
+       "x": 0.55746,
+       "y": 0.32134,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "e80ea2d81173d3da8a1a33e5798b8525.webp",
@@ -36755,7 +39540,74 @@
       }
      ],
      "outlineHint": "Look for the thin bill and long legs under a tucked neck. Other egrets can share this outline.",
-     "silhouette": [89,102,129,87,138,80,149,78,162,82,176,97,181,115,194,104,211,103,236,115,303,174,275,174,240,181,232,179,230,238,227,238,227,205,220,175,210,174,213,211,207,242,203,243,208,211,204,187,196,167,162,156,150,147,144,129,146,113,136,102,123,100,89,108,131,94]
+     "silhouette": [
+      89,
+      102,
+      129,
+      87,
+      138,
+      80,
+      149,
+      78,
+      162,
+      82,
+      176,
+      97,
+      181,
+      115,
+      194,
+      104,
+      211,
+      103,
+      236,
+      115,
+      303,
+      174,
+      275,
+      174,
+      240,
+      181,
+      232,
+      179,
+      230,
+      238,
+      227,
+      238,
+      227,
+      205,
+      220,
+      175,
+      210,
+      174,
+      213,
+      211,
+      207,
+      242,
+      203,
+      243,
+      208,
+      211,
+      204,
+      187,
+      196,
+      167,
+      162,
+      156,
+      150,
+      147,
+      144,
+      129,
+      146,
+      113,
+      136,
+      102,
+      123,
+      100,
+      89,
+      108,
+      131,
+      94
+     ]
     },
     {
      "file": "b6800fc05c30460596f03069545f955c.webp",
@@ -36990,7 +39842,56 @@
       }
      ],
      "outlineHint": "Look at the short triangular bill and the long, narrow tail. The breast pattern helps confirm the ID in the full photo.",
-     "silhouette": [164,76,171,56,181,45,183,34,194,29,207,31,224,46,254,65,296,105,365,141,307,123,282,130,287,146,275,139,247,146,222,185,236,185,210,190,219,181,241,147,217,143,199,134,181,114,167,93]
+     "silhouette": [
+      164,
+      76,
+      171,
+      56,
+      181,
+      45,
+      183,
+      34,
+      194,
+      29,
+      207,
+      31,
+      224,
+      46,
+      254,
+      65,
+      296,
+      105,
+      365,
+      141,
+      307,
+      123,
+      282,
+      130,
+      287,
+      146,
+      275,
+      139,
+      247,
+      146,
+      222,
+      185,
+      236,
+      185,
+      210,
+      190,
+      219,
+      181,
+      241,
+      147,
+      217,
+      143,
+      199,
+      134,
+      181,
+      114,
+      167,
+      93
+     ]
     },
     {
      "file": "417d8b4a3c724adcac78820e833316f2.webp",
@@ -37164,7 +40065,16 @@
      "photographer": "(c) Alan Bell, some rights reserved (CC BY)",
      "source": "https://www.inaturalist.org/photos/335093667",
      "license": "cc-by",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for a dark back and sharply defined white forehead.",
+       "x": 0.31073,
+       "y": 0.31627,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "d10278cec374ed06e4b93083988f3823.webp",
@@ -37433,7 +40343,16 @@
      "photographer": "(c) Afsar Nayakkan, some rights reserved (CC BY)",
      "source": "https://www.inaturalist.org/photos/354337420",
      "license": "cc-by",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Neck",
+       "note": "Look for a black collar dotted with white.",
+       "x": 0.45195,
+       "y": 0.40422,
+       "diameter": 0.19
+      }
+     ]
     },
     {
      "file": "36b1e739ccabdd46e73c6ef99b7e8127.webp",
@@ -37458,7 +40377,16 @@
      "photographer": "(c) Paul Lewis, some rights reserved (CC BY)",
      "source": "https://www.inaturalist.org/photos/739327524",
      "license": "cc-by",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for upright stance, fine streaks on the crown and subdued pale breast.",
+       "x": 0.46806,
+       "y": 0.28766,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "238bf712493821e2cddba079b2fea8d7.webp",
@@ -37812,7 +40740,16 @@
     {
      "file": "d3457c4b0feb4b918d0a7f12a0d74859.webp",
      "photographer": "Jeremy Bowman",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for dark crest and deep blue wings.",
+       "x": 0.55192,
+       "y": 0.35684,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "4ca7e326405e4931909d4f6836562432.webp",
@@ -38660,7 +41597,16 @@
      "photographer": "no rights reserved",
      "source": "https://www.inaturalist.org/photos/550064835",
      "license": "cc0",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for a pointed crest and warm cinnamon body.",
+       "x": 0.46442,
+       "y": 0.42761,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "78d2a4dd2236283e2445fbddbcd90229.webp",
@@ -38806,7 +41752,16 @@
      "photographer": "(c) Karim Haddad, some rights reserved (CC BY), uploaded by Karim Haddad",
      "source": "https://www.inaturalist.org/photos/25343684",
      "license": "cc-by",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for short pointed crest and prominent dark streaks on the chest.",
+       "x": 0.44694,
+       "y": 0.29276,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "4e7f1a44bde60672f246ba85a81db5af.webp",
@@ -39511,7 +42466,16 @@
     {
      "file": "529b3a12a8664209b112e58d85a7e649.webp",
      "photographer": "Diane Marshman",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for gray crest and black forehead.",
+       "x": 0.54315,
+       "y": 0.15783,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "b5f58c6261b04039af7402c883448b61.webp",
@@ -39615,7 +42579,16 @@
      "source": "https://www.inaturalist.org/photos/250729447",
      "photographer": "no rights reserved",
      "license": "cc0",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for more rounded head and often a yellow spot at the bill base.",
+       "x": 0.39838,
+       "y": 0.2731,
+       "diameter": 0.21
+      }
+     ]
     }
    ],
    "field_cue": "more rounded head and often a yellow spot at the bill base"
@@ -39711,7 +42684,16 @@
      "photographer": "(c) Jacob Saucier, some rights reserved (CC BY)",
      "source": "https://www.inaturalist.org/photos/163597155",
      "license": "cc-by",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for a small head on a long slim neck.",
+       "x": 0.56607,
+       "y": 0.40413,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "84aa52db1cf0de10d6d37a79396bb936.webp",
@@ -40130,7 +43112,16 @@
      "photographer": "(c) Kim, Hyun-tae, some rights reserved (CC BY)",
      "source": "https://www.inaturalist.org/photos/754975",
      "license": "cc-by",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for short stout bill and a rusty crown with warm wing edges.",
+       "x": 0.76866,
+       "y": 0.27564,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "c399adbcd04f4b9963599e753ddcd191.webp",
@@ -40450,7 +43441,16 @@
      "photographer": "(c) Andrew Bazdyrev, some rights reserved (CC BY)",
      "source": "https://www.inaturalist.org/photos/108767529",
      "license": "cc-by",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for a complete white eye ring on a green head.",
+       "x": 0.5522,
+       "y": 0.30391,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "f03c5cb8d1a652763325b58054cd0a4e.webp",
@@ -40496,7 +43496,16 @@
      "photographer": "(c) Jan Ebr &amp; Ivana Ebrová, some rights reserved (CC BY)",
      "source": "https://www.inaturalist.org/photos/383557614",
      "license": "cc-by",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for pale eyebrow, dark legs and grayish head on a slim ground bird.",
+       "x": 0.58177,
+       "y": 0.29298,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "ad735660af6ed4be09ad14b9ee74a9ea.webp",
@@ -41224,7 +44233,16 @@
     {
      "file": "d57498c514364461be12a633abafa5bc.webp",
      "photographer": "Matt Tillett",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for striped crown and curved bill.",
+       "x": 0.56547,
+       "y": 0.36934,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "d37f4af5f45542c89b65f864fb43b254.webp",
@@ -41515,7 +44533,16 @@
     {
      "file": "3a9ef5b650c14feea4af933853d74fd7.webp",
      "photographer": "Ryan Schain",
-     "variant_label": "Immature"
+     "variant_label": "Immature",
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for broad crown stripes and plain gray chest.",
+       "x": 0.46802,
+       "y": 0.28772,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "466af7c5a56f4ba29fd79cd9202b42d6.webp",
@@ -41718,7 +44745,16 @@
      "source": "https://www.inaturalist.org/photos/188300140",
      "photographer": "(c) Mauricio Calderón Cadena, some rights reserved (CC BY)",
      "license": "cc-by",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for a white forehead and red eye mask.",
+       "x": 0.60828,
+       "y": 0.30954,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "f8fd2fd392df25b43654eee9c8babab9.webp",
@@ -42589,7 +45625,16 @@
      "photographer": "no rights reserved",
      "source": "https://www.inaturalist.org/photos/147054685",
      "license": "cc0",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for gray head and broad white wing panels set off by dark flight feathers.",
+       "x": 0.66422,
+       "y": 0.17843,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "6ee6dfc2fc70a5fe5c58c2c13e207429.webp",
@@ -42745,7 +45790,16 @@
     {
      "file": "a164c45b2774402583d42009f69173a6.webp",
      "photographer": "Frode Jacobsen",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for bare head and broad fan tail.",
+       "x": 0.41594,
+       "y": 0.41287,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "284444216e3b40f88db65dca1f99f4f5.webp",
@@ -42948,7 +46002,16 @@
      "photographer": "(c) Andrew Bazdyrev, some rights reserved (CC BY), uploaded by Andrew Bazdyrev",
      "source": "https://www.inaturalist.org/photos/106487485",
      "license": "cc-by",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for black cap above a pale cheek and contrasting light panel on the wing.",
+       "x": 0.36838,
+       "y": 0.34962,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "5a606f4745c03fa4a7cfb81213b56b0e.webp",
@@ -43248,7 +46311,16 @@
      "photographer": "(c) Diego González Dopico, some rights reserved (CC BY)",
      "source": "https://www.inaturalist.org/photos/637677880",
      "license": "cc-by",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for reddish crown and black mask above a bright white shoulder patch.",
+       "x": 0.45881,
+       "y": 0.17522,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "12887e685b5b85253d9fee97df1dede3.webp",
@@ -43316,7 +46388,16 @@
      "photographer": "(c) Carles Pastor, some rights reserved (CC BY-SA)",
      "source": "https://www.inaturalist.org/photos/5741186",
      "license": "cc-by-sa",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for short tail and broad pale eyebrows meeting behind the head.",
+       "x": 0.59435,
+       "y": 0.30399,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "53966771cdfa524f30ef5969bc54bbbf.webp",
@@ -43491,7 +46572,16 @@
      "photographer": "no rights reserved",
      "source": "https://www.inaturalist.org/photos/429361174",
      "license": "cc0",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for black stripes across a buff crown.",
+       "x": 0.42846,
+       "y": 0.39432,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "2147bfd61c25d13457483210baa5e3ef.webp",
@@ -43566,7 +46656,16 @@
      "photographer": "(c) Julien Renoult, some rights reserved (CC BY), uploaded by Julien Renoult",
      "source": "https://www.inaturalist.org/photos/140249998",
      "license": "cc-by",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for dark cap and back against white underparts on a stiff-winged seabird.",
+       "x": 0.40145,
+       "y": 0.31237,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "7d09ee50fafa61f5440a861b99d76b4d.webp",
@@ -43680,7 +46779,16 @@
      "photographer": "(c) Dean Hester, some rights reserved (CC BY)",
      "source": "https://www.inaturalist.org/photos/173344976",
      "license": "cc-by",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for a yellow bill and black bib below a red head.",
+       "x": 0.4926,
+       "y": 0.23675,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "a6d94b93ae1b0cd1f34256bfb731705c.webp",
@@ -44317,7 +47425,16 @@
     {
      "file": "0cb4ef6ac3744f18a812b6cca71cd98e.webp",
      "photographer": "Michelle Lamberson",
-     "variant_label": "Female/Immature Male"
+     "variant_label": "Female/Immature Male",
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for yellow head or chest on a dark body.",
+       "x": 0.65989,
+       "y": 0.28632,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "b984781f2d994a8cb11260527776e8b7.webp",
@@ -44356,7 +47473,16 @@
      "photographer": "(c) Matt Felperin, some rights reserved (CC BY)",
      "source": "https://www.inaturalist.org/photos/593263749",
      "license": "cc-by",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for a pale head with dark eye stripe and long wings.",
+       "x": 0.38784,
+       "y": 0.45998,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "81e0a1ed69bd84edfe93b144368b6ca8.webp",
@@ -44812,7 +47938,16 @@
      "source": "https://www.inaturalist.org/photos/115960726",
      "photographer": "(c) Esteban Poveda, some rights reserved (CC BY)",
      "license": "cc-by",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for a black breast above a white belly, long legs and a thin backward crest.",
+       "x": 0.50984,
+       "y": 0.31822,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "630ccc4ee322d3f67d0f5b31d339c6db.webp",
@@ -44844,7 +47979,16 @@
      "source": "https://www.inaturalist.org/photos/475410853",
      "photographer": "(c) Inacio Oliveira, some rights reserved (CC BY)",
      "license": "cc-by",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for a deeply forked, unusually long tail and a blue head above a green body.",
+       "x": 0.53687,
+       "y": 0.21203,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "730a8e79da80ca08808984da697a46f2.webp",
@@ -44883,7 +48027,16 @@
      "source": "https://www.inaturalist.org/photos/367514670",
      "photographer": "(c) Bruno Siqueira, some rights reserved (CC BY)",
      "license": "cc-by",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for a turquoise-green head, dark back and contrasting bright green and blue plumage.",
+       "x": 0.6228,
+       "y": 0.29386,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "5d345073458e8dd9dfca4817973497e3.webp",
@@ -44915,7 +48068,16 @@
      "source": "https://www.inaturalist.org/photos/10623096",
      "photographer": "no rights reserved",
      "license": "cc0",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for a shaggy buff crest, orange bill and long pale-tipped tail.",
+       "x": 0.59428,
+       "y": 0.40212,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "1ef017fbdd638c72cf4c7d59d2acf94c.webp",
@@ -44979,7 +48141,16 @@
      "source": "https://www.inaturalist.org/photos/595902845",
      "photographer": "(c) Luciano Silveira, some rights reserved (CC BY-SA)",
      "license": "cc-by-sa",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for a rusty collar behind a boldly striped gray head.",
+       "x": 0.50392,
+       "y": 0.26536,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "3a425586dbac4876eccff744456b5c8e.webp",
@@ -45196,7 +48367,16 @@
      "source": "https://www.inaturalist.org/photos/547225650",
      "photographer": "(c) Luciano Silveira, some rights reserved (CC BY-SA)",
      "license": "cc-by-sa",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for a tall gray heron with a black cap extending behind the eye.",
+       "x": 0.49837,
+       "y": 0.36861,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "9ee35bd351504712bbbe375db49f8369.webp",
@@ -45306,7 +48486,16 @@
      "source": "https://www.inaturalist.org/photos/709967077",
      "photographer": "(c) Ana Cristina Almeida, some rights reserved (CC BY-SA)",
      "license": "cc-by-sa",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Neck",
+       "note": "Look for a scalloped silvery patch on the side of a pinkish neck.",
+       "x": 0.46244,
+       "y": 0.39711,
+       "diameter": 0.19
+      }
+     ]
     }
    ]
   },
@@ -45420,7 +48609,16 @@
      "source": "https://www.inaturalist.org/photos/172102217",
      "photographer": "(c) Esteban Poveda, some rights reserved (CC BY)",
      "license": "cc-by",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for a compact heron with a dark cap and pale-edged wing feathers.",
+       "x": 0.45744,
+       "y": 0.24358,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "d8ce39504fb234254c034bec041d032a.webp",
@@ -45548,7 +48746,16 @@
      "source": "https://www.inaturalist.org/photos/749693641",
      "photographer": "(c) Arthur Bruck, some rights reserved (CC BY)",
      "license": "cc-by",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for a pale breast and gray head contrasting with warmer brown wings.",
+       "x": 0.50443,
+       "y": 0.27033,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "d4a1ed2fc1b53a20d053b35c258ffd57.webp",
@@ -45644,7 +48851,16 @@
      "source": "https://www.inaturalist.org/photos/762596257",
      "photographer": "(c) Luciano Silveira, some rights reserved (CC BY-SA)",
      "license": "cc-by-sa",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for rich rufous head and neck above fine dark barring in adults.",
+       "x": 0.40118,
+       "y": 0.24755,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "bc7a0239146b312e6585a408521473c7.webp",
@@ -45740,7 +48956,16 @@
      "source": "https://www.inaturalist.org/photos/527249590",
      "photographer": "(c) Luciano Silveira, some rights reserved (CC BY-SA)",
      "license": "cc-by-sa",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for a black crown and throat set against golden yellow neck sides.",
+       "x": 0.48455,
+       "y": 0.2173,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "73475a62f0cfc9409e45b8526419e9fb.webp",
@@ -46291,7 +49516,16 @@
      "source": "https://www.inaturalist.org/photos/145020103",
      "photographer": "(c) Víctor Dávalos, some rights reserved (CC BY)",
      "license": "cc-by",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Neck",
+       "note": "Look for a buff neck and striking blue face around a pink-based bill.",
+       "x": 0.46084,
+       "y": 0.4021,
+       "diameter": 0.19
+      }
+     ]
     },
     {
      "file": "ab8d1c8b91785b7116598d4bfa3cdc95.webp",
@@ -46604,7 +49838,16 @@
      "source": "https://www.inaturalist.org/photos/501099576",
      "photographer": "(c) Davidson Moreira, some rights reserved (CC BY)",
      "license": "cc-by",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for a bushy crest, pale streaking and red throat skin.",
+       "x": 0.44017,
+       "y": 0.29954,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "460d3dc3c3d5afc2fcf124268aea5e33.webp",
@@ -46956,7 +50199,16 @@
      "source": "https://www.inaturalist.org/photos/419772314",
      "photographer": "(c) Nicolás Villaseca Merino, some rights reserved (CC BY-SA)",
      "license": "cc-by-sa",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for white ear tufts on the sides of a dark head.",
+       "x": 0.59607,
+       "y": 0.39375,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "0a063c9db9836468f86591be78970a60.webp",
@@ -47308,7 +50560,16 @@
      "source": "https://www.inaturalist.org/photos/582338136",
      "photographer": "(c) Thibaud Aronson, some rights reserved (CC BY-SA)",
      "license": "cc-by-sa",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for a dark crest with bright blue brow markings and creamy belly.",
+       "x": 0.6296,
+       "y": 0.33487,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "7098efd7b045083c67c2f5acab5f8732.webp",
@@ -47340,7 +50601,16 @@
      "source": "https://www.inaturalist.org/photos/775463319",
      "photographer": "(c) Shinelly, some rights reserved (CC BY)",
      "license": "cc-by",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for a barred black and white back and red rear crown.",
+       "x": 0.76737,
+       "y": 0.30493,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "68776583cfe7ce138c3186332f8bf7e2.webp",
@@ -47564,7 +50834,16 @@
      "source": "https://www.inaturalist.org/photos/29352277",
      "photographer": "(c) Luis G Restrepo, some rights reserved (CC BY)",
      "license": "cc-by",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for a blue crown border around a black cap and long racket-tipped tail.",
+       "x": 0.40909,
+       "y": 0.28902,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "451b38655263beb06718f1720fca1ef8.webp",
@@ -48012,7 +51291,16 @@
      "source": "https://www.inaturalist.org/photos/33551120",
      "photographer": "no rights reserved",
      "license": "cc0",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for a black cap, pale cheeks and a blue bill with yellow at the base.",
+       "x": 0.3397,
+       "y": 0.49716,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "9e66bcb22053537939c27d8d281719f8.webp",
@@ -48090,7 +51378,16 @@
      "source": "https://www.inaturalist.org/photos/2987824",
      "photographer": "(c) Nicolas Olejnik, some rights reserved (CC BY)",
      "license": "cc-by",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for a spiky crest, bare blue face and chestnut wings.",
+       "x": 0.28033,
+       "y": 0.52794,
+       "diameter": 0.21
+      }
+     ]
     }
    ]
   },
@@ -48300,7 +51597,16 @@
      "source": "https://www.inaturalist.org/photos/258710932",
      "photographer": "(c) Mike Ostrowski, some rights reserved (CC BY-SA)",
      "license": "cc-by-sa",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for a slim crest and bright yellow outer tail feathers.",
+       "x": 0.50278,
+       "y": 0.23391,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "d30663a8dd5119272787bcf067d92e1f.webp",
@@ -49708,7 +53014,16 @@
      "source": "https://www.inaturalist.org/photos/684171935",
      "photographer": "(c) Nicolas Olejnik, some rights reserved (CC BY)",
      "license": "cc-by",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for an orange forehead and green wings edged in blue.",
+       "x": 0.48552,
+       "y": 0.22914,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "8b5069e64ad1ac0ee71fb8409aa54e37.webp",
@@ -49875,7 +53190,16 @@
      "source": "https://www.inaturalist.org/photos/145284480",
      "photographer": "no rights reserved",
      "license": "cc0",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for a white head and body with black wings and yellow around the eye.",
+       "x": 0.4599,
+       "y": 0.23823,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "ffd32ea1f3d0ba55a6bef058d327d1cb.webp",
@@ -50042,7 +53366,16 @@
      "source": "https://www.inaturalist.org/photos/565679115",
      "photographer": "no rights reserved",
      "license": "cc0",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for a pale blond crest above a largely black body.",
+       "x": 0.52758,
+       "y": 0.33526,
+       "diameter": 0.21
+      }
+     ]
     }
    ]
   },
@@ -50124,7 +53457,16 @@
      "source": "https://www.inaturalist.org/photos/264007822",
      "photographer": "(c) RJ Baltierra, some rights reserved (CC BY)",
      "license": "cc-by",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for a wispy upright crest and bold pale stripes around the eye.",
+       "x": 0.56109,
+       "y": 0.28639,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "b62f4f59c2a21db4afa22aa75a64376b.webp",
@@ -50380,7 +53722,16 @@
      "source": "https://www.inaturalist.org/photos/565068800",
      "photographer": "(c) Donald Davesne, some rights reserved (CC BY)",
      "license": "cc-by",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for a blue head and red undertail on a compact green parrot.",
+       "x": 0.43361,
+       "y": 0.31998,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "e90338dfa4976ae2e15649b4c178d398.webp",
@@ -50483,7 +53834,16 @@
      "source": "https://www.inaturalist.org/photos/416898204",
      "photographer": "(c) vinicius_s_domingues, some rights reserved (CC BY)",
      "license": "cc-by",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for a red hood extending down the breast above white underparts.",
+       "x": 0.64847,
+       "y": 0.32822,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "b81d658777808e62417686b54cfe87ec.webp",
@@ -50540,7 +53900,16 @@
      "source": "https://www.inaturalist.org/photos/756294905",
      "photographer": "no rights reserved",
      "license": "cc0",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for a white tuft often hidden in the crest and conspicuous wing bars.",
+       "x": 0.512,
+       "y": 0.33519,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "b8bc1d8101a1363f65f39ecb4d046d1c.webp",
@@ -50636,7 +54005,16 @@
      "source": "https://www.inaturalist.org/photos/335345567",
      "photographer": "(c) Pål A. Olsvik, some rights reserved (CC BY)",
      "license": "cc-by",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for a pale gray head and whitish undertail below a pinkish breast.",
+       "x": 0.56384,
+       "y": 0.30175,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "523d57a39e8707e9e87e96c5eafef18e.webp",
@@ -51308,7 +54686,16 @@
      "source": "https://www.inaturalist.org/photos/263020415",
      "photographer": "(c) Francisco V. Bezerra Neto, some rights reserved (CC BY-SA)",
      "license": "cc-by-sa",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for a black cap and yellow eyes above warm buff underparts.",
+       "x": 0.60117,
+       "y": 0.35838,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "f047acfa17a380f1a356235ba17e007b.webp",
@@ -51834,7 +55221,16 @@
      "source": "https://www.inaturalist.org/photos/423995461",
      "photographer": "no rights reserved",
      "license": "cc0",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Neck",
+       "note": "Look for a narrow black breast band below a white neck.",
+       "x": 0.46235,
+       "y": 0.33456,
+       "diameter": 0.19
+      }
+     ]
     }
    ]
   },
@@ -51852,7 +55248,16 @@
      "source": "https://www.inaturalist.org/photos/312367210",
      "photographer": "(c) Ivan Grela, some rights reserved (CC BY)",
      "license": "cc-by",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for a black cap above a broad white eyebrow.",
+       "x": 0.41676,
+       "y": 0.2243,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "910a521dfe43d108839cfe4c3ee60412.webp",
@@ -52108,7 +55513,16 @@
      "source": "https://www.inaturalist.org/photos/722823766",
      "photographer": "(c) cello caruso-turiello, some rights reserved (CC BY)",
      "license": "cc-by",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for a bold white head and chest contrasting with a dark back.",
+       "x": 0.56597,
+       "y": 0.16411,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "2b2d7a004d0d589401f387b3a549696c.webp",
@@ -52332,7 +55746,16 @@
      "source": "https://www.inaturalist.org/photos/246472177",
      "photographer": "(c) capacoscar, some rights reserved (CC BY)",
      "license": "cc-by",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for a dark cap contrasting with a gray face and pale underparts.",
+       "x": 0.46738,
+       "y": 0.28721,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "438545ebfa61416d73e8f1303b434741.webp",
@@ -52691,7 +56114,16 @@
      "source": "https://www.inaturalist.org/photos/458589861",
      "photographer": "(c) David Rankin, some rights reserved (CC BY)",
      "license": "cc-by",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for a chestnut head and green back with a narrow golden nape band.",
+       "x": 0.53506,
+       "y": 0.30969,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "95f17a8351f28f1c4746a927ba4b7a05.webp",
@@ -53082,7 +56514,16 @@
      "source": "https://www.inaturalist.org/photos/258090875",
      "photographer": "no rights reserved",
      "license": "cc0",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for a long straight bill and warm buff breast below a green head.",
+       "x": 0.58782,
+       "y": 0.26726,
+       "diameter": 0.21
+      }
+     ]
     }
    ]
   },
@@ -53484,7 +56925,16 @@
      "source": "https://www.inaturalist.org/photos/686244542",
      "photographer": "(c) Lindolfo Souto, some rights reserved (CC BY)",
      "license": "cc-by",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for two long central tail feathers and a white crown on a black body.",
+       "x": 0.52681,
+       "y": 0.29763,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "9441347dbe3a8158556708b5cbfc72d4.webp",
@@ -53644,7 +57094,16 @@
      "source": "https://www.inaturalist.org/photos/437409967",
      "photographer": "(c) Nicolás Villaseca Merino, some rights reserved (CC BY-SA)",
      "license": "cc-by-sa",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for a boldly striped head and long spiky tail.",
+       "x": 0.45851,
+       "y": 0.41319,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "1e39fdc17768e3451e009b99734ad5fa.webp",
@@ -54188,7 +57647,16 @@
      "source": "https://www.inaturalist.org/photos/8010152",
      "photographer": "(c) Vincent A. Vos, some rights reserved (CC BY)",
      "license": "cc-by",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for a thin horn rising from the forehead of a large black and white bird.",
+       "x": 0.5814,
+       "y": 0.22374,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "4960754b4ef96e296f8554491aff46d9.webp",
@@ -54323,7 +57791,16 @@
      "source": "https://www.inaturalist.org/photos/55282610",
      "photographer": "(c) Aitor, some rights reserved (CC BY)",
      "license": "cc-by",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for a bushy crest and pale yellow belly below two white wing bars.",
+       "x": 0.43432,
+       "y": 0.24729,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "6652079b5c131315e111707297f30101.webp",
@@ -54412,7 +57889,16 @@
      "source": "https://www.inaturalist.org/photos/317886734",
      "photographer": "(c) Rosario Douglas, some rights reserved (CC BY)",
      "license": "cc-by",
-     "variant_label": null
+     "variant_label": null,
+     "guideMarks": [
+      {
+       "feature": "Head",
+       "note": "Look for an olive-gold back and red crown above patterned underparts.",
+       "x": 0.346,
+       "y": 0.30754,
+       "diameter": 0.21
+      }
+     ]
     },
     {
      "file": "091047b44171dccb854c0116717d8a8b.webp",
