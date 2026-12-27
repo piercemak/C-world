@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "catalogRevision": "2026-12-27T21:34:43.800Z",
-  "generatedAt": "2026-12-27T21:34:43.800Z",
+  "catalogRevision": "2026-12-27T21:54:52.577Z",
+  "generatedAt": "2026-12-27T21:54:52.577Z",
   "items": [
     {
       "id": "steven-universe",
@@ -44495,6 +44495,250 @@
               "rokuSubtitles": [
                 "https://cearaworld.com/roku-captions/subtitles/texhnolyze/season1/S1E22_subtitles.srt"
               ],
+              "skipIntroStart": null,
+              "skipIntroEnd": null,
+              "skipOutroStart": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "therehearsal",
+      "assetId": "therehearsal",
+      "type": "show",
+      "title": "The Rehearsal",
+      "dateAdded": "12-27-26",
+      "description": "Nathan Fielder gives people a chance to rehearse for their own lives in a world where nothing ever works out as expected.",
+      "artwork": {
+        "card": "https://cearaworld.com/images/cardimages/therehearsalLogo.svg",
+        "poster": "https://cearaworld.com/images/therehearsal/covers/therehearsal_mobileLogo.jpg",
+        "backdrop": "https://cearaworld.com/images/therehearsal/covers/therehearsal_backdrop.svg",
+        "mobileBackdrop": "https://cearaworld.com/images/therehearsal/covers/therehearsal_backdrop.svg"
+      },
+      "metadata": {
+        "creator": "Nathan Fielder",
+        "rating": "8.5",
+        "year": "2022",
+        "genres": [
+          "Documentary"
+        ],
+        "duration": "22m",
+        "ageRating": "18+"
+      },
+      "subtitles": false,
+      "subtitlesDefaultEnabled": false,
+      "subtitleTracks": [],
+      "rokuSubtitleTracks": [],
+      "seasons": [
+        {
+          "number": 1,
+          "episodes": [
+            {
+              "number": 1,
+              "title": "Orange Juice, No Pulp",
+              "description": "Nathan Fielder helps a Brooklyn-based trivia aficionado come clean to his teammate about a long-held lie.",
+              "airDate": "2022-07-15",
+              "duration": "22m",
+              "playbackRef": {
+                "mediaId": "therehearsal",
+                "season": 1,
+                "episode": 1
+              },
+              "subtitles": [],
+              "rokuSubtitles": [],
+              "skipIntroStart": null,
+              "skipIntroEnd": null,
+              "skipOutroStart": null
+            },
+            {
+              "number": 2,
+              "title": "Scion",
+              "description": "Nathan allows an Oregon woman to prepare for motherhood by simulating the experience of raising a child from zero to eighteen.",
+              "airDate": "2022-07-22",
+              "duration": "22m",
+              "playbackRef": {
+                "mediaId": "therehearsal",
+                "season": 1,
+                "episode": 2
+              },
+              "subtitles": [],
+              "rokuSubtitles": [],
+              "skipIntroStart": null,
+              "skipIntroEnd": null,
+              "skipOutroStart": null
+            },
+            {
+              "number": 3,
+              "title": "Gold Digger",
+              "description": "While Angela continues to raise her “son,” Nathan goes to new lengths to help a man prepare for a difficult conversation.",
+              "airDate": "2022-07-29",
+              "duration": "22m",
+              "playbackRef": {
+                "mediaId": "therehearsal",
+                "season": 1,
+                "episode": 3
+              },
+              "subtitles": [],
+              "rokuSubtitles": [],
+              "skipIntroStart": null,
+              "skipIntroEnd": null,
+              "skipOutroStart": null
+            },
+            {
+              "number": 4,
+              "title": "The Fielder Method",
+              "description": "Nathan travels to LA to train actors for his show.",
+              "airDate": "2022-08-05",
+              "duration": "22m",
+              "playbackRef": {
+                "mediaId": "therehearsal",
+                "season": 1,
+                "episode": 4
+              },
+              "subtitles": [],
+              "rokuSubtitles": [],
+              "skipIntroStart": null,
+              "skipIntroEnd": null,
+              "skipOutroStart": null
+            },
+            {
+              "number": 5,
+              "title": "Apocalypto",
+              "description": "After a visit from his parents, Nathan struggles to stick up for his values.",
+              "airDate": "2022-08-12",
+              "duration": "22m",
+              "playbackRef": {
+                "mediaId": "therehearsal",
+                "season": 1,
+                "episode": 5
+              },
+              "subtitles": [],
+              "rokuSubtitles": [],
+              "skipIntroStart": null,
+              "skipIntroEnd": null,
+              "skipOutroStart": null
+            },
+            {
+              "number": 6,
+              "title": "Pretend Daddy",
+              "description": "The aftermath of a birthday party causes Nathan to re-evaluate his entire project.",
+              "airDate": "2022-08-19",
+              "duration": "22m",
+              "playbackRef": {
+                "mediaId": "therehearsal",
+                "season": 1,
+                "episode": 6
+              },
+              "subtitles": [],
+              "rokuSubtitles": [],
+              "skipIntroStart": null,
+              "skipIntroEnd": null,
+              "skipOutroStart": null
+            }
+          ]
+        },
+        {
+          "number": 2,
+          "episodes": [
+            {
+              "number": 1,
+              "title": "Gotta Have Fun",
+              "description": "Nathan decides to put his resources into something big.",
+              "airDate": "2025-04-20",
+              "duration": "22m",
+              "playbackRef": {
+                "mediaId": "therehearsal",
+                "season": 2,
+                "episode": 1
+              },
+              "subtitles": [],
+              "rokuSubtitles": [],
+              "skipIntroStart": null,
+              "skipIntroEnd": null,
+              "skipOutroStart": null
+            },
+            {
+              "number": 2,
+              "title": "Star Potential",
+              "description": "In his search for a solution, Nathan draws from his past.",
+              "airDate": "2025-04-27",
+              "duration": "22m",
+              "playbackRef": {
+                "mediaId": "therehearsal",
+                "season": 2,
+                "episode": 2
+              },
+              "subtitles": [],
+              "rokuSubtitles": [],
+              "skipIntroStart": null,
+              "skipIntroEnd": null,
+              "skipOutroStart": null
+            },
+            {
+              "number": 3,
+              "title": "Pilot's Code",
+              "description": "Nathan experiments on animals – and himself.",
+              "airDate": "2025-05-04",
+              "duration": "22m",
+              "playbackRef": {
+                "mediaId": "therehearsal",
+                "season": 2,
+                "episode": 3
+              },
+              "subtitles": [],
+              "rokuSubtitles": [],
+              "skipIntroStart": null,
+              "skipIntroEnd": null,
+              "skipOutroStart": null
+            },
+            {
+              "number": 4,
+              "title": "Kissme",
+              "description": "A young man's romantic life poses a challenge for Nathan.",
+              "airDate": "2025-05-11",
+              "duration": "22m",
+              "playbackRef": {
+                "mediaId": "therehearsal",
+                "season": 2,
+                "episode": 4
+              },
+              "subtitles": [],
+              "rokuSubtitles": [],
+              "skipIntroStart": null,
+              "skipIntroEnd": null,
+              "skipOutroStart": null
+            },
+            {
+              "number": 5,
+              "title": "Washington",
+              "description": "Nathan heads to Washington.",
+              "airDate": "2025-05-18",
+              "duration": "22m",
+              "playbackRef": {
+                "mediaId": "therehearsal",
+                "season": 2,
+                "episode": 5
+              },
+              "subtitles": [],
+              "rokuSubtitles": [],
+              "skipIntroStart": null,
+              "skipIntroEnd": null,
+              "skipOutroStart": null
+            },
+            {
+              "number": 6,
+              "title": "My Controls",
+              "description": "Nathan makes a big bet.",
+              "airDate": "2025-05-25",
+              "duration": "22m",
+              "playbackRef": {
+                "mediaId": "therehearsal",
+                "season": 2,
+                "episode": 6
+              },
+              "subtitles": [],
+              "rokuSubtitles": [],
               "skipIntroStart": null,
               "skipIntroEnd": null,
               "skipOutroStart": null

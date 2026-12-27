@@ -184,7 +184,8 @@ const SUBTITLE_DEFAULTS = {
   "serialexperimentslain": true,
   "tetsuotheironman": true,
   "incantation": true,
-  "texhnolyze": true
+  "texhnolyze": true,
+  "therehearsal": false
 };
 export const getSubtitleDefaultEnabled = showId => SUBTITLE_DEFAULTS[showId] === true;
 

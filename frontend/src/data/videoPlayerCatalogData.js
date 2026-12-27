@@ -375,6 +375,10 @@ export const VIDEO_PLAYER_SIDEBAR_ITEMS = [
   {
     "title": "Texhnolyze",
     "cardId": "card-94"
+  },
+  {
+    "title": "The Rehearsal",
+    "cardId": "card-95"
   }
 ];
 export const VIDEO_PLAYER_CARD_ID_TO_SLUG = {
@@ -471,5 +475,6 @@ export const VIDEO_PLAYER_CARD_ID_TO_SLUG = {
   "card-91": "serialexperimentslain",
   "card-92": "tetsuotheironman",
   "card-93": "incantation",
-  "card-94": "texhnolyze"
+  "card-94": "texhnolyze",
+  "card-95": "therehearsal"
 };

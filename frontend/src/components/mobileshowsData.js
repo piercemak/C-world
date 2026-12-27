@@ -1033,5 +1033,16 @@ export const SHOWS = [
     "keyart": "/images/texhnolyze/covers/texhnolyze_mobileLogo.jpg",
     "card": "/images/cardimages/texhnolyzeLogo.svg",
     "dateadded": "12-27-26"
+  },
+  {
+    "id": "therehearsal",
+    "title": "The Rehearsal",
+    "creator": "Nathan Fielder",
+    "background": "/images/therehearsal/covers/therehearsal_backdrop.svg",
+    "ratings": "8.5",
+    "type": "TV",
+    "keyart": "/images/therehearsal/covers/therehearsal_mobileLogo.jpg",
+    "card": "/images/cardimages/therehearsalLogo.svg",
+    "dateadded": "12-27-26"
   }
 ];

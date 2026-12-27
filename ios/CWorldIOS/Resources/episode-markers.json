@@ -1,7 +1,7 @@
 {
   "version": 1,
   "source": "frontend/src/data/mediaRegistry.json",
-  "sourceSHA256": "916f8e625de6fe857bc63ed5e8a34c76efddbcc6130464cd522d239c51073895",
+  "sourceSHA256": "ceede7048c3b9a02252a67f91cc52ef1516d2d5ac2e2a0550fa4f7d7456e4c68",
   "episodes": {
     "stevenuniverse:1:1": {
       "introStart": 0,
@@ -11014,6 +11014,66 @@
       "outroStart": null
     },
     "texhnolyze:1:22": {
+      "introStart": null,
+      "introEnd": null,
+      "outroStart": null
+    },
+    "therehearsal:1:1": {
+      "introStart": null,
+      "introEnd": null,
+      "outroStart": null
+    },
+    "therehearsal:1:2": {
+      "introStart": null,
+      "introEnd": null,
+      "outroStart": null
+    },
+    "therehearsal:1:3": {
+      "introStart": null,
+      "introEnd": null,
+      "outroStart": null
+    },
+    "therehearsal:1:4": {
+      "introStart": null,
+      "introEnd": null,
+      "outroStart": null
+    },
+    "therehearsal:1:5": {
+      "introStart": null,
+      "introEnd": null,
+      "outroStart": null
+    },
+    "therehearsal:1:6": {
+      "introStart": null,
+      "introEnd": null,
+      "outroStart": null
+    },
+    "therehearsal:2:1": {
+      "introStart": null,
+      "introEnd": null,
+      "outroStart": null
+    },
+    "therehearsal:2:2": {
+      "introStart": null,
+      "introEnd": null,
+      "outroStart": null
+    },
+    "therehearsal:2:3": {
+      "introStart": null,
+      "introEnd": null,
+      "outroStart": null
+    },
+    "therehearsal:2:4": {
+      "introStart": null,
+      "introEnd": null,
+      "outroStart": null
+    },
+    "therehearsal:2:5": {
+      "introStart": null,
+      "introEnd": null,
+      "outroStart": null
+    },
+    "therehearsal:2:6": {
       "introStart": null,
       "introEnd": null,
       "outroStart": null

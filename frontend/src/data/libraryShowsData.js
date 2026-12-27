@@ -1012,6 +1012,18 @@ const metadata = {
     "description": "Denizens of Lux have come to call it \"The City\" and treat it as a sentient force. Three factions vie for control of the city: the Organo, a strictly professional conglomerate with ties to the criminal underworld in the prosthetics business; the Union, a fanatical populist group interfering with Organo's affairs; and Racan, a marauding group of Texhnolyzed youths.",
     "background": "/images/texhnolyze/covers/texhnolyzeCover.svg",
     "subtitles": "yes"
+  },
+  "therehearsal": {
+    "type": "show",
+    "title": "The Rehearsal",
+    "agerating": "18+",
+    "release_year": "2022",
+    "genre": "Documentary",
+    "season_total_number": "2 seasons",
+    "season_digit": 2,
+    "description": "Nathan Fielder gives people a chance to rehearse for their own lives in a world where nothing ever works out as expected.",
+    "background": "/images/therehearsal/covers/therehearsalCover.svg",
+    "subtitles": "no"
   }
 };
 export const buildLibraryShows = ({ videoDataByShow, generateSeasonVideos }) => Object.fromEntries(

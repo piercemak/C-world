@@ -93,9 +93,15 @@
     "serialexperimentslain",
     "tetsuotheironman",
     "incantation",
-    "texhnolyze"
+    "texhnolyze",
+    "therehearsal"
   ],
   "newMedia": [
+    {
+      "id": "therehearsal",
+      "season": 1,
+      "episode": 1
+    },
     {
       "id": "texhnolyze",
       "season": 1,

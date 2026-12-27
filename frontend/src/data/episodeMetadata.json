@@ -13713,5 +13713,83 @@
         "tmdbId": 400349
       }
     ]
+  },
+  "therehearsal": {
+    "1": [
+      {
+        "title": "Orange Juice, No Pulp",
+        "description": "Nathan Fielder helps a Brooklyn-based trivia aficionado come clean to his teammate about a long-held lie.",
+        "airDate": "2022-07-15",
+        "tmdbId": 3791295
+      },
+      {
+        "title": "Scion",
+        "description": "Nathan allows an Oregon woman to prepare for motherhood by simulating the experience of raising a child from zero to eighteen.",
+        "airDate": "2022-07-22",
+        "tmdbId": 3791313
+      },
+      {
+        "title": "Gold Digger",
+        "description": "While Angela continues to raise her “son,” Nathan goes to new lengths to help a man prepare for a difficult conversation.",
+        "airDate": "2022-07-29",
+        "tmdbId": 3791314
+      },
+      {
+        "title": "The Fielder Method",
+        "description": "Nathan travels to LA to train actors for his show.",
+        "airDate": "2022-08-05",
+        "tmdbId": 3791315
+      },
+      {
+        "title": "Apocalypto",
+        "description": "After a visit from his parents, Nathan struggles to stick up for his values.",
+        "airDate": "2022-08-12",
+        "tmdbId": 3791316
+      },
+      {
+        "title": "Pretend Daddy",
+        "description": "The aftermath of a birthday party causes Nathan to re-evaluate his entire project.",
+        "airDate": "2022-08-19",
+        "tmdbId": 3791317
+      }
+    ],
+    "2": [
+      {
+        "title": "Gotta Have Fun",
+        "description": "Nathan decides to put his resources into something big.",
+        "airDate": "2025-04-20",
+        "tmdbId": 6011582
+      },
+      {
+        "title": "Star Potential",
+        "description": "In his search for a solution, Nathan draws from his past.",
+        "airDate": "2025-04-27",
+        "tmdbId": 6013095
+      },
+      {
+        "title": "Pilot's Code",
+        "description": "Nathan experiments on animals – and himself.",
+        "airDate": "2025-05-04",
+        "tmdbId": 6013096
+      },
+      {
+        "title": "Kissme",
+        "description": "A young man's romantic life poses a challenge for Nathan.",
+        "airDate": "2025-05-11",
+        "tmdbId": 6013097
+      },
+      {
+        "title": "Washington",
+        "description": "Nathan heads to Washington.",
+        "airDate": "2025-05-18",
+        "tmdbId": 6013098
+      },
+      {
+        "title": "My Controls",
+        "description": "Nathan makes a big bet.",
+        "airDate": "2025-05-25",
+        "tmdbId": 6013099
+      }
+    ]
   }
 }

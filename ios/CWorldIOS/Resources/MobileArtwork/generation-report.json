@@ -2474,8 +2474,34 @@
       "height": 3072,
       "format": "jpg",
       "psnr": 42.47747165942215
+    },
+    {
+      "url": "https://cearaworld.com/images/cardimages/therehearsalLogo.svg",
+      "titles": [
+        "The Rehearsal"
+      ],
+      "sourceBytes": 5422326,
+      "outputBytes": 240064,
+      "thumbnailBytes": 31534,
+      "width": 1024,
+      "height": 1024,
+      "format": "jpg",
+      "psnr": 44.018920739633884
+    },
+    {
+      "url": "https://cearaworld.com/images/therehearsal/covers/therehearsal_backdrop.svg",
+      "titles": [
+        "The Rehearsal"
+      ],
+      "sourceBytes": 11423862,
+      "outputBytes": 1638577,
+      "thumbnailBytes": 25085,
+      "width": 1728,
+      "height": 3072,
+      "format": "jpg",
+      "psnr": 42.79303345127427
     }
   ],
-  "sourceBytes": 1023161574,
-  "outputBytes": 131918911
+  "sourceBytes": 1040007762,
+  "outputBytes": 133854171
 }

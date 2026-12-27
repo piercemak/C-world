@@ -469,5 +469,10 @@ export const CAROUSEL_COVERS = [
     "id": "texhnolyze",
     "src": "/images/texhnolyze/covers/texhnolyzeCover.svg",
     "title": "Texhnolyze"
+  },
+  {
+    "id": "therehearsal",
+    "src": "/images/therehearsal/covers/therehearsalCover.svg",
+    "title": "The Rehearsal"
   }
 ];

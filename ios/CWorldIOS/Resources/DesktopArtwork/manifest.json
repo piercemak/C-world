@@ -846,6 +846,15 @@
       "width": 1920,
       "height": 1080,
       "meta": "2003 • Animation • 1 season"
+    },
+    "therehearsal": {
+      "image": "therehearsal-e250a83ac522.jpg",
+      "thumbnail": "therehearsal-e250a83ac522-thumb.jpg",
+      "source": "/images/therehearsal/covers/therehearsalCover.svg",
+      "sourceSHA256": "e250a83ac52244b883c8ccce1327b49861b0c82d542ff7bae852bf43113edcae",
+      "width": 1920,
+      "height": 1080,
+      "meta": "2022 • Documentary • 2 seasons"
     }
   }
 }

@@ -2,6 +2,16 @@
 export const newMedia = [
   {
     "kind": "episode",
+    "showSlug": "therehearsal",
+    "season": 1,
+    "episode": 1,
+    "episodeTitle": "Orange Juice, No Pulp",
+    "placeholder": "https://d20honz3pkzrs8.cloudfront.net/therehearsal/placeholders/season1/S1E1_therehearsal_placeholder.png",
+    "to": "/video-library/therehearsal?season=1&episode=1",
+    "showTitle": "The Rehearsal"
+  },
+  {
+    "kind": "episode",
     "showSlug": "texhnolyze",
     "season": 1,
     "episode": 1,

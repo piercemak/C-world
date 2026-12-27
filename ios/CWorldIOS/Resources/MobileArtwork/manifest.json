@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "catalogRevision": "2026-12-27T21:34:43.800Z",
+  "catalogRevision": "2026-12-27T21:54:52.577Z",
   "assets": {
     "https://cearaworld.com/images/cardimages/stevenUniverseLogo1.svg": {
       "image": "964ab5dc6c99-23f200b96447.jpg",
@@ -1505,6 +1505,22 @@
       "height": 3072,
       "thumbnailMaxPixelSize": 320,
       "sourceSHA256": "22b89a2097ec63c9f492af0899926c4cad43d3397e6ee2a69ae1b48c5ca26719"
+    },
+    "https://cearaworld.com/images/cardimages/therehearsalLogo.svg": {
+      "image": "1aab815d9b32-7f31fdf9fbec.jpg",
+      "thumbnail": "1aab815d9b32-7f31fdf9fbec-thumb.jpg",
+      "width": 1024,
+      "height": 1024,
+      "thumbnailMaxPixelSize": 320,
+      "sourceSHA256": "7f31fdf9fbec9fe06ffb457af732012cc049cfc46ae7b31158ae144376351179"
+    },
+    "https://cearaworld.com/images/therehearsal/covers/therehearsal_backdrop.svg": {
+      "image": "303c025bc57e-7a9b9873f205.jpg",
+      "thumbnail": "303c025bc57e-7a9b9873f205-thumb.jpg",
+      "width": 1728,
+      "height": 3072,
+      "thumbnailMaxPixelSize": 320,
+      "sourceSHA256": "7a9b9873f2057e0d4ca12d8828a2c3ea4ba47de8f606e496445fa1382792e9c9"
     }
   }
 }
