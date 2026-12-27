@@ -3375,5 +3375,53 @@
   "reason": "Blurry or pixelated",
   "sha256": "dc4505bf7d784da2ffb580285b8cf00226718fc370b56551bfb072814164409e",
   "replacedBy": "72a063ebc9a6445786f9539c400de080.webp"
+ },
+ {
+  "file": "9a6f6b5fba399316887f562df160e01e.webp",
+  "photographer": "(c) afivewave, some rights reserved (CC BY)",
+  "source": "https://www.inaturalist.org/photos/737462770",
+  "license": "cc-by",
+  "variant_label": null,
+  "index": 1,
+  "species": "black-swan",
+  "reason": "Blurry or pixelated",
+  "sha256": "9a6f6b5fba399316887f562df160e01e34aed1a78b72dcd16fc12707af10bb86",
+  "replacedBy": "502a6a10a818f84e5c6fc4e4f27cafea.webp"
+ },
+ {
+  "file": "b9b37add06fb9e31033d4fbb624f1309.webp",
+  "photographer": "(c) Micha Baum, some rights reserved (CC BY-SA)",
+  "source": "https://www.inaturalist.org/photos/494499183",
+  "license": "cc-by-sa",
+  "variant_label": null,
+  "index": 2,
+  "species": "black-swan",
+  "reason": "Blurry or pixelated",
+  "sha256": "b9b37add06fb9e31033d4fbb624f1309466076c08f11eeffd235c374d0a44e13",
+  "replacedBy": "79390e1e4dfc5e384644340d5085b886.webp"
+ },
+ {
+  "file": "33792d2fe725c7ae2f6c81f5f271bc7a.webp",
+  "photographer": "(c) Terra Occ, some rights reserved (CC BY)",
+  "source": "https://www.inaturalist.org/photos/29247529",
+  "license": "cc-by",
+  "variant_label": null,
+  "index": 3,
+  "species": "black-swan",
+  "reason": "Blurry or pixelated",
+  "sha256": "33792d2fe725c7ae2f6c81f5f271bc7afedc757229bb71c6dd81a94623cbe71a",
+  "replacedBy": "ffff0bfde97528107dec00c13da9772d.webp"
+ },
+ {
+  "file": "57fd47046a0ec849b9dd0cf4a7c16ebc.webp",
+  "photographer": "(c) Terra Occ, some rights reserved (CC BY)",
+  "source": "https://www.inaturalist.org/photos/30638889",
+  "license": "cc-by",
+  "variant_label": null,
+  "index": 4,
+  "species": "black-swan",
+  "reason": "Blurry or pixelated",
+  "sha256": "57fd47046a0ec849b9dd0cf4a7c16ebc1ab86358c3431684091d304ae1a5d77c",
+  "replacedBy": "83d0abb75a1bd1e2408d6bb0d66c12b3.webp"
  }
 ]
