@@ -2448,8 +2448,34 @@
       "height": 3072,
       "format": "jpg",
       "psnr": 48.01218790613401
+    },
+    {
+      "url": "https://cearaworld.com/images/cardimages/texhnolyzeLogo.svg",
+      "titles": [
+        "Texhnolyze"
+      ],
+      "sourceBytes": 8473813,
+      "outputBytes": 417679,
+      "thumbnailBytes": 55981,
+      "width": 1024,
+      "height": 1024,
+      "format": "jpg",
+      "psnr": 40.71072623471803
+    },
+    {
+      "url": "https://cearaworld.com/images/texhnolyze/covers/texhnolyze_backdrop.svg",
+      "titles": [
+        "Texhnolyze"
+      ],
+      "sourceBytes": 9624696,
+      "outputBytes": 1760541,
+      "thumbnailBytes": 35532,
+      "width": 1728,
+      "height": 3072,
+      "format": "jpg",
+      "psnr": 42.47747165942215
     }
   ],
-  "sourceBytes": 1005063065,
-  "outputBytes": 129649178
+  "sourceBytes": 1023161574,
+  "outputBytes": 131918911
 }

@@ -92,9 +92,15 @@
     "battleroyale",
     "serialexperimentslain",
     "tetsuotheironman",
-    "incantation"
+    "incantation",
+    "texhnolyze"
   ],
   "newMedia": [
+    {
+      "id": "texhnolyze",
+      "season": 1,
+      "episode": 1
+    },
     {
       "id": "incantation"
     },

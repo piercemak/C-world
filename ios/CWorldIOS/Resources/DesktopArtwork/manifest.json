@@ -837,6 +837,15 @@
       "width": 1920,
       "height": 1080,
       "meta": "2022 • Horror • 1h 50m"
+    },
+    "texhnolyze": {
+      "image": "texhnolyze-b746827b6833.jpg",
+      "thumbnail": "texhnolyze-b746827b6833-thumb.jpg",
+      "source": "/images/texhnolyze/covers/texhnolyzeCover.svg",
+      "sourceSHA256": "b746827b6833ca3e399b35adba7fcd6dcf404a83f28f50f89509560a97c73a14",
+      "width": 1920,
+      "height": 1080,
+      "meta": "2003 • Animation • 1 season"
     }
   }
 }

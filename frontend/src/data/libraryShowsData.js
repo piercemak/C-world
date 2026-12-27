@@ -1000,6 +1000,18 @@ const metadata = {
     "description": "Six years ago, Li Ronan was cursed after breaking a religious taboo. Now, she must protect her daughter from the consequences of her actions.",
     "background": "/images/incantation/covers/incantationCover.svg",
     "subtitles": "yes"
+  },
+  "texhnolyze": {
+    "type": "show",
+    "title": "Texhnolyze",
+    "agerating": "18+",
+    "release_year": "2003",
+    "genre": "Animation",
+    "season_total_number": "1 season",
+    "season_digit": 1,
+    "description": "Denizens of Lux have come to call it \"The City\" and treat it as a sentient force. Three factions vie for control of the city: the Organo, a strictly professional conglomerate with ties to the criminal underworld in the prosthetics business; the Union, a fanatical populist group interfering with Organo's affairs; and Racan, a marauding group of Texhnolyzed youths.",
+    "background": "/images/texhnolyze/covers/texhnolyzeCover.svg",
+    "subtitles": "yes"
   }
 };
 export const buildLibraryShows = ({ videoDataByShow, generateSeasonVideos }) => Object.fromEntries(

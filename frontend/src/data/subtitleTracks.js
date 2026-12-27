@@ -73,7 +73,8 @@ const SERIES_SUBTITLE_PATTERNS = {
   "finalspace": "/subtitles/finalspace/season{season}/S{season}E{episode2}_subtitles.vtt",
   "nathanforyou": "/subtitles/nathanforyou/season{season}/S{season}E{episode2}_subtitles.vtt",
   "foolnight": "/subtitles/foolnight/season{season}/S{season}E{episode2}_subtitles.vtt",
-  "serialexperimentslain": "/subtitles/serialexperimentslain/season{season}/S{season}E{episode2}_subtitles.vtt"
+  "serialexperimentslain": "/subtitles/serialexperimentslain/season{season}/S{season}E{episode2}_subtitles.vtt",
+  "texhnolyze": "/subtitles/texhnolyze/season{season}/S{season}E{episode2}_subtitles.vtt"
 };
 const SUBTITLE_DEFAULTS = {
   "steven-universe": false,
@@ -182,7 +183,8 @@ const SUBTITLE_DEFAULTS = {
   "battleroyale": true,
   "serialexperimentslain": true,
   "tetsuotheironman": true,
-  "incantation": true
+  "incantation": true,
+  "texhnolyze": true
 };
 export const getSubtitleDefaultEnabled = showId => SUBTITLE_DEFAULTS[showId] === true;
 

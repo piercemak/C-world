@@ -1,6 +1,16 @@
 // Generated from src/data/mediaRegistry.json. Edit the registry, then run npm run media:generate.
 export const newMedia = [
   {
+    "kind": "episode",
+    "showSlug": "texhnolyze",
+    "season": 1,
+    "episode": 1,
+    "episodeTitle": "Stranger",
+    "placeholder": "https://d20honz3pkzrs8.cloudfront.net/texhnolyze/placeholders/season1/S1E1_texhnolyze_placeholder.png",
+    "to": "/video-library/texhnolyze?season=1&episode=1",
+    "showTitle": "Texhnolyze"
+  },
+  {
     "kind": "movie",
     "showSlug": "incantation",
     "placeholder": "/images/incantation/placeholders/incantation_placeholder.png",

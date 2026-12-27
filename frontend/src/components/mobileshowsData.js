@@ -1022,5 +1022,16 @@ export const SHOWS = [
     "keyart": "/images/incantation/covers/incantation_mobileLogo.jpg",
     "card": "/images/cardimages/incantationLogo.svg",
     "dateadded": "12-22-26"
+  },
+  {
+    "id": "texhnolyze",
+    "title": "Texhnolyze",
+    "creator": "TBD",
+    "background": "/images/texhnolyze/covers/texhnolyze_backdrop.svg",
+    "ratings": "TBD",
+    "type": "TV",
+    "keyart": "/images/texhnolyze/covers/texhnolyze_mobileLogo.jpg",
+    "card": "/images/cardimages/texhnolyzeLogo.svg",
+    "dateadded": "12-27-26"
   }
 ];
