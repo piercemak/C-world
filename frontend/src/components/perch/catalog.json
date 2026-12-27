@@ -130,9 +130,9 @@
      ]
     },
     {
-     "file": "7a9ed6419ebd4ee191c00fec6ca89fa8.webp",
-     "photographer": "(c) Ken Clark, some rights reserved (CC BY)",
-     "source": "https://www.inaturalist.org/photos/688831670",
+     "file": "a5898294f42d0e94aeccf6002e054e1e.webp",
+     "source": "https://www.inaturalist.org/photos/642509306",
+     "photographer": "(c) tcantrell52, some rights reserved (CC BY)",
      "license": "cc-by",
      "variant_label": null
     },
@@ -2888,8 +2888,10 @@
      "variant_label": null
     },
     {
-     "file": "8a3c759528024ef89e0cde401e19d1ac.webp",
-     "photographer": "Gerry Dewaghe",
+     "file": "ee22ccdfc76a18a785645fa75c2ed32d.webp",
+     "source": "https://www.inaturalist.org/photos/149907139",
+     "photographer": "(c) Viktor N. Chekan, some rights reserved (CC BY)",
+     "license": "cc-by",
      "variant_label": null
     }
    ],
@@ -3745,8 +3747,10 @@
    "groupId": "wood-warblers",
    "photos": [
     {
-     "file": "3706a48684af49118697ea30b78426c6.webp",
-     "photographer": "Dan Irizarry",
+     "file": "2c61a6c105dfaa91698865800cb078ef.webp",
+     "source": "https://www.inaturalist.org/photos/190709984",
+     "photographer": "no rights reserved",
+     "license": "cc0",
      "variant_label": null
     },
     {
@@ -7615,8 +7619,10 @@
      "variant_label": null
     },
     {
-     "file": "7990cb577f0942c884f380ea2abf9b44.webp",
-     "photographer": "Tony Leukering",
+     "file": "e86e587986b70ffb9d5eae7abd6b46c5.webp",
+     "source": "https://www.inaturalist.org/photos/226488763",
+     "photographer": "(c) Donald Davesne, some rights reserved (CC BY)",
+     "license": "cc-by",
      "variant_label": null
     },
     {
@@ -12935,16 +12941,16 @@
    "field_cue": "a slim pointed bill and upright black-and-white body",
    "photos": [
     {
-     "file": "0908657f3f3fbfccb80629f3bb03ac78.webp",
-     "photographer": "(c) franciscodocampo, some rights reserved (CC BY)",
-     "source": "https://www.inaturalist.org/photos/56552643",
+     "file": "78c64ed576ba16a91dbc76bfb7ce3ea1.webp",
+     "source": "https://www.inaturalist.org/photos/348531253",
+     "photographer": "(c) Diego González Dopico, some rights reserved (CC BY)",
      "license": "cc-by",
      "variant_label": null
     },
     {
-     "file": "5e2154f841eeaf8dbff2cc7148f95dc2.webp",
-     "photographer": "(c) Tser, some rights reserved (CC BY)",
-     "source": "https://www.inaturalist.org/photos/586792587",
+     "file": "7108b11f680469c623c8c56d1a92cdc3.webp",
+     "source": "https://www.inaturalist.org/photos/726642801",
+     "photographer": "(c) Cricket Raspet, some rights reserved (CC BY)",
      "license": "cc-by",
      "variant_label": null
     },
@@ -15932,8 +15938,10 @@
      "variant_label": null
     },
     {
-     "file": "dd4be7c03bab45fbb7911fa1127a225f.webp",
-     "photographer": "Michael J. Andersen, Mike Andersen",
+     "file": "210dbd13c43d961f610fb422a5ba8c81.webp",
+     "source": "https://www.inaturalist.org/photos/254924902",
+     "photographer": "(c) Judy Gallagher, some rights reserved (CC BY-SA)",
+     "license": "cc-by-sa",
      "variant_label": null
     },
     {
@@ -40111,9 +40119,9 @@
      "variant_label": null
     },
     {
-     "file": "b0410113a77601d792b7510ff8a9f105.webp",
-     "photographer": "(c) Barry Stewart, some rights reserved (CC BY)",
-     "source": "https://www.inaturalist.org/photos/755032437",
+     "file": "7980994fb9c8b02fd19abef62a8737e0.webp",
+     "source": "https://www.inaturalist.org/photos/608196248",
+     "photographer": "(c) Antoine Thivolle, some rights reserved (CC BY)",
      "license": "cc-by",
      "variant_label": null
     }
@@ -40255,8 +40263,10 @@
    "groupId": "gulls-terns-and-allies",
    "photos": [
     {
-     "file": "9909e86b8a484fdfa2077545fe11c2d6.webp",
-     "photographer": "Michael J. Andersen, Mike Andersen",
+     "file": "669dafe69119555b9892905be7d88c84.webp",
+     "source": "https://www.inaturalist.org/photos/143504009",
+     "photographer": "no rights reserved",
+     "license": "cc0",
      "variant_label": null
     },
     {
@@ -51866,15 +51876,17 @@
    "groupId": "wood-warblers",
    "photos": [
     {
-     "file": "2a4df071429b4491835b8d46eec8030b.webp",
-     "photographer": "Tom Johnson",
+     "file": "72a063ebc9a6445786f9539c400de080.webp",
+     "source": "https://www.inaturalist.org/photos/675572083",
+     "photographer": "no rights reserved",
+     "license": "cc0",
      "variant_label": null,
      "guideMarks": [
       {
        "feature": "Bill",
        "note": "Look for large bill and conspicuous white spectacles.",
-       "x": 0.5203,
-       "y": 0.4048,
+       "x": 0.55792,
+       "y": 0.39907,
        "diameter": 0.17
       }
      ]

@@ -3258,5 +3258,122 @@
   "reason": "Blurry or pixelated",
   "sha256": "b7b7f69b1465dd1b5f7d763846f6c7ff60ed6d887826f7a429053a6bd5836d51",
   "replacedBy": "e480e736c81857ed364cf146a637e4d8.webp"
+ },
+ {
+  "file": "7a9ed6419ebd4ee191c00fec6ca89fa8.webp",
+  "photographer": "(c) Ken Clark, some rights reserved (CC BY)",
+  "source": "https://www.inaturalist.org/photos/688831670",
+  "license": "cc-by",
+  "variant_label": null,
+  "index": 2,
+  "species": "acadian-flycatcher",
+  "reason": "Blurry or pixelated",
+  "sha256": "7a9ed6419ebd4ee191c00fec6ca89fa834d02e8c6f3f3fdb699931aa3749ee12",
+  "replacedBy": "a5898294f42d0e94aeccf6002e054e1e.webp"
+ },
+ {
+  "file": "8a3c759528024ef89e0cde401e19d1ac.webp",
+  "photographer": "Gerry Dewaghe",
+  "variant_label": null,
+  "index": 4,
+  "species": "bank-swallow",
+  "reason": "Blurry or pixelated",
+  "sha256": "eed2cfa863f8d4244de6cbd0cc5394b9a2ce1e850f37e5b2f72e4745c22fa855",
+  "replacedBy": "ee22ccdfc76a18a785645fa75c2ed32d.webp"
+ },
+ {
+  "file": "3706a48684af49118697ea30b78426c6.webp",
+  "photographer": "Dan Irizarry",
+  "variant_label": null,
+  "index": 0,
+  "species": "black-and-white-warbler",
+  "reason": "Blurry or pixelated",
+  "sha256": "faa38ed2977400a88a39a814227e3844fbdf07da793c309f390e998a23033784",
+  "replacedBy": "2c61a6c105dfaa91698865800cb078ef.webp"
+ },
+ {
+  "file": "7990cb577f0942c884f380ea2abf9b44.webp",
+  "photographer": "Tony Leukering",
+  "variant_label": null,
+  "index": 3,
+  "species": "brandts-cormorant",
+  "reason": "Blurry or pixelated",
+  "sha256": "bd46aa0d150cad7d6885a60130f7f06ff4a3f294faf2192692c98c9894ef194b",
+  "replacedBy": "e86e587986b70ffb9d5eae7abd6b46c5.webp"
+ },
+ {
+  "file": "0908657f3f3fbfccb80629f3bb03ac78.webp",
+  "photographer": "(c) franciscodocampo, some rights reserved (CC BY)",
+  "source": "https://www.inaturalist.org/photos/56552643",
+  "license": "cc-by",
+  "variant_label": null,
+  "index": 0,
+  "species": "common-murre",
+  "reason": "Blurry or pixelated",
+  "sha256": "0908657f3f3fbfccb80629f3bb03ac78beb2c7f13b00a91b8b95600d5526d012",
+  "replacedBy": "78c64ed576ba16a91dbc76bfb7ce3ea1.webp"
+ },
+ {
+  "file": "5e2154f841eeaf8dbff2cc7148f95dc2.webp",
+  "photographer": "(c) Tser, some rights reserved (CC BY)",
+  "source": "https://www.inaturalist.org/photos/586792587",
+  "license": "cc-by",
+  "variant_label": null,
+  "index": 1,
+  "species": "common-murre",
+  "reason": "Bird not visible",
+  "sha256": "5e2154f841eeaf8dbff2cc7148f95dc226710003a33677c737e247578cd0e3cd",
+  "replacedBy": "7108b11f680469c623c8c56d1a92cdc3.webp"
+ },
+ {
+  "file": "dd4be7c03bab45fbb7911fa1127a225f.webp",
+  "photographer": "Michael J. Andersen, Mike Andersen",
+  "variant_label": null,
+  "index": 2,
+  "species": "eastern-bluebird",
+  "reason": "Blurry or pixelated",
+  "sha256": "5d1ca9d0a3984a5e7fe21a8792083d184466c8cf7e22c7393f6cd6211ccd1487",
+  "replacedBy": "210dbd13c43d961f610fb422a5ba8c81.webp"
+ },
+ {
+  "file": "b0410113a77601d792b7510ff8a9f105.webp",
+  "photographer": "(c) Barry Stewart, some rights reserved (CC BY)",
+  "source": "https://www.inaturalist.org/photos/755032437",
+  "license": "cc-by",
+  "variant_label": null,
+  "index": 4,
+  "species": "rosss-gull",
+  "reason": "Blurry or pixelated",
+  "sha256": "67a43b173289ea7b25db5c0d32db4eb8113e2655af929c52d0c3ae9cbd4a0518",
+  "replacedBy": "7980994fb9c8b02fd19abef62a8737e0.webp"
+ },
+ {
+  "file": "9909e86b8a484fdfa2077545fe11c2d6.webp",
+  "photographer": "Michael J. Andersen, Mike Andersen",
+  "variant_label": null,
+  "index": 0,
+  "species": "royal-tern",
+  "reason": "Blurry or pixelated",
+  "sha256": "2849e9cdcf3a3009ed60a4bef112300831ba4adb31b8ae4f8c45cbf0284ed666",
+  "replacedBy": "669dafe69119555b9892905be7d88c84.webp"
+ },
+ {
+  "file": "2a4df071429b4491835b8d46eec8030b.webp",
+  "photographer": "Tom Johnson",
+  "variant_label": null,
+  "guideMarks": [
+   {
+    "feature": "Bill",
+    "note": "Look for large bill and conspicuous white spectacles.",
+    "x": 0.5203,
+    "y": 0.4048,
+    "diameter": 0.17
+   }
+  ],
+  "index": 0,
+  "species": "yellow-breasted-chat",
+  "reason": "Blurry or pixelated",
+  "sha256": "dc4505bf7d784da2ffb580285b8cf00226718fc370b56551bfb072814164409e",
+  "replacedBy": "72a063ebc9a6445786f9539c400de080.webp"
  }
 ]
