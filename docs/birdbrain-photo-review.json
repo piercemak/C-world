@@ -3164,5 +3164,99 @@
   "reason": "Blurry or pixelated",
   "sha256": "619d2f113315117cdd86db384b12183ed72b12d9162fc041a63bdc5bd244895a",
   "replacedBy": "d8f785d09e5d966bafa0e1ca15019075.webp"
+ },
+ {
+  "file": "ee32dd4a5bcbe169bd14484ce5fda7a8.webp",
+  "photographer": "(c) Maya Lodhiyal, some rights reserved (CC BY)",
+  "source": "https://www.inaturalist.org/photos/242289785",
+  "license": "cc-by",
+  "variant_label": null,
+  "index": 0,
+  "species": "alexandrine-parakeet",
+  "reason": "Blurry or pixelated",
+  "sha256": "fb3ce3438bdad12df7441093384da2db6d4d67ae259f9fef2107e1cdf94a2724",
+  "replacedBy": "372e71dfbb7fbdcd148e3545b897d86f.webp"
+ },
+ {
+  "file": "9bde9af8b43dadcbe156741046d3f514.webp",
+  "photographer": "no rights reserved",
+  "source": "https://www.inaturalist.org/photos/544774037",
+  "license": "cc0",
+  "variant_label": null,
+  "index": 0,
+  "species": "black-swift",
+  "reason": "Blurry or pixelated",
+  "sha256": "ba2e53505e627fddb9f3d6ec8dbdcedf413f1c73bf2391135533aed34af63810",
+  "replacedBy": "d3a3ba99745d8136d98a891998adca1e.webp"
+ },
+ {
+  "file": "f0670fb6f8ca43a881e75ae7e617cf73.webp",
+  "photographer": "Jeremiah Trimble",
+  "variant_label": null,
+  "index": 4,
+  "species": "chimney-swift",
+  "reason": "Blurry or pixelated",
+  "sha256": "1121e77604330e6e6700d743bd8e94b166c69d05fe7ce20eaa1766dd14156ef1",
+  "replacedBy": "9b1d0f61ff9b02305ff8b541470a7cae.webp"
+ },
+ {
+  "file": "282ea449b1ce4cef749b33f6f518ba04.webp",
+  "photographer": "no rights reserved",
+  "source": "https://www.inaturalist.org/photos/724210791",
+  "license": "cc0",
+  "variant_label": null,
+  "index": 0,
+  "species": "eurasian-nuthatch",
+  "reason": "Blurry or pixelated",
+  "sha256": "3d8f0d37df259b1e43ae57add49137cde4905aa5bc88f6834300de0de08aefef",
+  "replacedBy": "f1b2ec1a52be72eea41d0702bfd9c1f8.webp"
+ },
+ {
+  "file": "a3821b875b3105d3fe23ef7e9b40b9cf.webp",
+  "photographer": "(c) anonymous, some rights reserved (CC BY-SA)",
+  "source": "https://www.inaturalist.org/photos/467922898",
+  "license": "cc-by-sa",
+  "variant_label": null,
+  "index": 0,
+  "species": "eurasian-penduline-tit",
+  "reason": "Blurry or pixelated",
+  "sha256": "d97aab36a10b398f22a5ca8fdb0dfb6591d96b7580fec62c00d78a6306c7c1b4",
+  "replacedBy": "9894c41bd92f3ea5d8d01db97f94e5a5.webp"
+ },
+ {
+  "file": "4213625b30a16ac00dd0f764f267fbbc.webp",
+  "photographer": "(c) Bernard DUPONT, some rights reserved (CC BY-SA)",
+  "source": "https://www.inaturalist.org/photos/100389617",
+  "license": "cc-by-sa",
+  "variant_label": null,
+  "index": 1,
+  "species": "european-roller",
+  "reason": "Blurry or pixelated",
+  "sha256": "ec0e68f79a993633e9da00a417e45fa27a98bea15d80607030a20dc6bbbf1c95",
+  "replacedBy": "d1ba0965dc53fe207fcb0161ccd38b4a.webp"
+ },
+ {
+  "file": "e540bde2297bf2191437615f9d5e1d0d.webp",
+  "photographer": "(c) Paul Lewis, some rights reserved (CC BY), uploaded by Paul Lewis",
+  "source": "https://www.inaturalist.org/photos/134125239",
+  "license": "cc-by",
+  "variant_label": null,
+  "index": 2,
+  "species": "european-stonechat",
+  "reason": "Blurry or pixelated",
+  "sha256": "e540bde2297bf2191437615f9d5e1d0d02807009a0edea24b6b1e3df18c97127",
+  "replacedBy": "63d92fca10d430cc404424451aefa214.webp"
+ },
+ {
+  "file": "84d827b194569376c06ac8baa5cd63e0.webp",
+  "photographer": "no rights reserved",
+  "source": "https://www.inaturalist.org/photos/314612266",
+  "license": "cc0",
+  "variant_label": null,
+  "index": 2,
+  "species": "great-white-pelican",
+  "reason": "Blurry or pixelated",
+  "sha256": "b7b7f69b1465dd1b5f7d763846f6c7ff60ed6d887826f7a429053a6bd5836d51",
+  "replacedBy": "e480e736c81857ed364cf146a637e4d8.webp"
  }
 ]

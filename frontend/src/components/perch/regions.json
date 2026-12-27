@@ -338,5 +338,29 @@
   {
     "name": "Suriname",
     "id": "SR"
+  },
+  {
+    "name": "South Africa",
+    "id": "ZA"
+  },
+  {
+    "name": "Kenya",
+    "id": "KE"
+  },
+  {
+    "name": "India",
+    "id": "IN"
+  },
+  {
+    "name": "Japan",
+    "id": "JP"
+  },
+  {
+    "name": "Australia",
+    "id": "AU"
+  },
+  {
+    "name": "New Zealand",
+    "id": "NZ"
   }
 ]
