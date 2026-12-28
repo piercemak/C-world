@@ -1004,7 +1004,7 @@ export const SHOWS = [
   {
     "id": "tetsuotheironman",
     "title": "Tetsuo: The Iron Man",
-    "creator": "Shin&apos;ya Tsukamoto",
+    "creator": "Shinya Tsukamoto",
     "background": "/images/tetsuotheironman/covers/tetsuotheironman_backdrop.svg",
     "ratings": "6.9",
     "type": "Movies",
@@ -1026,7 +1026,7 @@ export const SHOWS = [
   {
     "id": "texhnolyze",
     "title": "Texhnolyze",
-    "creator": "TBD",
+    "creator": "Hiroshi Hamasaki",
     "background": "/images/texhnolyze/covers/texhnolyze_backdrop.svg",
     "ratings": "TBD",
     "type": "TV",

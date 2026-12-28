@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 import fs from "fs";
 import { renderRegistry } from "./generate-media-registry.mjs";
-import { addRegistryEntry } from "./media-registry-authoring.mjs";
+import { addRegistryEntry, creatorCredit } from "./media-registry-authoring.mjs";
 import path from "path";
 import { fileURLToPath } from "url";
 
@@ -50,6 +50,7 @@ async function main() {
     metadata.seasons = episodeCatalog.seasonCount;
   }
   const entry = buildEntry({ id, title, mediaType, assetId, metadata });
+  if (!entry.creator) console.warn(`Missing creator for ${title}. Supply --creator to include a credit.`);
   entry.episodeCatalog = episodeCatalog;
   const edits = [];
   const copies = [];
@@ -218,7 +219,7 @@ async function resolveMetadata({ title, mediaType, year }) {
     genre: args.genre || fetched.genre || "",
     duration: args.duration || fetched.duration || "",
     description: args.description || fetched.description || "",
-    creator: args.creator || fetched.creator || "",
+    creator: creatorCredit(args.creator) || creatorCredit(fetched.creator),
     rating: args.rating || fetched.rating || "",
     ageRating: normalizeAgeRating(args["age-rating"] || tmdbAgeRating || fetched.ageRating),
     seasons: Number(args.seasons || fetched.seasons || 1),
@@ -497,7 +498,7 @@ function buildEntry({ id, title, mediaType, assetId, metadata }) {
     genre: metadata.genre || "TBD",
     duration: mediaType === "movie" ? metadata.duration || "TBD" : "",
     description: metadata.description || "Description TBD.",
-    creator: metadata.creator || "TBD",
+    creator: metadata.creator,
     rating: metadata.rating || "TBD",
     ageRating: metadata.ageRating || "13+",
     seasonCount: Math.max(1, Number(metadata.seasons || 1)),

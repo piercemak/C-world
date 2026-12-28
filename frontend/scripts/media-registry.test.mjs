@@ -8,6 +8,17 @@ import { pathToFileURL } from "node:url";
 import { frontendRoot, registryPath, renderRegistry, validateRegistry, generateRegistry } from "./generate-media-registry.mjs";
 import { getSkipMarkers } from "../src/data/mediaTiming.js";
 
+import { creatorCredit } from "./media-registry-authoring.mjs";
+
+test("creator imports use plain text and omit unavailable credits", () => {
+  assert.equal(creatorCredit("Shin&apos;ya"), "Shin'ya");
+  assert.equal(creatorCredit("O&#39;Neill &amp; O&#x27;Brien"), "O'Neill & O'Brien");
+  assert.equal(creatorCredit(" Tbd "), "");
+  assert.equal(creatorCredit("N/A"), "");
+  assert.equal(creatorCredit(undefined), "");
+  assert.equal(creatorCredit("Yoshitoshi ABe"), "Yoshitoshi ABe");
+});
+
 const registry = JSON.parse(fs.readFileSync(registryPath, "utf8"));
 
 test("registry rejects duplicate identities and invalid skip timestamps before generating", () => {

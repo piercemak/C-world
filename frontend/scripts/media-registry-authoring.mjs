@@ -1,5 +1,13 @@
 import { validateRegistry } from "./generate-media-registry.mjs";
 
+// Creator names are rendered as plain text on all clients.
+export function creatorCredit(value) {
+  const name = String(value ?? "").trim();
+  if (/^(?:TBD|N\/A)$/i.test(name)) return "";
+  return name.replace(/&(?:apos|#0*39|#x0*27);/gi, "'")
+    .replace(/&quot;/gi, '"').replace(/&amp;/gi, "&");
+}
+
 export function addRegistryEntry(registry, entry, { dateAdded, newMedia = false } = {}) {
   const next = structuredClone(registry);
   if (next.media[entry.id]) throw Error(`Media registry already has ${entry.id}.`);
