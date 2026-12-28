@@ -250,16 +250,16 @@ button:enabled:active:not(.option){transform:scale(.97)}
 @media(max-width:600px){.coverage{grid-template-columns:1fr}.coverage .globe{max-width:225px}.world .toggle-group button{font-size:12px;padding:8px}}
 @media(prefers-reduced-motion:no-preference){
  .option.hit{animation:answerLift .34s ease-out}
- .option.miss{animation:answerShake .32s ease-out}
- .option.reveal{transition-delay:.17s}
+ .option.miss{animation:answerShake .2s linear}
+ .option.reveal{transition-delay:.2s}
  .option.reveal span{transition:background .12s .17s}
  .option:is(.hit,.miss,.reveal) svg{animation:answerStamp .26s ease-out backwards}
- .option.reveal svg{animation-delay:.17s}
+ .option.reveal svg{animation-delay:.2s}
  .unlocked .bird-image-container[data-slide]{animation:unveil .8s ease-out}
  .map-info,.coverage{animation:arrive .35s ease-out}
 }
 @keyframes answerLift{0%{transform:translateY(2px)}35%{transform:translateY(-3px)}70%{transform:translateY(1px)}100%{transform:none}}
-@keyframes answerShake{0%{transform:translateY(2px)}18%{transform:translateX(-5px)}38%{transform:translateX(4px)}58%{transform:translateX(-2px)}78%{transform:translateX(1px)}100%{transform:none}}
+@keyframes answerShake{0%{transform:translateY(2px)}20%{transform:translateX(7px)}40%{transform:translateX(-6px)}60%{transform:translateX(4px)}80%{transform:translateX(-3px)}100%{transform:none}}
 @keyframes answerStamp{from{opacity:0;transform:scale(.55)}65%{transform:scale(1.18)}to{opacity:1;transform:none}}
 @keyframes unveil{from{filter:grayscale(1)}to{filter:grayscale(0)}}
 
@@ -410,6 +410,8 @@ button:enabled:active:not(.option){transform:scale(.97)}
 }
 .streak-count{display:flex;align-items:center;gap:12px;white-space:nowrap}
 .streak-ribbon .streak-count svg{width:36px;height:36px;color:var(--ember);fill:currentColor;filter:drop-shadow(0 0 9px #ff913a69)}
+button.streak-count{background:transparent;border:none;padding:0;text-align:left}
+button.streak-count:hover small{color:var(--honey);text-decoration:underline}
 .streak-count strong{display:block;font:800 22px/1.25 system-ui;color:var(--honey);font-variant-numeric:tabular-nums}
 .streak-count small{font-size:12px;color:var(--dim)}
 .streak-week{display:flex;flex:1;max-width:490px;list-style:none;margin:0;padding:0}
@@ -465,3 +467,95 @@ button:enabled:active:not(.option){transform:scale(.97)}
 
 .study-side .sight-hint p { margin: 0 0 .45rem; line-height: 1.45; }
 .study-side .sight-hint button { min-height: 36px; font-size: .9em; }
+
+
+/* Practice feedback keeps the photo and explanation clear of the motion. */
+.review-head {
+  --verdict:#c7dead;
+  padding:16px 18px;border-radius:20px;
+  border:1px solid var(--verdict);
+  background:var(--verdict);
+}
+.review-head.retry{--verdict:#ffba8f}
+.review-head h3{display:flex;align-items:center;gap:14px;flex:1 1 240px;color:var(--ink);line-height:1.25;margin:0;overflow-wrap:anywhere}
+.review-head h3 small{display:block;color:var(--ink);font-size:14px;margin-bottom:3px}
+.verdict-seal{display:grid;place-items:center;position:relative;background:var(--ink);color:var(--verdict);width:54px;height:54px;border-radius:50%;flex:none}
+.review-head .next-button,.review-head .next-button:enabled:hover{background:var(--ink);color:var(--ivory);box-shadow:0 4px #0004;min-height:48px}
+.review-head :is(.discovery,.mastery-meter){background:var(--ink);border-radius:18px;padding:7px 12px}
+.practice .option span{background:var(--cream);color:var(--ink);width:32px;height:32px;border-radius:10px}
+.practice .option{box-shadow:0 4px var(--edge)}
+.practice .option:enabled:active{transform:translateY(4px);box-shadow:none}
+.practice-content.departing{pointer-events:none}
+@media(max-width:649px){
+ .review-head{padding:14px;gap:12px}
+ .review-head .next-button{flex:1 0 100%;order:4}
+}
+@media(prefers-reduced-motion:no-preference){
+ .review-head{animation:verdictRise .3s ease-out backwards}
+ .review-head .verdict-seal>svg{animation:answerStamp .32s .055s ease-out backwards}
+ .review-head.success .verdict-seal:not(.lit):before{
+   content:'';position:absolute;inset:-13px;border-radius:50%;opacity:0;
+   background:repeating-conic-gradient(from 12deg,var(--ink) 0 6deg,transparent 6deg 45deg);
+   mask:radial-gradient(transparent 53%,black 55%);
+   animation:verdictRays .46s .06s ease-out backwards
+ }
+ .review-head .next-button:enabled:active{transform:translateY(3px);box-shadow:none;transition-duration:0s}
+ .reviewed .result-section{animation:arrive .3s .075s ease-out backwards}
+ .practice-content.departing{animation:birdExit .15s ease-in both}
+ .practice-content.incoming{animation:birdEnter .255s cubic-bezier(.16,.7,.3,1) backwards}
+ .practice-content.incoming .study-side{animation:none}
+ @keyframes verdictRise{from{transform:translateY(38px);opacity:0}}
+ @keyframes verdictRays{0%{transform:scale(.5);opacity:1}to{transform:scale(1);opacity:0}}
+ @keyframes birdExit{to{transform:translateX(max(-112px,-14vw));opacity:0}}
+ @keyframes birdEnter{from{transform:translateX(min(184px,22vw));opacity:0}}
+}
+
+.practice{overflow-x:clip;overflow-clip-margin:6px}
+
+.verdict-seal.lit{background:var(--ivory)}
+.streak-fire{display:block;width:54px;height:54px}
+.review-head.blazing{position:relative;isolation:isolate;background:#4a1609;border-color:#c45417}
+.review-head.blazing h3,.review-head.blazing h3 small{color:var(--ivory)}
+.streak-wave{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1;border-radius:inherit}
+
+/* One celebration for the first recorded answer of each local day. */
+.brain-day{--size:min(210px,29vh,52vw);position:fixed;inset:0;margin:0;border:0;padding:0;width:100%;height:100%;max-width:none;max-height:none;overflow:hidden;background:radial-gradient(circle at top,#c9856170,#c985611f 60vh),var(--ink);color:var(--ivory)}
+.brain-day[open]{display:grid;place-items:center}
+.brain-day:before{content:"";position:absolute;background:var(--ink);top:29%;left:50%;width:max(170vw,200vh);aspect-ratio:1;border-radius:50%;transform:translateX(-50%)}
+.brain-stack{position:relative;display:grid;justify-items:center;gap:min(14px,1.6vh);width:min(376px,90vw);line-height:1.08}
+.brain-mascot{position:relative;width:var(--size);height:var(--size);filter:drop-shadow(0 8px 16px #d9ae683d)}
+.brain-mascot .streak-fire{width:100%;height:100%}
+.brain-mascot:after{content:"";position:absolute;inset:39% 28.5% 18%;background:var(--ivory);mask:url(/perch/birdbrain.svg) center/contain no-repeat}
+.brain-digits{display:grid;font:900 calc(var(--size)*.61)/1 system-ui;color:var(--gold);letter-spacing:-.045em}
+.brain-digits>*{grid-area:1/1;text-align:center;font-weight:inherit}
+.brain-digits span{opacity:0;color:#faf6ed55}
+.brain-title{font:800 min(32px,5.5vh,8vw)/1.15 Poppins,system-ui}
+.brain-stack ol{list-style:none;margin:0;padding:min(16px,1.8vh) 0;display:flex;width:100%;background:var(--card);border-radius:20px}
+.brain-stack li{flex:1;display:grid;justify-items:center;gap:7px;font-size:13px;font-weight:700;color:var(--dim)}
+.brain-stack li[aria-current]{color:var(--gold)}
+.brain-stack li span{background:#faf6ed1a;border-radius:50%;width:26px;height:26px;display:grid;place-items:center;color:var(--ink)}
+.brain-stack li span:not(:empty){background:var(--gold)}
+.brain-stack .brain-continue{width:100%;border:0;border-radius:50px;background:var(--cream);color:var(--ink);font-size:17px;font-weight:bold;min-height:48px;box-shadow:0 4px #d9ae68ad;transition:transform .16s ease-out,background .16s,box-shadow .16s}
+.brain-day .brain-close{position:absolute;top:10px;right:10px;border:none;background:var(--card);color:var(--ivory);border-radius:50%;width:44px;height:44px;padding:0}
+.brain-day button:focus-visible{outline:2px solid var(--cream);outline-offset:6px}
+@media(hover:hover){
+ .brain-day .brain-stack .brain-continue:enabled:hover{background:var(--ivory);transform:translateY(-2px) scale(1.02);box-shadow:0 4px #d9ae68ad,0 4px 24px #d9ae683d}
+}
+.brain-day .brain-stack .brain-continue:enabled:is(:active,.pressed){background:var(--gold);transform:translateY(4px) scale(.98);box-shadow:none;transition-duration:75ms}
+@media(max-height:400px){.brain-stack{gap:3px}.brain-day{--size:24vh}.brain-stack ol{padding:4px 0}}
+@media(prefers-reduced-motion:no-preference){
+ .brain-day[open]:before{animation:brain-arch .62s 1.22s ease-in-out backwards}
+ .brain-stack{animation:brain-lift .62s 1.22s ease-in-out backwards}
+ .brain-mascot:after{animation:brain-bob .63s .44s backwards}
+ .brain-digits span{animation:brain-old .52s both}
+ .brain-digits strong,.brain-title,.brain-stack li[aria-current] span{animation:brain-pop .55s .48s backwards}
+ .brain-title{animation-delay:.74s}
+ .brain-stack ol,.brain-stack button{animation:brain-show .4s 1.45s backwards}
+ .brain-stack li[aria-current] span{animation-delay:1.86s}
+}
+@keyframes brain-arch{from{top:-45%}}
+@keyframes brain-lift{from{transform:translateY(11vh)}}
+@keyframes brain-bob{from{transform:rotate(-12deg)}45%{transform:translateY(-14%) rotate(6deg)}}
+@keyframes brain-old{0%,75%{opacity:1}100%{opacity:0;transform:translateY(-25%)}}
+@keyframes brain-pop{from{opacity:0;transform:scale(.45)}55%{opacity:1;transform:scale(1.15)}80%{transform:scale(.95)}}
+@keyframes brain-show{from{opacity:0;transform:translateY(14px)}}

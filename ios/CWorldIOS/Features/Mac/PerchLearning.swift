@@ -73,8 +73,23 @@ nonisolated struct PerchCatalog: Decodable {
         }
     }
 
-    // The atlas supplies observation rank. Keep a nonzero chance for every
-    // unseen bird even on the first question, then gradually flatten that bias.
+    // Calculate on the full filtered list, before spacing and seasonal boosts.
+    // Count each encountered species once, only within the reachable prefix.
+    static func regionalFocus(_ pool: [Bird], progress: PerchProgress) -> [Bird] {
+        var end = min(pool.count, max(12, (pool.count + 3) / 4))
+        var i = 0
+        while i < end && end < pool.count {
+            if (progress.scores[pool[i].id]?.total ?? 0) > 0 { end = min(pool.count, end + 2) }
+            i += 1
+        }
+        return Array(pool.prefix(end))
+    }
+
+    // Keep scheduled reviews outside the discovery range available as targets.
+    static func withDue(_ pool: [Bird], focus: [Bird], progress: PerchProgress, now: Date) -> [Bird] {
+        focus + pool.dropFirst(focus.count).filter { progress.isDue($0.id, now: now) }
+    }
+
     static func regionalPick(_ pool: [Bird], progress: PerchProgress, now: Date,
                              clock: Int, random: () -> Double = { Double.random(in: 0..<1) }) -> Bird? {
         guard !pool.isEmpty else { return nil }
@@ -213,7 +228,10 @@ nonisolated struct PerchCatalog: Decodable {
                   now: Date = Date(), retry: Question? = nil, avoid: String? = nil, target: Bird? = nil,
                   anticipatingAnswer: Bool = false, regional: Bool = false, hearing: Bool = false, reviewOnly: Bool = false, atlas: PerchAtlas? = nil) -> Question? {
         if mode == .personal { return drill(progress, previous: previous, retry: retry, avoid: avoid) }
-        let pool = candidates(progress, mode: mode)
+        let candidates = candidates(progress, mode: mode)
+        let scoped = regional && mode == .practice && !reviewOnly
+        let optionsPool = scoped ? Self.regionalFocus(candidates, progress: progress) : birds
+        let pool = scoped ? Self.withDue(candidates, focus: optionsPool, progress: progress, now: now) : candidates
         let eligible = pool.count > 1 ? pool.filter { $0.id != previous } : pool
         // With multiple choices of target, the current bird is excluded.
         // Its answer advances the review clock without altering any other score.
@@ -224,7 +242,7 @@ nonisolated struct PerchCatalog: Decodable {
             ? (atlas?.regionalTarget(choices, filter: progress.localFilter ?? .init(), history: progress, count: clock, now: now) ?? Self.regionalPick(choices, progress: progress, now: now, clock: clock)) : nil
         let selected = target ?? retry?.bird ?? adaptive ?? choices.randomElement()
         guard let bird = selected, !bird.photos.isEmpty else { return nil }
-        var others = birds.filter { FieldGuide.taxon($0.id) != FieldGuide.taxon(bird.id) }.shuffled()
+        var others = optionsPool.filter { FieldGuide.taxon($0.id) != FieldGuide.taxon(bird.id) }.shuffled()
         let pair = FieldGuide.pair(for: bird.id)?.other(bird.id)
         let mistakes = progress.confusions?[bird.id] ?? [:]
         let level = progress.difficulty(bird.id)
@@ -906,8 +924,9 @@ nonisolated struct PerchAtlas: Decodable {
     // Input is already scoped to the chosen habitat, period, region and practice mode.
     func recommendations(_ deck: PerchCatalog, filter: Filter, history: PerchProgress, now: Date = Date()) -> [PerchCatalog.Bird] {
         guard !filter.region.isEmpty else { return [] }
-        let unseen = deck.birds.filter { history.scores[$0.id] == nil }
-        let additions = seasonalAdditions(deck, filter: filter, now: now)?.birds ?? []
+        let focus = PerchCatalog.regionalFocus(deck.birds, progress: history)
+        let unseen = focus.filter { history.scores[$0.id] == nil }
+        let additions = seasonalAdditions(PerchCatalog(birds: focus, groups: []), filter: filter, now: now)?.birds ?? []
         guard let arrival = additions.first(where: { history.scores[$0.id] == nil }) else { return Array(unseen.prefix(3)) }
         return [arrival] + unseen.filter { $0.id != arrival.id }.prefix(2)
     }
@@ -1041,10 +1060,12 @@ nonisolated struct PerchLesson {
         let history = results.filter { $0.heard == byEar }
         let recent = Set(results.suffix(3).map { FieldGuide.taxon($0.bird.id) })
         let previous = results.last.map { FieldGuide.taxon($0.bird.id) }
-        let eligible = deck.birds.filter { FieldGuide.taxon($0.id) != previous }
+        let focus = regional ? PerchCatalog.regionalFocus(deck.birds, progress: record) : deck.birds
+        let available = PerchCatalog.withDue(deck.birds, focus: focus, progress: record, now: now)
+        let eligible = available.filter { FieldGuide.taxon($0.id) != previous }
         let unused = eligible.filter { !recent.contains(FieldGuide.taxon($0.id)) }
         let count = record.count
-        let fallback = eligible.isEmpty ? deck.birds : eligible
+        let fallback = eligible.isEmpty ? available : eligible
         let pool = PerchCatalog.rotation(unused.isEmpty ? fallback : unused, record, now: now, count: count, lesson: true)
         let due = pool.filter { record.isDue($0.id, now: now, count: count) }
         let hard = history.suffix(5).filter { $0.hit && !$0.unsure }.count >= 4
@@ -1056,7 +1077,7 @@ nonisolated struct PerchLesson {
         var settings = record
         settings.groups = []
         settings.easy = visual.easy || (!hard && record.difficulty(target.id) == .beginner && record.scores[target.id] == nil)
-        guard let q = deck.question(settings, previous: nil, now: now, target: target, hearing: byEar, atlas: atlas) else { return nil }
+        guard let q = deck.question(settings, previous: nil, now: now, target: target, regional: regional, hearing: byEar, atlas: atlas) else { return nil }
         let simplify = settings.easy && due.isEmpty && q.options.count == 4
         let options = simplify ? ([target] + q.options.filter { $0.id != target.id }.prefix(2)).shuffled() : q.options
         return .init(bird: target, options: options, photos: q.photos, review: q.review, adaptiveStage: q.adaptiveStage, difficulty: q.difficulty)

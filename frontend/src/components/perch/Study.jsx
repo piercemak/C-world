@@ -41,12 +41,18 @@ function mediaUrl(file) {
   return url;
 }
 
-function useCorrectAnswer(settings) {
+function useVerdict(settings) {
   const tone = useRef(null);
   useEffect(() => () => tone.current?.pause(), [settings.chime]);
-  return () => {
+  return hit => {
+    if (settings.haptics === 'on') navigator.vibrate?.(hit ? [12, 65, 24] : [21, 90, 10]);
     if (settings.chime !== 'on') return;
-    const chime = tone.current ??= new Audio('/perch/perch-note.wav?v=2413c8ce');
+    const src = hit ? '/perch/perch-note.wav?v=2413c8ce' : '/perch/perch-retry.wav';
+    if (!tone.current?.src.endsWith(src)) {
+      tone.current?.pause();
+      tone.current = new Audio(src);
+    }
+    const chime = tone.current;
     chime.currentTime = 0;
     chime.play().catch(() => {});
   };
@@ -274,8 +280,9 @@ export default function Study({ profileId, close }) {
     const now = new Date();
     const next = { ...history, [id]: updateRecord(history[id], hit, unsure, wrong, now, clock(history)+1, file, settings.retention, effortless) };
     write(next);
-    return rewards(missions(birds,records,earRecords,settings.goal,now),
-      missions(birds,audio ? records : next,audio ? next : earRecords,settings.goal,now));
+    const before = missions(birds,records,earRecords,settings.goal,now);
+    const after = missions(birds,audio ? records : next,audio ? next : earRecords,settings.goal,now);
+    return { awards: rewards(before,after), streakDay: after.streak > before.streak ? after : null };
   }
   function start(nextMode = 'Practice') {
     setOrigin(page);
@@ -312,7 +319,7 @@ export default function Study({ profileId, close }) {
           {page !== 'Home' && <button className="home-back" aria-label={'Back to ' + destination}
             onClick={() => navigate(back, true)}><ChevronLeft/><span>{destination}</span></button>}
           <h1 key={page} tabIndex={-1}>{page === 'Home' ? <><span className="home-title-icon" aria-hidden="true"/>BirdBrain</> : title}</h1>
-          <button className="audio-switch" aria-label="Answer chime" aria-pressed={settings.chime === 'on'}
+          <button className="audio-switch" aria-label="Answer sounds" aria-pressed={settings.chime === 'on'}
             onClick={() => saveSettings({...settings,chime:settings.chime === 'on' ? 'off':'on'})}>
             {settings.chime === 'on' ? <Volume2/> : <VolumeX/>}
           </button>
@@ -337,12 +344,15 @@ export default function Study({ profileId, close }) {
 function StreakRibbon({report}) {
   const {week,weekday,days,streak} = report;
   const active = week[weekday];
+  const [replay,setReplay] = useState(null);
+  const Count = active ? 'button' : 'div';
   return <section className="streak-ribbon" aria-label="Study streak">
-    <div className="streak-count">
+    {replay && <BrainStreak report={replay} dismiss={()=>setReplay(null)}/>}
+    <Count className="streak-count" onClick={active ? ()=>setReplay(report) : undefined}>
       <Flame size={36} aria-hidden="true"/>
-      <div><strong>{streak} day streak</strong>
-        <small>{active?'Today secured':streak?'One answer to extend':'Start with one answer'}</small></div>
-    </div>
+      <span><strong>{streak} day streak</strong>
+        <small>{active?'Today secured · Replay':streak?'One answer to extend':'Start with one answer'}</small></span>
+    </Count>
     <ol className="streak-week">{['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map((day,i)=>
       <li key={day} aria-current={i===weekday?'date':undefined} style={{'--step':i}}
         aria-label={day+(i===weekday?', today':'')+(week[i]?', studied':', no practice')}
@@ -531,7 +541,7 @@ function reviewLabel(record,count) {
 }
 
 function Species({bird,atlas,close,initialFile,settings,save,records,earRecords}) {
-  const playCorrect = useCorrectAnswer(settings);
+  const verdict = useVerdict(settings);
   const favorites = settings.favorites || [];
   const favorite = favorites.includes(bird.id);
   const taxon = atlas?.taxonomy?.[bird.id];
@@ -577,7 +587,7 @@ function Species({bird,atlas,close,initialFile,settings,save,records,earRecords}
       {taxon && <i>{taxon.related ? 'Related taxa · ' : ''}{taxon.name} · {taxon.family}</i>}
     </div>
     <div className="bird-image-container" {...gestures}>
-      <BirdImage key={photo.file} file={photo.file} mark={finding ? null : mark} challenge={finding ? mark : null} onGuess={hit=>{tick(settings);if(hit) playCorrect();setAttempt(hit);}}/>
+      <BirdImage key={photo.file} file={photo.file} mark={finding ? null : mark} challenge={finding ? mark : null} onGuess={hit=>{verdict(hit);setAttempt(hit);}}/>
       {import.meta.env.DEV && <PhotoFlag file={photo.file}/>}
       <span className="photographer-credit"><a href={photo.source} target="_blank" rel="noreferrer">{photo.photographer}</a></span>
       <PhotoControls count={bird.photos.length} index={index} move={move}/>
@@ -616,7 +626,7 @@ function ListeningReview({bird,alternative,atlas,track}) {
 
 function EarCheck({cues,settings}) {
   const [choice,pick]=useState(null);
-  const correctSound=useCorrectAnswer(settings);
+  const verdict = useVerdict(settings);
   const drill=listeningDrill(...cues);
   if(!drill) return <p>{contrast(...cues)}</p>;
   return <div className="clue" aria-live="polite">
@@ -629,7 +639,7 @@ function EarCheck({cues,settings}) {
       <small>Loop both highlights. Follow the brightest band for pitch and the pauses for rhythm.</small>
       <div className="toggle-group">
         {['A','B'].map(letter=><button className="toggle-btn" key={letter} onClick={()=>{
-          pick(letter); tick(settings); if(letter===drill.answer) correctSound();
+          pick(letter); verdict(letter===drill.answer);
         }}>{letter}</button>)}
         <button onClick={()=>pick('reveal')}>Show comparison</button>
       </div>
@@ -811,7 +821,7 @@ function Outline({points}) {
 }
 
 function CoachCheck({card, alternative, reference, evidence, settings}) {
-  const playCorrect = useCorrectAnswer(settings);
+  const verdict = useVerdict(settings);
   // Local only. Keep the same photo through zoom and gallery changes.
   const [trial] = useState(() => {
     const used = new Set([...card.photos.map(p => p.file), reference.file, evidence.file]);
@@ -830,7 +840,7 @@ function CoachCheck({card, alternative, reference, evidence, settings}) {
       <span className="photographer-credit">{photo.photographer}</span>
     </div>
     <div className="row">{choices.map(b => <button key={b.id} disabled={!!pick}
-      onClick={()=>{setPick(b.id);tick(settings);if(b.id===bird.id) playCorrect();}}>
+      onClick={()=>{setPick(b.id);verdict(b.id===bird.id);}}>
       {pick && (b.id===bird.id ? '✓ ' : b.id===pick ? '✕ ' : '')}{b.name}
     </button>)}</div>
     <div role="status">{pick && <><strong>{pick===bird.id ? 'Correct' : 'Look again'} · {bird.name}</strong>
@@ -838,8 +848,157 @@ function CoachCheck({card, alternative, reference, evidence, settings}) {
   </section>;
 }
 
+function drawStreak(ctx, w, h, age, level, still) {
+  const beat = age * (5.5 + level);
+  const pop = Math.sin(Math.min(1, age / .52) * Math.PI);
+  const height = 32 + level*4 + 2*Math.sin(beat*2) + pop*(4+level);
+  const width = 27 + level*3 - Math.sin(beat*2);
+  const lean = .11*Math.sin(beat);
+  const x = w/2, y = h/2+19;
+  const p = (a,b) => [x+width*a,y-height*b];
+  const color = ctx.createLinearGradient(...p(0,1), ...p(0,0));
+  color.addColorStop(0,'#ffd643');
+  color.addColorStop(.5,'#ff730f');
+  color.addColorStop(1,'#d92608');
+  ctx.fillStyle = color;
+  ctx.beginPath();
+  ctx.moveTo(...p(0,0));
+  ctx.bezierCurveTo(...p(-.29,0),...p(-.5,.17),...p(-.5,.4));
+  ctx.bezierCurveTo(...p(-.5,.7),...p(lean-.15,.67),...p(lean-.13,.96));
+  ctx.bezierCurveTo(...p(lean-.12,1.1),...p(.24,.85),...p(.18,.59));
+  ctx.bezierCurveTo(...p(.27,.65),...p(.25,.73+lean*.4),...p(.32,.69+lean*.4));
+  ctx.bezierCurveTo(...p(.62,.54),...p(.56,0),...p(0,0));
+  ctx.fill();
+  if(still) return;
+  ctx.fillStyle='#ff9414';
+  for(let i=0;i<=level;i++){
+    const u=(age*1.4+i*.37)%1;
+    const radius=1.8*Math.sin(u*Math.PI);
+    ctx.beginPath();
+    ctx.ellipse(x+(i===1?-1:1)*(11+6*u),y-27-19*u,radius,radius*1.4,0,0,2*Math.PI);
+    ctx.fill();
+  }
+}
+
+function drawFlameBar(ctx,w,h,age,still) {
+  if(w<=40 || h<=40) return;
+  ['#a12609','#f05409','#ffba24'].forEach((color,d)=>{
+    const step=100-d*21;
+    const fill=ctx.createLinearGradient(0,h*.55,0,h);
+    fill.addColorStop(0,d===1 ? color+'6b' : color);
+    fill.addColorStop(1,color);
+    ctx.fillStyle=fill;
+    ctx.beginPath();
+    ctx.moveTo(-step,h);
+    for(let i=-1;i<=Math.floor(w/step)+1;i++){
+      const x=i*step+d*13, t=age*(4+d)-i*1.87+d;
+      const ignition=Math.min(1,Math.max(0,(age-x/Math.max(w,1)*.48)*3));
+      const height=h*(.78-d*.29)*(.82+.17*Math.sin(t))*ignition;
+      const lean=.1*Math.sin(t*.76);
+      const p=(a,b)=>[x+a*step,h-height*b];
+      ctx.bezierCurveTo(...p(.12,.64),...p(.31+lean,.5),...p(.4+lean,.94));
+      ctx.bezierCurveTo(...p(.47+lean,1.12),...p(.65,.75),...p(.62,.48));
+      ctx.bezierCurveTo(...p(.72,.54),...p(.70,.79),...p(.77,.68));
+      ctx.bezierCurveTo(...p(.91,.53),...p(.87,.34),...p(1,.28));
+    }
+    ctx.lineTo(w+step*3,h);
+    ctx.closePath();
+    ctx.fill();
+  });
+  ctx.save();
+  ctx.beginPath();
+  ctx.roundRect(1.5,1.5,w-3,h-3,18.5);
+  ctx.strokeStyle='#ff94148c';
+  ctx.stroke();
+  if(!still){
+    const perimeter=2*(w+h-80)+37*Math.PI;
+    const head=perimeter*((age/4.2)%1);
+    ctx.lineCap='round';
+    for(const [length,width,color] of [[90,7,'#ff94143b'],[62,3,'#ffdc4785'],[28,2,'#fff']]){
+      ctx.lineWidth=width;
+      ctx.strokeStyle=color;
+      ctx.setLineDash([length,perimeter-length]);
+      ctx.lineDashOffset=length-head;
+      ctx.stroke();
+    }
+  }
+  ctx.restore();
+}
+
+function BrainStreak({report, dismiss}) {
+  const ref = useRef(null);
+  const exit = useRef(null);
+  function proceed(e) {
+    if (exit.current !== null) return;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return dismiss();
+    e.currentTarget.classList.add('pressed');
+    exit.current = setTimeout(dismiss, 110);
+  }
+  useEffect(()=>{
+    const dialog = ref.current;
+    dialog.showModal();
+    return ()=>{clearTimeout(exit.current); dialog.close();};
+  },[]);
+  return <dialog ref={ref} className="brain-day" aria-label={report.streak+' day Brain Streak'}
+    onCancel={e=>{e.preventDefault(); dismiss();}}>
+    <div className="brain-stack">
+      <div className="brain-mascot"><StreakFlame count={5} celebration/></div>
+      <div className="brain-digits" aria-hidden="true"><span>{report.streak-1}</span><strong>{report.streak}</strong></div>
+      <div className="brain-title">Brain Streak</div>
+      <ol>{['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'].map((day,i)=>
+        <li key={day} aria-current={i===report.weekday?'date':undefined} aria-label={day+(report.week[i]?', complete':'')}>
+          {day[0]}<span>{report.week[i] && <Check size={16} strokeWidth={4}/>}</span>
+        </li>)}</ol>
+      <button autoFocus className="brain-continue" onClick={proceed}>Continue →</button>
+    </div>
+    <button className="brain-close" aria-label="Close celebration" onClick={dismiss}><X size={20}/></button>
+  </dialog>;
+}
+
+function StreakFlame({count,banner=false,celebration=false}) {
+  const ref=useRef(null);
+  const level=Math.min(count,5);
+  useEffect(()=>{
+    const canvas=ref.current, ctx=canvas.getContext('2d');
+    const motion=matchMedia('(prefers-reduced-motion: reduce)');
+    const start=performance.now();
+    let frame,last=-Infinity,w,h;
+    function draw(now){
+      if(now-last>=32 || motion.matches){
+        last=now;
+        ctx.clearRect(0,0,w,h);
+        const age=motion.matches ? 2 : Math.max(0,(now-start)/1000);
+        if(banner) drawFlameBar(ctx,w,h,age,motion.matches);
+        else if(celebration){
+          ctx.save();
+          ctx.scale(w/54,h/54);
+          drawStreak(ctx,54,54,age,level-3,motion.matches);
+          ctx.restore();
+        } else drawStreak(ctx,w,h,age,level-3,motion.matches);
+      }
+      if(!motion.matches) frame=requestAnimationFrame(draw);
+    }
+    function resize(){
+      cancelAnimationFrame(frame);
+      const scale=Math.min(devicePixelRatio,2);
+      w=canvas.clientWidth; h=canvas.clientHeight;
+      canvas.width=Math.round(w*scale); canvas.height=Math.round(h*scale);
+      ctx.setTransform(scale,0,0,scale,0,0);
+      last=-Infinity;
+      draw(performance.now());
+    }
+    const observer=new ResizeObserver(resize);
+    observer.observe(canvas);
+    motion.addEventListener('change',resize);
+    resize();
+    return ()=>{observer.disconnect();cancelAnimationFrame(frame);motion.removeEventListener('change',resize)};
+  },[banner,level,celebration]);
+  return <canvas ref={ref} aria-hidden="true" className={banner?'streak-wave':'streak-fire'} data-level={level}/>;
+}
+
+
 function PracticeRound({ round, again, settings, save, go, records:sightRecords, earRecords, record, pool, mode, atlas }) {
-  const playCorrect = useCorrectAnswer(settings);
+  const verdict = useVerdict(settings);
   const [[card, upcoming], setQueue] = useState(() => {
     if (round) return round.slice(0,2);
     const first = draw(pool, settings, sightRecords, mode, atlas, 1, undefined, earRecords);
@@ -849,11 +1008,13 @@ function PracticeRound({ round, again, settings, save, go, records:sightRecords,
   const [answer, setAnswer] = useState(null);
   const [picked,setPicked] = useState(null);
   const [awards,setAwards] = useState([]);
+  const [streakDay,setStreakDay] = useState(null);
   const [discovered,setDiscovered] = useState(false);
   const [previousLevel,setPreviousLevel] = useState(0);
   const marks = useMarks(settings);
   const pending = useRef(null);
-  useEffect(()=>()=>clearTimeout(pending.current),[]);
+  const leaving = useRef(null);
+  useEffect(()=>()=>{clearTimeout(pending.current);clearTimeout(leaving.current);},[]);
   const [score, setScore] = useState({ total: 0, correct: 0, streak: 0 });
   const [hintStep,setHintStep]=useState(0);
   const [confidence,setConfidence] = useState('Good');
@@ -871,6 +1032,7 @@ function PracticeRound({ round, again, settings, save, go, records:sightRecords,
     const doc=stage.current?.ownerDocument;
     if(!doc) return;
     function keys(e) {
+      if (leaving.current || picked) return;
       if (doc.querySelector('dialog[open]') || e.defaultPrevented || e.target.isContentEditable) return;
       if (!card.audio || answer) cyclePhoto(e, photos.length, move);
       if (e.repeat || e.altKey || e.ctrlKey || e.metaKey || /INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return;
@@ -927,10 +1089,9 @@ function PracticeRound({ round, again, settings, save, go, records:sightRecords,
   function select(id) {
     if (answer || pending.current) return;
     const hit = id === bird.id;
-    if (hit) playCorrect();
-    if (settings.haptics === 'on') navigator.vibrate?.(hit ? 18 : 9);
+    verdict(hit);
     setZoom(false); setCoachZoom(1);
-    stage.current.closest('main').scrollTo(0,0);
+    // Keep the selected option in view until feedback replaces it.
     setPicked(id);
     setPreviousLevel(rank(counts));
     setDiscovered(!round && !card.audio && hit && !counts?.correct);
@@ -939,14 +1100,29 @@ function PracticeRound({ round, again, settings, save, go, records:sightRecords,
       setAnswer(id);
       setPicked(null);
       stage.current?.closest('main')?.scrollTo(0,0);
-    },matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : hit ? 460 : 680);
+    },matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : hit ? 550 : 780);
     if (round) setResults(rows=>[...rows,{bird,stage:card.stage,hit,choice:options.find(o=>o.id===id).name,
       clue:card.stage===2 ? photo.outlineHint : photo.guideMarks[0].note}]);
-    else setAwards(record(bird.id, hit, unsure, id, card.audio, card.audio ? card.track : photo.file, confidence==='Easy'));
+    else {
+      const outcome = record(bird.id, hit, unsure, id, card.audio, card.audio ? card.track : photo.file, confidence==='Easy');
+      setAwards(outcome.awards);
+      setStreakDay(outcome.streakDay);
+    }
     setScore({ total: score.total + 1, correct: score.correct + Number(hit), streak: hit ? score.streak + 1 : 0 });
   }
   function next(e) {
+    if (!answer || leaving.current) return;
     const doc = e.currentTarget.ownerDocument;
+    tick(settings);
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      leaving.current = setTimeout(()=>advance(doc), 0);
+      return;
+    }
+    stage.current.querySelector('.practice-content').classList.add('departing');
+    leaving.current = setTimeout(()=>advance(doc), 145);
+  }
+  function advance(doc) {
+    leaving.current = null;
     doc.querySelector('main').scrollTo(0,0);
     if((round || mode === 'Lesson') && score.total >= length) { setFinished(true); return; }
     setZoom(false); setCoachZoom(1);
@@ -969,19 +1145,25 @@ function PracticeRound({ round, again, settings, save, go, records:sightRecords,
     doc.querySelector('h1').focus({preventScroll:true});
   }
   const session = round ? stages[card.stage]+' · '+(round.indexOf(card)+1)+' of '+length : mode === 'Lesson' ? (card.audio ? 'Listen' : 'Identify') + ' · ' +
-    Math.min(length,score.total+Number(!answer)) + ' of ' + length :
+    Math.min(length,score.total+Number(!answer && !picked)) + ' of ' + length :
     ({Sight:'Regional study',Ear:'Birdsong',EarDue:'Birdsong review',SeasonSight:'Seasonal additions',SeasonEar:'Seasonal birdsong',Due:'Review',Personal:'My lookalikes',Mistakes:'My mistakes'}[mode] || mode);
   return <div ref={stage}>
+    {answer && streakDay && <BrainStreak report={streakDay} dismiss={()=>setStreakDay(null)}/>}
     <div className="session row">
       <strong>{session}</strong>
       {mode === 'Practice' && <Region settings={settings} save={save}/>}
       <span className="answer-count" key={score.total}>{score.correct} / {score.total} correct</span>
-      {score.streak > 1 && <strong>{score.streak} in a row</strong>}
+      {score.streak > 1 && (!answer || score.streak===2) && <strong>{score.streak} in a row</strong>}
     </div>
-    <div className={'practice-content' + (answer && discovered ? ' unlocked' : '') + (answer ? ' reviewed' : '') + (alternative ? ' paired' : '')}>
-    {answer && <div className="review-head row">
+    <div key={score.total - Number(!!(answer || picked))}
+      className={'practice-content' + (score.total && !answer && !picked ? ' incoming' : '') + (answer && discovered ? ' unlocked' : '') + (answer ? ' reviewed' : '') + (alternative ? ' paired' : '')}>
+    {answer && <div className={"review-head row " + (correct ? "success" : "retry") + (score.streak>=5 ? " blazing" : "")}>
+      {score.streak>=5 && <StreakFlame count={score.streak} banner/>}
       <h3 role="status" className={correct ? 'result-correct' : 'result-review'}>
-        {correct ? '✓ Correct' : 'Look closer'} · {bird.name}
+        <span className={score.streak>=3 ? "verdict-seal lit" : "verdict-seal"} aria-hidden="true">
+          {score.streak>=3 ? <StreakFlame count={score.streak}/> : correct ? <Check size={24} strokeWidth={3.5}/> : <X size={23} strokeWidth={3}/>}
+        </span>
+        <span><small>{correct ? (score.streak>=3 ? 'Correct! · '+score.streak+' in a row' : 'Correct!') : 'Not quite · Correct answer'}</small>{bird.name}</span>
       </h3>
       {round ? null : discovered ? <DiscoveryBadge/> :
         <MasteryMeter level={rank(counts)} advanced={previousLevel > 0 && rank(counts) > previousLevel}/>}
@@ -1029,7 +1211,7 @@ function PracticeRound({ round, again, settings, save, go, records:sightRecords,
       </div>}
       <div className="study-side glass" key={bird.id}>
 
-      {!answer && <>{card.difficulty && <small>{card.difficulty}{masked && ' · '+stages[card.stage]}</small>}<h2>{card.audio ? 'Which bird do you hear?' : 'What bird is this?'}</h2>
+      {!answer && <>{card.difficulty && <small>{card.difficulty}{masked && ' · '+stages[card.stage]}</small>}<h2>{picked ? (picked===bird.id ? 'Correct!' : 'Not quite') : card.audio ? 'Which bird do you hear?' : 'What bird is this?'}</h2>
         <div className="options-grid">{options.map((o,i) => {
           const selected = picked === o.id;
           const correctOption = picked && o.id === bird.id;
@@ -1121,7 +1303,7 @@ function Settings({ go, settings, save, inspect, habitats, scene }) {
       {import.meta.env.DEV && <PhotoQueue inspect={inspect}/>}
       {choice('goal','Daily goal','Answers per day across photos and recordings.',[5,10,15,20,30])}
       {choice('retention','Target recall (%)','Applies to new reviews by sight and ear. Higher targets mean more frequent reviews.',[85,90,95])}
-      {choice('chime', 'Correct answer chime', 'Play the bird chirp after a correct answer.', ['on', 'off'])}
+      {choice('chime', 'Answer sounds', 'Play a chirp for correct answers and a soft cue for retries.', ['on', 'off'])}
       {typeof navigator.vibrate === 'function' && choice('haptics', 'Touch feedback', 'A short vibration when you answer.', ['on', 'off'])}
       {choice('difficulty', 'Difficulty', 'Easy shows random species as options. Normal prioritizes birds from the same group.', ['easy', 'normal'])}
       {choice('imageCount', 'Images per Question', 'Number of reference photos shown in the gallery.', [1, 2, 3, 4, 5])}

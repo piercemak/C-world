@@ -27,6 +27,31 @@ import Foundation
             }
         }
         let atlas = try JSONDecoder().decode(PerchAtlas.self, from: Data(contentsOf: url))
+        let nj = PerchAtlas.Filter(region: "US-NJ", period: 12)
+        let winter = atlas.selection(deck, filter: nj, byEar: false)
+        var local = PerchProgress()
+        local.localFilter = nj
+        let focusNJ = PerchCatalog.regionalFocus(winter.birds, progress: local)
+        let njIDs = Set(focusNJ.map(\.id))
+        precondition(njIDs.count == (winter.birds.count+3)/4 && !njIDs.contains("dovekie"))
+        precondition(winter.birds.contains { $0.id == "dovekie" })
+        precondition(atlas.recommendations(winter, filter: nj, history: local).allSatisfy { njIDs.contains($0.id) })
+        local.scores["outside"] = .init(correct: 3, total: 3)
+        let njLesson = PerchLesson(length: 10, photos: winter, sounds: winter, regional: true)
+        for _ in 0..<8 {
+            let q = winter.question(local, previous: nil, regional: true, atlas: atlas)!
+            precondition(njIDs.contains(q.bird.id) && q.options.allSatisfy { njIDs.contains($0.id) })
+            let first = njLesson.next(visual: local, hearing: .init(), atlas: atlas)!
+            precondition(first.options.allSatisfy { njIDs.contains($0.id) })
+        }
+        local.record("dovekie", choice: "wrong", file: "test", unsure: false, now: Date().addingTimeInterval(-864000))
+        precondition(winter.question(local, previous: nil, regional: true, atlas: atlas)?.bird.id == "dovekie")
+        local.scores[winter.birds[0].id] = .init(correct: 0, total: 30)
+        precondition(PerchCatalog.regionalFocus(winter.birds, progress: local).count == njIDs.count+2)
+        for bird in winter.birds.prefix((winter.birds.count+1)/2) {
+            local.scores[bird.id] = .init(correct: 1, total: 1)
+        }
+        precondition(PerchCatalog.regionalFocus(winter.birds, progress: local).count == winter.birds.count)
         let clips = deck.birds.filter { atlas.recordings[$0.id]?.focus != nil }
         let focus = atlas.recordings[clips[0].id]!.focus!
         precondition(focus.similarity(focus) == 20)

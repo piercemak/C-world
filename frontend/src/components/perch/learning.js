@@ -43,10 +43,23 @@ export function seasonalAdditions(pool, atlas, settings, now = new Date()) {
   return pool.filter(b => !ids.has(b.id));
 }
 
+// Use the ordered, filtered list before seasonal boosts or spacing remove
+// birds. Each distinct encounter opens two more ranks, even after a miss.
+// Only count progress within the currently reachable prefix.
+export function regionalFocus(pool, records) {
+  let end = Math.min(pool.length, Math.max(12, Math.ceil(pool.length / 4)));
+  for (let i = 0; i < end && end < pool.length; i++) {
+    const r = records[pool[i].id];
+    if (r?.correct || r?.incorrect) end = Math.min(pool.length, end + 2);
+  }
+  return pool.slice(0, end);
+}
+
 // The list already reflects the chosen habitat, region, season and practice mode.
 export function recommendations(pool, additions, records) {
-  const fresh = pool.filter(b=>!records[b.id]);
-  const arrival = additions.find(b=>!records[b.id]);
+  const fresh = regionalFocus(pool,records).filter(b=>!records[b.id]);
+  const seasonal = new Set(additions.map(b=>b.id));
+  const arrival = fresh.find(b=>seasonal.has(b.id));
   return arrival ? [arrival,...fresh.filter(b=>b.id!==arrival.id).slice(0,2)] : fresh.slice(0,3);
 }
 
@@ -160,7 +173,7 @@ export function regionalPick(pool, records, random = Math.random, count = clock(
   let roll = random() * weights.reduce((a,b) => a+b,0);
   const category = weights.findIndex(w => (roll -= w) < 0);
   const choices = groups[category] || pool;
-  // Regional lists are ordered by observation frequency. Flatten the bias as coverage grows.
+  // Preserve observation order inside the eligible discovery range.
   const coverage = (pool.length - unseen + learned) / (2 * pool.length);
   const power = category === 0 ? 1 + 2 * (1 - Math.min(1, coverage * 2)) : 1;
   return choices[Math.floor(random() ** power * choices.length)];
@@ -334,6 +347,11 @@ export function draw(birds, settings, records, mode, atlas, number, lastId, earR
   let targets = pool.filter(b => !settings.selectedGroups.length || settings.selectedGroups.includes(b.groupId));
   if (!targets.length) targets = pool;
   const regional = !!settings.region && ['Sight','Ear','Practice','Lesson','SeasonSight','SeasonEar'].includes(mode);
+  const optionPool = regional ? regionalFocus(targets, records) : pool;
+  if (regional) {
+    // A previously studied bird outside the discovery range can still be due.
+    targets = optionPool.concat(targets.slice(optionPool.length).filter(b=>isDue(records[b.id],count)));
+  }
   // Exclude the current card before prioritizing reviews. Its pending answer
   // can change its due status before the preloaded question is displayed.
   if (targets.length > 1 && mode !== 'Mistakes') targets = targets.filter(b => b.id !== lastId);
@@ -382,7 +400,7 @@ export function draw(birds, settings, records, mode, atlas, number, lastId, earR
   const level = difficulty(history, settings.difficulty === 'easy', records);
   const beginner = !audio && level === 'Beginner';
   const ranked = settings.difficulty !== 'easy' || mode === 'Mistakes';
-  const choices = ranked ? [target,...alternatives(pool,target,history,atlas,beginner,audio,level)] : pool;
+  const choices = ranked ? [target,...alternatives(optionPool,target,history,atlas,beginner,audio,level)] : optionPool;
   const card = question(choices, settings, lastId, target);
   if (mode==='Lesson') card.trail = trail;
   if (!audio) adaptPhoto(card, history, level, count);

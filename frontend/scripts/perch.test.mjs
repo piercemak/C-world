@@ -657,3 +657,35 @@ test('unlisted comparisons keep the original and find a matching marked photo',a
  assert.equal(pair.reference,match);
  assert.equal(pair.feature,'Neck');
 });
+
+test('New Jersey discovery uses seasonal rank before arrivals and alternatives, preserving due reviews', async () => {
+  const {studyList, regionalFocus, draw, recommendations, seasonalAdditions} =
+    await import('../src/components/perch/learning.js');
+  const atlas=JSON.parse(readFileSync(new URL('../public/perch/atlas.json',import.meta.url)));
+  const settings={region:'US-NJ',period:12,selectedGroups:[],difficulty:'normal',imageCount:3};
+  const pool=studyList(birds,atlas,settings);
+  const focus=regionalFocus(pool,{});
+  const rare=pool.find(b=>b.id==='dovekie');
+  assert.ok(rare && !focus.includes(rare));
+  assert.equal(focus.length,Math.ceil(pool.length/4));
+  assert.ok(!studyList(birds,atlas,{...settings,period:6}).includes(rare));
+  assert.deepEqual(regionalFocus(pool.slice(0,5),{}),pool.slice(0,5));
+  const history={outside:{correct:3,incorrect:0}};
+  const arrivals=seasonalAdditions(pool,atlas,settings);
+  assert.ok(arrivals.includes(rare));
+  assert.ok(recommendations(pool,[rare],history).every(b=>focus.includes(b)));
+  for(const mode of ['Sight','Practice','Ear','Lesson']){
+    const deck=mode==='Ear'?studyList(birds,atlas,settings,true):pool;
+    const allowed=regionalFocus(deck,history);
+    for(let n=0;n<8;n++){
+      const q=draw(deck,settings,history,mode,atlas,1,null,history);
+      assert.ok(allowed.includes(q.bird)&&q.options.every(b=>allowed.includes(b)));
+    }
+  }
+  history.dovekie={correct:0,incorrect:1,reviewAt:0};
+  assert.equal(draw(pool,settings,history,'Sight',atlas,1).bird.id,'dovekie');
+  history[pool[0].id]={correct:0,incorrect:30};
+  assert.equal(regionalFocus(pool,history).length,focus.length+2);
+  for(const bird of pool.slice(0,Math.ceil(pool.length/2)))history[bird.id]={correct:1};
+  assert.deepEqual(regionalFocus(pool,history),pool);
+});

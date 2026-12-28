@@ -1289,6 +1289,7 @@ private struct DiscoveryBadge: View {
 }
 
 private struct StreakRibbon: View {
+    let replay: () -> Void
     let report: BirdMissions
     let compact: Bool
     @Environment(\.accessibilityReduceMotion) private var reduced
@@ -1309,7 +1310,7 @@ private struct StreakRibbon: View {
                 Text("\(report.streak) day streak").font(.system(size: 21, weight: .heavy, design: .rounded))
                     .foregroundColor(honey).monospacedDigit()
                     .offset(y: lit ? 0 : 5)
-                Text(active ? "Today secured" : report.streak == 0 ? "Start with one answer" : "One answer to extend")
+                Text(active ? "Today secured · Replay" : report.streak == 0 ? "Start with one answer" : "One answer to extend")
                     .font(.caption).foregroundColor(PerchPalette.ivory.opacity(0.8))
             }
         }.animation(reduced ? nil : .spring(response: 0.5, dampingFraction: 0.6), value: visible)
@@ -1352,7 +1353,13 @@ private struct StreakRibbon: View {
 
     var body: some View {
         BirdBrainStack(vertical: compact, spacing: 16) {
-            count
+            if active {
+                Button(action: replay) { count.contentShape(Rectangle()) }
+                    .buttonStyle(.plain)
+                    .help("Replay Brain Streak")
+            } else {
+                count
+            }
             HStack(spacing: 0) {
                 ForEach(0..<7, id: \.self) { i in day(i) }
             }.frame(maxWidth: compact ? .infinity : 490)
@@ -1385,6 +1392,313 @@ private struct DiscoveryReveal: ViewModifier {
     }
 }
 
+// The wave and the badge share a rounded crest with a smaller trailing tip.
+
+private struct BrainContinueStyle: ButtonStyle {
+    let continuing: Bool
+    @Environment(\.accessibilityReduceMotion) private var reduced
+    @State private var hovering = false
+
+    func makeBody(configuration: Configuration) -> some View {
+        let down = configuration.isPressed || continuing
+        let raised = hovering && !down
+        return configuration.label
+            .font(.headline.bold()).foregroundColor(PerchPalette.charcoal)
+            .frame(maxWidth: .infinity, minHeight: 48)
+            .background(down ? PerchPalette.gold : raised ? PerchPalette.ivory : PerchPalette.cream, in: Capsule())
+            .contentShape(Capsule())
+            .compositingGroup()
+            .shadow(color: PerchPalette.gold.opacity(0.68), radius: 0, y: down ? 0 : 4)
+            .shadow(color: PerchPalette.gold.opacity(raised ? 0.24 : 0), radius: 12, y: 4)
+            .scaleEffect(reduced ? 1 : down ? 0.98 : raised ? 1.02 : 1)
+            .offset(y: reduced ? 0 : down ? 4 : raised ? -2 : 0)
+            .animation(reduced ? nil : .easeOut(duration: 0.16), value: hovering)
+            .animation(reduced ? nil : .easeOut(duration: 0.075), value: down)
+            .onHover { hovering = $0 }
+    }
+}
+
+private struct BrainStreakCelebration: View {
+    let report: BirdMissions
+    let dismiss: () -> Void
+    @Environment(\.accessibilityReduceMotion) private var reduced
+    @State private var counted = false
+    @State private var lifted = false
+    @State private var stamped = false
+    @State private var continuing = false
+
+    private func day(_ i: Int) -> some View {
+        let done = report.week[i] && (i != report.weekday || stamped || reduced)
+        return VStack(spacing: 7) {
+            Text(["M","T","W","T","F","S","S"][i])
+                .font(.system(size: 13, weight: .bold, design: .rounded))
+                .foregroundColor(i == report.weekday ? PerchPalette.gold : PerchPalette.ivory.opacity(0.7))
+            Circle().fill(done ? PerchPalette.gold : PerchPalette.ivory.opacity(0.1))
+                .overlay {
+                    if done {
+                        Image(systemName: "checkmark").font(.system(size: 13, weight: .black)).foregroundColor(PerchPalette.charcoal)
+                    }
+                }
+                .frame(width: 26, height: 26)
+                .scaleEffect(done ? 1 : 0.84)
+        }
+        .frame(maxWidth: .infinity)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"][i] + (report.week[i] ? ", complete" : ""))
+    }
+
+    var body: some View {
+        GeometryReader { geo in
+            let h = geo.size.height
+            let unit = min(210, h * 0.29, geo.size.width * 0.52)
+            let raised = lifted || reduced
+            let lit = counted || reduced
+            let rise = min(90, h * 0.11)
+            let diameter = max(geo.size.width * 1.7, h * 2)
+            ZStack {
+                PerchPalette.charcoal.ignoresSafeArea()
+                RadialGradient(colors: [PerchPalette.clay.opacity(0.44), PerchPalette.clay.opacity(0.12)],
+                               center: .top, startRadius: 0, endRadius: h * 0.6)
+                    .ignoresSafeArea().opacity(raised ? 1 : 0)
+                Circle().fill(PerchPalette.charcoal)
+                    .frame(width: diameter, height: diameter)
+                    .offset(y: diameter / 2 - h * 0.5 + (raised ? h * 0.29 : -h * 0.45))
+                    .accessibilityHidden(true)
+                VStack(spacing: min(14, h * 0.016)) {
+                    ZStack {
+                        StreakFlame(celebration: true, streak: 5)
+                        Image("BirdBrainMark").renderingMode(.template).resizable().scaledToFit()
+                            .foregroundColor(PerchPalette.ivory)
+                            .frame(width: unit * 0.43, height: unit * 0.43)
+                            .offset(y: unit * 0.106)
+                            .rotationEffect(.degrees(lit ? 0 : -12))
+                    }
+                    .frame(width: unit, height: unit)
+                    .shadow(color: PerchPalette.gold.opacity(0.24), radius: 16, y: 8)
+                    .accessibilityHidden(true)
+                    Text(String(lit ? report.streak : report.streak - 1))
+                        .font(.system(size: unit * 0.61, weight: .black, design: .rounded))
+                        .foregroundColor(lit ? PerchPalette.gold : PerchPalette.ivory.opacity(0.24))
+                        .scaleEffect(lit ? 1 : 0.68)
+                        .accessibilityLabel("\(report.streak) day streak")
+                    Text("Brain Streak")
+                        .font(.system(size: min(32, unit * 0.19), weight: .heavy, design: .rounded))
+                        .foregroundColor(PerchPalette.ivory).opacity(lit ? 1 : 0)
+                    HStack(spacing: 0) {
+                        ForEach(0..<7, id: \.self) { day($0) }
+                    }
+                    .padding(.vertical, min(16, h * 0.018))
+                    .background(PerchPalette.ivory.opacity(0.06), in: RoundedRectangle(cornerRadius: 20))
+                    .opacity(raised ? 1 : 0)
+                    Button {
+                        if reduced { dismiss() } else { continuing = true }
+                    } label: {
+                        Text("Continue →")
+                    }
+                    .buttonStyle(BrainContinueStyle(continuing: continuing))
+                    .keyboardShortcut(.defaultAction)
+                    .task(id: continuing) {
+                        guard continuing else { return }
+                        do { try await Task.sleep(nanoseconds: 110_000_000) } catch { return }
+                        dismiss()
+                    }
+                    .opacity(raised ? 1 : 0)
+                }
+                .frame(width: min(376, geo.size.width - 32))
+                .scaleEffect(min(1, h / 400)).offset(y: raised ? 0 : rise)
+                Button(action: dismiss) {
+                    Image(systemName: "xmark").font(.headline).frame(width: 44, height: 44)
+                        .foregroundColor(PerchPalette.ivory)
+                }
+                .accessibilityLabel("Close celebration").buttonStyle(.plain).keyboardShortcut(.cancelAction)
+                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topTrailing).padding(8)
+            }
+            .frame(width: geo.size.width, height: h)
+        }
+        .task {
+            guard !reduced else { return }
+            do {
+                try await Task.sleep(nanoseconds: 480_000_000)
+                withAnimation(.interpolatingSpring(stiffness: 190, damping: 12)) { counted = true }
+                try await Task.sleep(nanoseconds: 740_000_000)
+                withAnimation(.easeInOut(duration: 0.62)) { lifted = true }
+                try await Task.sleep(nanoseconds: 640_000_000)
+                withAnimation(.interpolatingSpring(stiffness: 230, damping: 10)) { stamped = true }
+            } catch { return }
+        }
+    }
+}
+
+
+private struct StreakFlame: View {
+    var celebration = false
+    let streak: Int
+    var banner = false
+    @Environment(\.accessibilityReduceMotion) private var reduce
+    @Environment(\.scenePhase) private var phase
+    @State private var start = Date.now
+
+    var body: some View {
+        TimelineView(.animation(minimumInterval: 1.0 / 30, paused: reduce || phase != .active)) { clock in
+            let age = reduce ? 2.0 : max(0, clock.date.timeIntervalSince(start))
+            Canvas { context, size in
+                if banner { wave(&context, size, age) }
+                else if celebration {
+                    context.scaleBy(x: size.width / 54, y: size.height / 54)
+                    badge(&context, CGSize(width: 54, height: 54), age)
+                } else { badge(&context, size, age) }
+            }
+        }
+        .allowsHitTesting(false).accessibilityHidden(true)
+    }
+
+    private func badge(_ context: inout GraphicsContext, _ size: CGSize, _ age: Double) {
+        let level = Double(min(5, streak) - 3)
+        let t = age * (5.5 + level)
+        let pop = sin(min(1, age / 0.52) * .pi)
+        let height = 32 + level * 4 + 2 * sin(t * 2) + pop * (4 + level)
+        let width = 27 + level * 3 - sin(t * 2)
+        let x = size.width / 2, y = size.height / 2 + 19
+        var path = Path()
+        let lean = 0.11 * sin(t)
+        func p(_ a: Double, _ b: Double) -> CGPoint {
+            CGPoint(x: x + width * a, y: y - height * b)
+        }
+        path.move(to: p(0,0))
+        path.addCurve(to: p(-0.5,0.4), control1: p(-0.29,0), control2: p(-0.5,0.17))
+        path.addCurve(to: p(lean-0.13,0.96), control1: p(-0.5,0.7), control2: p(lean-0.15,0.67))
+        path.addCurve(to: p(0.18,0.59), control1: p(lean-0.12,1.1), control2: p(0.24,0.85))
+        path.addCurve(to: p(0.32,0.69+lean*0.4), control1: p(0.27,0.65), control2: p(0.25,0.73+lean*0.4))
+        path.addCurve(to: p(0,0), control1: p(0.62,0.54), control2: p(0.56,0))
+        context.fill(path, with: .linearGradient(Gradient(colors: [
+            Color(red:1, green:0.84, blue:0.26), Color(red:1, green:0.45, blue:0.06), Color(red:0.85, green:0.15, blue:0.03)
+        ]), startPoint:p(0,1), endPoint:p(0,0)))
+        if !reduce {
+            for i in 0..<Int(level)+1 {
+                let u = (age * 1.4 + Double(i)*0.37).truncatingRemainder(dividingBy: 1)
+                let dx = (i == 1 ? -1.0 : 1.0) * (11 + 6*u)
+                let r = 3.6 * sin(u * .pi)
+                context.fill(Path(ellipseIn: CGRect(x:x+dx-r/2,y:y-27-19*u,width:r,height:r*1.4)),
+                             with:.color(Color(red:1,green:0.58,blue:0.08)))
+            }
+        }
+    }
+
+    private func wave(_ context: inout GraphicsContext, _ size: CGSize, _ age: Double) {
+        let w = size.width, h = size.height
+        let colors = [Color(red:0.63,green:0.15,blue:0.035), Color(red:0.94,green:0.33,blue:0.035), Color(red:1,green:0.73,blue:0.14)]
+        for layer in 0..<3 {
+            let d = Double(layer)
+            let step = 100 - d*21
+            var path = Path()
+            path.move(to: CGPoint(x:-step,y:h))
+            for i in -1...Int(w/step)+1 {
+                let x = Double(i) * step + d*13
+                let t = age * (4 + d) - Double(i)*1.87 + d
+                let ignition = min(1, max(0, (age - x/max(w,1)*0.48)*3))
+                let height = h * (0.78 - d*0.29) * (0.82 + 0.17*sin(t)) * ignition
+                let lean = 0.10 * sin(t*0.76)
+                func p(_ a: Double, _ b: Double) -> CGPoint {
+                    CGPoint(x:x+step*a,y:h-height*b)
+                }
+                path.addCurve(to:p(0.4+lean,0.94),control1:p(0.12,0.64),control2:p(0.31+lean,0.50))
+                path.addCurve(to:p(0.62,0.48),control1:p(0.47+lean,1.12),control2:p(0.65,0.75))
+                path.addCurve(to:p(0.77,0.68),control1:p(0.72,0.54),control2:p(0.70,0.79))
+                path.addCurve(to:p(1,0.28),control1:p(0.91,0.53),control2:p(0.87,0.34))
+            }
+            path.addLine(to:CGPoint(x:w+step*3,y:h))
+            path.closeSubpath()
+            let fill = Gradient(colors: [colors[layer].opacity(layer == 1 ? 0.42 : 1), colors[layer]])
+            context.fill(path, with: .linearGradient(fill, startPoint: CGPoint(x:0, y:h*0.55), endPoint: CGPoint(x:0, y:h)))
+        }
+        // Use the existing flame clock and keep the highlight continuous across the seam.
+        guard w > 40, h > 40 else { return }
+        let rim = Path(roundedRect: CGRect(x:1.5, y:1.5, width:w-3, height:h-3), cornerRadius:18.5)
+        context.stroke(rim, with:.color(.orange.opacity(0.55)), lineWidth:1)
+        guard !reduce else { return }
+        let perimeter = 2 * (w + h - 80) + 37 * Double.pi
+        let head = perimeter * (age / 4.2).truncatingRemainder(dividingBy:1)
+        let bands: [(Double, Double, Color)] = [
+            (90, 7, .orange.opacity(0.23)), (62, 3, .yellow.opacity(0.52)), (28, 2, .white)
+        ]
+        for (length, width, color) in bands {
+            let style = StrokeStyle(lineWidth: width, lineCap: .round,
+                                    dash: [length, perimeter-length], dashPhase: length-head)
+            context.stroke(rim, with: .color(color), style: style)
+        }
+    }
+}
+
+
+// The result stays visible while the identification clues are explored.
+private struct BirdVerdict: View {
+    let streak: Int
+    let hit: Bool
+    let name: String
+    @Environment(\.accessibilityReduceMotion) private var reduce
+    @State private var arrived = false
+    private var tint: Color { hit ? PerchPalette.correct : PerchPalette.retry }
+
+    var body: some View {
+        HStack(spacing: 14) {
+            ZStack {
+                if !reduce && hit && streak < 3 {
+                    ForEach(0..<8, id: \.self) { i in
+                        Capsule().fill(PerchPalette.charcoal.opacity(i.isMultiple(of: 2) ? 0.9 : 0.5))
+                            .frame(width: 3, height: 7)
+                            .offset(y: arrived ? -40 : -18)
+                            .rotationEffect(.degrees(Double(i) * 45 + 15))
+                    }
+                    .opacity(arrived ? 0 : 1)
+                    .animation(.easeOut(duration: 0.46).delay(0.06), value: arrived)
+                }
+                Circle().fill(hit && streak >= 3 ? PerchPalette.ivory : PerchPalette.charcoal)
+                if hit && streak >= 3 {
+                    StreakFlame(streak: streak)
+                } else {
+                    Image(systemName: hit ? "checkmark" : "xmark")
+                    .font(.system(size: 25, weight: .heavy))
+                    .foregroundColor(tint)
+                    .scaleEffect(arrived || reduce ? 1 : 0.35)
+                    .rotationEffect(.degrees(arrived || reduce ? 0 : -18))
+                    .animation(reduce ? nil : .spring(response: 0.32, dampingFraction: 0.57), value: arrived)
+                }
+            }
+            .frame(width: 54, height: 54)
+            .scaleEffect(arrived || reduce ? 1 : 0.32)
+            .animation(reduce ? nil : .spring(response: 0.42, dampingFraction: 0.55), value: arrived)
+            .accessibilityHidden(true)
+            VStack(alignment: .leading, spacing: 2) {
+                Text(hit ? (streak >= 3 ? "Correct! · \(streak) in a row" : "Correct!") : "Not quite · Correct answer")
+                    .font(.subheadline.bold()).foregroundStyle((hit && streak >= 5 ? PerchPalette.ivory : PerchPalette.charcoal).opacity(0.88))
+                Text(name).font(.custom(CWorldFonts.poppins(.semibold), size: 23)).foregroundStyle(hit && streak >= 5 ? PerchPalette.ivory : PerchPalette.charcoal)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+        }
+        .accessibilityElement(children: .combine)
+        .onAppear {
+            arrived = true
+            UIAccessibility.post(notification: .announcement, argument: (hit ? "Correct! " : "Not quite. Correct answer. ") + name + (hit && streak >= 3 ? ". \(streak) in a row." : ""))
+        }
+    }
+}
+
+private struct PracticeAdvanceStyle: ButtonStyle {
+    @Environment(\.accessibilityReduceMotion) private var reduce
+    @State private var hover = false
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label.font(.headline.bold())
+            .padding(.horizontal, 22).frame(minHeight: 48)
+            .foregroundStyle(PerchPalette.ivory)
+            .background(PerchPalette.charcoal, in: RoundedRectangle(cornerRadius: 15))
+            .compositingGroup().shadow(color: .black.opacity(0.36), radius: 0, y: configuration.isPressed ? 0 : 4)
+            .brightness(hover ? 0.09 : 0)
+            .offset(y: reduce ? 0 : configuration.isPressed ? 4 : hover ? -1 : 0)
+            .animation(reduce ? nil : .easeOut(duration: 0.11), value: configuration.isPressed)
+            .onHover { hover = $0 }
+    }
+}
+
 private struct AnswerMotion: GeometryEffect {
     var animatableData: CGFloat
     let hit: Bool
@@ -1392,9 +1706,22 @@ private struct AnswerMotion: GeometryEffect {
     func effectValue(size: CGSize) -> ProjectionTransform {
         let t = animatableData
         let decay = (1 - t) * (1 - t)
-        let x: CGFloat = hit ? 0 : -7 * sin(5 * .pi * t) * decay
-        let y: CGFloat = hit ? -4 * sin(3 * .pi * t) * decay : 0
+        let x: CGFloat = hit ? 0 : 8 * sin(4 * .pi * t) * (1 - 0.58 * t)
+        let y: CGFloat = hit ? -10 * sin(3 * .pi * t) * decay : 0
         return ProjectionTransform(CGAffineTransform(translationX: x, y: y))
+    }
+}
+
+private struct ChoiceEntrance: ViewModifier {
+    let order: Int
+    @Environment(\.accessibilityReduceMotion) private var reduce
+    @State private var shown = false
+    func body(content: Content) -> some View {
+        content.opacity(shown || reduce ? 1 : 0)
+            .offset(x: shown || reduce ? 0 : 32)
+            .onAppear {
+                withAnimation(reduce ? nil : .easeOut(duration: 0.28).delay(Double(order) * 0.055)) { shown = true }
+            }
     }
 }
 
@@ -1418,11 +1745,11 @@ private struct PerchAnswerStyle: ButtonStyle {
             let active = inside && enabled && outcome == .idle
             let pressed = configuration.isPressed && enabled && outcome == .idle
             let marked = outcome == .hit || outcome == .miss || outcome == .reveal
-            let delay = outcome == .reveal ? 0.17 : 0.0
+            let delay = outcome == .reveal ? 0.20 : 0.0
             let shape = RoundedRectangle(cornerRadius: 14, style: .continuous)
             let tint = outcome == .miss ? Color(red: 0.886, green: 0.612, blue: 0.486)
                                        : Color(red: 0.74, green: 0.86, blue: 0.66)
-            let edge = marked ? tint.opacity(0.65) : PerchPalette.ivory.opacity(0.22)
+            let edge = marked ? tint.opacity(0.7) : active ? PerchPalette.cream.opacity(0.8) : PerchPalette.ivory.opacity(0.32)
             return configuration.label
                 .padding(.trailing, 30)
                 .overlay(alignment: .trailing) {
@@ -1439,22 +1766,23 @@ private struct PerchAnswerStyle: ButtonStyle {
                             .animation(reduce ? nil : .spring(response: 0.23, dampingFraction: 0.58).delay(delay), value: marked)
                     }.accessibilityHidden(true)
                 }
-                .padding(14)
+                .padding(.horizontal, 15).padding(.vertical, 12)
                 .foregroundColor(marked ? PerchPalette.charcoal : PerchPalette.ivory)
-                .background(marked ? tint : active ? PerchPalette.cream.opacity(0.17) : PerchPalette.ivory.opacity(0.065), in: shape)
+                .background(marked ? tint : active ? PerchPalette.cream.opacity(0.21) : PerchPalette.ivory.opacity(0.10), in: shape)
                 .overlay(shape.strokeBorder(marked ? tint : PerchPalette.cream.opacity(active ? 0.8 : 0.13), lineWidth: 2))
                 .background {
-                    shape.strokeBorder(edge, lineWidth: 2)
-                        .offset(y: 2)
-                        .mask(Rectangle().frame(height: 2).offset(y: 2).frame(maxHeight: .infinity, alignment: .bottom))
+                    shape.strokeBorder(edge, lineWidth: 4)
+                        .offset(y: 4)
+                        .mask(Rectangle().frame(height: 6).offset(y: 4).frame(maxHeight: .infinity, alignment: .bottom))
                         .opacity(pressed ? 0 : 1)
                 }
                 .opacity(outcome == .muted ? 0.64 : 1)
                 .animation(reduce ? nil : .easeOut(duration: 0.12).delay(delay), value: outcome)
-                .offset(y: pressed && !reduce ? 2 : 0)
+                .scaleEffect(pressed && !reduce ? 0.985 : 1)
+                .offset(y: reduce ? 0 : pressed ? 4 : active ? -2 : 0)
                 .animation(reduce || pressed ? nil : .easeOut(duration: 0.1), value: pressed)
                 .modifier(AnswerMotion(animatableData: !reduce && (outcome == .hit || outcome == .miss) ? 1 : 0, hit: outcome == .hit))
-                .animation(reduce ? nil : .linear(duration: 0.33), value: outcome)
+                .animation(reduce ? nil : .linear(duration: outcome == .miss ? 0.2 : 0.34), value: outcome)
                 .contentShape(Rectangle())
                 .animation(reduce ? nil : .easeOut(duration: 0.14), value: active)
                 #if targetEnvironment(macCatalyst)
@@ -1529,6 +1857,35 @@ private final class BirdBrainCues: ObservableObject {
     let selection = UISelectionFeedbackGenerator()
     let notification = UINotificationFeedbackGenerator()
     let soft = UIImpactFeedbackGenerator(style: .soft)
+    let crisp = UIImpactFeedbackGenerator(style: .rigid)
+    private var followUp: Task<Void, Never>?
+
+    func cancelPulse() {
+        followUp?.cancel()
+        followUp = nil
+    }
+
+    func primeTouch() {
+        soft.prepare()
+        crisp.prepare()
+    }
+
+    func verdict(_ hit: Bool) {
+        cancelPulse()
+        if hit {
+            soft.impactOccurred(intensity: 0.52)
+            crisp.prepare()
+        } else {
+            soft.impactOccurred(intensity: 0.74)
+            soft.prepare()
+        }
+        followUp = Task { @MainActor [weak self] in
+            try? await Task.sleep(nanoseconds: hit ? 78_000_000 : 112_000_000)
+            guard !Task.isCancelled, let self else { return }
+            if hit { self.crisp.impactOccurred(intensity: 0.82) }
+            else { self.soft.impactOccurred(intensity: 0.32) }
+        }
+    }
     private var players: [String: AVAudioPlayer] = [:]
 
     func prepare() {
@@ -1632,6 +1989,11 @@ struct MacPerchView: View {
 
     private func slide(_ distance: CGFloat) -> AnyTransition {
         guard !reducedMotion else { return .identity }
+        if page == .practice {
+            let travel = min(184, abs(distance) * 2.75)
+            return .asymmetric(insertion: .opacity.combined(with: .offset(x: travel)),
+                               removal: .opacity.combined(with: .offset(x: -travel)))
+        }
         return .asymmetric(insertion: .opacity.combined(with: .offset(x: distance)), removal: .opacity)
     }
     @State private var catalog: PerchCatalog?
@@ -1667,6 +2029,8 @@ struct MacPerchView: View {
     @State private var answer: String?
     @State private var session = PerchProgress.Score()
     @State private var streak = 0
+    @State private var streakDay: BirdMissions?
+    private var celebrating: Bool { streakDay != nil && (page != .practice || !showingPick) }
     @State private var order: Order = .species
     @State private var ascending = true
     @State private var clearing = false
@@ -1685,10 +2049,7 @@ struct MacPerchView: View {
     }
 
     private func respond(_ correct: Bool) {
-        if touchEnabled {
-            if correct { cues.notification.notificationOccurred(.success) }
-            else { cues.soft.impactOccurred(intensity: 0.62) }
-        }
+        if touchEnabled { cues.verdict(correct) }
         if soundEnabled { cues.play(correct ? "note" : "retry") }
     }
 
@@ -1745,6 +2106,7 @@ struct MacPerchView: View {
                 ScrollViewReader { reader in
                     ScrollView {
                         VStack(spacing: 0) {
+                            if page == .practice { Color.clear.frame(height: 1).id("practice-top") }
                             if page == .progress {
                                 Color.clear.frame(height: 1).id("perch-progress-top")
                             }
@@ -1774,6 +2136,14 @@ struct MacPerchView: View {
                         }
                     }
                     .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+                    .onChange(of: showingPick) { picking in
+                        if page == .practice && !picking && answer != nil {
+                            reader.scrollTo("practice-top", anchor: .top)
+                        }
+                    }
+                    .onChange(of: answer) { value in
+                        if page == .practice && reducedMotion && value != nil { reader.scrollTo("practice-top", anchor: .top) }
+                    }
                     .task(id: earStats) {
                         guard page == .progress else { return }
                         await Task.yield()
@@ -1783,7 +2153,7 @@ struct MacPerchView: View {
                 }
                 .id(screenID)
                 .transition(slide((returning ? -1 : 1) * min(64, geometry.size.width * 0.09)))
-                .animation(reducedMotion ? nil : .easeOut(duration: 0.26), value: screenID)
+                .animation(reducedMotion ? nil : (page == .practice ? .easeInOut(duration: 0.4) : .easeOut(duration: 0.26)), value: screenID)
                 .clipped()
             }
             .padding(.top, compact ? 6 : geometry.size.height < 750 ? 12 : 24)
@@ -1795,13 +2165,27 @@ struct MacPerchView: View {
             PerchWoodland(home: page == .home, habitat: habitatID, entry: habitats[habitatID])
                 .ignoresSafeArea()
         }
+        .disabled(celebrating)
+        .accessibilityHidden(celebrating)
+        .overlay {
+            if celebrating, let report = streakDay {
+                BrainStreakCelebration(report: report) {
+                    withAnimation(reducedMotion ? nil : .easeOut(duration: 0.22)) { streakDay = nil }
+                }
+                .transition(.opacity)
+                .onAppear { audio.stop() }
+            }
+        }
         .task { habitats = await HabitatStore.shared.index() }
         .foregroundStyle(PerchPalette.ivory)
         .environment(\.colorScheme, .dark)
         .accentColor(PerchPalette.cream)
         .buttonStyle(PerchButtonStyle())
-        .onDisappear { audio.stop(); cues.stop() }
+        .onDisappear { audio.stop(); cues.stop(); cues.cancelPulse() }
+        .onChange(of: touchEnabled) { enabled in if !enabled { cues.cancelPulse() } }
         .onChange(of: page) { destination in
+            cues.cancelPulse()
+            if destination != .practice { streakDay = nil }
             if destination == .recap {
                 if soundEnabled { cues.play("finish") }
                 if touchEnabled { cues.notification.notificationOccurred(.success) }
@@ -1813,10 +2197,12 @@ struct MacPerchView: View {
         .onChange(of: previewPage) { _ in selectionTick() }
         .onChange(of: previewSounds) { _ in selectionTick() }
         .onChange(of: card?.id) { _ in
-            if touchEnabled { cues.notification.prepare(); cues.soft.prepare() }
+            if touchEnabled { cues.primeTouch() }
             if soundEnabled { cues.prepare() }
         }
-        .onChange(of: photo) { _ in selectionTick() }
+        .onChange(of: photo) { [previousCard = card?.id] _ in
+            if previousCard == card?.id { selectionTick() }
+        }
         .onChange(of: guidePhoto) {
             findingMark = false
             markHit = nil
@@ -2775,7 +3161,7 @@ struct MacPerchView: View {
                     ZStack {
                         StudyPhoto(photo: image, mark: guideHighlights && !findingMark ? clue : nil,
                                    challenge: findingMark ? clue : nil, onGuess: { hit in
-                            if hit { respond(true) } else { selectionTick() }
+                            respond(hit)
                             markHit = hit
                             findingMark = false
                             guideHighlights = true
@@ -2898,7 +3284,7 @@ struct MacPerchView: View {
     private func missions(_ deck: PerchCatalog, now: Date, showBadges: Bool) -> some View {
         let report = BirdMissions(deck.birds, sight: progress, ear: earProgress, now: now)
         return VStack(alignment: .leading, spacing: 10) {
-            StreakRibbon(report: report, compact: compact)
+            StreakRibbon(replay: { streakDay = report }, report: report, compact: compact)
                 .id(report.weekday)
             let items = showBadges ? report.badges : report.quests
             let earned = items.filter { $0.tier > 0 }.count
@@ -3007,6 +3393,13 @@ struct MacPerchView: View {
         openPage(.practice)
     }
 
+    private func advance(_ deck: PerchCatalog, from question: PerchCatalog.Question, retry: Bool = false) {
+        guard card?.id == question.id, answer != nil, !showingPick else { return }
+        cues.cancelPulse()
+        if touchEnabled && lesson?.complete != true { cues.crisp.impactOccurred(intensity: 0.42) }
+        next(deck, retry: retry)
+    }
+
     private func next(_ deck: PerchCatalog, retry: Bool = false) {
         audio.stop()
         let prepared = retry ? nil : upcoming
@@ -3061,21 +3454,22 @@ struct MacPerchView: View {
     private func choose(_ option: PerchCatalog.Bird, on question: PerchCatalog.Question) {
         guard question.id == card?.id, answer == nil else { return }
         let hit = option.id == question.bird.id
+        audio.stop()
+        respond(hit)
         let now = Date()
         let birds = catalog?.birds ?? []
         let before = BirdMissions(birds, sight: progress, ear: earProgress, now: now)
         let prior = activeRecord.mastery(question.bird.id)
         session.add(hit)
         streak = hit ? streak + 1 : 0
-        audio.stop()
-        respond(hit)
         justUnlocked = question.challenge == nil && !listening && hit && !progress.unlocked(question.bird.id)
         if listening {
             earProgress.record(question.bird.id, choice: option.id, file: clipID(question.bird.id), unsure: unsure, now: now, effortless: confidence == 4, target: progress.retention ?? 90)
         } else if question.challenge == nil {
             progress.record(question.bird.id, choice: option.id, file: question.photos[photo].file, unsure: unsure, now: now, effortless: confidence == 4)
         }
-        rewards = question.challenge == nil ? BirdMissions(birds, sight: progress, ear: earProgress, now: now).rewards(since: before) : []
+        let report = BirdMissions(birds, sight: progress, ear: earProgress, now: now)
+        rewards = question.challenge == nil ? report.rewards(since: before) : []
         let after = activeRecord.mastery(question.bird.id)
         let ranks = PerchProgress.Mastery.allCases
         let improved = prior != .unseen && ranks.firstIndex(of: after)! > ranks.firstIndex(of: prior)!
@@ -3087,19 +3481,20 @@ struct MacPerchView: View {
         } else if lesson == nil, !listening, !reviewOnly, upcoming == nil, let deck = selectedDeck ?? catalog {
             var record = progress
             if selectedDeck != nil { record.groups.removeAll(); record.localFilter = locationFilter }
-            upcoming = deck.question(record, previous: question.bird.id, mode: studyMode, atlas: atlas)
+            upcoming = deck.question(record, previous: question.bird.id, mode: studyMode, regional: selectedDeck != nil && !locationFilter.region.isEmpty, atlas: atlas)
         }
         save()
         withAnimation(reducedMotion ? nil : .easeInOut(duration: 0.28)) {
             zoom = false
             showingPick = !reducedMotion
+            if report.streak > before.streak { streakDay = report }
             showContrast = !hit && (activeRecord.confusions?[question.bird.id]?[option.id] ?? 0) > 1
             answer = option.id
         }
         if showingPick {
-            DispatchQueue.main.asyncAfter(deadline: .now() + (hit ? 0.46 : 0.68)) {
+            DispatchQueue.main.asyncAfter(deadline: .now() + (hit ? 0.55 : 0.78)) {
                 guard card?.id == question.id else { return }
-                withAnimation(reducedMotion ? nil : .easeInOut(duration: 0.24)) { showingPick = false }
+                withAnimation(reducedMotion ? nil : .easeOut(duration: 0.30)) { showingPick = false }
             }
         }
     }
@@ -3136,11 +3531,11 @@ struct MacPerchView: View {
                         .contentTransition(reducedMotion ? .identity : .numericText())
                         .animation(reducedMotion ? nil : .easeOut(duration: 0.2), value: session.total)
                         .fixedSize().accessibilityLabel("\(session.correct) of \(session.total) correct")
-                    if streak > 1 && !compact { Text("\(streak) in a row").foregroundColor(PerchPalette.cream) }
+                    if streak > 1 && !compact && (answer == nil || streak == 2) { Text("\(streak) in a row").foregroundColor(PerchPalette.cream) }
                 }.font(compact ? .subheadline : .body).monospacedDigit()
                 if !showingPick, let selected = card.options.first(where: { $0.id == answer }) {
                     feedback(deck, card, selected, size)
-                        .transition(reducedMotion ? .opacity : .opacity.combined(with: .offset(y: 14)))
+                        .transition(reducedMotion ? .identity : .opacity.combined(with: .offset(y: compact ? 38 : 52)))
                 } else if listening {
                     listeningCard(card)
                     answers(card).disabled(audio.current != clipID(card.bird.id) || audio.error != nil)
@@ -3251,12 +3646,20 @@ struct MacPerchView: View {
                 Text(difficulty.rawValue + (card.adaptiveStage.map { " · " + $0.rawValue } ?? ""))
                     .font(.caption.bold()).foregroundColor(PerchPalette.cream)
             }
-            Text(listening ? "Which bird do you hear?" : "What bird is this?").perchHeading(29)
+            if let answer {
+                let hit = answer == card.bird.id
+                Label(hit ? "Correct!" : "Not quite", systemImage: hit ? "checkmark.circle.fill" : "xmark.circle.fill")
+                    .font(.title2.bold()).foregroundStyle(hit ? PerchPalette.correct : PerchPalette.retry)
+                    .transition(reducedMotion ? .identity : .scale(scale: 0.8, anchor: .leading).combined(with: .opacity))
+            } else {
+                Text(listening ? "Which bird do you hear?" : "What bird is this?").perchHeading(29)
+            }
             ForEach(Array(card.options.enumerated()), id: \.element.id) { index, option in
                 Button { choose(option, on: card) } label: {
                     HStack(spacing: 12) {
-                        Text(String(index + 1)).font(.caption.bold()).frame(width: 26, height: 26)
-                            .background(PerchPalette.ivory.opacity(0.12), in: RoundedRectangle(cornerRadius: 7))
+                        Text(String(index + 1)).font(.subheadline.bold()).frame(width: 32, height: 32)
+                            .foregroundStyle(PerchPalette.charcoal)
+                            .background(PerchPalette.cream, in: RoundedRectangle(cornerRadius: 10))
                         Text(option.name).font(.custom(CWorldFonts.poppins(.semibold), size: 16)).multilineTextAlignment(.leading)
                         Spacer()
                     }
@@ -3264,11 +3667,12 @@ struct MacPerchView: View {
                 .buttonStyle(PerchAnswerStyle(outcome: answer == nil ? .idle :
                     answer == option.id ? (option.id == card.bird.id ? .hit : .miss) :
                     option.id == card.bird.id ? .reveal : .muted, prepareFeedback: {
-                        if touchEnabled { cues.notification.prepare(); cues.soft.prepare() }
+                        if touchEnabled { cues.primeTouch() }
                     }))
                 .disabled(answer != nil)
                 .accessibilityLabel(option.name)
                 .keyboardShortcut(KeyEquivalent(Character(String(index + 1))), modifiers: [])
+                .modifier(ChoiceEntrance(order: index))
             }
             if let stage = card.prompt {
                 Text(stage.hint).foregroundColor(PerchPalette.cream)
@@ -3359,17 +3763,34 @@ struct MacPerchView: View {
             : FieldGuide.features(for: bird).filter { name in
                 alternative.map { FieldGuide.features(for: $0).contains(name) } ?? false
             }
+        let hot = hit && streak >= 5
         let columns = alternative != nil && size.width >= 650 ? 2 : 1
         let height = min(350, max(190, size.height * 0.39))
         return VStack(alignment: .leading, spacing: 14) {
             BirdBrainStack(vertical: compact, spacing: 10) {
-                Label((hit ? "Correct · " : "Look closer · ") + bird.name,
-                      systemImage: hit ? "checkmark.circle.fill" : "arrow.triangle.2.circlepath")
-                    .font(.custom(CWorldFonts.poppins(.semibold), size: 20)).foregroundColor(hit ? PerchPalette.correct : PerchPalette.retry)
-                Spacer()
-                if !listening && !reviewOnly && self.lesson == nil { Button("Try another photo") { next(deck, retry: true) } }
-                Button(self.lesson?.complete == true ? "See results →" : "Next Bird →") { next(deck) }
-                    .buttonStyle(PerchButtonStyle(prominent: true)).keyboardShortcut(.defaultAction)
+                BirdVerdict(streak: streak, hit: hit, name: bird.name)
+                if !compact { Spacer(minLength: 6) }
+                HStack(spacing: 14) {
+                    if !listening && !reviewOnly && self.lesson == nil {
+                        Button("Try another photo") { advance(deck, from: card, retry: true) }
+                            .buttonStyle(.plain).font(.subheadline.bold()).foregroundStyle(hot ? PerchPalette.ivory : PerchPalette.charcoal)
+                    }
+                    if compact { Spacer(minLength: 0) }
+                    Button(self.lesson?.complete == true ? "See results →" : "Next Bird →") { advance(deck, from: card) }
+                        .buttonStyle(PracticeAdvanceStyle()).keyboardShortcut(.defaultAction)
+                }
+            }
+            .padding(compact ? 16 : 23)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background {
+                if hot {
+                    ZStack {
+                        Color(red: 0.29, green: 0.085, blue: 0.035)
+                        StreakFlame(streak: streak, banner: true)
+                    }.clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
+                } else {
+                    RoundedRectangle(cornerRadius: 20, style: .continuous).fill(hit ? PerchPalette.correct : PerchPalette.retry)
+                }
             }
             if let other = alternative, let count = mistakes[other.id], hit || count > 1 {
                 let skill = listening ? "by ear" : "by sight"
