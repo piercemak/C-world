@@ -93959,6 +93959,125 @@
     "activity": 80
    },
    "changes": "Excerpt, noise reduction and loudness normalization, additional spectral noise reduction and gain adjustment"
+  },
+  "gambels-quail": {
+   "file": "inat-1242804",
+   "title": "iNaturalist sound 1242804",
+   "artist": "Tero Linjama",
+   "source": "https://www.inaturalist.org/observations/250139552",
+   "license": "CC BY 4.0 · edited excerpt",
+   "terms": "https://creativecommons.org/licenses/by/4.0/",
+   "kind": "Recording",
+   "focus": {
+    "start": 7.41,
+    "end": 9.21,
+    "low": 1300,
+    "high": 3600,
+    "activity": 60
+   },
+   "changes": "Excerpt, noise reduction and loudness normalization"
+  },
+  "red-breasted-toucan": {
+   "file": "inat-1314403",
+   "title": "iNaturalist sound 1314403",
+   "artist": "Alex S. Rosa",
+   "source": "https://www.inaturalist.org/observations/262813083",
+   "license": "CC BY-SA 4.0 · edited excerpt",
+   "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "kind": "Recording",
+   "focus": {
+    "start": 8.12,
+    "end": 9.91,
+    "low": 2300,
+    "high": 2900,
+    "activity": 42
+   },
+   "changes": "Excerpt, noise reduction and loudness normalization"
+  },
+  "couchs-kingbird": {
+   "file": "inat-1459243",
+   "title": "iNaturalist sound 1459243",
+   "artist": "José Gerardo Velasco",
+   "source": "https://www.inaturalist.org/observations/280747163",
+   "license": "CC BY-SA 4.0 · edited excerpt",
+   "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "kind": "Recording",
+   "focus": {
+    "start": 8.15,
+    "end": 9.940000000000001,
+    "low": 2800,
+    "high": 4100,
+    "activity": 51
+   },
+   "changes": "Excerpt, noise reduction and loudness normalization"
+  },
+  "red-billed-leiothrix": {
+   "file": "inat-1629917",
+   "title": "iNaturalist sound 1629917",
+   "artist": "nebrooks",
+   "source": "https://www.inaturalist.org/observations/312543203",
+   "license": "CC BY 4.0 · edited excerpt",
+   "terms": "https://creativecommons.org/licenses/by/4.0/",
+   "kind": "Recording",
+   "focus": {
+    "start": 0.97,
+    "end": 2.76,
+    "low": 400,
+    "high": 2700,
+    "activity": 84
+   },
+   "changes": "Excerpt, noise reduction and loudness normalization"
+  },
+  "andean-gull": {
+   "file": "xc-251039",
+   "title": "Xeno-canto XC251039",
+   "artist": "Niels Krabbe",
+   "source": "https://xeno-canto.org/251039",
+   "license": "CC BY-SA 4.0 · edited excerpt",
+   "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "kind": "Call",
+   "focus": {
+    "start": 1.92,
+    "end": 3.7199999999999998,
+    "low": 300,
+    "high": 2400,
+    "activity": 39
+   },
+   "changes": "Excerpt, noise reduction and loudness normalization, trimmed to target phrase with edge fades"
+  },
+  "swainsons-thrush": {
+   "file": "xc-613535",
+   "title": "Xeno-canto XC613535",
+   "artist": "Doug Hynes",
+   "source": "https://xeno-canto.org/613535",
+   "license": "CC BY-SA 4.0 · edited excerpt",
+   "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "kind": "Song",
+   "focus": {
+    "start": 0.02,
+    "end": 1.81,
+    "low": 2100,
+    "high": 4500,
+    "activity": 53
+   },
+   "changes": "Excerpt, noise reduction and loudness normalization"
+  },
+  "american-golden-plover": {
+   "file": "xc-934270",
+   "title": "Xeno-canto XC934270",
+   "artist": "Doug Hynes",
+   "source": "https://xeno-canto.org/934270",
+   "license": "CC BY-SA 4.0 · edited excerpt",
+   "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "kind": "Recording",
+   "focus": {
+    "start": 2.2,
+    "end": 4,
+    "low": 2100,
+    "high": 3600,
+    "activity": 68
+   },
+   "changes": "Excerpt, noise reduction and loudness normalization"
   }
  },
  "alternates": {
