@@ -91987,6 +91987,1315 @@
     "activity": 90
    },
    "changes": "Excerpt, noise reduction and loudness normalization"
+  },
+  "red-throated-loon": {
+   "file": "inat-1195956",
+   "title": "iNaturalist sound 1195956",
+   "artist": "Ryan Hodnett",
+   "source": "https://www.inaturalist.org/observations/240457986",
+   "license": "CC BY-SA 4.0 · edited excerpt",
+   "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "kind": "Recording",
+   "focus": {
+    "start": 0.29,
+    "end": 2.08,
+    "low": 900,
+    "high": 1600,
+    "activity": 91
+   },
+   "changes": "Excerpt, noise reduction and loudness normalization"
+  },
+  "black-and-rufous-warbling-finch": {
+   "file": "inat-1201126",
+   "title": "iNaturalist sound 1201126",
+   "artist": "Naelin",
+   "source": "https://www.inaturalist.org/observations/241768311",
+   "license": "CC BY 4.0 · edited excerpt",
+   "terms": "https://creativecommons.org/licenses/by/4.0/",
+   "kind": "Recording",
+   "focus": {
+    "start": 7.89,
+    "end": 9.69,
+    "low": 300,
+    "high": 600,
+    "activity": 79
+   },
+   "changes": "Excerpt, noise reduction and loudness normalization"
+  },
+  "swallow-tanager": {
+   "file": "inat-1227709",
+   "title": "iNaturalist sound 1227709",
+   "artist": "agujaceratops",
+   "source": "https://www.inaturalist.org/observations/246938963",
+   "license": "CC BY 4.0 · edited excerpt",
+   "terms": "https://creativecommons.org/licenses/by/4.0/",
+   "kind": "Recording",
+   "focus": {
+    "start": 7.79,
+    "end": 9.58,
+    "low": 4400,
+    "high": 7400,
+    "activity": 77
+   },
+   "changes": "Excerpt, noise reduction and loudness normalization"
+  },
+  "orange-chinned-parakeet": {
+   "file": "inat-1292287",
+   "title": "iNaturalist sound 1292287",
+   "artist": "Eric Knight",
+   "source": "https://www.inaturalist.org/observations/259294520",
+   "license": "CC BY 4.0 · edited excerpt",
+   "terms": "https://creativecommons.org/licenses/by/4.0/",
+   "kind": "Recording",
+   "focus": {
+    "start": 2.5,
+    "end": 4.3,
+    "low": 300,
+    "high": 300,
+    "activity": 99
+   },
+   "changes": "Excerpt, noise reduction and loudness normalization"
+  },
+  "semipalmated-sandpiper": {
+   "file": "inat-1501971",
+   "title": "iNaturalist sound 1501971",
+   "artist": "kalvinchan",
+   "source": "https://www.inaturalist.org/observations/286401305",
+   "license": "CC0 · edited excerpt",
+   "terms": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "kind": "Recording",
+   "focus": {
+    "start": 5.66,
+    "end": 7.45,
+    "low": 400,
+    "high": 900,
+    "activity": 99
+   },
+   "changes": "Excerpt, noise reduction and loudness normalization"
+  },
+  "black-capped-donacobius": {
+   "file": "inat-1505488",
+   "title": "iNaturalist sound 1505488",
+   "artist": "Paulo C. O. Cunha",
+   "source": "https://www.inaturalist.org/observations/286869838",
+   "license": "CC BY 4.0 · edited excerpt",
+   "terms": "https://creativecommons.org/licenses/by/4.0/",
+   "kind": "Recording",
+   "focus": {
+    "start": 3.16,
+    "end": 4.96,
+    "low": 800,
+    "high": 4300,
+    "activity": 77
+   },
+   "changes": "Excerpt, noise reduction and loudness normalization"
+  },
+  "arctic-tern": {
+   "file": "inat-1578007",
+   "title": "iNaturalist sound 1578007",
+   "artist": "fake_id",
+   "source": "https://www.inaturalist.org/observations/300144073",
+   "license": "CC0 · edited excerpt",
+   "terms": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "kind": "Recording",
+   "focus": {
+    "start": 5.2,
+    "end": 6.99,
+    "low": 3000,
+    "high": 6800,
+    "activity": 83
+   },
+   "changes": "Excerpt, noise reduction and loudness normalization"
+  },
+  "marbled-murrelet": {
+   "file": "inat-1582130",
+   "title": "iNaturalist sound 1582130",
+   "artist": "daveincamas",
+   "source": "https://www.inaturalist.org/observations/301130982",
+   "license": "CC0 · edited excerpt",
+   "terms": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "kind": "Recording",
+   "focus": {
+    "start": 0.3,
+    "end": 2.1,
+    "low": 300,
+    "high": 400,
+    "activity": 99
+   },
+   "changes": "Excerpt, noise reduction and loudness normalization"
+  },
+  "buff-throated-saltator": {
+   "file": "inat-1669861",
+   "title": "iNaturalist sound 1669861",
+   "artist": "Cole Wolf",
+   "source": "https://www.inaturalist.org/observations/321344718",
+   "license": "CC BY 4.0 · edited excerpt",
+   "terms": "https://creativecommons.org/licenses/by/4.0/",
+   "kind": "Recording",
+   "focus": {
+    "start": 6.58,
+    "end": 8.370000000000001,
+    "low": 300,
+    "high": 7500,
+    "activity": 57
+   },
+   "changes": "Excerpt, noise reduction and loudness normalization"
+  },
+  "red-junglefowl": {
+   "file": "inat-1713167",
+   "title": "iNaturalist sound 1713167",
+   "artist": "Sam Hambly",
+   "source": "https://www.inaturalist.org/observations/330307367",
+   "license": "CC BY 4.0 · edited excerpt",
+   "terms": "https://creativecommons.org/licenses/by/4.0/",
+   "kind": "Call",
+   "focus": {
+    "start": 1.01,
+    "end": 2.81,
+    "low": 1000,
+    "high": 2100,
+    "activity": 69
+   },
+   "changes": "Excerpt, noise reduction and loudness normalization"
+  },
+  "sulphur-bellied-flycatcher": {
+   "file": "inat-1744341",
+   "title": "iNaturalist sound 1744341",
+   "artist": "Guy Babineau",
+   "source": "https://www.inaturalist.org/observations/335213317",
+   "license": "CC BY 4.0 · edited excerpt",
+   "terms": "https://creativecommons.org/licenses/by/4.0/",
+   "kind": "Recording",
+   "focus": {
+    "start": 1.51,
+    "end": 3.3,
+    "low": 300,
+    "high": 800,
+    "activity": 99
+   },
+   "changes": "Excerpt, noise reduction and loudness normalization"
+  },
+  "five-striped-sparrow": {
+   "file": "inat-1744627",
+   "title": "iNaturalist sound 1744627",
+   "artist": "Guy Babineau",
+   "source": "https://www.inaturalist.org/observations/335224017",
+   "license": "CC BY 4.0 · edited excerpt",
+   "terms": "https://creativecommons.org/licenses/by/4.0/",
+   "kind": "Recording",
+   "focus": {
+    "start": 1.06,
+    "end": 2.85,
+    "low": 300,
+    "high": 6400,
+    "activity": 80
+   },
+   "changes": "Excerpt, noise reduction and loudness normalization"
+  },
+  "orange-winged-amazon": {
+   "file": "inat-1757715",
+   "title": "iNaturalist sound 1757715",
+   "artist": "Matteo Bellucci",
+   "source": "https://www.inaturalist.org/observations/337278894",
+   "license": "CC BY 4.0 · edited excerpt",
+   "terms": "https://creativecommons.org/licenses/by/4.0/",
+   "kind": "Recording",
+   "focus": {
+    "start": 1.95,
+    "end": 3.75,
+    "low": 300,
+    "high": 3300,
+    "activity": 84
+   },
+   "changes": "Excerpt, noise reduction and loudness normalization"
+  },
+  "golden-billed-saltator": {
+   "file": "inat-1799512",
+   "title": "iNaturalist sound 1799512",
+   "artist": "ferferrari",
+   "source": "https://www.inaturalist.org/observations/342191170",
+   "license": "CC0 · edited excerpt",
+   "terms": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "kind": "Recording",
+   "focus": {
+    "start": 1.87,
+    "end": 3.67,
+    "low": 300,
+    "high": 5000,
+    "activity": 33
+   },
+   "changes": "Excerpt, noise reduction and loudness normalization"
+  },
+  "american-three-toed-woodpecker": {
+   "file": "inat-1829315",
+   "title": "iNaturalist sound 1829315",
+   "artist": "kalvinchan",
+   "source": "https://www.inaturalist.org/observations/346013638",
+   "license": "CC0 · edited excerpt",
+   "terms": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "kind": "Recording",
+   "focus": {
+    "start": 0.03,
+    "end": 1.82,
+    "low": 500,
+    "high": 3800,
+    "activity": 42
+   },
+   "changes": "Excerpt, noise reduction and loudness normalization"
+  },
+  "says-phoebe": {
+   "file": "inat-1932049",
+   "title": "iNaturalist sound 1932049",
+   "artist": "Indio Brown",
+   "source": "https://www.inaturalist.org/observations/359092979",
+   "license": "CC BY 4.0 · edited excerpt",
+   "terms": "https://creativecommons.org/licenses/by/4.0/",
+   "kind": "Recording",
+   "focus": {
+    "start": 3.28,
+    "end": 5.08,
+    "low": 2600,
+    "high": 3300,
+    "activity": 37
+   },
+   "changes": "Excerpt, noise reduction and loudness normalization"
+  },
+  "crimson-crested-woodpecker": {
+   "file": "inat-1939641",
+   "title": "iNaturalist sound 1939641",
+   "artist": "Fundacion ProAves",
+   "source": "https://www.inaturalist.org/observations/360064992",
+   "license": "CC BY-SA 4.0 · edited excerpt",
+   "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "kind": "Recording",
+   "focus": {
+    "start": 1.56,
+    "end": 3.35,
+    "low": 5800,
+    "high": 5900,
+    "activity": 91
+   },
+   "changes": "Excerpt, noise reduction and loudness normalization"
+  },
+  "black-necked-stilt": {
+   "file": "inat-1995589",
+   "title": "iNaturalist sound 1995589",
+   "artist": "Ali Powell",
+   "source": "https://www.inaturalist.org/observations/367471921",
+   "license": "CC BY 4.0 · edited excerpt",
+   "terms": "https://creativecommons.org/licenses/by/4.0/",
+   "kind": "Recording",
+   "focus": {
+    "start": 7.39,
+    "end": 9.18,
+    "low": 300,
+    "high": 300,
+    "activity": 56
+   },
+   "changes": "Excerpt, noise reduction and loudness normalization"
+  },
+  "picui-ground-dove": {
+   "file": "inat-2007669",
+   "title": "iNaturalist sound 2007669",
+   "artist": "Joaquín Krasuk",
+   "source": "https://www.inaturalist.org/observations/369289977",
+   "license": "CC BY 4.0 · edited excerpt",
+   "terms": "https://creativecommons.org/licenses/by/4.0/",
+   "kind": "Recording",
+   "focus": {
+    "start": 0.3,
+    "end": 2.1,
+    "low": 300,
+    "high": 800,
+    "activity": 99
+   },
+   "changes": "Excerpt, noise reduction and loudness normalization"
+  },
+  "golden-winged-warbler": {
+   "file": "inat-2014082",
+   "title": "iNaturalist sound 2014082",
+   "artist": "Dan MacNeal",
+   "source": "https://www.inaturalist.org/observations/370286775",
+   "license": "CC BY 4.0 · edited excerpt",
+   "terms": "https://creativecommons.org/licenses/by/4.0/",
+   "kind": "Recording",
+   "focus": {
+    "start": 6.76,
+    "end": 8.55,
+    "low": 2200,
+    "high": 4800,
+    "activity": 67
+   },
+   "changes": "Excerpt, noise reduction and loudness normalization"
+  },
+  "green-tailed-towhee": {
+   "file": "inat-2022672",
+   "title": "iNaturalist sound 2022672",
+   "artist": "Sadie P",
+   "source": "https://www.inaturalist.org/observations/371824493",
+   "license": "CC BY 4.0 · edited excerpt",
+   "terms": "https://creativecommons.org/licenses/by/4.0/",
+   "kind": "Recording",
+   "focus": {
+    "start": 0.61,
+    "end": 2.4,
+    "low": 3600,
+    "high": 5600,
+    "activity": 55
+   },
+   "changes": "Excerpt, noise reduction and loudness normalization"
+  },
+  "chestnut-sided-warbler": {
+   "file": "inat-2047991",
+   "title": "iNaturalist sound 2047991",
+   "artist": "robinlanark",
+   "source": "https://www.inaturalist.org/observations/376385848",
+   "license": "CC0 · edited excerpt",
+   "terms": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "kind": "Recording",
+   "focus": {
+    "start": 4.13,
+    "end": 5.92,
+    "low": 300,
+    "high": 600,
+    "activity": 81
+   },
+   "changes": "Excerpt, noise reduction and loudness normalization"
+  },
+  "tennessee-warbler": {
+   "file": "inat-2053038",
+   "title": "iNaturalist sound 2053038",
+   "artist": "Jenny Schuur",
+   "source": "https://www.inaturalist.org/observations/377349855",
+   "license": "CC BY 4.0 · edited excerpt",
+   "terms": "https://creativecommons.org/licenses/by/4.0/",
+   "kind": "Recording",
+   "focus": {
+    "start": 0.32,
+    "end": 2.11,
+    "low": 300,
+    "high": 400,
+    "activity": 42
+   },
+   "changes": "Excerpt, noise reduction and loudness normalization"
+  },
+  "red-vented-bulbul": {
+   "file": "inat-2071617",
+   "title": "iNaturalist sound 2071617",
+   "artist": "damienxw",
+   "source": "https://www.inaturalist.org/observations/381296190",
+   "license": "CC0 · edited excerpt",
+   "terms": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "kind": "Recording",
+   "focus": {
+    "start": 3.4,
+    "end": 5.2,
+    "low": 300,
+    "high": 400,
+    "activity": 94
+   },
+   "changes": "Excerpt, noise reduction and loudness normalization"
+  },
+  "yellow-bellied-elaenia": {
+   "file": "inat-2072390",
+   "title": "iNaturalist sound 2072390",
+   "artist": "Fabrício Mil Homens Riella",
+   "source": "https://www.inaturalist.org/observations/381481240",
+   "license": "CC BY 4.0 · edited excerpt",
+   "terms": "https://creativecommons.org/licenses/by/4.0/",
+   "kind": "Recording",
+   "focus": {
+    "start": 4.62,
+    "end": 6.42,
+    "low": 300,
+    "high": 3200,
+    "activity": 60
+   },
+   "changes": "Excerpt, noise reduction and loudness normalization"
+  },
+  "ovenbird": {
+   "file": "inat-2072530",
+   "title": "iNaturalist sound 2072530",
+   "artist": "northerly",
+   "source": "https://www.inaturalist.org/observations/381515468",
+   "license": "CC BY 4.0 · edited excerpt",
+   "terms": "https://creativecommons.org/licenses/by/4.0/",
+   "kind": "Recording",
+   "focus": {
+    "start": 0.21,
+    "end": 2,
+    "low": 3600,
+    "high": 6800,
+    "activity": 66
+   },
+   "changes": "Excerpt, noise reduction and loudness normalization"
+  },
+  "gray-kingbird": {
+   "file": "inat-2074832",
+   "title": "iNaturalist sound 2074832",
+   "artist": "zm77",
+   "source": "https://www.inaturalist.org/observations/382003571",
+   "license": "CC BY 4.0 · edited excerpt",
+   "terms": "https://creativecommons.org/licenses/by/4.0/",
+   "kind": "Recording",
+   "focus": {
+    "start": 0.42,
+    "end": 2.21,
+    "low": 3900,
+    "high": 4800,
+    "activity": 51
+   },
+   "changes": "Excerpt, noise reduction and loudness normalization"
+  },
+  "red-kite": {
+   "file": "inat-2113050",
+   "title": "iNaturalist sound 2113050",
+   "artist": "Roland Gromes",
+   "source": "https://www.inaturalist.org/observations/389995928",
+   "license": "CC BY 4.0 · edited excerpt",
+   "terms": "https://creativecommons.org/licenses/by/4.0/",
+   "kind": "Recording",
+   "focus": {
+    "start": 0.41,
+    "end": 2.21,
+    "low": 2100,
+    "high": 2800,
+    "activity": 91
+   },
+   "changes": "Excerpt, noise reduction and loudness normalization"
+  },
+  "southern-lapwing": {
+   "file": "inat-2123823",
+   "title": "iNaturalist sound 2123823",
+   "artist": "Joaquín Krasuk",
+   "source": "https://www.inaturalist.org/observations/392264868",
+   "license": "CC BY 4.0 · edited excerpt",
+   "terms": "https://creativecommons.org/licenses/by/4.0/",
+   "kind": "Recording",
+   "focus": {
+    "start": 0.07,
+    "end": 1.87,
+    "low": 300,
+    "high": 3300,
+    "activity": 65
+   },
+   "changes": "Excerpt, noise reduction and loudness normalization"
+  },
+  "rufous-hornero": {
+   "file": "inat-2125097",
+   "title": "iNaturalist sound 2125097",
+   "artist": "Joaquín Krasuk",
+   "source": "https://www.inaturalist.org/observations/392544493",
+   "license": "CC BY 4.0 · edited excerpt",
+   "terms": "https://creativecommons.org/licenses/by/4.0/",
+   "kind": "Recording",
+   "focus": {
+    "start": 0.02,
+    "end": 1.82,
+    "low": 3300,
+    "high": 4800,
+    "activity": 36
+   },
+   "changes": "Excerpt, noise reduction and loudness normalization"
+  },
+  "turquoise-fronted-amazon": {
+   "file": "inat-2138725",
+   "title": "iNaturalist sound 2138725",
+   "artist": "Joaquín Krasuk",
+   "source": "https://www.inaturalist.org/observations/395448728",
+   "license": "CC BY 4.0 · edited excerpt",
+   "terms": "https://creativecommons.org/licenses/by/4.0/",
+   "kind": "Recording",
+   "focus": {
+    "start": 2.85,
+    "end": 4.640000000000001,
+    "low": 300,
+    "high": 400,
+    "activity": 100
+   },
+   "changes": "Excerpt, noise reduction and loudness normalization"
+  },
+  "red-legged-seriema": {
+   "file": "inat-2160826",
+   "title": "iNaturalist sound 2160826",
+   "artist": "Gabriel",
+   "source": "https://www.inaturalist.org/observations/400726102",
+   "license": "CC BY 4.0 · edited excerpt",
+   "terms": "https://creativecommons.org/licenses/by/4.0/",
+   "kind": "Recording",
+   "focus": {
+    "start": 3.3,
+    "end": 5.09,
+    "low": 1400,
+    "high": 2000,
+    "activity": 64
+   },
+   "changes": "Excerpt, noise reduction and loudness normalization"
+  },
+  "ruddy-turnstone": {
+   "file": "inat-2161182",
+   "title": "iNaturalist sound 2161182",
+   "artist": "Sam Hambly",
+   "source": "https://www.inaturalist.org/observations/400830530",
+   "license": "CC BY 4.0 · edited excerpt",
+   "terms": "https://creativecommons.org/licenses/by/4.0/",
+   "kind": "Recording",
+   "focus": {
+    "start": 4.6,
+    "end": 6.3999999999999995,
+    "low": 300,
+    "high": 500,
+    "activity": 99
+   },
+   "changes": "Excerpt, noise reduction and loudness normalization"
+  },
+  "solitary-sandpiper": {
+   "file": "inat-2171375",
+   "title": "iNaturalist sound 2171375",
+   "artist": "Zoe O.",
+   "source": "https://www.inaturalist.org/observations/403150937",
+   "license": "CC BY 4.0 · edited excerpt",
+   "terms": "https://creativecommons.org/licenses/by/4.0/",
+   "kind": "Recording",
+   "focus": {
+    "start": 0.66,
+    "end": 2.45,
+    "low": 3800,
+    "high": 6300,
+    "activity": 23
+   },
+   "changes": "Excerpt, noise reduction and loudness normalization"
+  },
+  "olive-sided-flycatcher": {
+   "file": "inat-2189559",
+   "title": "iNaturalist sound 2189559",
+   "artist": "Zoe O.",
+   "source": "https://www.inaturalist.org/observations/406832500",
+   "license": "CC BY 4.0 · edited excerpt",
+   "terms": "https://creativecommons.org/licenses/by/4.0/",
+   "kind": "Recording",
+   "focus": {
+    "start": 3.86,
+    "end": 5.65,
+    "low": 2400,
+    "high": 5100,
+    "activity": 38
+   },
+   "changes": "Excerpt, noise reduction and loudness normalization"
+  },
+  "groove-billed-ani": {
+   "file": "inat-2194907",
+   "title": "iNaturalist sound 2194907",
+   "artist": "Jeffrey Harris",
+   "source": "https://www.inaturalist.org/observations/407955396",
+   "license": "CC BY 4.0 · edited excerpt",
+   "terms": "https://creativecommons.org/licenses/by/4.0/",
+   "kind": "Recording",
+   "focus": {
+    "start": 7.45,
+    "end": 9.24,
+    "low": 600,
+    "high": 1400,
+    "activity": 91
+   },
+   "changes": "Excerpt, noise reduction and loudness normalization"
+  },
+  "northern-saw-whet-owl": {
+   "file": "inat-2196426",
+   "title": "iNaturalist sound 2196426",
+   "artist": "Zoe O.",
+   "source": "https://www.inaturalist.org/observations/408282648",
+   "license": "CC BY 4.0 · edited excerpt",
+   "terms": "https://creativecommons.org/licenses/by/4.0/",
+   "kind": "Recording",
+   "focus": {
+    "start": 5.29,
+    "end": 7.08,
+    "low": 1100,
+    "high": 3000,
+    "activity": 98
+   },
+   "changes": "Excerpt, noise reduction and loudness normalization"
+  },
+  "swallow-tailed-manakin": {
+   "file": "inat-2201930",
+   "title": "iNaturalist sound 2201930",
+   "artist": "Donald Davesne",
+   "source": "https://www.inaturalist.org/observations/406144097",
+   "license": "CC BY 4.0 · edited excerpt",
+   "terms": "https://creativecommons.org/licenses/by/4.0/",
+   "kind": "Recording",
+   "focus": {
+    "start": 1.26,
+    "end": 3.06,
+    "low": 300,
+    "high": 400,
+    "activity": 43
+   },
+   "changes": "Excerpt, noise reduction and loudness normalization"
+  },
+  "chestnut-backed-chickadee": {
+   "file": "inat-2207007",
+   "title": "iNaturalist sound 2207007",
+   "artist": "Kalvin Chan",
+   "source": "https://www.inaturalist.org/observations/410412368",
+   "license": "CC BY 4.0 · edited excerpt",
+   "terms": "https://creativecommons.org/licenses/by/4.0/",
+   "kind": "Recording",
+   "focus": {
+    "start": 1.54,
+    "end": 3.33,
+    "low": 5400,
+    "high": 6600,
+    "activity": 16
+   },
+   "changes": "Excerpt, noise reduction and loudness normalization"
+  },
+  "gray-cowled-wood-rail": {
+   "file": "inat-2213568",
+   "title": "iNaturalist sound 2213568",
+   "artist": "Guillaume Delaitre",
+   "source": "https://www.inaturalist.org/observations/411647551",
+   "license": "CC BY 4.0 · edited excerpt",
+   "terms": "https://creativecommons.org/licenses/by/4.0/",
+   "kind": "Recording",
+   "focus": {
+    "start": 8.17,
+    "end": 9.96,
+    "low": 1100,
+    "high": 1600,
+    "activity": 91
+   },
+   "changes": "Excerpt, noise reduction and loudness normalization"
+  },
+  "rufous-collared-sparrow": {
+   "file": "inat-2216903",
+   "title": "iNaturalist sound 2216903",
+   "artist": "Cristiane Colodel",
+   "source": "https://www.inaturalist.org/observations/412305713",
+   "license": "CC BY 4.0 · edited excerpt",
+   "terms": "https://creativecommons.org/licenses/by/4.0/",
+   "kind": "Recording",
+   "focus": {
+    "start": 6.03,
+    "end": 7.83,
+    "low": 3400,
+    "high": 5100,
+    "activity": 49
+   },
+   "changes": "Excerpt, noise reduction and loudness normalization"
+  },
+  "surucua-trogon": {
+   "file": "inat-2216904",
+   "title": "iNaturalist sound 2216904",
+   "artist": "Cristiane Colodel",
+   "source": "https://www.inaturalist.org/observations/412305972",
+   "license": "CC BY 4.0 · edited excerpt",
+   "terms": "https://creativecommons.org/licenses/by/4.0/",
+   "kind": "Recording",
+   "focus": {
+    "start": 0.23,
+    "end": 2.02,
+    "low": 1200,
+    "high": 2600,
+    "activity": 82
+   },
+   "changes": "Excerpt, noise reduction and loudness normalization"
+  },
+  "rock-wren": {
+   "file": "inat-2221500",
+   "title": "iNaturalist sound 2221500",
+   "artist": "L Reid",
+   "source": "https://www.inaturalist.org/observations/413207228",
+   "license": "CC BY 4.0 · edited excerpt",
+   "terms": "https://creativecommons.org/licenses/by/4.0/",
+   "kind": "Recording",
+   "focus": {
+    "start": 5.3,
+    "end": 7.09,
+    "low": 3100,
+    "high": 4400,
+    "activity": 19
+   },
+   "changes": "Excerpt, noise reduction and loudness normalization"
+  },
+  "boreal-owl": {
+   "file": "inat-2228266",
+   "title": "iNaturalist sound 2228266",
+   "artist": "Andrejus Gaidamavičius",
+   "source": "https://www.inaturalist.org/observations/414556348",
+   "license": "CC BY 4.0 · edited excerpt",
+   "terms": "https://creativecommons.org/licenses/by/4.0/",
+   "kind": "Recording",
+   "focus": {
+    "start": 1.77,
+    "end": 3.56,
+    "low": 1100,
+    "high": 1800,
+    "activity": 16
+   },
+   "changes": "Excerpt, noise reduction and loudness normalization"
+  },
+  "eurasian-tree-sparrow": {
+   "file": "inat-2229068",
+   "title": "iNaturalist sound 2229068",
+   "artist": "Полина Полежанкина",
+   "source": "https://www.inaturalist.org/observations/414695762",
+   "license": "CC BY 4.0 · edited excerpt",
+   "terms": "https://creativecommons.org/licenses/by/4.0/",
+   "kind": "Recording",
+   "focus": {
+    "start": 8.17,
+    "end": 9.96,
+    "low": 2600,
+    "high": 5200,
+    "activity": 25
+   },
+   "changes": "Excerpt, noise reduction and loudness normalization"
+  },
+  "swinhoes-white-eye": {
+   "file": "inat-2243772",
+   "title": "iNaturalist sound 2243772",
+   "artist": "Richard Littauer",
+   "source": "https://www.inaturalist.org/observations/417411532",
+   "license": "CC BY 4.0 · edited excerpt",
+   "terms": "https://creativecommons.org/licenses/by/4.0/",
+   "kind": "Recording",
+   "focus": {
+    "start": 8.19,
+    "end": 9.98,
+    "low": 4300,
+    "high": 4700,
+    "activity": 26
+   },
+   "changes": "Excerpt, noise reduction and loudness normalization"
+  },
+  "brambling": {
+   "file": "inat-2245050",
+   "title": "iNaturalist sound 2245050",
+   "artist": "Benjamin Schedl",
+   "source": "https://www.inaturalist.org/observations/417662171",
+   "license": "CC BY 4.0 · edited excerpt",
+   "terms": "https://creativecommons.org/licenses/by/4.0/",
+   "kind": "Recording",
+   "focus": {
+    "start": 1.23,
+    "end": 3.02,
+    "low": 300,
+    "high": 500,
+    "activity": 100
+   },
+   "changes": "Excerpt, noise reduction and loudness normalization"
+  },
+  "rose-ringed-parakeet": {
+   "file": "inat-2261767",
+   "title": "iNaturalist sound 2261767",
+   "artist": "erica387",
+   "source": "https://www.inaturalist.org/observations/420272917",
+   "license": "CC0 · edited excerpt",
+   "terms": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "kind": "Recording",
+   "focus": {
+    "start": 5.67,
+    "end": 7.47,
+    "low": 300,
+    "high": 7800,
+    "activity": 35
+   },
+   "changes": "Excerpt, noise reduction and loudness normalization"
+  },
+  "bicolored-wren": {
+   "file": "inat-289106",
+   "title": "iNaturalist sound 289106",
+   "artist": "Jorge I. Merchán Mayorga",
+   "source": "https://www.inaturalist.org/observations/90413463",
+   "license": "CC BY-SA 4.0 · edited excerpt",
+   "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "kind": "Recording",
+   "focus": {
+    "start": 6.67,
+    "end": 8.46,
+    "low": 300,
+    "high": 1600,
+    "activity": 56
+   },
+   "changes": "Excerpt, noise reduction and loudness normalization"
+  },
+  "red-knot": {
+   "file": "inat-432787",
+   "title": "iNaturalist sound 432787",
+   "artist": "Dan MacNeal",
+   "source": "https://www.inaturalist.org/observations/116402934",
+   "license": "CC BY 4.0 · edited excerpt",
+   "terms": "https://creativecommons.org/licenses/by/4.0/",
+   "kind": "Recording",
+   "focus": {
+    "start": 1.04,
+    "end": 2.83,
+    "low": 1000,
+    "high": 2300,
+    "activity": 73
+   },
+   "changes": "Excerpt, noise reduction and loudness normalization"
+  },
+  "amazon-kingfisher": {
+   "file": "inat-472606",
+   "title": "iNaturalist sound 472606",
+   "artist": "Eduardo Luis Beltrocco",
+   "source": "https://www.inaturalist.org/observations/121897912",
+   "license": "CC BY 4.0 · edited excerpt",
+   "terms": "https://creativecommons.org/licenses/by/4.0/",
+   "kind": "Recording",
+   "focus": {
+    "start": 2.68,
+    "end": 4.470000000000001,
+    "low": 300,
+    "high": 900,
+    "activity": 98
+   },
+   "changes": "Excerpt, noise reduction and loudness normalization"
+  },
+  "crimson-backed-tanager": {
+   "file": "inat-605844",
+   "title": "iNaturalist sound 605844",
+   "artist": "tomaugust",
+   "source": "https://www.inaturalist.org/observations/149894284",
+   "license": "CC0 · edited excerpt",
+   "terms": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "kind": "Recording",
+   "focus": {
+    "start": 2.37,
+    "end": 4.17,
+    "low": 300,
+    "high": 400,
+    "activity": 99
+   },
+   "changes": "Excerpt, noise reduction and loudness normalization"
+  },
+  "many-colored-rush-tyrant": {
+   "file": "inat-788798",
+   "title": "iNaturalist sound 788798",
+   "artist": "Franco Arenas",
+   "source": "https://www.inaturalist.org/observations/177461207",
+   "license": "CC BY 4.0 · edited excerpt",
+   "terms": "https://creativecommons.org/licenses/by/4.0/",
+   "kind": "Recording",
+   "focus": {
+    "start": 0.02,
+    "end": 1.82,
+    "low": 300,
+    "high": 1800,
+    "activity": 92
+   },
+   "changes": "Excerpt, noise reduction and loudness normalization"
+  },
+  "great-gray-owl": {
+   "file": "inat-803022",
+   "title": "iNaturalist sound 803022",
+   "artist": "Sean Frey",
+   "source": "https://www.inaturalist.org/observations/180919343",
+   "license": "CC BY 4.0 · edited excerpt",
+   "terms": "https://creativecommons.org/licenses/by/4.0/",
+   "kind": "Recording",
+   "focus": {
+    "start": 1.08,
+    "end": 2.87,
+    "low": 2600,
+    "high": 5900,
+    "activity": 18
+   },
+   "changes": "Excerpt, noise reduction and loudness normalization"
+  },
+  "least-grebe": {
+   "file": "inat-871325",
+   "title": "iNaturalist sound 871325",
+   "artist": "Richard Littauer",
+   "source": "https://www.inaturalist.org/observations/194930484",
+   "license": "CC BY 4.0 · edited excerpt",
+   "terms": "https://creativecommons.org/licenses/by/4.0/",
+   "kind": "Recording",
+   "focus": {
+    "start": 6.56,
+    "end": 8.35,
+    "low": 300,
+    "high": 300,
+    "activity": 20
+   },
+   "changes": "Excerpt, noise reduction and loudness normalization"
+  },
+  "thick-billed-longspur": {
+   "file": "inat-961960",
+   "title": "iNaturalist sound 961960",
+   "artist": "Spencer Hurt",
+   "source": "https://www.inaturalist.org/observations/206449777",
+   "license": "CC BY 4.0 · edited excerpt",
+   "terms": "https://creativecommons.org/licenses/by/4.0/",
+   "kind": "Recording",
+   "focus": {
+    "start": 3.22,
+    "end": 5.01,
+    "low": 300,
+    "high": 3700,
+    "activity": 93
+   },
+   "changes": "Excerpt, noise reduction and loudness normalization"
+  },
+  "green-winged-teal": {
+   "file": "xc-1089314",
+   "title": "Xeno-canto XC1089314",
+   "artist": "Noé Ferrari",
+   "source": "https://xeno-canto.org/1089314",
+   "license": "CC BY 4.0 · edited excerpt",
+   "terms": "https://creativecommons.org/licenses/by/4.0/",
+   "kind": "Call",
+   "focus": {
+    "start": 7.9,
+    "end": 9.690000000000001,
+    "low": 300,
+    "high": 2200,
+    "activity": 99
+   },
+   "changes": "Excerpt, noise reduction and loudness normalization"
+  },
+  "california-quail": {
+   "file": "xc-109825",
+   "title": "Xeno-canto XC109825",
+   "artist": "Jonathon Jongsma",
+   "source": "https://xeno-canto.org/109825",
+   "license": "CC BY-SA 3.0 · edited excerpt",
+   "terms": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "kind": "Call",
+   "focus": {
+    "start": 6.65,
+    "end": 8.440000000000001,
+    "low": 800,
+    "high": 1100,
+    "activity": 81
+   },
+   "changes": "Excerpt, noise reduction and loudness normalization"
+  },
+  "spanish-sparrow": {
+   "file": "xc-1143446",
+   "title": "Xeno-canto XC1143446",
+   "artist": "Tanguy Loïs",
+   "source": "https://xeno-canto.org/1143446",
+   "license": "CC BY-SA 4.0 · edited excerpt",
+   "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "kind": "Call",
+   "focus": {
+    "start": 4.29,
+    "end": 6.08,
+    "low": 2900,
+    "high": 3600,
+    "activity": 34
+   },
+   "changes": "Excerpt, noise reduction and loudness normalization"
+  },
+  "greylag-goose": {
+   "file": "xc-1174837",
+   "title": "Xeno-canto XC1174837",
+   "artist": "Petr Holecek",
+   "source": "https://xeno-canto.org/1174837",
+   "license": "CC0 · edited excerpt",
+   "terms": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "kind": "Call",
+   "focus": {
+    "start": 5.46,
+    "end": 7.25,
+    "low": 900,
+    "high": 1300,
+    "activity": 97
+   },
+   "changes": "Excerpt, noise reduction and loudness normalization"
+  },
+  "tropical-screech-owl": {
+   "file": "xc-205020",
+   "title": "Xeno-canto XC205020",
+   "artist": "Gabriele Magurno",
+   "source": "https://xeno-canto.org/205020",
+   "license": "CC BY-SA 4.0 · edited excerpt",
+   "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "kind": "Song",
+   "focus": {
+    "start": 6.04,
+    "end": 7.83,
+    "low": 700,
+    "high": 900,
+    "activity": 62
+   },
+   "changes": "Excerpt, noise reduction and loudness normalization"
+  },
+  "scarlet-bellied-mountain-tanager": {
+   "file": "xc-242103",
+   "title": "Xeno-canto XC242103",
+   "artist": "Niels Krabbe",
+   "source": "https://xeno-canto.org/242103",
+   "license": "CC BY-SA 4.0 · edited excerpt",
+   "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "kind": "Song",
+   "focus": {
+    "start": 2.08,
+    "end": 3.87,
+    "low": 300,
+    "high": 3900,
+    "activity": 99
+   },
+   "changes": "Excerpt, noise reduction and loudness normalization"
+  },
+  "bluish-gray-saltator": {
+   "file": "xc-243056",
+   "title": "Xeno-canto XC243056",
+   "artist": "Niels Krabbe",
+   "source": "https://xeno-canto.org/243056",
+   "license": "CC BY-SA 4.0 · edited excerpt",
+   "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "kind": "Song",
+   "focus": {
+    "start": 0.96,
+    "end": 2.75,
+    "low": 1400,
+    "high": 2500,
+    "activity": 64
+   },
+   "changes": "Excerpt, noise reduction and loudness normalization"
+  },
+  "white-winged-swallow": {
+   "file": "xc-243135",
+   "title": "Xeno-canto XC243135",
+   "artist": "Niels Krabbe",
+   "source": "https://xeno-canto.org/243135",
+   "license": "CC BY-SA 4.0 · edited excerpt",
+   "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "kind": "Call",
+   "focus": {
+    "start": 4.95,
+    "end": 6.75,
+    "low": 4900,
+    "high": 6700,
+    "activity": 91
+   },
+   "changes": "Excerpt, noise reduction and loudness normalization"
+  },
+  "golden-tanager": {
+   "file": "xc-243142",
+   "title": "Xeno-canto XC243142",
+   "artist": "Niels Krabbe",
+   "source": "https://xeno-canto.org/243142",
+   "license": "CC BY-SA 4.0 · edited excerpt",
+   "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "kind": "Call",
+   "focus": {
+    "start": 0.05,
+    "end": 1.84,
+    "low": 5500,
+    "high": 7600,
+    "activity": 72
+   },
+   "changes": "Excerpt, noise reduction and loudness normalization"
+  },
+  "scrub-tanager": {
+   "file": "xc-243163",
+   "title": "Xeno-canto XC243163",
+   "artist": "Niels Krabbe",
+   "source": "https://xeno-canto.org/243163",
+   "license": "CC BY-SA 4.0 · edited excerpt",
+   "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "kind": "Song",
+   "focus": {
+    "start": 4.11,
+    "end": 5.9,
+    "low": 300,
+    "high": 7000,
+    "activity": 53
+   },
+   "changes": "Excerpt, noise reduction and loudness normalization"
+  },
+  "tufted-tit-tyrant": {
+   "file": "xc-248683",
+   "title": "Xeno-canto XC248683",
+   "artist": "Niels Krabbe",
+   "source": "https://xeno-canto.org/248683",
+   "license": "CC BY-SA 4.0 · edited excerpt",
+   "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "kind": "Recording",
+   "focus": {
+    "start": 4.19,
+    "end": 5.98,
+    "low": 4300,
+    "high": 5800,
+    "activity": 38
+   },
+   "changes": "Excerpt, noise reduction and loudness normalization"
+  },
+  "red-crested-finch": {
+   "file": "xc-250723",
+   "title": "Xeno-canto XC250723",
+   "artist": "Niels Krabbe",
+   "source": "https://xeno-canto.org/250723",
+   "license": "CC BY-SA 4.0 · edited excerpt",
+   "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "kind": "Song",
+   "focus": {
+    "start": 5.62,
+    "end": 7.41,
+    "low": 2800,
+    "high": 4800,
+    "activity": 65
+   },
+   "changes": "Excerpt, noise reduction and loudness normalization"
+  },
+  "warbling-masked-flowerpiercer": {
+   "file": "xc-250775",
+   "title": "Xeno-canto XC250775",
+   "artist": "Niels Krabbe",
+   "source": "https://xeno-canto.org/250775",
+   "license": "CC BY-SA 4.0 · edited excerpt",
+   "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "kind": "Call",
+   "focus": {
+    "start": 0.39,
+    "end": 2.18,
+    "low": 4400,
+    "high": 6800,
+    "activity": 5
+   },
+   "changes": "Excerpt, noise reduction and loudness normalization"
+  },
+  "andean-guan": {
+   "file": "xc-251315",
+   "title": "Xeno-canto XC251315",
+   "artist": "Niels Krabbe",
+   "source": "https://xeno-canto.org/251315",
+   "license": "CC BY-SA 4.0 · edited excerpt",
+   "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "kind": "Call",
+   "focus": {
+    "start": 0.91,
+    "end": 2.7,
+    "low": 1100,
+    "high": 3400,
+    "activity": 74
+   },
+   "changes": "Excerpt, noise reduction and loudness normalization"
+  },
+  "gadwall": {
+   "file": "xc-436359",
+   "title": "Xeno-canto XC436359",
+   "artist": "Joost van Bruggen",
+   "source": "https://xeno-canto.org/436359",
+   "license": "CC BY-SA 4.0 · edited excerpt",
+   "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "kind": "Call",
+   "focus": {
+    "start": 4.76,
+    "end": 6.55,
+    "low": 1800,
+    "high": 3400,
+    "activity": 58
+   },
+   "changes": "Excerpt, noise reduction and loudness normalization"
+  },
+  "eurasian-moorhen": {
+   "file": "xc-436938",
+   "title": "Xeno-canto XC436938",
+   "artist": "Joost van Bruggen",
+   "source": "https://xeno-canto.org/436938",
+   "license": "CC BY-SA 4.0 · edited excerpt",
+   "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "kind": "Call",
+   "focus": {
+    "start": 0.46,
+    "end": 2.2600000000000002,
+    "low": 2100,
+    "high": 3500,
+    "activity": 17
+   },
+   "changes": "Excerpt, noise reduction and loudness normalization"
+  },
+  "violet-green-swallow": {
+   "file": "xc-550991",
+   "title": "Xeno-canto XC550991",
+   "artist": "Peter Wilton",
+   "source": "https://xeno-canto.org/550991",
+   "license": "CC BY-SA 4.0 · edited excerpt",
+   "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "kind": "Call",
+   "focus": {
+    "start": 6.3,
+    "end": 8.1,
+    "low": 3400,
+    "high": 5800,
+    "activity": 61
+   },
+   "changes": "Excerpt, noise reduction and loudness normalization"
+  },
+  "manx-shearwater": {
+   "file": "xc-670087",
+   "title": "Xeno-canto XC670087",
+   "artist": "Hugo Leclerc",
+   "source": "https://xeno-canto.org/670087",
+   "license": "CC BY 4.0 · edited excerpt",
+   "terms": "https://creativecommons.org/licenses/by/4.0/",
+   "kind": "Call",
+   "focus": {
+    "start": 1.97,
+    "end": 3.76,
+    "low": 800,
+    "high": 1500,
+    "activity": 81
+   },
+   "changes": "Excerpt, noise reduction and loudness normalization"
+  },
+  "spot-breasted-woodpecker": {
+   "file": "xc-719869",
+   "title": "Xeno-canto XC719869",
+   "artist": "Hugo Oliveros-Salas",
+   "source": "https://xeno-canto.org/719869",
+   "license": "CC0 · edited excerpt",
+   "terms": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "kind": "Call",
+   "focus": {
+    "start": 7.42,
+    "end": 9.21,
+    "low": 300,
+    "high": 1700,
+    "activity": 69
+   },
+   "changes": "Excerpt, noise reduction and loudness normalization"
+  },
+  "long-tailed-jaeger": {
+   "file": "xc-755411",
+   "title": "Xeno-canto XC755411",
+   "artist": "Davyd Betchkal",
+   "source": "https://xeno-canto.org/755411",
+   "license": "CC0 · edited excerpt",
+   "terms": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "kind": "Call",
+   "focus": {
+    "start": 6.66,
+    "end": 8.45,
+    "low": 300,
+    "high": 2500,
+    "activity": 91
+   },
+   "changes": "Excerpt, noise reduction and loudness normalization"
+  },
+  "black-browed-albatross": {
+   "file": "xc-864005",
+   "title": "Xeno-canto XC864005",
+   "artist": "Kevin Guille",
+   "source": "https://xeno-canto.org/864005",
+   "license": "CC0 · edited excerpt",
+   "terms": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "kind": "Recording",
+   "focus": {
+    "start": 3.7,
+    "end": 5.5,
+    "low": 300,
+    "high": 1100,
+    "activity": 74
+   },
+   "changes": "Excerpt, noise reduction and loudness normalization"
   }
  },
  "alternates": {
