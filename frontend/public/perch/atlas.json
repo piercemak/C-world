@@ -94214,6 +94214,329 @@
     "activity": 22
    },
    "changes": "Excerpt, noise reduction and loudness normalization, trimmed to target phrase with edge fades"
+  },
+  "black-throated-sparrow": {
+   "file": "inat-1064428",
+   "title": "iNaturalist sound 1064428",
+   "artist": "Navin Sasikumar",
+   "source": "https://www.inaturalist.org/observations/218763592",
+   "license": "CC BY 4.0 · edited excerpt",
+   "terms": "https://creativecommons.org/licenses/by/4.0/",
+   "kind": "Recording",
+   "focus": {
+    "start": 6.69,
+    "end": 8.48,
+    "low": 4900,
+    "high": 6800,
+    "activity": 33
+   },
+   "changes": "Excerpt, noise reduction and loudness normalization"
+  },
+  "laughing-falcon": {
+   "file": "inat-1151875",
+   "title": "iNaturalist sound 1151875",
+   "artist": "Arturo Benavides-Mendoza",
+   "source": "https://www.inaturalist.org/observations/233594287",
+   "license": "CC BY 4.0 · edited excerpt",
+   "terms": "https://creativecommons.org/licenses/by/4.0/",
+   "kind": "Recording",
+   "focus": {
+    "start": 7.59,
+    "end": 9.379999999999999,
+    "low": 1300,
+    "high": 1900,
+    "activity": 93
+   },
+   "changes": "Excerpt, noise reduction and loudness normalization"
+  },
+  "long-billed-thrasher": {
+   "file": "inat-1925500",
+   "title": "iNaturalist sound 1925500",
+   "artist": "IDClaire",
+   "source": "https://www.inaturalist.org/observations/358159344",
+   "license": "CC BY 4.0 · edited excerpt",
+   "terms": "https://creativecommons.org/licenses/by/4.0/",
+   "kind": "Recording",
+   "focus": {
+    "start": 3.53,
+    "end": 5.32,
+    "low": 300,
+    "high": 3600,
+    "activity": 53
+   },
+   "changes": "Excerpt, noise reduction and loudness normalization"
+  },
+  "ladder-backed-woodpecker": {
+   "file": "inat-2131046",
+   "title": "iNaturalist sound 2131046",
+   "artist": "Samuel Maddux",
+   "source": "https://www.inaturalist.org/observations/393807882",
+   "license": "CC BY 4.0 · edited excerpt",
+   "terms": "https://creativecommons.org/licenses/by/4.0/",
+   "kind": "Recording",
+   "focus": {
+    "start": 0.07,
+    "end": 1.87,
+    "low": 5300,
+    "high": 7800,
+    "activity": 96
+   },
+   "changes": "Excerpt, noise reduction and loudness normalization"
+  },
+  "red-shouldered-macaw": {
+   "file": "inat-2189917",
+   "title": "iNaturalist sound 2189917",
+   "artist": "Claudio Martins de Souza",
+   "source": "https://www.inaturalist.org/observations/406892349",
+   "license": "CC BY-SA 4.0 · edited excerpt",
+   "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "kind": "Recording",
+   "focus": {
+    "start": 6.87,
+    "end": 8.66,
+    "low": 300,
+    "high": 600,
+    "activity": 97
+   },
+   "changes": "Excerpt, noise reduction and loudness normalization"
+  },
+  "warbling-white-eye": {
+   "file": "inat-2224703",
+   "title": "iNaturalist sound 2224703",
+   "artist": "Mateusz Bronikowski",
+   "source": "https://www.inaturalist.org/observations/413921125",
+   "license": "CC BY 4.0 · edited excerpt",
+   "terms": "https://creativecommons.org/licenses/by/4.0/",
+   "kind": "Recording",
+   "focus": {
+    "start": 7.98,
+    "end": 9.77,
+    "low": 300,
+    "high": 1500,
+    "activity": 60
+   },
+   "changes": "Excerpt, noise reduction and loudness normalization"
+  },
+  "european-goldfinch": {
+   "file": "inat-2268603",
+   "title": "iNaturalist sound 2268603",
+   "artist": "Sylvain Gérard",
+   "source": "https://www.inaturalist.org/observations/421454141",
+   "license": "CC BY 4.0 · edited excerpt",
+   "terms": "https://creativecommons.org/licenses/by/4.0/",
+   "kind": "Recording",
+   "focus": {
+    "start": 2.45,
+    "end": 4.25,
+    "low": 300,
+    "high": 900,
+    "activity": 100
+   },
+   "changes": "Excerpt, noise reduction and loudness normalization"
+  },
+  "california-gnatcatcher": {
+   "file": "inat-304831",
+   "title": "iNaturalist sound 304831",
+   "artist": "andy71",
+   "source": "https://www.inaturalist.org/observations/94649979",
+   "license": "CC0 · edited excerpt",
+   "terms": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "kind": "Recording",
+   "focus": {
+    "start": 2.95,
+    "end": 4.74,
+    "low": 300,
+    "high": 400,
+    "activity": 100
+   },
+   "changes": "Excerpt, noise reduction and loudness normalization"
+  },
+  "american-dipper": {
+   "file": "inat-372709",
+   "title": "iNaturalist sound 372709",
+   "artist": "kalvinchan",
+   "source": "https://www.inaturalist.org/observations/108631787",
+   "license": "CC0 · edited excerpt",
+   "terms": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "kind": "Recording",
+   "focus": {
+    "start": 0.23,
+    "end": 2.0300000000000002,
+    "low": 2900,
+    "high": 4000,
+    "activity": 47
+   },
+   "changes": "Excerpt, noise reduction and loudness normalization, trimmed to target phrase with edge fades"
+  },
+  "black-throated-blue-warbler": {
+   "file": "xc-1199769",
+   "title": "Xeno-canto XC1199769",
+   "artist": "drytortuga",
+   "source": "https://xeno-canto.org/1199769",
+   "license": "CC BY-SA 4.0 · edited excerpt",
+   "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "kind": "Song",
+   "focus": {
+    "start": 1.58,
+    "end": 3.37,
+    "low": 4300,
+    "high": 6300,
+    "activity": 74
+   },
+   "changes": "Excerpt, noise reduction and loudness normalization, trimmed to target phrase with edge fades"
+  },
+  "bran-colored-flycatcher": {
+   "file": "xc-250134",
+   "title": "Xeno-canto XC250134",
+   "artist": "Niels Krabbe",
+   "source": "https://xeno-canto.org/250134",
+   "license": "CC BY-SA 4.0 · edited excerpt",
+   "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "kind": "Call",
+   "focus": {
+    "start": 3.68,
+    "end": 5.470000000000001,
+    "low": 300,
+    "high": 300,
+    "activity": 54
+   },
+   "changes": "Excerpt, noise reduction and loudness normalization"
+  },
+  "snail-kite": {
+   "file": "xc-251465",
+   "title": "Xeno-canto XC251465",
+   "artist": "Niels Krabbe",
+   "source": "https://xeno-canto.org/251465",
+   "license": "CC BY-SA 4.0 · edited excerpt",
+   "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "kind": "Recording",
+   "focus": {
+    "start": 5.58,
+    "end": 7.38,
+    "low": 300,
+    "high": 300,
+    "activity": 78
+   },
+   "changes": "Excerpt, noise reduction and loudness normalization"
+  },
+  "barnacle-goose": {
+   "file": "xc-433386",
+   "title": "Xeno-canto XC433386",
+   "artist": "Joost van Bruggen",
+   "source": "https://xeno-canto.org/433386",
+   "license": "CC BY-SA 4.0 · edited excerpt",
+   "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "kind": "Call",
+   "focus": {
+    "start": 7.28,
+    "end": 9.08,
+    "low": 1600,
+    "high": 2100,
+    "activity": 43
+   },
+   "changes": "Excerpt, noise reduction and loudness normalization, trimmed to target phrase with edge fades"
+  },
+  "american-bittern": {
+   "file": "xc-451067",
+   "title": "Xeno-canto XC451067",
+   "artist": "Justin Watts",
+   "source": "https://xeno-canto.org/451067",
+   "license": "CC BY-SA 4.0 · edited excerpt",
+   "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "kind": "Song",
+   "focus": {
+    "start": 5.82,
+    "end": 7.61,
+    "low": 300,
+    "high": 300,
+    "activity": 30
+   },
+   "changes": "Excerpt, noise reduction and loudness normalization"
+  },
+  "black-backed-woodpecker": {
+   "file": "xc-461334",
+   "title": "Xeno-canto XC461334",
+   "artist": "Justin Watts",
+   "source": "https://xeno-canto.org/461334",
+   "license": "CC BY-SA 4.0 · edited excerpt",
+   "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "kind": "Call",
+   "focus": {
+    "start": 5.59,
+    "end": 7.38,
+    "low": 400,
+    "high": 900,
+    "activity": 100
+   },
+   "changes": "Excerpt, noise reduction and loudness normalization"
+  },
+  "bells-vireo": {
+   "file": "xc-757877",
+   "title": "Xeno-canto XC757877",
+   "artist": "Robert Benson",
+   "source": "https://xeno-canto.org/757877",
+   "license": "CC BY-SA 4.0 · edited excerpt",
+   "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "kind": "Song",
+   "focus": {
+    "start": 2.78,
+    "end": 4.57,
+    "low": 2800,
+    "high": 3900,
+    "activity": 37
+   },
+   "changes": "Excerpt, noise reduction and loudness normalization"
+  },
+  "black-bellied-plover": {
+   "file": "xc-818497",
+   "title": "Xeno-canto XC818497",
+   "artist": "Sonothèque ADVL",
+   "source": "https://xeno-canto.org/818497",
+   "license": "CC0 · edited excerpt",
+   "terms": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "kind": "Call",
+   "focus": {
+    "start": 1.54,
+    "end": 3.33,
+    "low": 2300,
+    "high": 3300,
+    "activity": 47
+   },
+   "changes": "Excerpt, noise reduction and loudness normalization"
+  },
+  "blyths-pipit": {
+   "file": "xc-926678",
+   "title": "Xeno-canto XC926678",
+   "artist": "Jochem Verweij",
+   "source": "https://xeno-canto.org/926678",
+   "license": "CC BY-SA 4.0 · edited excerpt",
+   "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "kind": "Call",
+   "focus": {
+    "start": 3.81,
+    "end": 5.61,
+    "low": 3100,
+    "high": 5800,
+    "activity": 15
+   },
+   "changes": "Excerpt, noise reduction and loudness normalization"
+  },
+  "eastern-yellow-wagtail": {
+   "file": "xc-930657",
+   "title": "Xeno-canto XC930657",
+   "artist": "Jochem Verweij",
+   "source": "https://xeno-canto.org/930657",
+   "license": "CC BY-SA 4.0 · edited excerpt",
+   "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "kind": "Call",
+   "focus": {
+    "start": 8.16,
+    "end": 9.95,
+    "low": 5400,
+    "high": 6800,
+    "activity": 23
+   },
+   "changes": "Excerpt, noise reduction and loudness normalization"
   }
  },
  "alternates": {
