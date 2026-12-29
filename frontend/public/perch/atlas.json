@@ -93398,6 +93398,57 @@
     "activity": 11
    },
    "changes": "Excerpt, noise reduction and loudness normalization"
+  },
+  "campo-flicker": {
+   "file": "inat-2007938",
+   "title": "iNaturalist sound 2007938",
+   "artist": "Nicolas Olejnik",
+   "source": "https://www.inaturalist.org/observations/369341217",
+   "license": "CC BY 4.0 · edited excerpt",
+   "terms": "https://creativecommons.org/licenses/by/4.0/",
+   "kind": "Recording",
+   "focus": {
+    "start": 4.15,
+    "end": 5.94,
+    "low": 2300,
+    "high": 2500,
+    "activity": 54
+   },
+   "changes": "Excerpt, noise reduction and loudness normalization"
+  },
+  "chestnut-eared-aracari": {
+   "file": "inat-2264486",
+   "title": "iNaturalist sound 2264486",
+   "artist": "Jose Gutierrez Higa",
+   "source": "https://www.inaturalist.org/observations/420756228",
+   "license": "CC BY 4.0 · edited excerpt",
+   "terms": "https://creativecommons.org/licenses/by/4.0/",
+   "kind": "Recording",
+   "focus": {
+    "start": 8.02,
+    "end": 9.809999999999999,
+    "low": 300,
+    "high": 900,
+    "activity": 99
+   },
+   "changes": "Excerpt, noise reduction and loudness normalization"
+  },
+  "tawny-tufted-flycatcher": {
+   "file": "xc-251136",
+   "title": "Xeno-canto XC251136",
+   "artist": "Niels Krabbe",
+   "source": "https://xeno-canto.org/251136",
+   "license": "CC BY-SA 4.0 · edited excerpt",
+   "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "kind": "Call",
+   "focus": {
+    "start": 0.32,
+    "end": 2.11,
+    "low": 3900,
+    "high": 5100,
+    "activity": 30
+   },
+   "changes": "Excerpt, noise reduction and loudness normalization"
   }
  },
  "alternates": {
