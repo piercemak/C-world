@@ -104,3 +104,12 @@ class AccountApprovalRequest(models.Model):
 
     def __str__(self):
         return f"{self.user.username} ({self.status})"
+
+
+class BirdBrainProgress(models.Model):
+    profile = models.OneToOneField(Profile, on_delete=models.CASCADE, related_name="birdbrain")
+    snapshot = models.JSONField(default=dict)
+    receipts = models.JSONField(default=list)
+    answers = models.PositiveBigIntegerField(default=0)
+    correct = models.PositiveBigIntegerField(default=0)
+    updated_at = models.DateTimeField(auto_now=True)
