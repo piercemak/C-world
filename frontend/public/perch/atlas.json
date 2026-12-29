@@ -93296,6 +93296,108 @@
     "activity": 74
    },
    "changes": "Excerpt, noise reduction and loudness normalization"
+  },
+  "palila": {
+   "file": "inat-1737479",
+   "title": "iNaturalist sound 1737479",
+   "artist": "damienxw",
+   "source": "https://www.inaturalist.org/observations/334178087",
+   "license": "CC0 · edited excerpt",
+   "terms": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "kind": "Recording",
+   "focus": {
+    "start": 2.76,
+    "end": 4.55,
+    "low": 2300,
+    "high": 3800,
+    "activity": 38
+   },
+   "changes": "Excerpt, noise reduction and loudness normalization"
+  },
+  "black-capped-vireo": {
+   "file": "inat-2011025",
+   "title": "iNaturalist sound 2011025",
+   "artist": "Noland Martin",
+   "source": "https://www.inaturalist.org/observations/369858076",
+   "license": "CC BY 4.0 · edited excerpt",
+   "terms": "https://creativecommons.org/licenses/by/4.0/",
+   "kind": "Recording",
+   "focus": {
+    "start": 3.74,
+    "end": 5.53,
+    "low": 3300,
+    "high": 5800,
+    "activity": 42
+   },
+   "changes": "Excerpt, noise reduction and loudness normalization"
+  },
+  "fulvous-whistling-duck": {
+   "file": "inat-2137017",
+   "title": "iNaturalist sound 2137017",
+   "artist": "Joaquín Krasuk",
+   "source": "https://www.inaturalist.org/observations/395127412",
+   "license": "CC BY 4.0 · edited excerpt",
+   "terms": "https://creativecommons.org/licenses/by/4.0/",
+   "kind": "Recording",
+   "focus": {
+    "start": 4.31,
+    "end": 6.109999999999999,
+    "low": 400,
+    "high": 4800,
+    "activity": 19
+   },
+   "changes": "Excerpt, noise reduction and loudness normalization"
+  },
+  "rufous-bellied-thrush": {
+   "file": "inat-2230212",
+   "title": "iNaturalist sound 2230212",
+   "artist": "Donald Davesne",
+   "source": "https://www.inaturalist.org/observations/414894243",
+   "license": "CC BY 4.0 · edited excerpt",
+   "terms": "https://creativecommons.org/licenses/by/4.0/",
+   "kind": "Recording",
+   "focus": {
+    "start": 2.46,
+    "end": 4.25,
+    "low": 1900,
+    "high": 2900,
+    "activity": 66
+   },
+   "changes": "Excerpt, noise reduction and loudness normalization"
+  },
+  "red-capped-cardinal": {
+   "file": "xc-242921",
+   "title": "Xeno-canto XC242921",
+   "artist": "Niels Krabbe",
+   "source": "https://xeno-canto.org/242921",
+   "license": "CC BY-SA 4.0 · edited excerpt",
+   "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "kind": "Song",
+   "focus": {
+    "start": 1.99,
+    "end": 3.7800000000000002,
+    "low": 2900,
+    "high": 5600,
+    "activity": 43
+   },
+   "changes": "Excerpt, noise reduction and loudness normalization"
+  },
+  "northern-wheatear": {
+   "file": "xc-900706",
+   "title": "Xeno-canto XC900706",
+   "artist": "Jochem verweij",
+   "source": "https://xeno-canto.org/900706",
+   "license": "CC BY-SA 4.0 · edited excerpt",
+   "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "kind": "Recording",
+   "focus": {
+    "start": 1.17,
+    "end": 2.96,
+    "low": 4300,
+    "high": 4900,
+    "activity": 11
+   },
+   "changes": "Excerpt, noise reduction and loudness normalization"
   }
  },
  "alternates": {
