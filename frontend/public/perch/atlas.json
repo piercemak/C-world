@@ -93449,6 +93449,227 @@
     "activity": 30
    },
    "changes": "Excerpt, noise reduction and loudness normalization"
+  },
+  "american-coot": {
+   "file": "inat-1369794",
+   "title": "iNaturalist sound 1369794",
+   "artist": "Dan MacNeal",
+   "source": "https://www.inaturalist.org/observations/269719333",
+   "license": "CC BY 4.0 · edited excerpt",
+   "terms": "https://creativecommons.org/licenses/by/4.0/",
+   "kind": "Recording",
+   "focus": {
+    "start": 0.17,
+    "end": 1.96,
+    "low": 800,
+    "high": 2800,
+    "activity": 33
+   },
+   "changes": "Excerpt, noise reduction and loudness normalization"
+  },
+  "streaked-saltator": {
+   "file": "inat-1445118",
+   "title": "iNaturalist sound 1445118",
+   "artist": "Henrry",
+   "source": "https://www.inaturalist.org/observations/279057812",
+   "license": "CC BY 4.0 · edited excerpt",
+   "terms": "https://creativecommons.org/licenses/by/4.0/",
+   "kind": "Recording",
+   "focus": {
+    "start": 0.99,
+    "end": 2.7800000000000002,
+    "low": 300,
+    "high": 2100,
+    "activity": 83
+   },
+   "changes": "Excerpt, noise reduction and loudness normalization"
+  },
+  "common-tern": {
+   "file": "inat-1965774",
+   "title": "iNaturalist sound 1965774",
+   "artist": "Eliass Tāre",
+   "source": "https://www.inaturalist.org/observations/363417424",
+   "license": "CC BY 4.0 · edited excerpt",
+   "terms": "https://creativecommons.org/licenses/by/4.0/",
+   "kind": "Recording",
+   "focus": {
+    "start": 5.27,
+    "end": 7.069999999999999,
+    "low": 300,
+    "high": 3100,
+    "activity": 54
+   },
+   "changes": "Excerpt, noise reduction and loudness normalization"
+  },
+  "bachmans-sparrow": {
+   "file": "inat-2011837",
+   "title": "iNaturalist sound 2011837",
+   "artist": "Grant Foster",
+   "source": "https://www.inaturalist.org/observations/368741198",
+   "license": "CC BY 4.0 · edited excerpt",
+   "terms": "https://creativecommons.org/licenses/by/4.0/",
+   "kind": "Recording",
+   "focus": {
+    "start": 6.32,
+    "end": 8.11,
+    "low": 3300,
+    "high": 4900,
+    "activity": 64
+   },
+   "changes": "Excerpt, noise reduction and loudness normalization"
+  },
+  "swainsons-warbler": {
+   "file": "inat-2042830",
+   "title": "iNaturalist sound 2042830",
+   "artist": "Ken Clark",
+   "source": "https://www.inaturalist.org/observations/375393722",
+   "license": "CC BY 4.0 · edited excerpt",
+   "terms": "https://creativecommons.org/licenses/by/4.0/",
+   "kind": "Recording",
+   "focus": {
+    "start": 6.22,
+    "end": 8.02,
+    "low": 4400,
+    "high": 5400,
+    "activity": 70
+   },
+   "changes": "Excerpt, noise reduction and loudness normalization"
+  },
+  "yellow-chinned-spinetail": {
+   "file": "inat-2131732",
+   "title": "iNaturalist sound 2131732",
+   "artist": "gabrielfialho",
+   "source": "https://www.inaturalist.org/observations/393964661",
+   "license": "CC0 · edited excerpt",
+   "terms": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "kind": "Recording",
+   "focus": {
+    "start": 6.26,
+    "end": 8.05,
+    "low": 300,
+    "high": 400,
+    "activity": 100
+   },
+   "changes": "Excerpt, noise reduction and loudness normalization"
+  },
+  "black-billed-cuckoo": {
+   "file": "inat-2138303",
+   "title": "iNaturalist sound 2138303",
+   "artist": "Andre Knocklein",
+   "source": "https://www.inaturalist.org/observations/395373068",
+   "license": "CC BY 4.0 · edited excerpt",
+   "terms": "https://creativecommons.org/licenses/by/4.0/",
+   "kind": "Recording",
+   "focus": {
+    "start": 0.05,
+    "end": 1.84,
+    "low": 1300,
+    "high": 6900,
+    "activity": 73
+   },
+   "changes": "Excerpt, noise reduction and loudness normalization"
+  },
+  "chopi-blackbird": {
+   "file": "inat-2245564",
+   "title": "iNaturalist sound 2245564",
+   "artist": "Jose Gutierrez Higa",
+   "source": "https://www.inaturalist.org/observations/417759439",
+   "license": "CC BY 4.0 · edited excerpt",
+   "terms": "https://creativecommons.org/licenses/by/4.0/",
+   "kind": "Recording",
+   "focus": {
+    "start": 6.01,
+    "end": 7.8,
+    "low": 300,
+    "high": 3100,
+    "activity": 87
+   },
+   "changes": "Excerpt, noise reduction and loudness normalization"
+  },
+  "common-crane": {
+   "file": "inat-2269853",
+   "title": "iNaturalist sound 2269853",
+   "artist": "Andrejus Gaidamavičius",
+   "source": "https://www.inaturalist.org/observations/421670637",
+   "license": "CC BY 4.0 · edited excerpt",
+   "terms": "https://creativecommons.org/licenses/by/4.0/",
+   "kind": "Recording",
+   "focus": {
+    "start": 0.02,
+    "end": 1.82,
+    "low": 300,
+    "high": 900,
+    "activity": 99
+   },
+   "changes": "Excerpt, noise reduction and loudness normalization"
+  },
+  "brown-violetear": {
+   "file": "xc-1017603",
+   "title": "Xeno-canto XC1017603",
+   "artist": "Rosa Elena Albornoz @rosaelena_naturaleza",
+   "source": "https://xeno-canto.org/1017603",
+   "license": "CC0 · edited excerpt",
+   "terms": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "kind": "Song",
+   "focus": {
+    "start": 2.14,
+    "end": 3.93,
+    "low": 300,
+    "high": 300,
+    "activity": 48
+   },
+   "changes": "Excerpt, noise reduction and loudness normalization"
+  },
+  "scrub-blackbird": {
+   "file": "xc-242571",
+   "title": "Xeno-canto XC242571",
+   "artist": "Niels Krabbe",
+   "source": "https://xeno-canto.org/242571",
+   "license": "CC BY-SA 4.0 · edited excerpt",
+   "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "kind": "Call",
+   "focus": {
+    "start": 8.02,
+    "end": 9.809999999999999,
+    "low": 3900,
+    "high": 5800,
+    "activity": 57
+   },
+   "changes": "Excerpt, noise reduction and loudness normalization"
+  },
+  "ferruginous-pygmy-owl": {
+   "file": "xc-893843",
+   "title": "Xeno-canto XC893843",
+   "artist": "steve",
+   "source": "https://xeno-canto.org/893843",
+   "license": "CC BY-SA 4.0 · edited excerpt",
+   "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "kind": "Recording",
+   "focus": {
+    "start": 2.27,
+    "end": 4.0600000000000005,
+    "low": 1300,
+    "high": 7100,
+    "activity": 85
+   },
+   "changes": "Excerpt, noise reduction and loudness normalization, trimmed to target phrase with edge fades"
+  },
+  "colima-warbler": {
+   "file": "xc-994571",
+   "title": "Xeno-canto XC994571",
+   "artist": "Diana Doyle",
+   "source": "https://xeno-canto.org/994571",
+   "license": "CC BY-SA 4.0 · edited excerpt",
+   "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "kind": "Song",
+   "focus": {
+    "start": 0.5,
+    "end": 2.3,
+    "low": 3100,
+    "high": 6400,
+    "activity": 90
+   },
+   "changes": "Excerpt, noise reduction and loudness normalization"
   }
  },
  "alternates": {
