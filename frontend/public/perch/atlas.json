@@ -94078,6 +94078,142 @@
     "activity": 68
    },
    "changes": "Excerpt, noise reduction and loudness normalization"
+  },
+  "great-pampa-finch": {
+   "file": "inat-1708938",
+   "title": "iNaturalist sound 1708938",
+   "artist": "Pablo H Capovilla",
+   "source": "https://www.inaturalist.org/observations/329441566",
+   "license": "CC BY 4.0 · edited excerpt",
+   "terms": "https://creativecommons.org/licenses/by/4.0/",
+   "kind": "Recording",
+   "focus": {
+    "start": 0,
+    "end": 1.79,
+    "low": 300,
+    "high": 7300,
+    "activity": 31
+   },
+   "changes": "Excerpt, noise reduction and loudness normalization, trimmed to target phrase with edge fades"
+  },
+  "connecticut-warbler": {
+   "file": "inat-2260161",
+   "title": "iNaturalist sound 2260161",
+   "artist": "Connor Haindfield",
+   "source": "https://www.inaturalist.org/observations/419983210",
+   "license": "CC BY 4.0 · edited excerpt",
+   "terms": "https://creativecommons.org/licenses/by/4.0/",
+   "kind": "Recording",
+   "focus": {
+    "start": 4.2,
+    "end": 6,
+    "low": 300,
+    "high": 400,
+    "activity": 83
+   },
+   "changes": "Excerpt, noise reduction and loudness normalization, trimmed to target phrase with edge fades"
+  },
+  "sooty-grouse": {
+   "file": "inat-496450",
+   "title": "iNaturalist sound 496450",
+   "artist": "Jeff Ward",
+   "source": "https://www.inaturalist.org/observations/125726762",
+   "license": "CC BY 4.0 · edited excerpt",
+   "terms": "https://creativecommons.org/licenses/by/4.0/",
+   "kind": "Recording",
+   "focus": {
+    "start": 0.35,
+    "end": 2.15,
+    "low": 300,
+    "high": 300,
+    "activity": 20
+   },
+   "changes": "Excerpt, noise reduction and loudness normalization, trimmed to target phrase with edge fades"
+  },
+  "rufous-crowned-sparrow": {
+   "file": "inat-718583",
+   "title": "iNaturalist sound 718583",
+   "artist": "fake_id",
+   "source": "https://www.inaturalist.org/observations/164573562",
+   "license": "CC0 · edited excerpt",
+   "terms": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "kind": "Recording",
+   "focus": {
+    "start": 0.17,
+    "end": 1.96,
+    "low": 300,
+    "high": 300,
+    "activity": 51
+   },
+   "changes": "Excerpt, noise reduction and loudness normalization, trimmed to target phrase with edge fades"
+  },
+  "blue-and-yellow-tanager": {
+   "file": "xc-112743",
+   "title": "Xeno-canto XC112743",
+   "artist": "Niels Krabbe",
+   "source": "https://xeno-canto.org/112743",
+   "license": "CC BY-SA 3.0 · edited excerpt",
+   "terms": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "kind": "Song",
+   "focus": {
+    "start": 0.28,
+    "end": 2.0700000000000003,
+    "low": 3800,
+    "high": 6600,
+    "activity": 38
+   },
+   "changes": "Excerpt, noise reduction and loudness normalization"
+  },
+  "green-barred-woodpecker": {
+   "file": "xc-297345",
+   "title": "Xeno-canto XC297345",
+   "artist": "Gabriele Magurno",
+   "source": "https://xeno-canto.org/297345",
+   "license": "CC BY-SA 4.0 · edited excerpt",
+   "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "kind": "Call",
+   "focus": {
+    "start": 0.51,
+    "end": 2.3,
+    "low": 600,
+    "high": 3700,
+    "activity": 61
+   },
+   "changes": "Excerpt, noise reduction and loudness normalization, trimmed to target phrase with edge fades"
+  },
+  "stellers-jay": {
+   "file": "xc-644895",
+   "title": "Xeno-canto XC644895",
+   "artist": "Diana Doyle",
+   "source": "https://xeno-canto.org/644895",
+   "license": "CC BY-SA 4.0 · edited excerpt",
+   "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "kind": "Call",
+   "focus": {
+    "start": 3.5,
+    "end": 5.29,
+    "low": 1800,
+    "high": 5400,
+    "activity": 22
+   },
+   "changes": "Excerpt, noise reduction and loudness normalization, trimmed to target phrase with edge fades"
+  },
+  "white-stork": {
+   "file": "xc-824502",
+   "title": "Xeno-canto XC824502",
+   "artist": "Pascal Christe",
+   "source": "https://xeno-canto.org/824502",
+   "license": "CC BY-SA 4.0 · edited excerpt",
+   "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "kind": "Song",
+   "focus": {
+    "start": 1.42,
+    "end": 3.21,
+    "low": 800,
+    "high": 2600,
+    "activity": 22
+   },
+   "changes": "Excerpt, noise reduction and loudness normalization, trimmed to target phrase with edge fades"
   }
  },
  "alternates": {
