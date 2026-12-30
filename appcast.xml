@@ -4,10 +4,10 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <channel>
         <title>SeedSpace</title>
         <item>
-            <title>1.0.82</title>
-            <pubDate>Mon, 28 Dec 2026 19:59:53 +0000</pubDate>
-            <sparkle:version>92</sparkle:version>
-            <sparkle:shortVersionString>1.0.82</sparkle:shortVersionString>
+            <title>1.0.83</title>
+            <pubDate>Wed, 30 Dec 2026 03:47:16 +0000</pubDate>
+            <sparkle:version>93</sparkle:version>
+            <sparkle:shortVersionString>1.0.83</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
             <description sparkle:format="plain-text"><![CDATA[CWorld 1.0.2
 
@@ -17,10 +17,10 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
 
 Updates continue to ask before installing.
 ]]></description>
-            <enclosure url="https://github.com/piercemak/C-world/releases/download/mac-catalyst-1.0.82-92/SeedSpace-1.0.82-92.dmg" length="362287218" type="application/octet-stream" sparkle:edSignature="oOyTXTsZ2l7WtuxKEZMUxhnaFzKE+8V8EngKegmdfrijn0RS/XZQ96LtNWrH+6eRr6uoaxOpDneBQiWxBbTQDA=="></enclosure>
+            <enclosure url="https://github.com/piercemak/C-world/releases/download/mac-catalyst-1.0.83-93/SeedSpace-1.0.83-93.dmg" length="366336292" type="application/octet-stream" sparkle:edSignature="uBRX4cshbuUVslMDA/NDvPVTb7J8s9ELYIxa8Prxv0Mabcen9MMhbi5U12wqqc3nTcPzbAbOX8GqlFVSgCdBBQ=="></enclosure>
         </item>
     </channel>
 </rss><!-- sparkle-signatures:
-edSignature: F+sk0j/rzqGZ0dblTramg5BgF480hXSLxVKHXC+mf+xWvCogrb3QfZWVS86IFVbf4ubipvkLGkJi9QV4/nYSDw==
+edSignature: hbR3dgWL9qsYAn/Q5Je154FBTdChCi4M3mQ9uuGmMrDOj0HuOYids2aVno9RQoeLBntEOHVE9LWEXJlYj3G1CQ==
 length: 1409
 -->
