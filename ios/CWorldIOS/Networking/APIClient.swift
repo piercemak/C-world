@@ -265,6 +265,18 @@ final class CWorldAPIClient {
         return response.success
     }
 
+    func birdCircle(_ action: String, _ value: String) async throws -> CircleResponse {
+        guard profileID != nil, token != nil else { throw CWorldAPIError.sessionUnavailable }
+        return try await request(path: "/api/birdbrain/circle/", method: "POST",
+                                 body: JSONEncoder().encode(["action":action, "value":value, "offset":String(TimeZone.current.secondsFromGMT()/60)]), authenticated: true)
+    }
+
+    func syncBirdBrain(_ change: BirdBrainChange) async throws -> BirdBrainSnapshot {
+        guard profileID != nil, token != nil else { throw CWorldAPIError.sessionUnavailable }
+        return try await request(path: "/api/birdbrain/progress/", method: "POST",
+            body: JSONEncoder().encode(change), authenticated: true)
+    }
+
     private func request<T: Decodable>(
         path: String,
         method: String = "GET",
@@ -337,4 +349,18 @@ struct RequestTitle: Decodable, Identifiable {
     let poster: String?
     var identity: String { "\(type)-\(id)" }
     var requestText: String { "\(title) (\(year)) • \(type == "tv" ? "Show" : "Movie")\nhttps://www.themoviedb.org/\(type)/\(id)" }
+}
+
+nonisolated struct CircleResponse: Decodable {
+    struct Member: Decodable, Identifiable {
+        let id: Int
+        let name: String
+        let featured: String?
+        let position, weekly, discoveries, together, expedition, regions, streak: Int?
+        let received, cheered: Bool?
+    }
+    let enabled: Bool
+    let invite: String?
+    let me: Member?
+    let friends, incoming, outgoing: [Member]?
 }

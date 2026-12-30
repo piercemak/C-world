@@ -1,0 +1,98 @@
+[
+  {
+    "id": "feeder",
+    "name": "Feeder visitors",
+    "tip": "Look for bright patches on the head, then compare bill shapes.",
+    "symbol": "sun.max.fill",
+    "birds": [
+      "northern-cardinal",
+      "blue-jay",
+      "american-goldfinch",
+      "black-capped-chickadee",
+      "house-finch",
+      "white-breasted-nuthatch",
+      "tufted-titmouse",
+      "mourning-dove"
+    ]
+  },
+  {
+    "id": "woods",
+    "name": "Among the trees",
+    "tip": "Check the face stripes and the pattern down the back.",
+    "symbol": "tree.fill",
+    "birds": [
+      "downy-woodpecker",
+      "red-bellied-woodpecker",
+      "pileated-woodpecker",
+      "northern-flicker",
+      "hairy-woodpecker",
+      "red-headed-woodpecker",
+      "acorn-woodpecker",
+      "yellow-bellied-sapsucker"
+    ]
+  },
+  {
+    "id": "pond",
+    "name": "At the pond",
+    "tip": "Compare the shape of the bill and the way each bird floats.",
+    "symbol": "water.waves",
+    "birds": [
+      "mallard",
+      "canada-goose",
+      "wood-duck",
+      "mute-swan",
+      "american-coot",
+      "hooded-merganser",
+      "northern-shoveler",
+      "green-winged-teal"
+    ]
+  },
+  {
+    "id": "marsh",
+    "name": "Marsh walkers",
+    "tip": "Trace the neck, then look at the color of the bill and legs.",
+    "symbol": "leaf.fill",
+    "birds": [
+      "great-blue-heron",
+      "great-egret",
+      "green-heron",
+      "black-crowned-night-heron",
+      "snowy-egret",
+      "tricolored-heron",
+      "little-blue-heron",
+      "white-ibis"
+    ]
+  },
+  {
+    "id": "ridge",
+    "name": "Above the ridge",
+    "tip": "Start with the wings and tail. Check the face for stripes.",
+    "symbol": "mountain.2.fill",
+    "birds": [
+      "bald-eagle",
+      "osprey",
+      "red-tailed-hawk",
+      "turkey-vulture",
+      "american-kestrel",
+      "peregrine-falcon",
+      "red-shouldered-hawk",
+      "golden-eagle"
+    ]
+  },
+  {
+    "id": "owls",
+    "name": "After sundown",
+    "tip": "Compare each facial disk, the eyes and the ear tufts.",
+    "symbol": "moon.stars.fill",
+    "birds": [
+      "great-horned-owl",
+      "snowy-owl",
+      "barred-owl",
+      "burrowing-owl",
+      "barn-owl",
+      "eastern-screech-owl",
+      "short-eared-owl",
+      "northern-saw-whet-owl"
+    ]
+  }
+]

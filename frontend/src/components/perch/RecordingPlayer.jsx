@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Pause, Play, Repeat, RotateCcw, Volume2, VolumeX } from 'lucide-react';
 
-import {describeFocus} from './listening.js';
+import {describeFocus, warmClip} from './listening.js';
 
 const idle = [2,5,3,7,9,6,3,5,2];
 const hz = 60;
@@ -26,9 +26,20 @@ async function envelope(blob) {
   return {levels, samples, rate:audio.sampleRate};
 }
 
-export default function RecordingPlayer({ url, onError, focus, level=0 }) {
+function positionPlot(plot, fraction, view) {
+  if (!plot) return;
+  const start = view.drag ?? Math.max(0,Math.min(view.zoom-1,fraction*view.zoom-.5));
+  view.start=start;
+  plot.style.setProperty('--cursor',100*(fraction*view.zoom-start)+'%');
+  plot.style.setProperty('--origin', -100*start/view.zoom+'%');
+}
+
+export default function RecordingPlayer({ photo, autoPlay=false, compact=false, url, onError, focus, level=0 }) {
   const media = useRef(null);
   const graph = useRef(null);
+  const plot = useRef(null);
+  const viewport = useRef({zoom:1,start:0,pointers:new Map()});
+  const [zoom,setZoom]=useState(1);
   const [top,setTop] = useState(null);
   const phrase = useRef(null);
   const [loop,setLoop] = useState(null);
@@ -86,7 +97,7 @@ export default function RecordingPlayer({ url, onError, focus, level=0 }) {
       }
       track.value = length ? time / length : 0;
       track.style.setProperty('--played', (100 * Number(track.value)) + '%');
-      graph.current?.parentElement.style.setProperty('--cursor',track.style.getPropertyValue('--played'));
+      positionPlot(plot.current,Number(track.value),viewport.current);
       const live = levels && !audio.paused && !audio.ended && !audio.muted && !reduce.matches;
       const sample = Math.floor(time * hz);
       bars.forEach((bar,i) => {
@@ -120,12 +131,20 @@ export default function RecordingPlayer({ url, onError, focus, level=0 }) {
     for (const event of events) audio.addEventListener(event, sync);
     async function load() {
       try {
-        const response = await fetch(url, {signal:controller.signal});
-        if (!response.ok) throw Error('Recording unavailable');
-        const blob = await response.blob();
+        const entry = await warmClip(url,controller.signal);
+        const {blob} = entry;
         if (controller.signal.aborted) return;
         objectURL = URL.createObjectURL(blob);
         audio.src = objectURL;
+        if (entry.plot && graph.current) {
+          levels=entry.levels;
+          const canvas=graph.current;
+          canvas.width=entry.plot.width;
+          canvas.height=entry.plot.height;
+          canvas.getContext('2d')?.putImageData(entry.plot,0,0);
+          setTop(entry.top);
+          return;
+        }
         envelope(blob).then(data => {
           if (controller.signal.aborted) return;
           levels = data.levels;
@@ -139,7 +158,9 @@ export default function RecordingPlayer({ url, onError, focus, level=0 }) {
             if (!ctx) return;
             canvas.width=width;
             canvas.height=height;
-            ctx.putImageData(new ImageData(pixels,width,height),0,0);
+            const plot=new ImageData(pixels,width,height);
+            if (pixels.byteLength<1500000) Object.assign(entry,{plot,top,levels});
+            ctx.putImageData(plot,0,0);
             setTop(top);
           };
           const samples = data.samples.slice();
@@ -165,15 +186,59 @@ export default function RecordingPlayer({ url, onError, focus, level=0 }) {
     };
   }, [url]);
 
+  const attempted = useRef(false);
+  useEffect(()=>{
+    if (!autoPlay || !duration || attempted.current || document.hidden) return;
+    attempted.current=true;
+    const el=media.current;
+    if (el.paused) el.play().catch(()=>{}); // Browsers can require a manual tap.
+  },[autoPlay,duration]);
+
   function scrub(fraction) {
     const target = duration * Math.max(0, Math.min(1,fraction));
     const loop = phrase.current;
     if (loop && (target < loop.start || target >= loop.end)) clearPhrase();
     media.current.currentTime = target;
   }
-  function scrubGraph(event) {
-    const rect = event.currentTarget.getBoundingClientRect();
-    if (duration && rect.width) scrub((event.clientX - rect.left) / rect.width);
+  function magnify(value) {
+    const view=viewport.current;
+    view.zoom=Math.max(1,Math.min(4,value));
+    setZoom(view.zoom);
+    positionPlot(plot.current,Number(seek.current.value),view);
+  }
+  function graphPointer(event) {
+    const el=event.currentTarget;
+    const view=viewport.current;
+    const points=view.pointers;
+    if (event.type==='pointerdown') {
+      if (event.button!==0) return;
+      el.setPointerCapture(event.pointerId);
+      if (!points.size) view.drag=view.start;
+    } else if (!points.has(event.pointerId)) return;
+    if (event.type==='pointercancel' || event.type==='lostpointercapture') {
+      points.clear();
+      view.drag=view.pinch=null;
+      return;
+    }
+    points.set(event.pointerId,event.clientX);
+    if (points.size===2) {
+      const [a,b]=points.values();
+      const distance=Math.abs(a-b);
+      if (!view.pinch) {
+        view.drag=null;
+        view.pinch={zoom:view.zoom,distance:Math.max(1,distance)};
+      } else magnify(view.pinch.zoom*distance/view.pinch.distance);
+    } else if (!view.pinch && event.type!=='pointerdown') {
+      const rect=el.getBoundingClientRect();
+      if (duration && rect.width) scrub((view.start+(event.clientX-rect.left)/rect.width)/view.zoom);
+    }
+    if (event.type==='pointerup') {
+      points.delete(event.pointerId);
+      if (!points.size) {
+        view.drag=view.pinch=null;
+        positionPlot(el,media.current.currentTime/duration,view);
+      }
+    }
   }
   function play(restart) {
     const audio = media.current;
@@ -189,23 +254,43 @@ export default function RecordingPlayer({ url, onError, focus, level=0 }) {
     }
     audio.play().catch(e => { if (e.name !== 'AbortError') setError(true); });
   }
+  const phraseTools = <>
+    <div className="bird-transport phrase-tools">
+      <button disabled={!duration} onClick={()=>{clearPhrase();setPoint(media.current.currentTime);}}>Set A</button>
+      <button disabled={point==null} onClick={()=>repeatRange(point,media.current.currentTime)}>Set B</button>
+      {(looping || point!=null) && <button onClick={clearPhrase}>Clear</button>}
+      {focus && (!level || reveal) && <button disabled={!duration} onClick={()=>repeatRange(focus.start,focus.end)}>Loop highlight</button>}
+    </div>
+    <small role="status">{loop ? 'Loop · '+loop.start.toFixed(2)+'–'+loop.end.toFixed(2)+' s' :
+      point!=null ? 'A · '+point.toFixed(2)+' s · Move at least 0.15 s, then set B' :
+      focus && (!level || reveal) ? describeFocus(focus) : 'Set A and B to repeat a phrase.'}</small>
+  </>;
   return <div className="bird-player">
     <audio ref={media} preload="metadata" onError={onError}/>
     <div aria-hidden="true" ref={wave} hidden={level>=2 && !reveal} className={'sound-levels' + (playing ? ' live' : '')}>
       {idle.map((value,i) => <i key={i} style={{transform:'scaleY(' + value/10 + ')'}}/>)}
     </div>
     <div className="bird-spectrum" hidden={!top || !duration || (level>0 && !reveal)}>
-      <small>Spectrogram · 0–{top?.toFixed(1)} kHz</small>
-      <div className="bird-plot">
-        <canvas ref={graph} aria-hidden="true"
-          onPointerDown={e=>{e.currentTarget.setPointerCapture(e.pointerId);scrubGraph(e);}}
-          onPointerMove={e=>{if(e.currentTarget.hasPointerCapture(e.pointerId))scrubGraph(e);}}/>
+      <div className="fingerprint-label">
+        <strong>Song fingerprint</strong><small>0–{top?.toFixed(1)} kHz</small>
+        <button aria-label={'Fingerprint zoom '+zoom.toFixed(1)+' times. Change zoom'} title="Zoom around the playhead"
+          onClick={()=>magnify(zoom<2?2:zoom<4?4:1)}>{Number(zoom.toFixed(1))}×</button>
+      </div>
+      <div className="bird-plot" ref={plot}
+        onPointerDown={graphPointer} onPointerMove={graphPointer} onPointerUp={graphPointer}
+        onPointerCancel={graphPointer} onLostPointerCapture={graphPointer}>
+        {photo}
+        <div className="fingerprint-layer" style={{width:100*zoom+'%'}}>
+        <canvas ref={graph} aria-hidden="true"/>
+        {focus && !looping && duration>0 && focus.start>=0 && focus.end>focus.start && focus.end<=duration &&
+          <i className="phrase-highlight" style={{left:100*focus.start/duration+'%',width:100*(focus.end-focus.start)/duration+'%'}}/>}
         {point!=null && <i style={{left:(100*point/duration)+'%',width:2,background:'var(--cream)'}}/>}
         {looping && duration > 0 && phrase.current && <i style={{
           left:(100*phrase.current.start/duration)+'%',width:(100*(phrase.current.end-phrase.current.start)/duration)+'%'
         }}/>}
+        </div>
       </div>
-      <small>Higher notes appear higher. Drag to seek.</small>
+      <small>Higher notes appear higher. Pinch to zoom or drag to seek.</small>
     </div>
     <div className="bird-position">
       <span ref={elapsed}>0:00</span>
@@ -233,15 +318,10 @@ export default function RecordingPlayer({ url, onError, focus, level=0 }) {
     </div>
     {level>0 && <button aria-pressed={reveal} onClick={()=>setReveal(!reveal)}>
       {reveal ? 'Hide visual hints' : 'Show visual hints'}</button>}
-    <div className="bird-transport phrase-tools">
-      <button disabled={!duration} onClick={()=>{clearPhrase();setPoint(media.current.currentTime);}}>Set A</button>
-      <button disabled={point==null} onClick={()=>repeatRange(point,media.current.currentTime)}>Set B</button>
-      {(looping || point!=null) && <button onClick={clearPhrase}>Clear</button>}
-      {focus && (!level || reveal) && <button disabled={!duration} onClick={()=>repeatRange(focus.start,focus.end)}>Loop highlight</button>}
-    </div>
-    <small role="status">{loop ? 'Loop · '+loop.start.toFixed(2)+'–'+loop.end.toFixed(2)+' s' :
-      point!=null ? 'A · '+point.toFixed(2)+' s · Move at least 0.15 s, then set B' :
-      focus && (!level || reveal) ? describeFocus(focus) : 'Set A and B to repeat a phrase.'}</small>
+    {compact ? <details className="phrase-fold">
+      <summary>{looping ? 'Loop active · Edit' : 'Loop tools'}</summary>
+      {phraseTools}
+    </details> : phraseTools}
     {error && <small role="alert">Playback interrupted. Press Play to try again.</small>}
   </div>;
 }

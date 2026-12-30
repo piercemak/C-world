@@ -113,3 +113,21 @@ class BirdBrainProgress(models.Model):
     answers = models.PositiveBigIntegerField(default=0)
     correct = models.PositiveBigIntegerField(default=0)
     updated_at = models.DateTimeField(auto_now=True)
+
+
+class BirdCircle(models.Model):
+    profile = models.OneToOneField(Profile, on_delete=models.CASCADE)
+    invite = models.CharField(max_length=32, unique=True, null=True)
+    expires = models.DateTimeField(null=True)
+    featured = models.CharField(max_length=32, blank=True)
+    friends = models.ManyToManyField("self", blank=True)
+    requests = models.ManyToManyField("self", symmetrical=False, related_name="incoming", blank=True)
+
+
+class BirdCheer(models.Model):
+    sender = models.ForeignKey(BirdCircle, on_delete=models.CASCADE, related_name="sent")
+    recipient = models.ForeignKey(BirdCircle, on_delete=models.CASCADE, related_name="received")
+    day = models.DateField()
+
+    class Meta:
+        constraints = [models.UniqueConstraint(fields=["sender", "recipient", "day"], name="bird_cheer_once")]

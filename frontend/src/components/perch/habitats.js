@@ -32,3 +32,12 @@ export function automaticHabitat(region, atlas) {
   return {'North America':'north-america-east','South America':'south-america',Europe:'europe',
     Oceania:'australia',Asia:'east-asia',Africa:'southern-africa'}[continent] || '';
 }
+
+// Retain the playing scene by identity so a refresh doesn't restart its video.
+export function mergeHabitats(previous, latest) {
+  const ids = Object.keys(latest);
+  if (!ids.length) return previous;
+  const entries = ids.map(id => [id, previous[id]?.version === latest[id].version ? previous[id] : latest[id]]);
+  if (ids.length === Object.keys(previous).length && entries.every(([id,h]) => h === previous[id])) return previous;
+  return Object.fromEntries(entries);
+}

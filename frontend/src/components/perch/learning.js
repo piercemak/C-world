@@ -1,3 +1,4 @@
+import { calendar, facts } from './profileProgress.js';
 import { rank } from './collection.js';
 import { question, shuffled, taxon } from './quiz.js';
 import pairs from './pairs.json' with { type: 'json' };
@@ -6,6 +7,9 @@ export const dayKey = date => [date.getFullYear(), date.getMonth()+1, date.getDa
 
 export function activity(records, now = new Date(), earRecords = {}) {
   const days = {};
+  for (const mode of [records, earRecords]) {
+    for (const [date, score] of Object.entries(mode[calendar] || {})) days[date] = (days[date] || 0) + score.total;
+  }
   for (const record of [...Object.values(records), ...Object.values(earRecords)]) {
     for (const [day, count] of Object.entries(record.days || {})) days[day] = (days[day] || 0) + count;
   }
@@ -144,6 +148,7 @@ export function updateRecord(previous, hit, unsure, wrong, now = new Date(), cou
   const days = previous?.days || {};
   return { ...previous, lastCorrectDay: hit ? date : previous?.lastCorrectDay, correct: (previous?.correct || 0) + Number(hit),
     incorrect: (previous?.incorrect || 0) + Number(!hit),
+    correctDays: { ...previous?.correctDays, [date]: (previous?.correctDays?.[date] || 0) + Number(hit) },
     days: { ...days, [date]: (days[date] || 0) + 1 },
     discovery: previous?.discovery || (hit ? +now : undefined),
     mixups: hit ? previous?.mixups : {...previous?.mixups, [wrong]: (previous?.mixups?.[wrong] || 0) + 1},
@@ -258,7 +263,13 @@ export function weaknesses(birds, records) {
 }
 
 const marks = new Set('white black gray grey yellow brown blue red green pink orange purple buff pale dark rusty streaked spotted striped barred mask bib crest crown patch spots stripes streaks bars ring eyebrow long short curved pointed forked thick thin hooked rounded'.split(' '));
-const traits = b => new Set([b.field_cue,b.identification_tips].join(' ').toLowerCase().split(/[^a-z]+/).filter(t => marks.has(t)));
+const traitCache = new WeakMap();
+function traits(b) {
+  if (!traitCache.has(b)) {
+    traitCache.set(b,new Set([b.field_cue,b.identification_tips].join(' ').toLowerCase().split(/[^a-z]+/).filter(t=>marks.has(t))));
+  }
+  return traitCache.get(b);
+}
 
 export function alternatives(pool, bird, history, atlas, beginner, audio, level = difficulty(history)) {
   const features = audio ? new Set() : traits(bird);
@@ -412,12 +423,62 @@ export function draw(birds, settings, records, mode, atlas, number, lastId, earR
 }
 
 // Use local calendar dates, including across daylight-saving and year boundaries.
+// Facts stay separate from species IDs and never affect scheduling.
+export const expeditions = [
+  ['Winter Wings', 'ducks-geese-and-swans'],
+  ['Birds of Prey', 'hawks-kites-eagles-and-allies'],
+  ['Spring Migration', 'wood-warblers'],
+  ['Dawn Chorus', 'thrushes'],
+  ['Tropical Colors', 'parrots'],
+  ['Coastal Birds', 'plovers-sandpipers-and-allies'],
+  ['Summer Skies', 'swifts-and-hummingbirds'],
+  ['River Watch', 'pelicans-herons-ibises-and-allies'],
+  ['Forest Rhythms', 'woodpeckers'],
+  ['Moonlit Flight', 'owls'],
+  ['Clever Corvids', 'jays-magpies-and-crows'],
+  ['Winter Finches', 'finches-and-allies']
+];
+export const titles = ['Fledgling','Birdwatcher','Observer','Field Birder','Naturalist','Field Expert','Ornithologist','Master Birder'];
+export const ranksAt = [0,10,25,50,100,250,500,1000];
+
+export function trackFieldFacts(next, previous, {id, hit, run, length, correct, area, choices, now, group}) {
+  const book = next[facts] = {...next[facts]};
+  book.run = Math.max(book.run || 0, run);
+  if (length) {
+    book.flight = 1;
+    if (length === 20 && correct === length) book.perfect = 1;
+    if (now.getHours() < 8) book.early = 1;
+    if (now.getHours() >= 20) book.owl = 1;
+  }
+  if (!hit) {
+    book['miss:'+id] = Math.floor(+now/1000);
+    return;
+  }
+  if (area) {
+    book['area:'+area] = 1;
+    const monday = new Date(now);
+    monday.setDate(now.getDate() - (now.getDay()+6)%7);
+    const week = dayKey(monday).split('-').map(x=>x.padStart(2,'0')).join('-');
+    book['visit:'+week+':'+area] = 1;
+  }
+  if (group===expeditions[now.getMonth()][1])
+    book['trip:'+now.getFullYear()+'-'+(now.getMonth()+1)+':'+id] = 1;
+  if (rank(next[id]) === 3) book['master:'+id] = 1;
+  const miss = book['miss:'+id];
+  if (miss && +now/1000 - miss >= 86400) {
+    book['recall:'+id] = 1;
+    for (const other of choices) if (previous?.mixups?.[other])
+      book['pair:'+ [id,other].sort().join('|')] = 1;
+  }
+}
+
 export function missions(birds, sight, ear, goal = 10, now = new Date()) {
   const key = dayKey(now), weekday = (now.getDay()+6)%7;
   const active = new Set(), hits = new Set();
   function history(records) {
     const species = new Set();
-    let answers = 0;
+    let answers = records[calendar]?.[key]?.total || 0;
+    for (const [date, score] of Object.entries(records[calendar] || {})) if (score.total) active.add(date);
     for (const [id,r] of Object.entries(records)) {
       if (r.correct > 0) species.add(id);
       if (r.lastCorrectDay === key) hits.add(id);
@@ -437,19 +498,42 @@ export function missions(birds, sight, ear, goal = 10, now = new Date()) {
   function item(id,title,count,levels,unit) {
     const tier = levels.filter(n=>count>=n).length;
     const target = levels[tier] ?? levels.at(-1);
-    return {id,title,count,tier,target,unit,complete:count>=target};
+    return {id,title,count,tier,target,unit,levels,complete:count>=target};
   }
   const quests = [
     item('goal','Daily goal',visual.answers+audio.answers,[goal]),
     item('identify','Identify 3 species',hits.size,[3]),
     now.getDate()%2 ? item('groups','Identify 3 groups',groups.size,[3]) : item('ear','Try 2 by ear',audio.answers,[2])
   ];
+  const book = {...sight[facts]};
+  for (const [key,n] of Object.entries(ear[facts] || {})) {
+    book[key] = key.startsWith('at:') ? Math.min(book[key] ?? n,n) : Math.max(book[key] || 0,n);
+  }
+  for (const mode of [sight,ear]) {
+    for (const [id,entry] of Object.entries(mode)) if (rank(entry)===3) book['master:'+id] = 1;
+  }
+  const totals = {};
+  for (const key of Object.keys(book)) {
+    const prefix = key.split(':')[0];
+    totals[prefix] = (totals[prefix] || 0)+1;
+  }
   const badges = [
     item('sight','Sharp eyes',visual.species.size,[1,10,25,50,100,250,500,1000],'species by sight'),
     item('sound','Song finder',audio.species.size,[1,5,15,30,75,150,300],'species by ear'),
     item('both','Sight & sound',both,[1,5,10,25,50,100,200],'species both ways'),
-    item('days','Field regular',active.size,[3,7,14,30,60,100,365],'active days')
+    item('days','Field regular',active.size,[3,7,14,30,60,100,365],'active days'),
+    item('flight','First Flight',book.flight || 0,[1],'completed lesson'),
+    item('fire','On Fire',book.run || 0,[3, 5, 10, 15],'correct in a row'),
+    item('perfect','Flawless',book.perfect || 0,[1],'perfect 20-question lesson'),
+    item('globe','Globe Trotter',totals.area || 0,[2, 3, 4, 6],'continents in regional practice'),
+    item('owl','Night Owl',book.owl || 0,[1],'lesson after 8 pm'),
+    item('early','Early Bird',book.early || 0,[1],'lesson before 8 am'),
+    item('pair','Double Take',totals.pair || 0,[1, 3, 5, 10],'mix-ups corrected on a later day'),
+    item('recall','Total Recall',totals.recall || 0,[1, 5, 10, 25],'missed species recalled after a day'),
+    item('natural','Naturalist',totals.master || 0,[5, 20, 50, 100],'species mastered'),
+    item('brain','BirdBrain',new Set([...visual.species,...audio.species]).size,[100, 250, 500, 1000],'unique species identified')
   ];
+  for (const b of badges) b.earnedAt = book['at:'+b.id+':'+b.tier];
   const cursor = new Date(now);
   if (!active.has(key)) cursor.setDate(cursor.getDate()-1);
   let streak = 0;
@@ -457,7 +541,18 @@ export function missions(birds, sight, ear, goal = 10, now = new Date()) {
     streak++;
     cursor.setDate(cursor.getDate()-1);
   }
-  return {quests,badges,weekday,week,days:week.filter(Boolean).length,streak};
+  const mastered = totals.master || 0;
+  const tier = ranksAt.filter(x=>x<=mastered).length-1;
+  const title = titles[tier], nextRank = ranksAt[tier+1];
+  const month = now.getFullYear()+'-'+(now.getMonth()+1);
+  const trips = {};
+  for (const k of Object.keys(book)) if (k.startsWith('trip:')) {
+    const key = k.split(':')[1];
+    trips[key] = (trips[key] || 0)+1;
+  }
+  const awards = Object.keys(trips).filter(k=>trips[k]>=5);
+  const expedition = {month, count:trips[month]||0, awards, name:expeditions[now.getMonth()][0]};
+  return {mastered,title,nextRank,tier,expedition,quests,badges,weekday,week,days:week.filter(Boolean).length,streak};
 }
 
 export function rewards(before,after) {

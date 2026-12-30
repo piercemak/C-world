@@ -1,4 +1,5 @@
 from uploadtest.birdbrain import birdbrain_progress
+from uploadtest.birdcircle import circle
 from uploadtest.request_search import request_search
 from uploadtest.views import (
     get_signed_url,
@@ -54,6 +55,7 @@ urlpatterns = [
     path("api/profiles/<int:profile_id>/", profile_detail),
     path("api/progress/", progress),
     path("api/birdbrain/progress/", birdbrain_progress),
+    path("api/birdbrain/circle/", circle),
     path("api/history/", history),
     path("api/catalog/v1/", catalog_v1),
     path("api/catalog/v1/media/<str:media_id>/", catalog_media_v1),

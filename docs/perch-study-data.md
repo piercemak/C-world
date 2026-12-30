@@ -36,7 +36,7 @@ Run sh ios/tests/test-perch.sh after updates.
 
 ## Woodland visits
 
-Local preview footage from [Red Squirrel Studios](https://www.youtube.com/watch?v=91AcVUR0O8I). Confirm permission before redistribution. The shared list in frontend/public/perch/visits.json names each visit. Use matching silent 25 fps clips in frontend/public/perch-scenes (1080p H.264) and ios/CWorldIOS/Resources/Perch4K (2160p HEVC, hvc1). The iOS app uses silent 1080p HEVC copies in ios/CWorldIOS/Resources/PerchMobile. All sets include clearing.mp4, an empty scene played once or twice between visits. Match the first and last frames of every scene to the clearing. The original woodland photo remains available for reduced motion or playback failure.
+Local preview footage from [Red Squirrel Studios](https://www.youtube.com/watch?v=91AcVUR0O8I). Confirm permission before redistribution. The shared list in frontend/public/perch/visits.json names each visit. Use matching silent 25 fps clips in frontend/public/perch-scenes (1080p H.264) and ios/CWorldIOS/Resources/Perch4K (2160p HEVC, hvc1). iOS and Catalyst bundle only Perch4K. For downloaded habitats both use the mac tier, falling back to mobile when the manifest lacks a full 4K set. All sets include clearing.mp4, an empty scene played once or twice between visits. Match the first and last frames of every scene to the clearing. The original woodland photo remains available for reduced motion or playback failure.
 
 ## BirdBrain developer photo review
 
@@ -97,3 +97,20 @@ Neither is used for identification. Brown Creeper now uses sound 2260612. Preser
 ## South America
 
 The 12 sovereign countries use the same four three-month windows, shown by month to avoid assigning northern seasons across the equator. Each window uses the first 500 iNaturalist research-grade species counts with at least ten reports, matched by scientific name. The continent deck combines all matching IDs. Reporting varies widely by country. These are study lists, not range maps. MediaScraper keeps prospective species separate until three photos pass human review.
+
+
+## Birdsong roadmap
+
+Phase 2 (Song Fingerprints) uses a 512-sample Hann window and displays frequencies up to 8 kHz.
+The plot includes all sounds in the clip, including background calls. Zoom follows playback and
+the answer screen adds a reference photo. Keep photos hidden during listening questions.
+
+Deferred for a later pass, retaining the original numbering
+
+- Phase 1 — Listening Orb
+- Phase 3 — Echo Comparison
+- Phase 4 — Sound scrubbing and slow-motion refinements
+- Phase 5 — Listening Flight Path
+- Phase 6 — Sound Collection
+- Phase 7 — Sound Memory
+- Phase 8 — Dawn Chorus

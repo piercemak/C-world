@@ -348,6 +348,26 @@ test('early repeats preserve legacy deadlines and preloading skips the pending r
   assert.equal(card.bird.id,b.id);
 });
 
+test('song fingerprint follows changing frequencies and highlights stronger notes', async () => {
+  const {spectrum} = await import('../src/components/perch/spectrum.js');
+  const rate = 32000;
+  const signal = Float32Array.from({length:rate}, (_,i) =>
+    (i < rate/2 ? 0.05 : 0.6)*Math.sin(2*Math.PI*(i < rate/2 ? 1000 : 4000)*i/rate));
+  const {width,height,pixels} = spectrum(signal,rate);
+  function peak(column) {
+    let bin=0, intensity=-1;
+    for (let k=1;k<=height;k++) {
+      const green=pixels[((height-k)*width+column)*4+1];
+      if (green>intensity) { intensity=green; bin=k; }
+    }
+    return {frequency:bin*rate/512,intensity};
+  }
+  const low=peak(width/4), high=peak(3*width/4);
+  assert.equal(low.frequency,1000);
+  assert.equal(high.frequency,4000);
+  assert.ok(high.intensity>low.intensity);
+});
+
 test('spectrogram bounds work, preserves time order and places silence at the floor', async () => {
   const {spectrum} = await import('../src/components/perch/spectrum.js');
   const samples = new Float32Array(16000);
@@ -688,4 +708,187 @@ test('New Jersey discovery uses seasonal rank before arrivals and alternatives, 
   assert.equal(regionalFocus(pool,history).length,focus.length+2);
   for(const bird of pool.slice(0,Math.ceil(pool.length/2)))history[bird.id]={correct:1};
   assert.deepEqual(regionalFocus(pool,history),pool);
+});
+
+import {recordHonor, summarizeHonors, streakMilestone} from '../src/components/perch/honors.js';
+
+test('session honors distinguish discovery, mastery and repeat sightings', () => {
+  const honors = new Map();
+  const bird = { id: 'cardinal', name: 'Northern Cardinal' };
+  recordHonor(honors, bird, 'song', true, 0, 1);
+  recordHonor(honors, bird, 'first', false, 0, 0);
+  assert.equal(summarizeHonors(honors), null);
+  recordHonor(honors, bird, 'first', false, 0, 1);
+  recordHonor(honors, bird, 'second', false, 1, 2);
+  assert.equal(summarizeHonors(honors).file, 'first');
+  recordHonor(honors, bird, 'song', true, 2, 3);
+  recordHonor(honors, bird, 'song', true, 3, 3);
+  assert.equal(summarizeHonors(honors).summary, 'Northern Cardinal by ear · 1 new in Field Guide');
+  recordHonor(honors, bird, 'second', false, 2, 3);
+  assert.equal(honors.size, 3);
+  recordHonor(honors, bird, 'song', true, 3, 2);
+  assert.equal(summarizeHonors(honors).summary, 'Northern Cardinal by sight · 1 new in Field Guide');
+});
+
+test('special streak art is reserved for milestone days', () => {
+  for (const day of [7,30,50,100,365]) {
+    assert.equal(streakMilestone(day), true);
+    assert.equal(streakMilestone(day - 1), false);
+    assert.equal(streakMilestone(day + 1), false);
+  }
+});
+
+import {facts, readHistory, writeHistory, reconcileProgress} from '../src/components/perch/profileProgress.js';
+test('Catalyst daily scores, review dates and new web answers survive profile sync', async () => {
+  const { activity, updateRecord } = await import('../src/components/perch/learning.js');
+  const day = new Date(2026, 11, 28, 12);
+  const mode = { scores:{ jay:{correct:2,total:3} }, daily:{'2026-12-28':{correct:2,total:3}},
+    reviews:{ jay:{due:800000000,anchor:799999999,level:2,last:3,file:'jay.webp'} } };
+  const records = readHistory(mode);
+  assert.equal(records.jay.reviewAt, Date.UTC(2001,0,1) + 800000000000);
+  assert.equal(activity(records, day).today, 3);
+  const updated = {...records, wren:updateRecord(null,true,false,null,day,4,'wren.webp')};
+  const result = writeHistory(updated,mode);
+  assert.deepEqual(result.daily['2026-12-28'], {correct:3,total:4});
+  assert.equal(activity(readHistory(result),day).today,4);
+  assert.equal(result.reviews.jay.due,800000000);
+  assert.deepEqual(writeHistory({},mode).scores,{});
+});
+
+test('listening prefetch is bounded and never caches failed requests', async t => {
+  const {warmClip} = await import('../src/components/perch/listening.js');
+  const {signal} = new AbortController();
+  let downloads = 0;
+  t.mock.method(globalThis, 'fetch', async () => {
+    downloads++;
+    return new Response('sample', {status:downloads === 1 ? 503 : 200});
+  });
+  await assert.rejects(warmClip('sample-1',signal));
+  const first = await warmClip('sample-1',signal);
+  assert.equal(await warmClip('sample-1',signal),first);
+  assert.equal(downloads,2);
+  for (let n=2;n<=6;n++) await warmClip('sample-'+n,signal);
+  assert.notEqual(await warmClip('sample-1',signal),first);
+  assert.equal(downloads,8);
+});
+
+test('habitat refresh picks up a new Europe release without restarting unchanged scenes', async () => {
+  const {mergeHabitats} = await import('../src/components/perch/habitats.js');
+  const old = {europe:{version:'v1',species:['Red Breast']},other:{version:'v2'}};
+  assert.equal(mergeHabitats(old,structuredClone(old)),old);
+  assert.equal(mergeHabitats(old,{}),old);
+  const updated = mergeHabitats(old,{europe:{version:'v3',species:['Sparrow','Red Breast']},other:{version:'v2'}});
+  assert.deepEqual(updated.europe.species,['Sparrow','Red Breast']);
+  assert.equal(updated.other,old.other);
+});
+
+test('field pins persist, deduplicate across skills and require delayed recall', async () => {
+  const {trackFieldFacts,missions} = await import('../src/components/perch/learning.js');
+  const {facts,readHistory,writeHistory} = await import('../src/components/perch/profileProgress.js');
+  const now = new Date(2026, 11, 15, 7);
+  const sight = {}, ear = {};
+  const event = {id:'jay',hit:true,run:15,length:20,correct:20,area:'Asia',choices:['crow'],now};
+  const history = {mixups:{crow:1}};
+  const badge = id => missions(birds,sight,ear,10,now).badges.find(b=>b.id===id);
+  trackFieldFacts(sight,history,{...event,hit:false,run:0,length:0});
+  trackFieldFacts(sight,history,event);
+  assert.equal(badge('recall').count,0);
+  assert.equal(badge('early').tier,1);
+  assert.equal(badge('perfect').tier,1);
+  assert.equal(badge('fire').tier,4);
+  trackFieldFacts(sight,history,{...event,now:new Date(+now+86400000)});
+  trackFieldFacts(ear,history,{...event,run:1,length:0});
+  assert.equal(badge('globe').count,1);
+  assert.equal(badge('pair').count,1);
+  assert.equal(badge('recall').count,1);
+  assert.equal(badge('fire').count,15);
+  const saved = writeHistory(sight);
+  assert.deepEqual(readHistory(saved)[facts],sight[facts]);
+  assert.equal(writeHistory({},saved).badgeFacts,undefined);
+});
+
+test('expeditions roll over locally, rank and monthly awards deduplicate both skills', async () => {
+  const {expeditions,missions,trackFieldFacts} = await import('../src/components/perch/learning.js');
+  const {facts} = await import('../src/components/perch/profileProgress.js');
+  const sight={}, ear={}, now=new Date(2026,11,31,12);
+  for (const [,group] of expeditions) assert.ok(birds.filter(b=>b.groupId===group).length>=8);
+  const group=expeditions[11][1];
+  const event={group,now,run:1,hit:true,area:'Europe',length:0,choices:[]};
+  for(let i=0;i<5;i++) for(const history of [sight,ear])
+    trackFieldFacts(history,null,{...event,id:'bird'+i});
+  for(let i=0;i<10;i++) sight[facts]['master:bird'+i]=1;
+  ear[facts]['master:bird1']=1;
+  const result=missions(birds,sight,ear,10,now);
+  assert.equal(result.mastered,10);
+  assert.equal(result.title,'Birdwatcher');
+  assert.equal(result.expedition.count,5);
+  assert.equal(sight[facts]['visit:2026-12-28:Europe'],1);
+  const january=missions(birds,sight,ear,10,new Date(2027,0,1)).expedition;
+  assert.equal(january.count,0);
+  assert.deepEqual(january.awards,['2026-12']);
+});
+
+import { currentStep, trailSteps, trailLesson, finishStep, bestScore, trailDestination } from '../src/components/perch/trail.js';
+
+test('Birding Trail gates, replay, field checks and synced scores', () => {
+  const records = {[facts]:{}};
+  const introduced = new Set();
+  assert.equal(trailSteps.length,18);
+  for (const {habitat,stage} of trailSteps) {
+    if (stage !== 0) continue;
+    const image = readFileSync(new URL('../public/perch/trail/'+habitat.id+'.webp', import.meta.url));
+    assert.equal(image.toString('ascii', 8, 12),'WEBP',habitat.name);
+  }
+  assert.equal(trailLesson(1,birds,records),null);
+  for (const step of trailSteps) {
+    const run = trailLesson(step.index,birds,records);
+    assert.equal(currentStep(records),step.index);
+    assert.equal(run.cards.length,step.count);
+    const pass = {correct:step.goal,total:step.count};
+    const destination = step.index+1===trailSteps.length ? 'finish' : step.stage===2 ? 'unit' : 'lesson';
+    assert.equal(trailDestination(run,pass),destination);
+    assert.equal(trailDestination(run,{...pass,correct:step.count}),destination);
+    assert.equal(trailDestination(run,{...pass,total:step.count-1}),'retry');
+    assert.equal(trailDestination(run,{...pass,correct:step.goal-1}),'retry');
+    assert.equal(new Set(run.cards.map(c=>taxon(c.bird.id))).size,step.count);
+    for (const card of run.cards) {
+      assert.ok(card.photos.length && card.options.includes(card.bird));
+      assert.equal(new Set(card.options.map(b=>taxon(b.id))).size,4);
+      if (step.stage===2) assert.ok(introduced.has(card.bird.id));
+      else introduced.add(card.bird.id);
+    }
+    finishStep(step,records,step.goal,step.count-1);
+    finishStep(step,records,step.goal-1,step.count);
+    assert.equal(currentStep(records),step.index);
+    finishStep(step,records,step.goal,step.count);
+    finishStep(step,records,1,step.count);
+    assert.equal(bestScore(step,records),step.goal);
+    assert.equal(trailDestination(trailLesson(step.index,birds,records),pass),'replay');
+    assert.equal(currentStep(readHistory(writeHistory(records))),step.index+1);
+  }
+  assert.equal(introduced.size,48);
+  const ids = trailSteps[0].habitat.birds;
+  for (const id of ids) records[id]={correct:3};
+  records[ids[6]]={incorrect:4};
+  records[ids[7]]={incorrect:1};
+  assert.deepEqual(trailLesson(5,birds,records).pool.slice(-2).map(b=>b.id),ids.slice(-2));
+  assert.equal(trailLesson(0,[],records),null);
+});
+
+test('a stale profile reply cannot undo 4/4 or duplicate answer totals on retry', () => {
+  const key = trailSteps[0].key;
+  const base = {sight:{},audio:{}};
+  const current = {sight:{badgeFacts:{[key]:4},scores:{jay:{total:4,correct:4}}},audio:{}};
+  const stale = {sight:{scores:current.sight.scores},audio:{}};
+  for (const again of [true,false]) {
+    const pending = reconcileProgress({current,base},stale,again);
+    assert.ok(pending.waitingForFacts);
+    assert.equal(currentStep(readHistory(pending.current.sight)),1);
+    assert.equal(pending.base.sight.badgeFacts?.[key],undefined);
+    assert.deepEqual(pending.base.sight.scores,current.sight.scores);
+    const accepted = reconcileProgress(pending,current,false);
+    assert.equal(accepted.waitingForFacts,false);
+    assert.equal(accepted.base,current);
+    assert.equal(reconcileProgress(accepted,base,false).current,base);
+  }
 });

@@ -71,7 +71,7 @@ if [[ "$APP_NAME" == CearaWorld ]]; then
     test -s "$APP/Contents/Resources/CworldIntro.mp4"
     # Fail before publishing a personal edition with missing Perch resources.
     resources="$APP/Contents/Resources"
-    for file in catalog.json posts.json perch/visits.json perch/woodland.webp perch/atlas.json; do
+    for file in catalog.json perch/visits.json perch/woodland.webp perch/atlas.json; do
         test -s "$resources/$file" || { echo "Missing Perch resource: $file" >&2; exit 1; }
     done
     for clip in "$REPO_ROOT"/ios/CWorldIOS/Resources/Perch4K/*.mp4; do

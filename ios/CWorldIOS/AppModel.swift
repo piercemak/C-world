@@ -39,6 +39,15 @@ final class AppModel: ObservableObject {
     private let defaults: UserDefaults
     private let session: URLSession
     private var client: CWorldAPIClient?
+
+    func birdBrainClient(for key: String) -> CWorldAPIClient? {
+        guard let client, let user, let profile = activeProfile,
+              key == "mac.perch.v1.\(apiBaseURL)|\(user.id)|\(profile.id)",
+              let scoped = try? CWorldAPIClient(baseURLString: client.baseURL.absoluteString,
+                                                token: client.token, session: session) else { return nil }
+        scoped.profileID = profile.id
+        return scoped
+    }
     private var sessionValidationTask: Task<Bool, Never>?
     private var hasValidatedSession = false
     private var progressRequest: (id: UUID, client: CWorldAPIClient, profileID: Int, versions: [String: UUID], pendingKeys: Set<String>, task: Task<[WatchProgressRecord]?, Never>)?

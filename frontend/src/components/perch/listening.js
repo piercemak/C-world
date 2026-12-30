@@ -37,3 +37,20 @@ export function listeningDrill(a,b) {
     return {prompt:'Which highlight has more gaps between sounds?',answer:gap<0?'A':'B'};
   return null;
 }
+
+// Only keep a few short recordings and their computed plots. URLs expire.
+const samplesCache = new Map();
+function remember(url,entry) {
+  samplesCache.delete(url);
+  samplesCache.set(url,entry);
+  while (samplesCache.size>5) samplesCache.delete(samplesCache.keys().next().value);
+}
+export async function warmClip(url,signal) {
+  const cached = samplesCache.get(url);
+  if (cached) return cached;
+  const response = await fetch(url,{signal});
+  if (!response.ok) throw Error('Recording unavailable');
+  const entry = {blob:await response.blob()};
+  if (!signal.aborted && entry.blob.size<=2048000) remember(url,entry);
+  return entry;
+}

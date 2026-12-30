@@ -14,7 +14,7 @@ from .views import _get_active_profile
 
 
 MODES = ("sight", "audio")
-HISTORY = ("scores", "daily", "reviews", "confusions", "lastCorrectDay", "discoveries")
+HISTORY = ("scores", "daily", "reviews", "confusions", "lastCorrectDay", "discoveries", "badgeFacts")
 
 
 def require(ok):
@@ -49,6 +49,8 @@ def validate(snapshot):
         for name in ("scores", "daily"):
             for s in p.get(name, {}).values():
                 require(integer(s["total"]) and integer(s["correct"]) and s["correct"] <= s["total"])
+        require(all(len(k) <= 256 and type(v) is int and 0 <= v < 10**11
+                    for k, v in p.get("badgeFacts", {}).items()))
         for r in p.get("reviews", {}).values():
             require(integer(r["level"]) and integer(r["last"]) and isinstance(r["file"], str) and number(r["due"]))
             for k in ("after", "lapses", "model", "misses", "grade"):
@@ -92,6 +94,12 @@ def merge(remote, base, current):
             if field == "reviews" and dest.get(key, {}).get("anchor", 0) > value.get("anchor", 0):
                 continue
             dest[key] = value
+    # Concurrent devices keep the best run and earliest unlock of each tier.
+    for key, value in current.get("badgeFacts", {}).items():
+        if value != base.get("badgeFacts", {}).get(key):
+            facts = remote.setdefault("badgeFacts", {})
+            combine = min if key.startswith("at:") else max
+            facts[key] = combine(value, facts.get(key, value))
     for field in ("favorites", "groups"):
         before, after = set(base.get(field, [])), set(current.get(field, []))
         if before != after:

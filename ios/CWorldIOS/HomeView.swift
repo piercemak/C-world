@@ -241,7 +241,7 @@ struct CWorldHomeView: View {
             .fullScreenCover(isPresented: $showingBirdBrain) {
                 MacPerchView(identity: "\(appModel.apiBaseURL)|\(appModel.user?.id ?? 0)|\(appModel.activeProfile?.id ?? 0)") {
                     showingBirdBrain = false
-                }
+                }.id(appModel.activeProfile?.id)
             }
             .sheet(isPresented: $showingProfiles) {
                 ProfilePickerView()
@@ -637,7 +637,7 @@ struct LoopingVideoBackground: UIViewControllerRepresentable {
 
 /// Apply the material at the picker's own bounds, before the icon overlays
 /// and outer layout frame. No padded outer pill or additional border.
-private struct HomeNativeNavigationGlass: ViewModifier {
+struct HomeNativeNavigationGlass: ViewModifier {
     @ViewBuilder func body(content: Content) -> some View {
         if #available(iOS 26.0, *) {
             content
@@ -691,7 +691,7 @@ private struct HomeNavigationGlass<S: Shape>: ViewModifier {
 }
 
 
-private struct HomeNavigationIconBounce: ViewModifier {
+struct HomeNavigationIconBounce: ViewModifier {
     let selected: Bool
     let reduceMotion: Bool
 

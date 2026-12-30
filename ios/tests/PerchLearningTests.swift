@@ -259,6 +259,47 @@ import Foundation
         let decoder = JSONDecoder()
         decoder.keyDecodingStrategy = .convertFromSnakeCase
         let deck = try decoder.decode(PerchCatalog.self, from: Data(contentsOf: URL(fileURLWithPath: CommandLine.arguments[1])))
+        let url = URL(fileURLWithPath: CommandLine.arguments[1]).deletingLastPathComponent().appendingPathComponent("birdingTrail.json")
+        let trail = BirdingTrail(try decoder.decode([BirdingTrail.Habitat].self, from: Data(contentsOf: url)))
+        var student = PerchProgress()
+        precondition(trail.steps.count == 18 && trail.lesson(1, deck: deck, record: student) == nil)
+        var introduced = Set<String>()
+        for step in trail.steps {
+            let course = trail.lesson(step.index, deck: deck, record: student)!
+            precondition(!course.trailReplay)
+            let expected: BirdingTrail.Destination = step.index + 1 == trail.steps.count ? .finish : step.stage == 2 ? .unit : .lesson
+            precondition(trail.destination(step, correct: step.goal, total: step.count, previouslyPassed: false) == expected)
+            precondition(trail.destination(step, correct: step.count, total: step.count, previouslyPassed: false) == expected)
+            precondition(trail.destination(step, correct: step.goal - 1, total: step.count, previouslyPassed: false) == .retry)
+            precondition(trail.destination(step, correct: step.goal, total: step.count - 1, previouslyPassed: false) == .retry)
+            precondition(course.trailQuestions.count == step.count && !course.nextIsAudio)
+            precondition(Set(course.trailQuestions.map { $0.bird.id }).count == step.count)
+            for item in course.trailQuestions {
+                precondition(item.challenge == nil && !item.photos.isEmpty)
+                precondition(Set(item.options.map { FieldGuide.taxon($0.id) }).count == 4)
+                precondition(item.options.contains { $0.id == item.bird.id })
+                if step.stage == 2 { precondition(introduced.contains(item.bird.id)) }
+                else { introduced.insert(item.bird.id) }
+            }
+            step.finish(&student, correct: step.goal, total: step.count - 1)
+            step.finish(&student, correct: step.goal - 1, total: step.count)
+            precondition(trail.current(student) == step.index)
+            let previous = student
+            step.finish(&student, correct: step.goal, total: step.count)
+            let replay = trail.lesson(step.index, deck: deck, record: student)!
+            precondition(replay.trailReplay)
+            precondition(trail.destination(step, correct: 1, total: step.count, previouslyPassed: replay.trailReplay) == .replay)
+            precondition(student.unacknowledgedFacts(base: previous, response: previous) == [step.key: step.goal])
+            precondition(student.unacknowledgedFacts(base: previous, response: student).isEmpty)
+            precondition(student.unacknowledgedFacts(base: student, response: .init()).isEmpty)
+            step.finish(&student, correct: 1, total: step.count)
+            precondition(trail.current(student) == step.index + 1 && step.best(student) == step.goal)
+        }
+        precondition(introduced.count == 48)
+        let first = trail.habitats[0].birds
+        for id in first.prefix(6) { student.scores[id] = .init(correct: 3, total: 3) }
+        let check = trail.targets(trail.steps[5], deck: deck, record: student)
+        precondition(check.suffix(2).map(\.id) == Array(first.suffix(2)))
         for _ in 0..<50 {
             var round = PerchLesson.challenge(deck)!
             precondition(round.length == 9 && Set(round.challenges.map { FieldGuide.taxon($0.bird.id) }).count == 9)
@@ -321,6 +362,27 @@ import Foundation
             precondition(repeated.rewards(since: repeated).isEmpty)
             let monday = report(calendar.date(byAdding: .day, value: 4, to: thursday)!)
             precondition(monday.days == 0 && monday.quests[1].count == 0 && monday.badges[0].tier == 1)
+            sight.trackFieldFacts(id: song, hit: false, run: 0, length: nil, correct: 0, area: "", choices: [], now: thursday)
+            sight.trackFieldFacts(id: song, hit: true, run: 15, length: 20, correct: 20, area: "Asia", choices: [], now: thursday)
+            let pins = report(thursday).badges
+            precondition(pins.count == 14 && pins.first { $0.id == "fire" }?.tier == 4)
+            precondition(pins.first { $0.id == "perfect" }?.complete == true)
+            precondition(pins.first { $0.id == "recall" }?.count == 0)
+            sight.trackFieldFacts(id: song, hit: true, run: 1, length: nil, correct: 1, area: "Asia", choices: [], now: thursday.addingTimeInterval(86400))
+            precondition(report(thursday).badges.first { $0.id == "recall" }?.count == 1)
+            precondition(report(thursday).badges.first { $0.id == "globe" }?.count == 1)
+            let theme = report(thursday).expedition.group
+            for i in 0..<10 {
+                sight.badgeFacts?["master:bird\(i)"] = 1
+                if i < 5 {
+                    sight.trackFieldFacts(id: "bird\(i)", hit: true, run: 1, length: nil, correct: 1, area: "Europe", choices: [], now: thursday, group: theme)
+                    ear.trackFieldFacts(id: "bird\(i)", hit: true, run: 1, length: nil, correct: 1, area: "Europe", choices: [], now: thursday, group: theme)
+                }
+            }
+            precondition(report(thursday).title == "Birdwatcher" && report(thursday).expeditionCount == 5)
+            precondition(sight.badgeFacts?["visit:2026-12-21:Europe"] == 1)
+            let january = report(thursday.addingTimeInterval(12*86400))
+            precondition(january.expeditionCount == 0 && january.awards.contains("2026-12"))
             sight.clearHistory()
             ear.clearHistory()
             precondition(report(thursday).badges.allSatisfy { $0.count == 0 } && report(thursday).quests[1].count == 0)

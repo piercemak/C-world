@@ -21,17 +21,12 @@ targets:
       - path: CWorldIOS/Resources/Perch4K
         type: folder
         buildPhase: resources
-        platformFilters: [maccatalyst]
-      - path: CWorldIOS/Resources/PerchMobile
-        type: folder
-        buildPhase: resources
-        platformFilters: [ios]
       - path: ../frontend/public/perch
         type: folder
         buildPhase: resources
       - path: ../frontend/src/components/perch/catalog.json
         buildPhase: resources
-      - path: ../frontend/src/components/perch/posts.json
+      - path: ../frontend/src/components/perch/birdingTrail.json
         buildPhase: resources
       - path: ../frontend/src/data/episodeTitles.json
         buildPhase: resources

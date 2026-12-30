@@ -147,7 +147,7 @@ struct MacDesktopView: View {
                              })
                     .id("\(detail.id):\(initialSeason ?? 0):\(initialEpisode ?? 0)")
             } else if showPerch {
-                MacPerchView(identity: identity, close: { presentPerch(false) })
+                MacPerchView(identity: identity, close: { presentPerch(false) }).id(identity)
                     .zIndex(1)
                     .transition(reduceMotion ? .opacity : .asymmetric(
                         insertion: .opacity.combined(with: .scale(scale: 0.965, anchor: .top)),

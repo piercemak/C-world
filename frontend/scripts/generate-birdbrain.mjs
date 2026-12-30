@@ -8,7 +8,8 @@ const root = fileURLToPath(new URL('../', import.meta.url));
 const json = async file => JSON.parse(await readFile(path.join(root, file), 'utf8'));
 const catalog = await json('src/components/perch/catalog.json');
 const atlas = await json('public/perch/atlas.json');
-const posts = await json('src/components/perch/posts.json');
+// Version 1 clients require this field even after Field Notes was retired.
+const posts = [];
 const media = await json('public/perch/media-v1.json');
 const ids = new Set();
 function checkMedia(key) {

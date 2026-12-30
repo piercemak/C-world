@@ -29,11 +29,14 @@ export function spectrum(samples,rate) {
     }
     for (let k=1; k<=height; k++) {
       const power = (real[k]**2 + imag[k]**2)/16384;
-      const value = Math.max(0, Math.min(1,(10*Math.log10(Math.max(1e-10,power))+82)/64));
+      // Keep quiet detail, reserving the brightest colors for peaks above -32 dB.
+      const db=10*Math.log10(Math.max(1e-10,power));
+      const value=db <= -32 ? Math.max(0,(db+82)/64) : Math.min(1,1+db*7/1024);
       const i=((height-k)*width+x)*4;
-      pixels[i]=28+221*value;
-      pixels[i+1]=27+193*value;
-      pixels[i+2]=25+121*value;
+      const glow=value*value;
+      pixels[i]=28+315*glow;
+      pixels[i+1]=21+210*glow;
+      pixels[i+2]=19+135*glow*glow;
       pixels[i+3]=255;
     }
   }
